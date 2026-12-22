@@ -38,7 +38,7 @@ export const PROP_ZH = {
 
   "popup.show": "是否显示，支持 v-model:show",
   "popup.position": "弹层位置：center / bottom / top / left / right，默认 center",
-  "popup.round": "面板圆角，默认 true",
+  "popup.round": "面板圆角，默认 false",
   "popup.overlay": "是否渲染遮罩，默认 true",
   "popup.close-on-click-overlay": "点击遮罩是否关闭，默认 true",
   "popup.duration": "动效时长（秒），0 为立即显隐，默认 0.3",

@@ -34,8 +34,6 @@ const hasTitle = computed((): boolean => props.title != '' || slots.title != nul
   .kt-cell-group {
     display: flex;
     flex-direction: column;
-    padding-top: 8px;
-    padding-bottom: 8px;
   }
 
   .kt-cell-group__title {

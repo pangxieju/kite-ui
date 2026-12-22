@@ -95,7 +95,7 @@ const badgeStyle = computed((): string => {
     padding-right: 3px;
     border-width: 1px;
     border-style: solid;
-    border-color: var(--kt-white);
+    border-color: var(--kt-background-2);
     border-radius: var(--kt-radius-max);
     background-color: var(--kt-danger-color);
   }
@@ -108,6 +108,7 @@ const badgeStyle = computed((): string => {
   }
 
   .kt-badge--dot {
+    border: none;
     width: 8px;
     height: 8px;
     min-width: 8px;

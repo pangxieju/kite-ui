@@ -128,7 +128,7 @@ export const DEMO_EN = {
   },
   "popup.round": {
     title: "Round and square",
-    desc: "`round` defaults to true; `round=false` renders square corners.",
+    desc: "`round` defaults to false (square); `round=true` renders rounded corners.",
   },
   "popup.overlay": {
     title: "Overlay and close events",

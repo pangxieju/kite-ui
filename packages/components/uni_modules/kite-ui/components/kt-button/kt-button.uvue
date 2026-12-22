@@ -212,31 +212,31 @@ function onClick(event: any): void {
 
   /* Types (plain) */
   .kt-button--plain.kt-button--default {
-    background-color: var(--kt-background-2);
+    background-color: var(--kt-button-plain-background);
     border-width: 1px;
     border-color: var(--kt-gray-4);
   }
 
   .kt-button--plain.kt-button--primary {
-    background-color: var(--kt-background-2);
+    background-color: var(--kt-button-plain-background);
     border-width: 1px;
     border-color: var(--kt-primary-color);
   }
 
   .kt-button--plain.kt-button--success {
-    background-color: var(--kt-background-2);
+    background-color: var(--kt-button-plain-background);
     border-width: 1px;
     border-color: var(--kt-success-color);
   }
 
   .kt-button--plain.kt-button--warning {
-    background-color: var(--kt-background-2);
+    background-color: var(--kt-button-plain-background);
     border-width: 1px;
     border-color: var(--kt-warning-color);
   }
 
   .kt-button--plain.kt-button--danger {
-    background-color: var(--kt-background-2);
+    background-color: var(--kt-button-plain-background);
     border-width: 1px;
     border-color: var(--kt-danger-color);
   }

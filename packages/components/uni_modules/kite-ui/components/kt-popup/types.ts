@@ -5,7 +5,7 @@ export interface KtPopupProps {
   show?: boolean
   /** Where the popup panel is anchored. Default "center". */
   position?: KtPopupPosition
-  /** Rounded panel corners. Default true. */
+  /** Rounded panel corners. Default false. */
   round?: boolean
   /** Render the overlay behind the panel. Default true. */
   overlay?: boolean

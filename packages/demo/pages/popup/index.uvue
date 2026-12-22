@@ -37,9 +37,9 @@ function logEvent(name: string): void {
       </view>
     </demo-block>
 
-    <demo-block block-id="round" title="圆角与无圆角" desc="round 默认 true；关闭后为直角面板">
+    <demo-block block-id="round" title="圆角与无圆角" desc="round 默认 false（直角）；开启后为圆角面板">
       <view class="demo-row">
-        <view class="demo-item"><kt-button @click="plainShow = true">直角居中弹层</kt-button></view>
+        <view class="demo-item"><kt-button @click="plainShow = true">圆角居中弹层</kt-button></view>
       </view>
     </demo-block>
 
@@ -66,9 +66,9 @@ function logEvent(name: string): void {
       </view>
     </kt-popup>
 
-    <kt-popup v-model:show="plainShow" position="center" :round="false">
+    <kt-popup v-model:show="plainShow" position="center" :round="true">
       <view class="popup-panel">
-        <text class="popup-panel-title">无圆角弹层</text>
+        <text class="popup-panel-title">圆角弹层</text>
         <view class="popup-panel-actions">
           <kt-button type="primary" size="small" @click="plainShow = false">关闭</kt-button>
         </view>
