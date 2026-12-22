@@ -101,6 +101,24 @@ node packages/components/scripts/check.mjs
 
 It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts` with esbuild, validates JSON files and checks that `theme/vars.scss` / `theme/tokens.ts` cover every token in `theme/tokens.json`.
 
+## 与 Vant 4 的 API 差异（首期）
+
+首期以 uni-app x（Android / iOS / HarmonyOS next / Web / 微信小程序，HBuilderX >= 5.33 蒸汽模式）的可实现性为前提，对 Vant 4 的部分 API 做了有意识的取舍。文档站与兼容性表统一引用本节；后续变更一律走 GitHub issues。
+
+| # | 行为项 | Vant 4 | Kite 首期 | 原因 | 后续计划 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Collapse / CollapseItem 的 `v-model` | `string \| number \| (string \| number)[]`，accordion 时为单值 | 固定 `string[]`；accordion 模式也只保留一项，仍传数组 | 避免 uni-app x props 联合类型（string/array）编译与运行时风险，类型单一更稳 | 保持；如社区有强需求再在 issue 中评估单值便捷封装 |
+| 2 | Tabs / Tabbar 的 `v-model` 名称 | `string \| number` | 固定 `string` | 同 1，props 类型单一；首期组件 name 一律字符串 | 保持；如需 number 用 `String(n)` |
+| 3 | Tabs 布局与指示条 | 可横向滚动、`swipe-threshold` 滚动到可视区、指示条位移过渡、`type="card"`、`swipeable` 手势切换 | 标题项等宽 flex 均分；无横向滚动、无指示条位移动画（静态高亮条）；仅 `line` 风格；无 swipeable 手势 | 滚动/位移/手势需要宽度测量与滑动容器，与「不依赖同步 DOM 测量」的跨端约束冲突；小程序/HarmonyOS 能力差异大 | 二期 issue：scroll-view 版标题栏、指示条位移、card 型、滑动手势（按端降级）；首期标 B 级差异 |
+| 4 | Tabbar 模式 | 支持 `route` 路由模式与 `v-model` 受控模式，`fixed`/`placeholder` 默认 true | 仅 `v-model` 受控切换；无 `route` 模式；`fixed` 与 `placeholder` 默认 true | `route` 依赖各端路由与页面栈差异，首期先保证受控模式五端一致；fixed+placeholder 避免动态测高 | 二期 issue：`route` 模式（H5/小程序/App 分别验证后提供） |
+| 5 | NavBar 高度 | 高度 46px，支持标题超长滚动渐变等细节 | 高度固定 46px；不做动态测量与滚动透明渐变；`fixed` 时 placeholder 高 46px + `--kt-safe-area-top` | 避免运行时测高与滚动联动带来的跨端不一致 | 保持；高度可用 `custom-style` 覆盖 |
+| 6 | Sticky | 基于 `position: sticky`，带容器边界、吸顶状态事件 | 基于 `position: sticky` + `offset-top`/`z-index`/`background`；不支持该属性的端降级为普通流式；不提供吸顶状态回调 | uni-app x 各端对 `position: sticky` 支持不一致，且无法在不测量 DOM 的情况下可靠判定吸顶状态 | 真机验证后按端补降级说明；二期 issue：如需状态事件再评估 |
+| 7 | Grid 方形模式与边框 | `.van-grid--square` 用 `padding-top` 百分比，边框用伪元素，`gutter` 用负边距 | `square` 用 `padding-top: 100%`；边框为容器外框 + item 右边框/底边框拼接；`gutter` 为 item 左右 padding | uni-app x App 端不支持伪元素；负边距各端表现待验证，改用 item padding 更稳 | 真机验证百分比 padding 与边框拼接；若个别端不解析百分比 padding，square 改用固定高度步进（issue） |
+| 8 | Space 间距实现 | flex + `margin`/`gap` | flex + CSS `gap`；App 蒸汽模式需 HBuilderX >= 5.33（Web 全版本可用）；低于 5.33 或 VDOM 间距为 0 | uni-app x 不支持 render 函数/JSX，无法给默认插槽子项逐个包一层；`gap` 官方兼容表 Web 全版本、App 蒸汽 5.33+ | 工具链基线统一 >= 5.33；低版本用 Row/Col `gutter` 或自加 margin。保持 |
+| 9 | Typography 省略 | `line-clamp` 多行省略，type 支持数组（primary + strong 组合） | 仅单行 `ellipsis`（overflow + nowrap + text-overflow）；多行按原样换行不截断；`type` 为单值枚举（default/primary/success/warning/danger/secondary/plain/disabled/strong/italic） | App 端 `-webkit-line-clamp` 未验证且 ucss 对多行截断支持有限；type 数组在 uvue 模板绑定风险高 | 二期 issue：多行省略（按端实测结果决定是否提供）；`type` 保持单值，可叠加 custom-style |
+| 10 | Empty 默认插画 | 内置 Vant 空态插画 | 内置自绘默认插画 120×120（`static/empty/empty-light/dark@3x.png`），按 ConfigProvider 解析后的亮/暗主题切换，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换 | 产品/设计要求自有默认插画，不沿用 Vant 空态图；暗色需换图而非滤镜（filter 跨端不可靠） | 保持；新增插画走 issue |
+| 11 | Tabs 手势切换（swipeable） | 支持左右滑动手势切换标签与内容 | 首期不做，仅点击切换；`animated` 过渡未实现 | 手势冲突与跨端事件差异大，首期保证点击切换稳定 | 二期 issue：swipeable + animated（配合 scroll-view 标题栏一起评估） |
+
 ## Verification status (honest)
 
 Static checks done in this pass:
