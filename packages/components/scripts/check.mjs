@@ -94,7 +94,11 @@ function checkRelativeImports(file, source) {
       // The demo project imports the git-ignored mirror `packages/demo/uni_modules/kite-ui`,
       // which only exists after `pnpm sync:demo`. Treat those as a note, not a failure, so CI
       // without the mirror stays green (the uni_modules source itself is still fully checked).
-      if (spec.includes("uni_modules/")) {
+      const normalized = base.replace(/\\/g, "/");
+      const isDemoMirror =
+        normalized.includes("/packages/demo/uni_modules/kite-ui/") ||
+        normalized.endsWith("/packages/demo/uni_modules/kite-ui");
+      if (isDemoMirror) {
         skippedMirrorImports += 1;
         continue;
       }

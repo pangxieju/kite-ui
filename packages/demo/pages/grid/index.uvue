@@ -10,7 +10,7 @@ function onItem(name: string): void {
 </script>
 
 <template>
-  <demo-page title="Grid 宫格" desc="宫格入口，支持列数、间距、边框、点击态、方形模式与图标角标。" note="square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接，逐端真机验证。">
+  <demo-page title="Grid 宫格" desc="宫格入口，支持列数、间距、边框、点击态、方形模式与图标角标。" note="App 端方形宫格依赖百分比 padding，不支持时降级固定最小高度（B 级）；五端细节待真机验收。">
     <demo-block block-id="basic" title="基础用法" desc="4 列 + 边框 + 点击反馈">
       <kt-grid :column-num="4">
         <kt-grid-item v-for="name in icons" :key="name" :icon="name" :text="name" @click="onItem(name)" />

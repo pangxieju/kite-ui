@@ -629,3 +629,30 @@ const KITE_ORDER = [
 KITE_COMPONENTS.sort((a, b) => KITE_ORDER.indexOf(a.id) - KITE_ORDER.indexOf(b.id));
 
 export const KITE_COMPONENT_MAP = Object.fromEntries(KITE_COMPONENTS.map((c) => [c.id, c]));
+
+// 首期与 Vant 4 的 API 差异（条目号见 packages/components/README.md「与 Vant 4 的 API 差异（首期）」）。
+export const KITE_DIFFS = {
+  space: [{ no: 8, text: "使用 CSS gap，App 蒸汽模式需 HBuilderX >= 5.33 基线；低版本间距为 0" }],
+  text: [{ no: 9, text: "仅单行 ellipsis；多行按原样换行不截断；type 为单值枚举" }],
+  empty: [
+    { no: 10, text: "默认自绘 120×120 亮/暗插画，按主题切图不用 CSS filter；image/#image 可替换" },
+  ],
+  collapse: [{ no: 1, text: "v-model 固定为 string[]（accordion 也只保留一项，仍传数组）" }],
+  grid: [
+    {
+      no: 7,
+      text: "square 用 padding-top:100%（min-height:88px 兜底）；边框为外框 + item 边框拼接",
+    },
+  ],
+  sticky: [{ no: 6, text: "基于 position: sticky，不支持端降级为普通流式（B 级）" }],
+  navbar: [{ no: 5, text: "高度固定 46px，不做动态测高与滚动渐变" }],
+  tabs: [
+    { no: 2, text: "v-model 名称固定为 string" },
+    { no: 3, text: "等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入）、仅 line 风格" },
+    { no: 11, text: "首期不做 swipeable 手势与 animated 切换" },
+  ],
+  tabbar: [
+    { no: 2, text: "v-model 名称固定为 string" },
+    { no: 4, text: "仅 v-model 受控，无 route 模式；fixed 与 placeholder 默认 true" },
+  ],
+};

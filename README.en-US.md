@@ -1,5 +1,12 @@
 # Kite UI
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/design/logo/logo-lockup-dark.svg" />
+    <img src="docs/design/logo/logo-lockup-light.svg" alt="Kite UI" width="220" />
+  </picture>
+</p>
+
 **A mobile UI component library for [uni-app X](https://doc.dcloud.net.cn/uni-app-x/)**: Vant 4 design language, typed UTS/TS, an explicit five-platform compatibility matrix, and docs built from the same source as the on-device demo.
 
 [简体中文](./README.md) · [Docs](https://pangxieju.com/kite-ui/) · [Contributing](./CONTRIBUTING.en-US.md) · [MIT License](./LICENSE)
@@ -14,7 +21,7 @@
 [![WeChat Mini Program](https://img.shields.io/badge/WeChat%20Mini%20Program-07c160?logo=wechat&logoColor=white)](#platforms)
 [![npm](https://img.shields.io/badge/npm-@kite--ui%2Funi-cb3837?logo=npm&logoColor=white)](https://www.npmjs.com/package/@kite-ui/uni)
 
-> **Status**: The P0 foundation (design tokens, ConfigProvider, icon font, zh-CN/en-US locale) and the **6 Stage A components** (Button, Cell/CellGroup, Icon, Popup, Toast, Dialog) are implemented under `packages/components/uni_modules/kite-ui` with static checks only. **Five-platform on-device verification has not been done yet**; compatibility tables mark them as “Pending on-device verification (code implemented)” (requires local HBuilderX; see `docs/compatibility/acceptance.md`). The remaining 14 Stage B/C components are planned. The docs site, collaboration templates, CI workflows, sync scripts and token pipeline are in place.
+> **Status**: All **20 first-stage components** (6 Stage A + 8 Stage B + 6 Stage C) and the P0 foundation (design tokens, ConfigProvider, icon font, zh-CN/en-US locale) are implemented under `packages/components/uni_modules/kite-ui` and pass the static gate (`pnpm check:components`, 0 errors). **Five-platform on-device acceptance is in progress**; compatibility tables mark them as “Code implemented, pending on-device acceptance (docs verified · device pending)” (see `docs/compatibility/acceptance.md`). The Vant-style docs site (20 component pages with online preview), collaboration templates, CI workflows and token/sync scripts are in place.
 
 ## Why Kite UI
 
