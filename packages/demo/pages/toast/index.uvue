@@ -1,0 +1,116 @@
+<script setup lang="ts">
+import {
+  showToast,
+  showLoadingToast,
+  showSuccessToast,
+  showFailToast,
+  closeToast
+} from '../../uni_modules/kite-ui/index'
+
+function text(): void {
+  showToast({ message: '这是一条文字提示' })
+}
+
+function top(): void {
+  showToast({ message: '顶部提示', position: 'top' })
+}
+
+function bottom(): void {
+  showToast({ message: '底部提示', position: 'bottom' })
+}
+
+function loading(): void {
+  showLoadingToast({ message: '加载中...', forbidClick: true, duration: 0 })
+}
+
+function success(): void {
+  showSuccessToast({ message: '成功' })
+}
+
+function fail(): void {
+  showFailToast({ message: '失败' })
+}
+
+function longDuration(): void {
+  showToast({ message: '3 秒后关闭', duration: 3000 })
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">基础用法</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="primary" @click="text">文字提示</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" @click="longDuration">3 秒</kt-button></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">位置</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button @click="top">顶部</kt-button></view>
+          <view class="demo-item"><kt-button @click="bottom">底部</kt-button></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">状态</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="primary" @click="loading">加载中</kt-button></view>
+          <view class="demo-item"><kt-button type="success" @click="success">成功</kt-button></view>
+          <view class="demo-item"><kt-button type="danger" @click="fail">失败</kt-button></view>
+          <view class="demo-item"><kt-button @click="closeToast">手动关闭</kt-button></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">函数式 showToast 依赖当前页面挂载 &lt;kt-toast&gt;&lt;/kt-toast&gt;（uni-app x 无全局视图挂载点，App/H5 也不设全局实例）。setTimeout 计时在后台页面可能暂停，需真机实测回填。</text>
+      </view>
+
+      <kt-toast></kt-toast>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .demo-item {
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+</style>

@@ -1,0 +1,111 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { ktIconGlyph } from './glyphs'
+import type { KtIconProps } from './types'
+
+defineOptions({
+  name: 'kt-icon'
+})
+
+const props = withDefaults(defineProps<KtIconProps>(), {
+  name: 'arrow-right',
+  color: 'var(--kt-text-color-3)',
+  size: 16,
+  dot: false,
+  src: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const sizeValue = computed((): string => {
+  const s = props.size
+  if (typeof s == 'number') return s + 'px'
+  const str = String(s)
+  if (str.length == 0) return '16px'
+  const numeric = str.length > 0 && str.split('').every((c: string): boolean => (c >= '0' && c <= '9') || c == '.')
+  return numeric ? str + 'px' : str
+})
+
+const glyph = computed((): string => {
+  const code = ktIconGlyph(props.name)
+  if (code.length == 0) return ''
+  return String.fromCharCode(parseInt(code, 16))
+})
+
+const isSpinner = computed((): boolean => props.name == 'loading')
+
+const showImage = computed((): boolean => props.src != '' && glyph.value == '' && !isSpinner.value)
+
+const rootStyle = computed((): string => {
+  let style = 'width:' + sizeValue.value + ';height:' + sizeValue.value + ';color:' + props.color + ';'
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+
+const glyphStyle = computed((): string => {
+  return "font-family:'kt-icon';font-size:" + sizeValue.value + ';line-height:1;color:' + props.color + ';'
+})
+
+const spinnerStyle = computed((): string => {
+  const px = props.size
+  const n = typeof px == 'number' ? px : parseFloat(String(px))
+  const stroke = n >= 24 ? 2 : 1.5
+  return 'border-width:' + stroke + 'px;border-color:' + props.color + ';border-top-color:transparent;'
+})
+</script>
+
+<template>
+  <view class="kt-icon" :class="[customClass]" :style="rootStyle">
+    <view v-if="isSpinner" class="kt-icon__spinner" :style="spinnerStyle"></view>
+    <image v-else-if="showImage" class="kt-icon__image" :src="src" mode="aspectFit" />
+    <text v-else class="kt-icon__glyph" :style="glyphStyle">{{ glyph }}</text>
+    <view v-if="dot" class="kt-icon__dot"></view>
+  </view>
+</template>
+
+<style>
+  .kt-icon {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .kt-icon__glyph {
+    font-family: 'kt-icon';
+    text-align: center;
+  }
+
+  .kt-icon__image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .kt-icon__spinner {
+    box-sizing: border-box;
+    border-style: solid;
+    border-radius: 999px;
+    animation: kt-icon-spin 0.8s linear infinite;
+  }
+
+  .kt-icon__dot {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--kt-danger-color);
+  }
+
+  @keyframes kt-icon-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

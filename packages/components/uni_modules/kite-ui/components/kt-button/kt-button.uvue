@@ -1,0 +1,349 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import type { KtButtonProps, KtButtonSize, KtButtonType } from './types'
+
+defineOptions({
+  name: 'kt-button'
+})
+
+const props = withDefaults(defineProps<KtButtonProps>(), {
+  type: 'default',
+  size: 'default',
+  plain: false,
+  round: false,
+  square: false,
+  block: false,
+  iconOnly: false,
+  icon: '',
+  text: '',
+  loading: false,
+  loadingText: '',
+  disabled: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  click: [event: any]
+}>()
+
+const pressed = ref(false)
+
+const blocked = computed((): boolean => props.disabled || props.loading)
+
+const showIcon = computed((): boolean => props.loading || props.icon != '')
+
+const contentText = computed((): string => {
+  if (props.loading && props.loadingText != '') return props.loadingText
+  return props.text
+})
+
+function toneOf(type: KtButtonType, plain: boolean): string {
+  if (type == 'default') return 'default'
+  if (type == 'text') return 'primary'
+  return plain ? type : 'white'
+}
+
+const textTone = computed((): string => toneOf(props.type, props.plain))
+
+const toneColor = computed((): string => {
+  const tone = textTone.value
+  if (tone == 'default') return 'var(--kt-text-color)'
+  if (tone == 'primary') return 'var(--kt-primary-color)'
+  if (tone == 'success') return 'var(--kt-success-color)'
+  if (tone == 'warning') return 'var(--kt-warning-color)'
+  if (tone == 'danger') return 'var(--kt-danger-color)'
+  return 'var(--kt-white)'
+})
+
+const iconSize = computed((): number => {
+  const s: KtButtonSize = props.size
+  if (s == 'mini') return 12
+  if (s == 'small') return 14
+  if (s == 'large') return 18
+  return 16
+})
+
+const rootClass = computed((): string[] => {
+  const list: string[] = [
+    'kt-button--' + props.type,
+    'kt-button--' + props.size,
+    props.customClass
+  ]
+  if (props.plain) list.push('kt-button--plain')
+  if (props.round) list.push('kt-button--round')
+  if (props.square) list.push('kt-button--square')
+  if (props.block) list.push('kt-button--block')
+  if (props.iconOnly) list.push('kt-button--icon-only')
+  if (showIcon.value && !props.iconOnly) list.push('kt-button--with-icon')
+  if (pressed.value && !blocked.value) list.push('kt-button--pressed')
+  if (props.disabled) list.push('kt-button--disabled')
+  return list
+})
+
+function onPressStart(): void {
+  if (blocked.value) return
+  pressed.value = true
+}
+
+function onPressEnd(): void {
+  pressed.value = false
+}
+
+function onClick(event: any): void {
+  if (blocked.value) return
+  emit('click', event)
+}
+</script>
+
+<template>
+  <view
+    class="kt-button"
+    :class="rootClass"
+    :style="customStyle"
+    @touchstart="onPressStart"
+    @touchend="onPressEnd"
+    @touchcancel="onPressEnd"
+    @touchmove="onPressEnd"
+    @click="onClick"
+  >
+    <view
+      v-if="showIcon"
+      class="kt-button__icon"
+      :class="[!iconOnly ? 'kt-button__icon--gap' : '']"
+    >
+      <kt-icon
+        :name="loading ? 'loading' : icon"
+        :size="iconSize"
+        :color="toneColor"
+      />
+    </view>
+    <text
+      v-if="!iconOnly"
+      class="kt-button__text"
+      :class="['kt-button__text--' + size, 'kt-button__text--' + textTone]"
+    ><slot>{{ contentText }}</slot></text>
+  </view>
+</template>
+
+<style>
+  .kt-button {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-style: solid;
+    border-width: 0px;
+    border-color: transparent;
+    border-radius: var(--kt-radius-lg);
+  }
+
+  /* Sizes */
+  .kt-button--mini {
+    height: 24px;
+    padding-left: 4px;
+    padding-right: 4px;
+    border-radius: var(--kt-radius-sm);
+  }
+
+  .kt-button--small {
+    height: 32px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .kt-button--small.kt-button--with-icon {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .kt-button--default {
+    height: 44px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .kt-button--large {
+    height: 56px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Types (solid) */
+  .kt-button--default {
+    background-color: var(--kt-background);
+    border-width: 1px;
+    border-color: var(--kt-border-color);
+  }
+
+  .kt-button--primary {
+    background-color: var(--kt-primary-color);
+  }
+
+  .kt-button--success {
+    background-color: var(--kt-success-color);
+  }
+
+  .kt-button--warning {
+    background-color: var(--kt-warning-color);
+  }
+
+  .kt-button--danger {
+    background-color: var(--kt-danger-color);
+  }
+
+  .kt-button--text {
+    background-color: transparent;
+  }
+
+  /* Types (plain) */
+  .kt-button--plain.kt-button--default {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-border-color);
+  }
+
+  .kt-button--plain.kt-button--primary {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-primary-color);
+  }
+
+  .kt-button--plain.kt-button--success {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-success-color);
+  }
+
+  .kt-button--plain.kt-button--warning {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-warning-color);
+  }
+
+  .kt-button--plain.kt-button--danger {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-danger-color);
+  }
+
+  /* Shapes */
+  .kt-button--round {
+    border-radius: var(--kt-radius-max);
+  }
+
+  .kt-button--square {
+    border-radius: 0px;
+  }
+
+  .kt-button--block {
+    width: 100%;
+  }
+
+  .kt-button--icon-only {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .kt-button--icon-only.kt-button--mini {
+    width: 24px;
+  }
+
+  .kt-button--icon-only.kt-button--small {
+    width: 32px;
+  }
+
+  .kt-button--icon-only.kt-button--default {
+    width: 44px;
+  }
+
+  .kt-button--icon-only.kt-button--large {
+    width: 56px;
+  }
+
+  /* States */
+  .kt-button--pressed {
+    opacity: var(--kt-active-opacity);
+  }
+
+  .kt-button--default.kt-button--pressed {
+    opacity: 1;
+    background-color: var(--kt-active-color);
+  }
+
+  .kt-button--primary.kt-button--pressed {
+    opacity: 1;
+    background-color: var(--kt-primary-color-active);
+  }
+
+  .kt-button--plain.kt-button--pressed {
+    background-color: transparent;
+    opacity: var(--kt-active-opacity);
+  }
+
+  .kt-button--disabled {
+    opacity: var(--kt-disabled-opacity);
+  }
+
+  /* Content */
+  .kt-button__icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kt-button__icon--gap {
+    margin-right: 4px;
+  }
+
+  .kt-button__text {
+    font-weight: var(--kt-font-weight-bold);
+    line-height: var(--kt-line-height-tight);
+  }
+
+  .kt-button__text--mini {
+    font-size: var(--kt-font-size-xs);
+  }
+
+  .kt-button__text--small {
+    font-size: var(--kt-font-size-sm);
+  }
+
+  .kt-button__text--default {
+    font-size: var(--kt-font-size-lg);
+  }
+
+  .kt-button__text--large {
+    font-size: var(--kt-font-size-lg);
+  }
+
+  .kt-button__text--default {
+    color: var(--kt-text-color);
+  }
+
+  .kt-button__text--primary {
+    color: var(--kt-primary-color);
+  }
+
+  .kt-button__text--success {
+    color: var(--kt-success-color);
+  }
+
+  .kt-button__text--warning {
+    color: var(--kt-warning-color);
+  }
+
+  .kt-button__text--danger {
+    color: var(--kt-danger-color);
+  }
+
+  .kt-button__text--white {
+    color: var(--kt-white);
+  }
+</style>

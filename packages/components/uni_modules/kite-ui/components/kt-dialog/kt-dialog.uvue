@@ -1,0 +1,390 @@
+<script setup lang="ts">
+import { computed, onUnmounted, ref, watch } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import { ktTranslate } from '../../locale'
+import { finishKtDialog, ktDialogState } from '../../composables/dialog'
+import type { KtDialogOptions } from '../../composables/dialog'
+import type { KtDialogAction, KtDialogProps } from './types'
+
+defineOptions({
+  name: 'kt-dialog'
+})
+
+const props = withDefaults(defineProps<KtDialogProps>(), {
+  show: false,
+  title: '',
+  message: '',
+  messageAlign: 'center',
+  showCancelButton: false,
+  showConfirmButton: true,
+  confirmButtonText: '',
+  cancelButtonText: '',
+  confirmButtonColor: '',
+  cancelButtonColor: '',
+  closeOnClickOverlay: false,
+  beforeClose: undefined,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:show': [value: boolean]
+  confirm: [action: KtDialogAction]
+  cancel: [action: KtDialogAction]
+  open: []
+  opened: []
+  close: []
+  closed: []
+}>()
+
+// Component mode (props.show / v-model:show) and functional mode (showDialog) share this host.
+const globalMode = computed((): boolean => !props.show && ktDialogState.show)
+
+const shown = computed((): boolean => props.show || ktDialogState.show)
+
+const options = computed((): KtDialogOptions => {
+  if (globalMode.value) return ktDialogState.options
+  return {
+    title: props.title,
+    message: props.message,
+    messageAlign: props.messageAlign,
+    showCancelButton: props.showCancelButton,
+    confirmButtonText: props.confirmButtonText,
+    cancelButtonText: props.cancelButtonText,
+    confirmButtonColor: props.confirmButtonColor,
+    cancelButtonColor: props.cancelButtonColor,
+    closeOnClickOverlay: props.closeOnClickOverlay,
+    beforeClose: props.beforeClose
+  }
+})
+
+const rendered = ref(false)
+const visible = ref(false)
+const confirmLoading = ref(false)
+const pressedKey = ref('')
+let busy = false
+let enterTimer: ReturnType<typeof setTimeout> | undefined = undefined
+let exitTimer: ReturnType<typeof setTimeout> | undefined = undefined
+
+function clearTimers(): void {
+  if (enterTimer != null) {
+    clearTimeout(enterTimer)
+    enterTimer = undefined
+  }
+  if (exitTimer != null) {
+    clearTimeout(exitTimer)
+    exitTimer = undefined
+  }
+}
+
+function openVisual(): void {
+  clearTimers()
+  rendered.value = true
+  emit('open')
+  enterTimer = setTimeout(() => {
+    enterTimer = undefined
+    visible.value = true
+    emit('opened')
+  }, 20)
+}
+
+function closeVisual(): void {
+  clearTimers()
+  emit('close')
+  visible.value = false
+  exitTimer = setTimeout(() => {
+    exitTimer = undefined
+    rendered.value = false
+    emit('closed')
+  }, 200)
+}
+
+watch(
+  shown,
+  (value: boolean) => {
+    if (value) {
+      openVisual()
+    } else {
+      closeVisual()
+    }
+  },
+  { immediate: true }
+)
+
+onUnmounted(() => {
+  clearTimers()
+})
+
+const hasTitle = computed((): boolean => {
+  const t = options.value.title
+  return t != null && t != ''
+})
+
+const message = computed((): string => {
+  const m = options.value.message
+  return m != null ? m : ''
+})
+
+const alignClass = computed((): string => {
+  const a = options.value.messageAlign
+  if (a == 'left') return 'kt-dialog__message--left'
+  if (a == 'right') return 'kt-dialog__message--right'
+  return 'kt-dialog__message--center'
+})
+
+const showCancel = computed((): boolean => options.value.showCancelButton == true)
+
+const confirmText = computed((): string => {
+  const t = options.value.confirmButtonText
+  return t != null && t != '' ? t : ktTranslate('confirm')
+})
+
+const cancelText = computed((): string => {
+  const t = options.value.cancelButtonText
+  return t != null && t != '' ? t : ktTranslate('cancel')
+})
+
+const confirmTextStyle = computed((): string => {
+  const c = options.value.confirmButtonColor
+  return c != null && c != '' ? 'color:' + c + ';' : 'color:var(--kt-primary-color);'
+})
+
+const cancelTextStyle = computed((): string => {
+  const c = options.value.cancelButtonColor
+  return c != null && c != '' ? 'color:' + c + ';' : 'color:var(--kt-text-color-2);'
+})
+
+const panelStyle = computed((): string => {
+  let style = props.customStyle
+  return style
+})
+
+async function runAction(action: KtDialogAction): Promise<void> {
+  if (busy || confirmLoading.value) return
+  const bc = options.value.beforeClose
+  if (bc != null) {
+    busy = true
+    if (action == 'confirm') confirmLoading.value = true
+    let allowed = false
+    try {
+      const res = bc(action)
+      if (typeof res == 'boolean') {
+        allowed = res
+      } else {
+        allowed = await res
+      }
+    } catch (_e) {
+      allowed = false
+    }
+    busy = false
+    confirmLoading.value = false
+    if (!allowed) return
+  }
+  if (action == 'confirm') emit('confirm', 'confirm')
+  if (action == 'cancel') emit('cancel', 'cancel')
+  if (globalMode.value) {
+    finishKtDialog(action)
+  } else {
+    emit('update:show', false)
+  }
+}
+
+function onOverlayClick(): void {
+  if (options.value.closeOnClickOverlay != true) return
+  runAction('cancel')
+}
+
+function onCancelPress(): void {
+  pressedKey.value = 'cancel'
+}
+
+function onConfirmPress(): void {
+  pressedKey.value = 'confirm'
+}
+
+function onPressEnd(): void {
+  pressedKey.value = ''
+}
+
+defineExpose({
+  confirm: (): Promise<void> => runAction('confirm'),
+  cancel: (): Promise<void> => runAction('cancel')
+})
+</script>
+
+<template>
+  <view v-if="rendered" class="kt-dialog" :class="[customClass]">
+    <view
+      class="kt-dialog__overlay"
+      :class="[visible ? 'kt-dialog__overlay--show' : '']"
+      @click="onOverlayClick"
+    ></view>
+    <view class="kt-dialog__panel" :class="[visible ? 'kt-dialog__panel--show' : '']" :style="panelStyle">
+      <view v-if="hasTitle" class="kt-dialog__header">
+        <text class="kt-dialog__title"><slot name="title">{{ options.title }}</slot></text>
+      </view>
+      <view class="kt-dialog__body">
+        <text v-if="message != ''" class="kt-dialog__message" :class="alignClass"><slot>{{ message }}</slot></text>
+        <slot v-else></slot>
+      </view>
+      <view v-if="showConfirmButton || showCancel" class="kt-dialog__footer">
+        <view
+          v-if="showCancel"
+          class="kt-dialog__button kt-dialog__button--cancel"
+          :class="[pressedKey == 'cancel' ? 'kt-dialog__button--pressed' : '']"
+          @touchstart="onCancelPress"
+          @touchend="onPressEnd"
+          @touchcancel="onPressEnd"
+          @click="runAction('cancel')"
+        >
+          <text class="kt-dialog__button-text" :style="cancelTextStyle">{{ cancelText }}</text>
+        </view>
+        <view
+          v-if="showConfirmButton"
+          class="kt-dialog__button kt-dialog__button--confirm"
+          :class="[pressedKey == 'confirm' ? 'kt-dialog__button--pressed' : '', confirmLoading ? 'kt-dialog__button--disabled' : '']"
+          @touchstart="onConfirmPress"
+          @touchend="onPressEnd"
+          @touchcancel="onPressEnd"
+          @click="runAction('confirm')"
+        >
+          <view v-if="confirmLoading" class="kt-dialog__button-loading">
+            <kt-icon name="loading" :size="16" color="var(--kt-primary-color)" />
+          </view>
+          <text class="kt-dialog__button-text" :style="confirmTextStyle">{{ confirmText }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+  }
+
+  .kt-dialog__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--kt-overlay-color);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+  }
+
+  .kt-dialog__overlay--show {
+    opacity: 1;
+  }
+
+  .kt-dialog__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 320px;
+    background-color: var(--kt-background);
+    border-radius: var(--kt-radius-lg);
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+  }
+
+  .kt-dialog__panel--show {
+    opacity: 1;
+  }
+
+  .kt-dialog__header {
+    padding-top: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .kt-dialog__title {
+    font-size: var(--kt-font-size-xxl);
+    line-height: 24px;
+    font-weight: var(--kt-font-weight-bold);
+    color: var(--kt-text-color);
+    text-align: center;
+  }
+
+  .kt-dialog__body {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .kt-dialog__message {
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    color: var(--kt-text-color-2);
+  }
+
+  .kt-dialog__message--center {
+    text-align: center;
+  }
+
+  .kt-dialog__message--left {
+    text-align: left;
+  }
+
+  .kt-dialog__message--right {
+    text-align: right;
+  }
+
+  .kt-dialog__footer {
+    display: flex;
+    flex-direction: row;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: var(--kt-border-color);
+  }
+
+  .kt-dialog__button {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+  }
+
+  .kt-dialog__button--cancel {
+    border-right-width: 1px;
+    border-right-style: solid;
+    border-right-color: var(--kt-border-color);
+  }
+
+  .kt-dialog__button--pressed {
+    background-color: var(--kt-active-color);
+  }
+
+  .kt-dialog__button--disabled {
+    opacity: var(--kt-disabled-opacity);
+  }
+
+  .kt-dialog__button-loading {
+    margin-right: 4px;
+  }
+
+  .kt-dialog__button-text {
+    font-size: var(--kt-font-size-lg);
+    line-height: 22px;
+    font-weight: var(--kt-font-weight-medium);
+  }
+</style>

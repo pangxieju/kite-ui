@@ -1,0 +1,127 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const clicks = ref(0)
+const loading = ref(false)
+
+function onClick(): void {
+  clicks.value = clicks.value + 1
+}
+
+function toggleLoading(): void {
+  loading.value = !loading.value
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">按钮类型</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="default" @click="onClick">Default</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" @click="onClick">Primary</kt-button></view>
+          <view class="demo-item"><kt-button type="success" @click="onClick">Success</kt-button></view>
+        </view>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="warning" @click="onClick">Warning</kt-button></view>
+          <view class="demo-item"><kt-button type="danger" @click="onClick">Danger</kt-button></view>
+          <view class="demo-item"><kt-button type="text" @click="onClick">Text</kt-button></view>
+        </view>
+        <text class="demo-note">点击次数：{{ clicks }}</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">朴素按钮 Plain</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button plain type="primary">Primary</kt-button></view>
+          <view class="demo-item"><kt-button plain type="success">Success</kt-button></view>
+          <view class="demo-item"><kt-button plain type="danger">Danger</kt-button></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">尺寸</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="primary" size="large">Large</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" size="default">Default</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" size="small">Small</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" size="mini">Mini</kt-button></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">形状</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="primary" round>Round</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" square>Square</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" icon-only icon="search" /></view>
+          <view class="demo-item"><kt-button type="default" icon-only icon="plus" /></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">图标与加载</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="primary" icon="search">搜索</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" :loading="loading" loading-text="提交中">提交</kt-button></view>
+          <view class="demo-item"><kt-button type="default" @click="toggleLoading">{{ loading ? '关闭加载' : '切换加载' }}</kt-button></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">禁用 / 通栏</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="primary" disabled>Disabled</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" plain disabled>Plain Disabled</kt-button></view>
+        </view>
+        <kt-button type="primary" block>通栏按钮 Block</kt-button>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">五端目标：Android / iOS / HarmonyOS next / Web / 微信小程序。微信小程序需 HBuilder 4.41+（skyline 实验）。加载旋转在 transform 动画受限端降级为静态图标（待真机实测回填）。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .demo-item {
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+</style>

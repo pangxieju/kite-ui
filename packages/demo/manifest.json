@@ -1,0 +1,27 @@
+{
+  "name": "Kite UI Demo",
+  "appid": "__UNI__KITEUIDEMO",
+  "description": "Kite UI component playground for uni-app x (Android / iOS / HarmonyOS next / Web / WeChat MP)",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "vueVersion": "3",
+  "app-plus": {},
+  "uni-app-x": {
+    "styleIsolationVersion": "2"
+  },
+  "web": {
+    "darkmode": true
+  },
+  "mp-weixin": {
+    "darkmode": true,
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    },
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "Kite UI Demo"
+  }
+}

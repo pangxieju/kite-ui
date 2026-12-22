@@ -1,0 +1,161 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { KtPopupPosition } from '../../uni_modules/kite-ui/index'
+
+const centerShow = ref(false)
+const bottomShow = ref(false)
+const topShow = ref(false)
+const leftShow = ref(false)
+const rightShow = ref(false)
+const events = ref('')
+
+function open(position: KtPopupPosition): void {
+  if (position == 'center') centerShow.value = true
+  if (position == 'bottom') bottomShow.value = true
+  if (position == 'top') topShow.value = true
+  if (position == 'left') leftShow.value = true
+  if (position == 'right') rightShow.value = true
+}
+
+function logEvent(name: string): void {
+  events.value = name
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">弹出位置</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="primary" @click="open('center')">居中 Center</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" @click="open('bottom')">底部 Bottom</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" @click="open('top')">顶部 Top</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" @click="open('left')">左侧 Left</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" @click="open('right')">右侧 Right</kt-button></view>
+        </view>
+        <text class="demo-note">最近事件：{{ events == '' ? '无' : events }}</text>
+      </view>
+
+      <kt-popup v-model:show="centerShow" position="center" @open="logEvent('center open')" @closed="logEvent('center closed')">
+        <view class="demo-panel">
+          <text class="demo-panel-title">居中弹层</text>
+          <text class="demo-note">点击遮罩关闭（close-on-click-overlay 默认 true）。</text>
+          <view class="demo-panel-actions">
+            <kt-button type="primary" size="small" @click="centerShow = false">关闭</kt-button>
+          </view>
+        </view>
+      </kt-popup>
+
+      <kt-popup v-model:show="bottomShow" position="bottom" @closed="logEvent('bottom closed')">
+        <view class="demo-panel demo-panel--sheet">
+          <text class="demo-panel-title">底部弹层</text>
+          <text class="demo-note">上圆角 16px，自动加底部安全区（--kt-safe-area-bottom）。</text>
+          <kt-cell-group :border="false">
+            <kt-cell title="选项一" clickable @click="bottomShow = false" />
+            <kt-cell title="选项二" clickable @click="bottomShow = false" :border="false" />
+          </kt-cell-group>
+        </view>
+      </kt-popup>
+
+      <kt-popup v-model:show="topShow" position="top">
+        <view class="demo-panel demo-panel--sheet">
+          <text class="demo-panel-title">顶部弹层</text>
+        </view>
+      </kt-popup>
+
+      <kt-popup v-model:show="leftShow" position="left">
+        <view class="demo-panel demo-panel--side">
+          <text class="demo-panel-title">左侧</text>
+        </view>
+      </kt-popup>
+
+      <kt-popup v-model:show="rightShow" position="right">
+        <view class="demo-panel demo-panel--side">
+          <text class="demo-panel-title">右侧</text>
+        </view>
+      </kt-popup>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">五端 target：Android / iOS / HarmonyOS next / Web / 微信小程序。fixed 全屏层级、transform 位移动效、安全区变量、遮罩点击是否被底层拦截，均需逐端真机实测后回填文档兼容性表。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .demo-item {
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .demo-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    min-width: 240px;
+  }
+
+  .demo-panel--sheet {
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .demo-panel--side {
+    flex: 1;
+    width: 100%;
+  }
+
+  .demo-panel-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .demo-panel-actions {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 12px;
+  }
+</style>

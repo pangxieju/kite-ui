@@ -1,0 +1,178 @@
+<script setup lang="ts">
+import { computed, onUnmounted, ref, watch } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import { closeToast, ktToastState, showToast } from '../../composables/toast'
+import type { KtToastOptions } from '../../composables/toast'
+
+defineOptions({
+  name: 'kt-toast'
+})
+
+const rendered = ref(false)
+const visible = ref(false)
+const offsetPx = ref(88)
+
+let enterTimer: ReturnType<typeof setTimeout> | undefined = undefined
+let exitTimer: ReturnType<typeof setTimeout> | undefined = undefined
+
+function measureOffset(): void {
+  try {
+    const info = uni.getWindowInfo()
+    offsetPx.value = Math.round(info.windowHeight * 0.1)
+  } catch (_e) {
+    offsetPx.value = 88
+  }
+}
+
+function clearTimers(): void {
+  if (enterTimer != null) {
+    clearTimeout(enterTimer)
+    enterTimer = undefined
+  }
+  if (exitTimer != null) {
+    clearTimeout(exitTimer)
+    exitTimer = undefined
+  }
+}
+
+watch(
+  () => ktToastState.show,
+  (value: boolean) => {
+    clearTimers()
+    if (value) {
+      measureOffset()
+      rendered.value = true
+      enterTimer = setTimeout(() => {
+        enterTimer = undefined
+        visible.value = true
+      }, 20)
+    } else {
+      visible.value = false
+      exitTimer = setTimeout(() => {
+        exitTimer = undefined
+        rendered.value = false
+      }, 200)
+    }
+  },
+  { immediate: true }
+)
+
+onUnmounted(() => {
+  clearTimers()
+})
+
+defineExpose({
+  show: (options: KtToastOptions): void => showToast(options),
+  close: (): void => closeToast()
+})
+
+const rootStyle = computed((): string => {
+  if (ktToastState.position == 'top') return 'justify-content:flex-start;' + 'padding-top:' + offsetPx.value + 'px;'
+  if (ktToastState.position == 'bottom') return 'justify-content:flex-end;' + 'padding-bottom:' + offsetPx.value + 'px;'
+  return 'justify-content:center;'
+})
+
+const iconName = computed((): string => {
+  if (ktToastState.type == 'success') return 'success'
+  if (ktToastState.type == 'fail') return 'fail'
+  if (ktToastState.type == 'loading') return 'loading'
+  return ''
+})
+
+const hasIcon = computed((): boolean => iconName.value != '')
+
+const boxClass = computed((): string[] => {
+  const list: string[] = []
+  if (visible.value) list.push('kt-toast__box--show')
+  if (ktToastState.customClass != '') list.push(ktToastState.customClass)
+  return list
+})
+
+const boxStyle = computed((): string => {
+  if (ktToastState.position == 'top' || ktToastState.position == 'bottom') return ktToastState.customStyle
+  return ktToastState.customStyle
+})
+</script>
+
+<template>
+  <view v-if="rendered" class="kt-toast" :style="rootStyle">
+    <view v-if="ktToastState.forbidClick" class="kt-toast__mask"></view>
+    <view class="kt-toast__box" :class="boxClass" :style="boxStyle">
+      <view v-if="hasIcon" class="kt-toast__icon">
+        <kt-icon :name="iconName" :size="32" color="var(--kt-white)" />
+      </view>
+      <text
+        v-if="ktToastState.message != ''"
+        class="kt-toast__text"
+        :class="[hasIcon && ktToastState.type != 'text' ? 'kt-toast__text--small' : '']"
+      >{{ ktToastState.message }}</text>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-toast {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2000;
+    pointer-events: none;
+  }
+
+  .kt-toast__mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: auto;
+  }
+
+  .kt-toast__box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: 70%;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+    background-color: var(--kt-overlay-color);
+    border-radius: var(--kt-radius-lg);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+  }
+
+  .kt-toast__box--show {
+    opacity: 1;
+  }
+
+  .kt-toast__icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .kt-toast__text {
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    color: var(--kt-white);
+    text-align: center;
+  }
+
+  .kt-toast__text--small {
+    font-size: var(--kt-font-size-sm);
+    line-height: 16px;
+  }
+</style>
