@@ -26,5 +26,8 @@
     "README.md"
   ],
   "main": "uni_modules/kite-ui/index.ts",
-  "types": "uni_modules/kite-ui/index.ts"
+  "types": "uni_modules/kite-ui/index.ts",
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  }
 }

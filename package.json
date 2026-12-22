@@ -23,13 +23,16 @@
     "changeset:status": "changeset status",
     "changeset:version": "changeset version",
     "changeset:publish": "changeset publish",
-    "release:if-token": "node scripts/publish-if-token.mjs"
+    "release:if-token": "node scripts/publish-if-token.mjs",
+    "check:components": "node packages/components/scripts/check.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",
     "@eslint/js": "^9.39.5",
     "@eslint/json": "^2.1.2",
     "@eslint/markdown": "^9.1.0",
+    "@vue/compiler-sfc": "^3.5.48",
+    "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
