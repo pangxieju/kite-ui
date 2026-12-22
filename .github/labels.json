@@ -1,0 +1,192 @@
+[
+  {
+    "name": "good first issue",
+    "color": "7057ff",
+    "description": "适合首次贡献者的入门 issue"
+  },
+  {
+    "name": "help wanted",
+    "color": "008672",
+    "description": "欢迎社区认领或协助"
+  },
+  {
+    "name": "type:bug",
+    "color": "d73a4a",
+    "description": "缺陷或回归"
+  },
+  {
+    "name": "type:feature",
+    "color": "a2eeef",
+    "description": "功能或体验改进"
+  },
+  {
+    "name": "type:component",
+    "color": "1d76db",
+    "description": "新增或增强组件"
+  },
+  {
+    "name": "type:docs",
+    "color": "0e8a16",
+    "description": "文档相关"
+  },
+  {
+    "name": "status:blocked",
+    "color": "b60205",
+    "description": "被外部依赖或决策阻塞"
+  },
+  {
+    "name": "status:in-progress",
+    "color": "fbca04",
+    "description": "正在实现中"
+  },
+  {
+    "name": "status:needs-review",
+    "color": "5319e7",
+    "description": "等待评审或验收"
+  },
+  {
+    "name": "component:button",
+    "color": "c5def5",
+    "description": "Button 组件相关"
+  },
+  {
+    "name": "component:cell",
+    "color": "c5def5",
+    "description": "Cell / CellGroup 组件相关"
+  },
+  {
+    "name": "component:icon",
+    "color": "c5def5",
+    "description": "Icon 组件相关"
+  },
+  {
+    "name": "component:popup",
+    "color": "c5def5",
+    "description": "Popup 组件相关"
+  },
+  {
+    "name": "component:toast",
+    "color": "c5def5",
+    "description": "Toast 组件相关"
+  },
+  {
+    "name": "component:dialog",
+    "color": "c5def5",
+    "description": "Dialog 组件相关"
+  },
+  {
+    "name": "component:layout",
+    "color": "c5def5",
+    "description": "Layout（Row / Col） 组件相关"
+  },
+  {
+    "name": "component:space",
+    "color": "c5def5",
+    "description": "Space 组件相关"
+  },
+  {
+    "name": "component:typography",
+    "color": "c5def5",
+    "description": "Typography（Text） 组件相关"
+  },
+  {
+    "name": "component:divider",
+    "color": "c5def5",
+    "description": "Divider 组件相关"
+  },
+  {
+    "name": "component:tag",
+    "color": "c5def5",
+    "description": "Tag 组件相关"
+  },
+  {
+    "name": "component:badge",
+    "color": "c5def5",
+    "description": "Badge 组件相关"
+  },
+  {
+    "name": "component:image",
+    "color": "c5def5",
+    "description": "Image 组件相关"
+  },
+  {
+    "name": "component:empty",
+    "color": "c5def5",
+    "description": "Empty 组件相关"
+  },
+  {
+    "name": "component:grid",
+    "color": "c5def5",
+    "description": "Grid / GridItem 组件相关"
+  },
+  {
+    "name": "component:collapse",
+    "color": "c5def5",
+    "description": "Collapse / CollapseItem 组件相关"
+  },
+  {
+    "name": "component:sticky",
+    "color": "c5def5",
+    "description": "Sticky 组件相关"
+  },
+  {
+    "name": "component:nav-bar",
+    "color": "c5def5",
+    "description": "NavBar 组件相关"
+  },
+  {
+    "name": "component:tabs",
+    "color": "c5def5",
+    "description": "Tabs / Tab 组件相关"
+  },
+  {
+    "name": "component:tabbar",
+    "color": "c5def5",
+    "description": "Tabbar / TabbarItem 组件相关"
+  },
+  {
+    "name": "platform:android",
+    "color": "bfd4f2",
+    "description": "Android 平台相关"
+  },
+  {
+    "name": "platform:ios",
+    "color": "bfd4f2",
+    "description": "iOS 平台相关"
+  },
+  {
+    "name": "platform:harmony",
+    "color": "bfd4f2",
+    "description": "HarmonyOS next 平台相关"
+  },
+  {
+    "name": "platform:web",
+    "color": "bfd4f2",
+    "description": "Web / H5 平台相关"
+  },
+  {
+    "name": "platform:mp-weixin",
+    "color": "bfd4f2",
+    "description": "微信小程序 平台相关"
+  },
+  {
+    "name": "priority:P0",
+    "color": "e11d21",
+    "description": "首期/阻塞级高优"
+  },
+  {
+    "name": "priority:P1",
+    "color": "eb6420",
+    "description": "二期高优"
+  },
+  {
+    "name": "priority:P2",
+    "color": "fef2c0",
+    "description": "候补"
+  },
+  {
+    "name": "breaking-change",
+    "color": "e11d21",
+    "description": "破坏性变更，需要迁移说明"
+  }
+]

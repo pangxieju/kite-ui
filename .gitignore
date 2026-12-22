@@ -1,4 +1,26 @@
+# dependencies
 node_modules/
+
+# build output
 dist/
 unpackage/
+packages/components/dist-npm/
+packages/docs/.vitepress/cache/
+packages/docs/.vitepress/dist/
+
+# generated uni_modules mirror in demo (source of truth: packages/components/uni_modules/kite-ui)
+packages/demo/uni_modules/kite-ui/
+
+# tooling caches and logs
+.vitepress/
+.eslintcache
+*.log
+*.tsbuildinfo
+coverage/
+
+# editor / OS
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
