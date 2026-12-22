@@ -115,8 +115,8 @@ function onClose(event: any): void {
   }
 
   .kt-tag--size-large {
-    height: 20px;
-    line-height: 20px;
+    height: 24px;
+    line-height: 16px;
     padding: 4px 8px;
     border-radius: var(--kt-radius-md);
   }
@@ -187,11 +187,12 @@ function onClose(event: any): void {
 
   .kt-tag__text--size-default {
     font-size: var(--kt-font-size-sm);
+    line-height: 16px;
   }
 
   .kt-tag__text--size-large {
     font-size: var(--kt-font-size-md);
-    line-height: 20px;
+    line-height: 16px;
   }
 
   .kt-tag__text--default {

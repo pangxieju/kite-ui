@@ -115,7 +115,7 @@ function onClick(event: any): void {
     >
       <kt-icon
         :name="loading ? 'loading' : icon"
-        :size="iconSize"
+        :size="loading ? 20 : iconSize"
         :color="toneColor"
       />
     </view>
@@ -148,7 +148,7 @@ function onClick(event: any): void {
     height: 24px;
     padding-left: 4px;
     padding-right: 4px;
-    border-radius: var(--kt-radius-sm);
+    border-radius: var(--kt-radius-md);
   }
 
   .kt-button--small {
@@ -184,18 +184,26 @@ function onClick(event: any): void {
 
   .kt-button--primary {
     background-color: var(--kt-primary-color);
+    border-width: 1px;
+    border-color: var(--kt-primary-color);
   }
 
   .kt-button--success {
     background-color: var(--kt-success-color);
+    border-width: 1px;
+    border-color: var(--kt-success-color);
   }
 
   .kt-button--warning {
     background-color: var(--kt-warning-color);
+    border-width: 1px;
+    border-color: var(--kt-warning-color);
   }
 
   .kt-button--danger {
     background-color: var(--kt-danger-color);
+    border-width: 1px;
+    border-color: var(--kt-danger-color);
   }
 
   .kt-button--text {
@@ -204,31 +212,31 @@ function onClick(event: any): void {
 
   /* Types (plain) */
   .kt-button--plain.kt-button--default {
-    background-color: transparent;
+    background-color: var(--kt-background-2);
     border-width: 1px;
     border-color: var(--kt-gray-4);
   }
 
   .kt-button--plain.kt-button--primary {
-    background-color: transparent;
+    background-color: var(--kt-background-2);
     border-width: 1px;
     border-color: var(--kt-primary-color);
   }
 
   .kt-button--plain.kt-button--success {
-    background-color: transparent;
+    background-color: var(--kt-background-2);
     border-width: 1px;
     border-color: var(--kt-success-color);
   }
 
   .kt-button--plain.kt-button--warning {
-    background-color: transparent;
+    background-color: var(--kt-background-2);
     border-width: 1px;
     border-color: var(--kt-warning-color);
   }
 
   .kt-button--plain.kt-button--danger {
-    background-color: transparent;
+    background-color: var(--kt-background-2);
     border-width: 1px;
     border-color: var(--kt-danger-color);
   }
@@ -304,7 +312,7 @@ function onClick(event: any): void {
   }
 
   .kt-button__text {
-    font-weight: var(--kt-font-weight-bold);
+    font-weight: var(--kt-font-weight-regular);
     line-height: var(--kt-line-height-tight);
   }
 

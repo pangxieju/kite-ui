@@ -108,7 +108,7 @@ const barStyle = computed((): string => {
     align-items: stretch;
     width: 100%;
     height: 50px;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-tabbar--border {

@@ -102,7 +102,7 @@ function onClick(event: any): void {
       @error="onError"
     />
     <view v-if="loading && showLoading && !failed" class="kt-image__placeholder">
-      <kt-icon name="loading" :size="22" color="var(--kt-text-color-3)" />
+      <kt-icon name="loading" :size="32" color="var(--kt-text-color-3)" />
     </view>
     <view v-if="failed && showError" class="kt-image__placeholder">
       <slot name="error">

@@ -107,7 +107,7 @@ function onClick(): void {
 
   .kt-tabbar-item__text {
     margin-top: 4px;
-    font-size: var(--kt-font-size-xs);
+    font-size: var(--kt-font-size-sm);
     line-height: 12px;
     text-align: center;
   }

@@ -293,8 +293,7 @@ defineExpose({
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 90%;
-    max-width: 320px;
+    width: 320px;
     background-color: var(--kt-background-2);
     border-radius: var(--kt-radius-xl);
     overflow: hidden;
@@ -389,6 +388,12 @@ defineExpose({
   .kt-dialog__button-text {
     font-size: var(--kt-font-size-lg);
     line-height: 22px;
-    font-weight: var(--kt-font-weight-medium);
+    font-weight: var(--kt-font-weight-regular);
+  }
+
+  @media (max-width: 321px) {
+    .kt-dialog__panel {
+      width: 90%;
+    }
   }
 </style>

@@ -84,6 +84,7 @@ const hasIcon = computed((): boolean => iconName.value != '')
 const boxClass = computed((): string[] => {
   const list: string[] = []
   if (visible.value) list.push('kt-toast__box--show')
+  if (!hasIcon.value) list.push('kt-toast__box--text')
   if (ktToastState.customClass != '') list.push(ktToastState.customClass)
   return list
 })
@@ -99,7 +100,7 @@ const boxStyle = computed((): string => {
     <view v-if="ktToastState.forbidClick" class="kt-toast__mask"></view>
     <view class="kt-toast__box" :class="boxClass" :style="boxStyle">
       <view v-if="hasIcon" class="kt-toast__icon">
-        <kt-icon :name="iconName" :size="32" color="var(--kt-white)" />
+        <kt-icon :name="iconName" :size="36" color="var(--kt-white)" />
       </view>
       <text
         v-if="ktToastState.message != ''"
@@ -139,6 +140,8 @@ const boxStyle = computed((): string => {
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
+    width: 88px;
+    min-height: 88px;
     max-width: 70%;
     padding-top: 16px;
     padding-bottom: 16px;
@@ -154,6 +157,16 @@ const boxStyle = computed((): string => {
 
   .kt-toast__box--show {
     opacity: 1;
+  }
+
+  .kt-toast__box--text {
+    width: auto;
+    min-width: 96px;
+    min-height: 0px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
   .kt-toast__icon {
