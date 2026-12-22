@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Kite UI logo generator (design source, 2026-12-22; v2 adds dark/mono sets + 1024 exports).
+"""Kite UI logo generator — v2 "Vant-style" isometric kite (design source, 2026-12-22).
 
-Mark: rounded-square app tile (#1989fa) + two-tone checker kite (tilted 12deg) + tail.
-Exports PNG (mark / lockup light+dark+mono / favicon / preview sheet) matching the hand-written SVG masters.
+Style reference: Vant 4 logo (isometric 3-facet gradient mark with white negative-space
+center, no tile, flat/geometric). Kite version: the negative space is a diamond (kite),
+three gradient facets (green-teal / cyan / blue), transparent background.
+
+Exports SVG masters + PNG (mark, lockups light/dark/mono, favicon, apple-touch, preview).
 Requires Pillow. Run from repo root:
-  py docs/design/logo/gen-logo.py
+  C:/Users/gtr7/AppData/Local/Programs/Python/Python312/python.exe docs/design/logo/gen-logo.py
 """
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont
@@ -14,14 +17,22 @@ OUT = ROOT / "docs/design/logo"
 PUB = ROOT / "packages/docs/public"
 PUB_LOGO = PUB / "logo"
 
-BLUE = (25, 137, 250, 255)      # --kt-primary-color #1989fa
-LIGHT_FACET = (214, 235, 255, 255)  # #d6ebff
 WHITE = (255, 255, 255, 255)
 TEXT_LIGHT = (50, 50, 51, 255)   # --kt-text-color #323233
 TEXT_DARK = (245, 245, 245, 255) # dark --kt-text-color #f5f5f5
 
 S = 8
 N = 120 * S
+
+# Facet polygons on the 120 design grid (outer diamond minus inner diamond).
+# O: top(60,4) right(114,60) bottom(60,116) left(6,60); I: t(60,40) r(84,60) b(60,84) l(36,60)
+FACETS = [
+    # (points, gradient top color, gradient bottom color)
+    ([(60, 4), (6, 60), (36, 60), (60, 40)], (47, 208, 138), (14, 159, 118)),    # top-left  green-teal
+    ([(60, 4), (60, 40), (84, 60), (114, 60)], (56, 189, 248), (14, 165, 233)),  # top-right cyan
+    ([(6, 60), (60, 116), (114, 60), (84, 60), (60, 84), (36, 60)], (59, 130, 246), (37, 99, 235)),  # bottom blue
+]
+INNER = [(60, 40), (84, 60), (60, 84), (36, 60)]
 
 FONT_CANDIDATES = [
     "C:/Windows/Fonts/seguisb.ttf",
@@ -34,58 +45,54 @@ def p(v: float) -> float:
     return v * S
 
 
-def kite_layer() -> Image.Image:
-    """Kite geometry on transparent layer (before tilt), drawn at N x N."""
-    lay = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    T = (60, 20)
-    R = (88, 52)
-    B = (60, 96)
-    L = (32, 52)
-    C = (60, 52)
-    # checker facets: top-left + bottom-right white, other two light blue
-    d.polygon([p(T[0]), p(T[1]), p(L[0]), p(L[1]), p(C[0]), p(C[1])], fill=WHITE)
-    d.polygon([p(C[0]), p(C[1]), p(R[0]), p(R[1]), p(B[0]), p(B[1])], fill=WHITE)
-    d.polygon([p(T[0]), p(T[1]), p(C[0]), p(C[1]), p(R[0]), p(R[1])], fill=LIGHT_FACET)
-    d.polygon([p(L[0]), p(L[1]), p(C[0]), p(C[1]), p(B[0]), p(B[1])], fill=LIGHT_FACET)
-    # string tail + tiny bob
-    d.line([p(60), p(95), p(56.5), p(102), p(60.5), p(106), p(67), p(108)], fill=WHITE, width=int(p(3.5)), joint="curve")
-    d.ellipse([p(68.5 - 2.8), p(108 - 2.8), p(68.5 + 2.8), p(108 + 2.8)], fill=WHITE)
-    # tilt 12deg counter-clockwise around (60, 58) -> matches SVG rotate(-12 60 58)
-    return lay.rotate(12, resample=Image.BICUBIC, center=(p(60), p(58)))
+def gradient_fill(w: int, h: int, c1, c2) -> Image.Image:
+    """Vertical linear gradient image (w x h)."""
+    col = Image.new("RGBA", (1, h))
+    for y in range(h):
+        t = y / max(1, h - 1)
+        col.putpixel((0, y), tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3)) + (255,))
+    return col.resize((w, h), Image.NEAREST)
 
 
-KITE = kite_layer()
-KITE_CUT = ImageChops.invert(KITE.getchannel("A"))  # 0 where kite, 255 elsewhere
-
-
-def _tile(fill) -> Image.Image:
+def mark_img(size: int) -> Image.Image:
     img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-    ImageDraw.Draw(img).rounded_rectangle([0, 0, N - 1, N - 1], radius=p(27), fill=fill)
-    return img
-
-
-def mark(size: int) -> Image.Image:
-    img = _tile(BLUE)
-    img = Image.alpha_composite(img, KITE)
+    for pts, c1, c2 in FACETS:
+        xs = [p(x) for x, _ in pts]
+        ys = [p(y) for _, y in pts]
+        x0, y0 = int(min(xs)), int(min(ys))
+        w, h = int(max(xs)) - x0, int(max(ys)) - y0
+        grad = gradient_fill(w, h, c1, c2)
+        mask = Image.new("L", (N, N), 0)
+        ImageDraw.Draw(mask).polygon([(p(x), p(y)) for x, y in pts], fill=255)
+        layer = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+        layer.alpha_composite(grad, (x0, y0))
+        img.paste(layer, (0, 0), mask)
+    # white kite negative space (opaque white, same as Vant's white center)
+    d = ImageDraw.Draw(img)
+    d.polygon([(p(x), p(y)) for x, y in INNER], fill=WHITE)
     return img.resize((size, size), Image.LANCZOS)
 
 
 def mono_mark(size: int, color) -> Image.Image:
-    """Single-color tile with the kite + tail knocked out (transparent)."""
-    img = _tile(color)
-    alpha = ImageChops.multiply(img.getchannel("A"), KITE_CUT)
-    img.putalpha(alpha)
+    """Single-color ring: outer diamond minus inner diamond (transparent center hole)."""
+    img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    mask = Image.new("L", (N, N), 0)
+    md = ImageDraw.Draw(mask)
+    md.polygon([(p(x), p(y)) for x, y in [(60, 4), (114, 60), (60, 116), (6, 60)]], fill=255)
+    md.polygon([(p(x), p(y)) for x, y in INNER], fill=0)
+    solid = Image.new("RGBA", (N, N), tuple(color)[:3] + (255,))
+    img.paste(solid, (0, 0), mask)
     return img.resize((size, size), Image.LANCZOS)
 
 
 def app_icon(size: int) -> Image.Image:
-    """Opaque square (for apple-touch-icon): blue tile edge-to-edge, kite centered."""
-    img = Image.new("RGBA", (N, N), BLUE)
-    scale = 0.86
-    k = KITE.resize((int(N * scale), int(N * scale)), Image.LANCZOS)
-    off = (N - k.width) // 2
-    img.alpha_composite(k, (off, off))
+    """Opaque white square with the mark inset (iOS will round it)."""
+    img = Image.new("RGBA", (N, N), WHITE)
+    scale = 0.82
+    m = mark_img(int(N * scale))
+    off = (N - m.width) // 2
+    img.alpha_composite(m, (off, off))
     return img.resize((size, size), Image.LANCZOS)
 
 
@@ -97,136 +104,93 @@ def font(size: int) -> ImageFont.FreeTypeFont:
 
 
 def lockup(dark: bool, H: int = 160, mono_color=None) -> Image.Image:
-    """Horizontal lockup: mark + 'Kite UI' wordmark, height H (base 160 = 2x of 80 display)."""
     k = H / 160.0
-    mark_img = mono_mark(H, mono_color) if mono_color else mark(H)
+    mark = mono_mark(H, mono_color) if mono_color else mark_img(H)
     f = font(int(round(84 * k)))
-    text = "Kite UI"
-    tmp = Image.new("RGBA", (10, 10), (0, 0, 0, 0))
-    td = ImageDraw.Draw(tmp)
-    bbox = td.textbbox((0, 0), text, font=f)
-    tw = bbox[2] - bbox[0]
-    th = bbox[3] - bbox[1]
+    tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    bbox = tmp.textbbox((0, 0), "Kite UI", font=f)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     gap = int(round(28 * k))
     W = H + gap + tw + int(round(8 * k))
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    img.alpha_composite(mark_img, (0, 0))
+    img.alpha_composite(mark, (0, 0))
     d = ImageDraw.Draw(img)
     color = mono_color or (TEXT_DARK if dark else TEXT_LIGHT)
-    y = (H - th) // 2 - bbox[1]
-    d.text((H + gap, y), text, font=f, fill=color)
+    d.text((H + gap, (H - th) // 2 - bbox[1]), "Kite UI", font=f, fill=color)
     return img
 
 
 def preview() -> Image.Image:
-    W, H = 1400, 760
+    W, H = 1400, 780
     img = Image.new("RGBA", (W, H), (247, 248, 250, 255))
     d = ImageDraw.Draw(img)
-    # dark half
     d.rectangle([W // 2, 0, W, H], fill=(0, 0, 0, 255))
-    light = lockup(False)
-    dark = lockup(True)
-    lw = light.width
-    dw = dark.width
-    scale_l = min(1.0, (W // 2 - 120) / lw)
-    scale_d = min(1.0, (W // 2 - 120) / dw)
-    li = light.resize((int(lw * scale_l), int(light.height * scale_l)), Image.LANCZOS)
-    di = dark.resize((int(dw * scale_d), int(dark.height * scale_d)), Image.LANCZOS)
-    img.alpha_composite(li, ((W // 2 - li.width) // 2, 110))
-    img.alpha_composite(di, (W // 2 + (W // 2 - di.width) // 2, 110))
-    # small sizes row
+    for i, (dark, x0) in enumerate(((False, 0), (True, W // 2))):
+        lock = lockup(dark)
+        sc = min(1.0, (W // 2 - 120) / lock.width)
+        li = lock.resize((int(lock.width * sc), int(lock.height * sc)), Image.LANCZOS)
+        img.alpha_composite(li, (x0 + (W // 2 - li.width) // 2, 100))
     sizes = [64, 48, 32, 24, 16]
-    x0 = 60
+    x = 60
     for sz in sizes:
-        m = mark(sz)
-        img.alpha_composite(m, (x0, 470))
-        img.alpha_composite(m, (W // 2 + x0, 470))
-        d.text((x0, 470 + 72), f"{sz}px", font=font(22), fill=(100, 101, 102, 255))
-        d.text((W // 2 + x0, 470 + 72), f"{sz}px", font=font(22), fill=(166, 166, 171, 255))
-        x0 += sz + 46
-    # mono row (on light / dark)
-    mb = mono_mark(64, TEXT_LIGHT)
-    mw = mono_mark(64, TEXT_DARK)
-    img.alpha_composite(mb, (60, 600))
-    img.alpha_composite(mw, (W // 2 + 60, 600))
-    d.text((150, 622), "Mono (ink #323233 / #f5f5f5)", font=font(22), fill=(100, 101, 102, 255))
-    d.text((W // 2 + 150, 622), "Mono", font=font(22), fill=(166, 166, 171, 255))
-    # labels
+        img.alpha_composite(mark_img(sz), (x, 470))
+        img.alpha_composite(mark_img(sz), (W // 2 + x, 470))
+        d.text((x, 542), f"{sz}px", font=font(22), fill=(100, 101, 102, 255))
+        d.text((W // 2 + x, 542), f"{sz}px", font=font(22), fill=(166, 166, 171, 255))
+        x += sz + 46
+    img.alpha_composite(mono_mark(64, TEXT_LIGHT), (60, 620))
+    img.alpha_composite(mono_mark(64, TEXT_DARK), (W // 2 + 60, 620))
+    d.text((150, 642), "Mono (ink #323233 / #f5f5f5)", font=font(22), fill=(100, 101, 102, 255))
+    d.text((W // 2 + 150, 642), "Mono", font=font(22), fill=(166, 166, 171, 255))
     d.text((60, 40), "Light", font=font(28), fill=(100, 101, 102, 255))
     d.text((W // 2 + 60, 40), "Dark", font=font(28), fill=(166, 166, 171, 255))
     return img
 
 
-KITE_GROUP = (
-    '  <g transform="rotate(-12 60 58)">\n'
-    '    <polygon points="60,20 32,52 60,52" fill="#ffffff"/>\n'
-    '    <polygon points="60,52 88,52 60,96" fill="#ffffff"/>\n'
-    '    <polygon points="60,20 60,52 88,52" fill="#d6ebff"/>\n'
-    '    <polygon points="32,52 60,52 60,96" fill="#d6ebff"/>\n'
-    '    <polyline points="60,95 56.5,102 60.5,106 67,108" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>\n'
-    '    <circle cx="68.5" cy="108" r="2.8" fill="#ffffff"/>\n'
-    '  </g>\n'
-)
-
-MARK_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
-    '  <rect width="120" height="120" rx="27" fill="#1989fa"/>\n'
-    + KITE_GROUP
-    + '</svg>\n'
-)
-
-# Single-color mark: tile in currentColor with kite + tail knocked out (transparent).
-MARK_MONO_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
-    '  <defs>\n'
-    '    <mask id="kt-kite-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">\n'
-    '      <rect width="120" height="120" rx="27" fill="#ffffff"/>\n'
-    '      <g transform="rotate(-12 60 58)" fill="#000000">\n'
-    '        <polygon points="60,20 88,52 60,96 32,52"/>\n'
-    '        <polyline points="60,95 56.5,102 60.5,106 67,108" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>\n'
-    '        <circle cx="68.5" cy="108" r="2.8"/>\n'
-    '      </g>\n'
-    '    </mask>\n'
-    '  </defs>\n'
-    '  <rect width="120" height="120" rx="27" fill="currentColor" mask="url(#kt-kite-cut)"/>\n'
-    '</svg>\n'
-)
+def svg_mark(mono: bool = False) -> str:
+    if mono:
+        return (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
+            '  <path fill="currentColor" fill-rule="evenodd" d="M60 4 L114 60 L60 116 L6 60 Z M60 40 L84 60 L60 84 L36 60 Z"/>\n'
+            '</svg>\n'
+        )
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
+        '  <defs>\n'
+        '    <linearGradient id="kt-f1" x1="33" y1="4" x2="33" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#2fd08a"/><stop offset="1" stop-color="#0e9f76"/></linearGradient>\n'
+        '    <linearGradient id="kt-f2" x1="87" y1="4" x2="87" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>\n'
+        '    <linearGradient id="kt-f3" x1="60" y1="60" x2="60" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>\n'
+        '  </defs>\n'
+        '  <polygon points="60,4 6,60 36,60 60,40" fill="url(#kt-f1)"/>\n'
+        '  <polygon points="60,4 60,40 84,60 114,60" fill="url(#kt-f2)"/>\n'
+        '  <polygon points="6,60 60,116 114,60 84,60 60,84 36,60" fill="url(#kt-f3)"/>\n'
+        '  <polygon points="60,40 84,60 60,84 36,60" fill="#ffffff"/>\n'
+        '</svg>\n'
+    )
 
 
-def lockup_svg(dark: bool, mono: bool = False) -> str:
+def svg_lockup(dark: bool, mono: bool = False) -> str:
     color = "currentColor" if mono else ("#f5f5f5" if dark else "#323233")
     f = font(84)
     tw = ImageDraw.Draw(Image.new("RGBA", (10, 10))).textbbox((0, 0), "Kite UI", font=f)[2]
     w = 120 + 21 + int(tw * 120 / 160) + 6
     if mono:
-        mark_part = (
-            '  <defs>\n'
-            '    <mask id="kt-kite-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120">\n'
-            '      <rect width="120" height="120" rx="27" fill="#ffffff"/>\n'
-            '      <g transform="rotate(-12 60 58)" fill="#000000">\n'
-            '        <polygon points="60,20 88,52 60,96 32,52"/>\n'
-            '        <polyline points="60,95 56.5,102 60.5,106 67,108" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>\n'
-            '        <circle cx="68.5" cy="108" r="2.8"/>\n'
-            '      </g>\n'
-            '    </mask>\n'
-            '  </defs>\n'
-            '  <rect width="120" height="120" rx="27" fill="currentColor" mask="url(#kt-kite-cut)"/>\n'
-        )
+        mark = '  <path fill="currentColor" fill-rule="evenodd" d="M60 4 L114 60 L60 116 L6 60 Z M60 40 L84 60 L60 84 L36 60 Z"/>\n'
     else:
-        mark_part = (
-            '  <rect width="120" height="120" rx="27" fill="#1989fa"/>\n'
-            '  <g transform="rotate(-12 60 58)">\n'
-            '    <polygon points="60,20 32,52 60,52" fill="#ffffff"/>\n'
-            '    <polygon points="60,52 88,52 60,96" fill="#ffffff"/>\n'
-            '    <polygon points="60,20 60,52 88,52" fill="#d6ebff"/>\n'
-            '    <polygon points="32,52 60,52 60,96" fill="#d6ebff"/>\n'
-            '    <polyline points="60,96 56,104 64,108" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>\n'
-            '    <circle cx="66" cy="108" r="3" fill="#ffffff"/>\n'
-            '  </g>\n'
+        mark = (
+            '  <defs>\n'
+            '    <linearGradient id="kt-f1" x1="33" y1="4" x2="33" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#2fd08a"/><stop offset="1" stop-color="#0e9f76"/></linearGradient>\n'
+            '    <linearGradient id="kt-f2" x1="87" y1="4" x2="87" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>\n'
+            '    <linearGradient id="kt-f3" x1="60" y1="60" x2="60" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>\n'
+            '  </defs>\n'
+            '  <polygon points="60,4 6,60 36,60 60,40" fill="url(#kt-f1)"/>\n'
+            '  <polygon points="60,4 60,40 84,60 114,60" fill="url(#kt-f2)"/>\n'
+            '  <polygon points="6,60 60,116 114,60 84,60 60,84 36,60" fill="url(#kt-f3)"/>\n'
+            '  <polygon points="60,40 84,60 60,84 36,60" fill="#ffffff"/>\n'
         )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="120" viewBox="0 0 {w} 120" role="img" aria-label="Kite UI">\n'
-        + mark_part
+        + mark
         + f'  <text x="141" y="80" font-family="Segoe UI, PingFang SC, Helvetica Neue, Arial, sans-serif" font-size="63" font-weight="600" fill="{color}">Kite UI</text>\n'
         '</svg>\n'
     )
@@ -237,43 +201,38 @@ def main() -> None:
     PUB.mkdir(parents=True, exist_ok=True)
     PUB_LOGO.mkdir(parents=True, exist_ok=True)
 
-    # ---- SVG masters ----
     svgs = {
-        "logo-mark.svg": MARK_SVG,
-        "logo-mark-mono.svg": MARK_MONO_SVG,
-        "logo-lockup-light.svg": lockup_svg(False),
-        "logo-lockup-dark.svg": lockup_svg(True),
-        "logo-lockup-mono.svg": lockup_svg(False, mono=True),
+        "logo-mark.svg": svg_mark(False),
+        "logo-mark-mono.svg": svg_mark(True),
+        "logo-lockup-light.svg": svg_lockup(False),
+        "logo-lockup-dark.svg": svg_lockup(True),
+        "logo-lockup-mono.svg": svg_lockup(False, mono=True),
     }
     for name, text in svgs.items():
         (OUT / name).write_text(text, encoding="utf-8")
         (PUB_LOGO / name).write_text(text, encoding="utf-8")
-    (PUB / "logo.svg").write_text(MARK_SVG, encoding="utf-8")
+    (PUB / "logo.svg").write_text(svg_mark(False), encoding="utf-8")
 
-    # ---- PNG exports (transparent) ----
     for sz in (1024, 512, 192, 48, 32, 16):
-        mark(sz).save(OUT / f"logo-mark-{sz}.png")
+        mark_img(sz).save(OUT / f"logo-mark-{sz}.png")
     for sz in (1024, 512):
-        mark(sz).save(PUB_LOGO / f"logo-mark-{sz}.png")
-    mark(32).save(PUB / "favicon.png")
-    mark(32).save(OUT / "favicon-32.png")
+        mark_img(sz).save(PUB_LOGO / f"logo-mark-{sz}.png")
+    mark_img(32).save(PUB / "favicon.png")
+    mark_img(32).save(OUT / "favicon-32.png")
     app_icon(180).save(PUB / "apple-touch-icon.png")
     app_icon(180).save(OUT / "apple-touch-icon-180.png")
-    mark(64).save(PUB / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-    mark(64).save(OUT / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    mark_img(64).save(PUB / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    mark_img(64).save(OUT / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
 
-    # lockups: light / dark / mono, 512 high (transparent), 160 base kept for README/preview
     for dark, name in ((False, "light"), (True, "dark")):
         lockup(dark).save(OUT / f"logo-lockup-{name}.png")
         lockup(dark, 512).save(OUT / f"logo-lockup-{name}-512.png")
         lockup(dark, 512).save(PUB_LOGO / f"logo-lockup-{name}-512.png")
-    mono_ink = (50, 50, 51, 255)
-    mono_white = (245, 245, 245, 255)
+    mono_ink, mono_white = TEXT_LIGHT, TEXT_DARK
     lockup(False, 512, mono_color=mono_ink).save(OUT / "logo-lockup-mono-black-512.png")
     lockup(False, 512, mono_color=mono_white).save(OUT / "logo-lockup-mono-white-512.png")
     lockup(False, 512, mono_color=mono_ink).save(PUB_LOGO / "logo-lockup-mono-black-512.png")
     lockup(False, 512, mono_color=mono_white).save(PUB_LOGO / "logo-lockup-mono-white-512.png")
-
     for sz in (512, 1024):
         mono_mark(sz, mono_ink).save(OUT / f"logo-mark-mono-black-{sz}.png")
         mono_mark(sz, mono_white).save(OUT / f"logo-mark-mono-white-{sz}.png")
@@ -281,10 +240,8 @@ def main() -> None:
         mono_mark(sz, mono_white).save(PUB_LOGO / f"logo-mark-mono-white-{sz}.png")
 
     preview().save(OUT / "logo-preview.png")
-
-    # docs public root fallback
-    mark(240).save(PUB / "logo.png")
-    print("logo assets written")
+    mark_img(240).save(PUB / "logo.png")
+    print("v2 Vant-style logo assets written")
 
 
 if __name__ == "__main__":
