@@ -107,16 +107,17 @@ function onClose(event: any): void {
   }
 
   .kt-tag--size-default {
-    height: 20px;
+    height: 16px;
+    line-height: 16px;
     padding-left: 4px;
     padding-right: 4px;
     border-radius: var(--kt-radius-sm);
   }
 
   .kt-tag--size-large {
-    height: 32px;
-    padding-left: 8px;
-    padding-right: 8px;
+    height: 20px;
+    line-height: 20px;
+    padding: 4px 8px;
     border-radius: var(--kt-radius-md);
   }
 
@@ -130,7 +131,7 @@ function onClose(event: any): void {
 
   /* Solid backgrounds */
   .kt-tag--type-default {
-    background-color: var(--kt-background-3);
+    background-color: var(--kt-active-color);
   }
 
   .kt-tag--type-primary {
@@ -151,7 +152,7 @@ function onClose(event: any): void {
 
   /* Plain (outline) */
   .kt-tag--plain.kt-tag--type-default {
-    background-color: transparent;
+    background-color: var(--kt-background-2);
     border-width: 1px;
     border-color: var(--kt-border-color);
   }
@@ -190,6 +191,7 @@ function onClose(event: any): void {
 
   .kt-tag__text--size-large {
     font-size: var(--kt-font-size-md);
+    line-height: 20px;
   }
 
   .kt-tag__text--default {

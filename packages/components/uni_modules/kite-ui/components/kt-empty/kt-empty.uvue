@@ -11,7 +11,7 @@ defineOptions({
 const props = withDefaults(defineProps<KtEmptyProps>(), {
   description: '',
   image: '',
-  imageSize: 120,
+  imageSize: 160,
   customClass: '',
   customStyle: ''
 })
@@ -72,8 +72,8 @@ const description = computed((): string => {
     box-sizing: border-box;
     padding-top: 32px;
     padding-bottom: 32px;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 0px;
+    padding-right: 0px;
   }
 
   .kt-empty__image {
@@ -89,10 +89,12 @@ const description = computed((): string => {
   }
 
   .kt-empty__description {
-    margin-top: 8px;
+    margin-top: 16px;
+    padding-left: 60px;
+    padding-right: 60px;
     font-size: var(--kt-font-size-md);
     line-height: 20px;
-    color: var(--kt-text-color-3);
+    color: var(--kt-text-color-2);
     text-align: center;
   }
 

@@ -129,8 +129,10 @@ function onClick(event: any): void {
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 8px;
+    padding-right: 8px;
   }
 
   .kt-grid-item__body--square {
@@ -143,7 +145,7 @@ function onClick(event: any): void {
     margin-top: 4px;
     font-size: var(--kt-font-size-sm);
     line-height: 16px;
-    color: var(--kt-text-color-2);
+    color: var(--kt-text-color);
     text-align: center;
   }
 </style>

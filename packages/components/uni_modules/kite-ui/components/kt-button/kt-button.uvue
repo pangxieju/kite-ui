@@ -140,7 +140,7 @@ function onClick(event: any): void {
     border-style: solid;
     border-width: 0px;
     border-color: transparent;
-    border-radius: var(--kt-radius-lg);
+    border-radius: var(--kt-radius-md);
   }
 
   /* Sizes */
@@ -164,21 +164,22 @@ function onClick(event: any): void {
 
   .kt-button--default {
     height: 44px;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 15px;
+    padding-right: 15px;
   }
 
   .kt-button--large {
-    height: 56px;
-    padding-left: 24px;
-    padding-right: 24px;
+    height: 50px;
+    width: 100%;
+    padding-left: 15px;
+    padding-right: 15px;
   }
 
   /* Types (solid) */
   .kt-button--default {
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
     border-width: 1px;
-    border-color: var(--kt-border-color);
+    border-color: var(--kt-gray-4);
   }
 
   .kt-button--primary {
@@ -205,7 +206,7 @@ function onClick(event: any): void {
   .kt-button--plain.kt-button--default {
     background-color: transparent;
     border-width: 1px;
-    border-color: var(--kt-border-color);
+    border-color: var(--kt-gray-4);
   }
 
   .kt-button--plain.kt-button--primary {
@@ -263,7 +264,7 @@ function onClick(event: any): void {
   }
 
   .kt-button--icon-only.kt-button--large {
-    width: 56px;
+    width: 50px;
   }
 
   /* States */
@@ -316,7 +317,7 @@ function onClick(event: any): void {
   }
 
   .kt-button__text--default {
-    font-size: var(--kt-font-size-lg);
+    font-size: var(--kt-font-size-md);
   }
 
   .kt-button__text--large {

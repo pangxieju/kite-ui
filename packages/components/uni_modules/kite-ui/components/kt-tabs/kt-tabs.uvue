@@ -125,7 +125,7 @@ function onTabClick(item: KtTabItemMeta): void {
   .kt-tabs {
     display: flex;
     flex-direction: column;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-tabs__nav {
@@ -133,7 +133,7 @@ function onTabClick(item: KtTabItemMeta): void {
     flex-direction: row;
     align-items: stretch;
     height: 44px;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-tabs__nav--border {
@@ -158,7 +158,11 @@ function onTabClick(item: KtTabItemMeta): void {
   }
 
   .kt-tabs__item--disabled {
-    opacity: var(--kt-disabled-opacity);
+    opacity: 1;
+  }
+
+  .kt-tabs__item--disabled .kt-tabs__text {
+    color: var(--kt-text-color-3);
   }
 
   .kt-tabs__item-inner {
@@ -171,7 +175,7 @@ function onTabClick(item: KtTabItemMeta): void {
   .kt-tabs__text {
     font-size: var(--kt-font-size-md);
     line-height: 20px;
-    color: var(--kt-text-color-2);
+    color: var(--kt-gray-7);
     text-align: center;
   }
 
@@ -191,7 +195,7 @@ function onTabClick(item: KtTabItemMeta): void {
   .kt-tabs__line {
     position: absolute;
     bottom: 0px;
-    width: 40%;
+    width: 40px;
     height: 3px;
     border-radius: var(--kt-radius-max);
     animation: kt-tabs-line-in 0.2s ease;

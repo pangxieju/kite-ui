@@ -227,7 +227,7 @@ const overlayBindStyle = computed((): string => {
     position: relative;
     display: flex;
     flex-direction: column;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
     overflow: hidden;
     transition-property: opacity, transform;
     transition-duration: 0.3s;
@@ -280,7 +280,7 @@ const overlayBindStyle = computed((): string => {
 
   /* Radius */
   .kt-popup__content--center.kt-popup__content--round {
-    border-radius: var(--kt-radius-lg);
+    border-radius: var(--kt-popup-radius);
   }
 
   .kt-popup__content--bottom.kt-popup__content--round {

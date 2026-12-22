@@ -71,7 +71,9 @@ export const KT_TOKENS_LIGHT: KtTokenMap = {
   '--kt-line-height-xs': '14px',
   '--kt-line-height-sm': '18px',
   '--kt-line-height-md': '20px',
-  '--kt-line-height-lg': '22px'
+  '--kt-line-height-lg': '22px',
+  '--kt-gray-4': '#dcdee0',
+  '--kt-radius-xl': '16px'
 }
 
 export const KT_TOKENS_DARK: KtTokenMap = {
@@ -144,7 +146,9 @@ export const KT_TOKENS_DARK: KtTokenMap = {
   '--kt-line-height-xs': '14px',
   '--kt-line-height-sm': '18px',
   '--kt-line-height-md': '20px',
-  '--kt-line-height-lg': '22px'
+  '--kt-line-height-lg': '22px',
+  '--kt-gray-4': '#dcdee0',
+  '--kt-radius-xl': '16px'
 }
 
 /** Build an inline style string declaring every --kt-* variable for a theme, then applying overrides. */
