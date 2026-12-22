@@ -105,7 +105,7 @@ description 覆盖描述（默认走 i18n）；底部默认插槽放操作按钮
 | ------------- | ---------------------------------------------------------------- | ------------------ | ------ |
 | `description` | 插画下方描述文字；为空时使用国际化默认文案（暂无数据 / No data） | `string`           | `''`   |
 | `image`       | 自定义插画地址，完全替换内置亮/暗插画                            | `string`           | `''`   |
-| `image-size`  | 插画尺寸：数字（px）或 CSS 长度，默认 120                        | `string \| number` | `120`  |
+| `image-size`  | 插画尺寸：数字（px）或 CSS 长度，默认 120                        | `string \| number` | `160`  |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

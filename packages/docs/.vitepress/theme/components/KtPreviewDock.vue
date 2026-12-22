@@ -99,7 +99,7 @@ function syncWidth() {
   const h = window.innerHeight;
   // Dock only at >=1440 (P0-1: 1280-1439 must not overlap the content column).
   wide.value = w >= 1440;
-  scale.value = Math.max(0.4, Math.min(1, (w - 32) / 395, (h * 0.9 - 64) / 832));
+  scale.value = Math.max(0.4, Math.min(1, (w - 32) / 360, (h * 0.9 - 64) / 640));
 }
 
 function onKeydown(e) {

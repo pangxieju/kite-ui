@@ -111,7 +111,6 @@ function buildNav(key) {
     { text: ui.compatibility, link: `${prefix}/compatibility` },
     { text: ui.changelog, link: `${prefix}/changelog` },
     { text: ui.faq, link: `${prefix}/faq` },
-    { text: `v${version}`, link: `${prefix}/changelog`, className: "kt-nav-version" },
   ];
 }
 

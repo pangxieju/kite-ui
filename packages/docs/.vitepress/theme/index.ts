@@ -1,6 +1,7 @@
 import DefaultTheme from "vitepress/theme";
 import type { Theme } from "vitepress";
 import "./custom.css";
+import "./pixel-v3.css";
 import "./kt-tokens.css";
 import Layout from "./Layout.vue";
 import ComponentGrid from "./components/ComponentGrid.vue";

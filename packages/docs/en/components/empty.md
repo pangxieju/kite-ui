@@ -105,7 +105,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | ------------- | ------------------------------------------------------------------------------------------- | ------------------ | ------- |
 | `description` | Description text under the illustration. Empty falls back to the localized "empty" message. | `string`           | `''`    |
 | `image`       | Custom illustration image URL; replaces the built-in light/dark illustration completely.    | `string`           | `''`    |
-| `image-size`  | Illustration box size: number (px) or CSS length. Default 120.                              | `string \| number` | `120`   |
+| `image-size`  | Illustration box size: number (px) or CSS length. Default 120.                              | `string \| number` | `160`   |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 

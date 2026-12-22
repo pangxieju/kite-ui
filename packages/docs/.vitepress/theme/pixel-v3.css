@@ -1,0 +1,359 @@
+/* ============================================================================
+   Vant 4.10.2 pixel parity (v3). Conflict rule: this block wins over the v2
+   layout above. Typography/table/code apply at all widths; the three-column
+   desktop metrics apply at >=1440 only (below that the v2 responsive rules
+   from docs-site-visual-spec-v2 still apply: hamburger/drawer/no overflow).
+   ============================================================================ */
+/* Typography (§4.1) */
+.vp-doc h1 {
+  font-size: 34px;
+  line-height: 51px;
+  font-weight: 400;
+  color: var(--kt-text-color);
+  text-wrap: balance;
+  max-width: none;
+  margin: 0 0 20px;
+}
+.vp-doc h2 {
+  font-size: 26px;
+  line-height: 39px;
+  font-weight: 400;
+  color: var(--kt-text-color);
+  margin: 52px 0 20px;
+  border-top: 0;
+  padding-top: 0;
+}
+.vp-doc h3 {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--kt-text-color);
+  margin: 0 0 16px;
+}
+.vp-doc p,
+.vp-doc li {
+  font-size: 15px;
+  line-height: 26px;
+  color: #34495e;
+  margin: 16px 0;
+}
+.vp-doc a {
+  color: #1989fa;
+  text-decoration: none;
+}
+.vp-doc a:hover {
+  text-decoration: underline;
+}
+.vp-doc strong {
+  color: var(--kt-text-color);
+  font-weight: 600;
+}
+/* Tables 14/21, no outer frame (§4.1) */
+.kt-table-wrap {
+  border: 0;
+  border-radius: 0;
+  margin: 12px 0;
+}
+.kt-table-wrap > table,
+.vp-doc table {
+  font-size: 14px;
+  line-height: 21px;
+  border: 0;
+  border-radius: 0;
+}
+.vp-doc th {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  padding: 8px 10px 8px 0;
+  background: transparent;
+  color: var(--kt-text-color);
+  border: 0;
+  border-bottom: 1px solid var(--kt-active-color);
+}
+.vp-doc td {
+  font-size: 14px;
+  line-height: 21px;
+  padding: 8px 8px 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--kt-active-color);
+  color: #34495e;
+}
+.vp-doc tr {
+  border: 0;
+}
+.vp-doc code {
+  font-size: 13.5px;
+  background: var(--kt-active-color);
+  color: #58727e;
+  border-radius: 2px;
+  padding: 2px 5px;
+}
+.vp-doc table code,
+.vp-doc td code,
+.vp-doc th code {
+  background: transparent;
+  padding: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+/* Code blocks 14/26 radius20 padding 16 30 16 20 (§4.1) */
+.vp-doc div[class*="language-"] {
+  background: var(--kt-background);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  margin: 16px 0;
+}
+.vp-doc div[class*="language-"] code {
+  font-size: 14px;
+  line-height: 26px;
+  color: #58727e;
+  background: transparent;
+}
+.vp-doc div[class*="language-"] pre {
+  padding: 16px 30px 16px 20px;
+}
+/* Demo card (KtDemo) radius20 padding 28 28 32 mb32 (§4.1) */
+.kite-demo {
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: var(--kt-background-2);
+  padding: 28px 28px 32px;
+  margin: 32px 0;
+}
+.kite-demo__head {
+  min-height: 0;
+  padding: 0;
+  border-bottom: 0;
+  margin-bottom: 16px;
+  justify-content: flex-end;
+}
+.kite-demo__titles {
+  display: none;
+}
+.kite-demo__desc {
+  display: none;
+}
+.kite-demo__title {
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 600;
+  color: var(--kt-text-color);
+}
+.kite-demo__code {
+  background: var(--kt-background);
+  border-radius: 20px;
+}
+.kite-demo__code > div[class*="language-"] {
+  margin: 0;
+  border-radius: 20px;
+}
+.kite-demo__toggle {
+  border-top: 1px solid var(--kt-active-color);
+}
+
+/* Version pill (all widths; desktop metrics refine in @media) */
+.kt-nav-version {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  margin-right: 8px;
+  padding: 0 20px 0 12px;
+  border-radius: 20px;
+  background: #f7f8fa;
+  color: #323233;
+  font-size: 14px;
+  line-height: 30px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Desktop three-column metrics (>=1440 only) */
+@media (min-width: 1440px) {
+  :root {
+    --vp-sidebar-width: 220px;
+  }
+  /* Header: 64 deep navy */
+  .VPNav,
+  .VPNavBar,
+  .VPNav .VPNavBar,
+  .VPNav .VPNavBar .content-body,
+  .VPNav .VPNavBar.has-sidebar .content-body {
+    background-color: #011f3c !important;
+  }
+  .VPNavBar {
+    border-bottom: 0;
+  }
+  .VPNavBarTitle .title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  .kt-nav-subtitle {
+    font-size: 13px;
+    color: #999999;
+    margin-left: 12px;
+  }
+  .VPNavBarMenuLink,
+  .VPNavBarMenuLink.active,
+  .VPNavBarMenuLink:hover {
+    color: #ffffff;
+  }
+  .VPNavBarAppearance,
+  .VPNavBarSocialLinks a,
+  .VPNavBarHamburger {
+    color: #ffffff;
+  }
+  .kt-lang-switch {
+    height: 32px;
+  }
+  .kt-lang-switch__item {
+    font-size: 14px;
+  }
+  .kt-nav-version {
+    height: 32px;
+    line-height: 30px;
+    border-radius: 20px;
+    background: #f7f8fa;
+    color: #323233;
+    font-size: 14px;
+    padding: 0 20px 0 12px;
+  }
+  /* Content: text width 767 (column 831 = 767 + 32 left padding), left 220 */
+  .VPDoc .container {
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 392px;
+  }
+  body:has(.kt-dock) .VPDoc .container {
+    padding-right: 392px;
+  }
+  .VPDoc .content {
+    max-width: none;
+    flex: 1;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .VPDoc .content-container,
+  .VPDoc.has-aside .content-container {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .VPDoc .main {
+    max-width: none;
+  }
+  .vp-doc {
+    width: 767px;
+    max-width: 767px;
+    margin-left: 0;
+  }
+  body:has(.kt-dock) .VPDoc .aside {
+    display: none;
+  }
+  /* Sidebar 220: group title 16/28/600 padding 24 0 0 32; items 16/33 padding-left 32 */
+  .VPSidebar {
+    width: 220px !important;
+    box-sizing: border-box;
+    background: #ffffff;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .VPSidebarItem.level-0 > .item > .text {
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 600;
+    padding: 24px 0 0 32px;
+  }
+  .VPSidebarItem.level-1 .text,
+  .VPSidebarItem.level-2 .text {
+    font-size: 16px;
+    line-height: 33px;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .VPSidebarItem.level-1 .item,
+  .VPSidebarItem.level-2 .item {
+    min-height: 33px;
+  }
+  /* Phone simulator 360x640, sticky top 96, right 32, column 392 */
+  .kt-dock {
+    top: 96px;
+    right: 32px;
+    width: 360px;
+  }
+  .kt-dock__head {
+    width: 360px;
+  }
+}
+
+/* Phone frame: pure 360x640 rounded container (no status bar / island / home bar) */
+.kt-phone__screen {
+  width: var(--kt-doc-sim-screen-w, 360px);
+  height: var(--kt-doc-sim-screen-h, 640px);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--kt-background-2);
+  display: flex;
+  flex-direction: column;
+}
+.kt-phone__viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Dark (§4.1) */
+/* VitePress code-block background variable: light = page gray (#f7f8fa), dark = #1c1c1e */
+:root {
+  --vp-code-block-bg: var(--kt-background);
+}
+.dark {
+  --vp-code-block-bg: var(--kt-background-2);
+}
+.vp-doc .vp-code,
+.vp-doc pre.vp-code,
+.vp-doc div[class*="language-"] {
+  background-color: var(--vp-code-block-bg) !important;
+}
+
+/* VitePress adaptive code blocks: force container background to Vant values
+   (light: page gray; dark: background-2) and keep dark text readable. */
+html:not(.dark) .vp-doc .vp-adaptive-theme,
+html:not(.dark) .vp-doc div[class*="language-"] {
+  background-color: var(--kt-background) !important;
+}
+.vp-doc .vp-adaptive-theme {
+  --shiki-light-bg: var(--kt-background) !important;
+  --shiki-dark-bg: var(--kt-background-2) !important;
+}
+html.dark .vp-doc .vp-adaptive-theme,
+html.dark .vp-doc div[class*="language-"] {
+  --shiki-light-bg: var(--kt-background-2) !important;
+  background-color: var(--kt-background-2) !important;
+}
+html.dark .vp-doc .vp-adaptive-theme .shiki span,
+html.dark .vp-doc .vp-adaptive-theme code span {
+  color: var(--kt-text-color-2) !important;
+}
+
+.dark .vp-doc p,
+.dark .vp-doc li,
+.dark .vp-doc td {
+  color: var(--kt-text-color);
+}
+.dark .vp-doc div[class*="language-"] {
+  background: var(--kt-background-2) !important;
+}
+.dark .vp-doc div[class*="language-"] code,
+.dark .vp-doc code {
+  color: var(--kt-text-color-2);
+  background: transparent !important;
+}
+.dark .vp-doc div[class*="language-"] pre {
+  background: transparent !important;
+}

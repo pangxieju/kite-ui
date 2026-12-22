@@ -21,18 +21,18 @@
   --vp-code-color: var(--kt-text-color, #323233);
 
   /* Docs-site dimensions (§11) */
-  --kt-doc-topbar-h: 56px;
-  --kt-doc-sidebar-w: 280px;
-  --kt-doc-sidebar-w-wide: 300px;
-  --kt-doc-content-max: 860px;
-  --kt-doc-sim-w: 415px;
-  --kt-doc-sim-shell-w: 395px;
-  --kt-doc-sim-shell-h: 832px;
-  --kt-doc-sim-screen-w: 375px;
-  --kt-doc-sim-screen-h: 812px;
-  --kt-doc-sim-bezel: 10px;
-  --kt-doc-sim-radius: 48px;
-  --kt-doc-sim-screen-radius: 38px;
+  --kt-doc-topbar-h: 64px;
+  --kt-doc-sidebar-w: 220px;
+  --kt-doc-sidebar-w-wide: 220px;
+  --kt-doc-content-max: 831px;
+  --kt-doc-sim-w: 392px;
+  --kt-doc-sim-shell-w: 360px;
+  --kt-doc-sim-shell-h: 640px;
+  --kt-doc-sim-screen-w: 360px;
+  --kt-doc-sim-screen-h: 640px;
+  --kt-doc-sim-bezel: 0px;
+  --kt-doc-sim-radius: 20px;
+  --kt-doc-sim-screen-radius: 20px;
   --kt-doc-sim-statusbar-h: 44px;
   --kt-doc-sim-home-h: 34px;
   --kt-doc-radius: 8px;

@@ -5,6 +5,7 @@ import DefaultTheme from "vitepress/theme";
 import KtPreviewDock from "./components/KtPreviewDock.vue";
 import KtNavSubtitle from "./components/KtNavSubtitle.vue";
 import KtLangSwitch from "./components/KtLangSwitch.vue";
+import KtVersionPill from "./components/KtVersionPill.vue";
 
 // Wrap every rendered markdown table in a scroll container (.kt-table-wrap) so
 // narrow viewports scroll inside the table instead of overflowing the page (P0-2)
@@ -32,7 +33,7 @@ watch(
 <template>
   <DefaultTheme.Layout>
     <template #nav-bar-title-after><KtNavSubtitle /></template>
-    <template #nav-bar-content-after><KtLangSwitch /></template>
+    <template #nav-bar-content-after><KtVersionPill /><KtLangSwitch /></template>
     <template #doc-after><KtPreviewDock /></template>
   </DefaultTheme.Layout>
 </template>
