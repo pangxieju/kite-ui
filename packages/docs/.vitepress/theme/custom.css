@@ -1,0 +1,11 @@
+/* Kite UI 文档站基础样式（品牌色对齐 --kt-primary-color: #1989fa）。 */
+:root {
+  --vp-c-brand-1: var(--kt-color-primary, #1989fa);
+  --vp-c-brand-2: var(--kt-color-primary, #1989fa);
+  --vp-c-brand-3: #0f6fd1;
+}
+
+.vp-home .name,
+.vp-home .text {
+  letter-spacing: 0.01em;
+}
