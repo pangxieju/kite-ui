@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, provide, reactive, watch } from "vue";
+import { computed, onMounted, onUnmounted, provide, reactive, watch } from "vue";
+import { KT_TOKENS_DARK, KT_TOKENS_LIGHT, ktGlobalConfig } from "../../uni_modules/kite-ui/index";
 import {
   DEMO_PLATFORM_KEYS,
   cycleDemoTheme,
@@ -46,6 +47,7 @@ const themeText = computed((): string => demoT("header.themePrefix") + demoTheme
 const localeText = computed((): string => demoT("header.localePrefix") + demoLocaleLabel());
 
 const isEmbed = computed((): boolean => demoEmbed.embed);
+const isFrame = computed((): boolean => demoEmbed.frame && !isEmbed.value);
 
 // Block registry: demo-blocks register their blockId; `?block=<id>` only shows that block.
 // Unknown block ids fall back to showing every block.
@@ -93,9 +95,70 @@ function syncNavigationTitle(): void {
   }
 }
 
+let frameChromeApplied = false;
+
+/** H5 only: keep page/body chrome tokens in sync with the ConfigProvider theme while frame=1 is active. */
+function syncFramePageChrome(active: boolean): void {
+  // #ifdef WEB
+  try {
+    const doc = (globalThis as any).document;
+    if (doc == null) return;
+    if (!active && !frameChromeApplied) return;
+    const targets: any[] = [];
+    if (doc.documentElement != null) targets.push(doc.documentElement);
+    if (doc.body != null) targets.push(doc.body);
+    if (typeof doc.querySelectorAll === "function") {
+      const pageBodies: any = doc.querySelectorAll("uni-page-body");
+      if (pageBodies != null) {
+        for (let i = 0; i < pageBodies.length; i++) targets.push(pageBodies[i]);
+      }
+    }
+    const keys = [
+      "--kt-background",
+      "--kt-background-2",
+      "--kt-border-color",
+      "--kt-text-color",
+    ];
+    if (active) {
+      const tokens: any =
+        ktGlobalConfig.resolvedTheme === "dark" ? KT_TOKENS_DARK : KT_TOKENS_LIGHT;
+      for (let i = 0; i < targets.length; i++) {
+        const style = targets[i].style;
+        if (style == null) continue;
+        for (let k = 0; k < keys.length; k++) {
+          const key = keys[k];
+          if (typeof tokens[key] === "string") style.setProperty(key, tokens[key]);
+        }
+        style.setProperty("background-color", "var(--kt-background)");
+      }
+      frameChromeApplied = true;
+    } else {
+      for (let i = 0; i < targets.length; i++) {
+        const style = targets[i].style;
+        if (style == null) continue;
+        for (let k = 0; k < keys.length; k++) style.removeProperty(keys[k]);
+        style.removeProperty("background-color");
+      }
+      frameChromeApplied = false;
+    }
+  } catch (_e) {
+    // ignore DOM access failures
+  }
+  // #endif
+}
+
 onMounted(() => {
   hideNavigationInEmbed();
   if (!isEmbed.value) syncNavigationTitle();
+  syncFramePageChrome(isFrame.value);
+});
+
+onUnmounted(() => {
+  syncFramePageChrome(false);
+});
+
+watch([isFrame, (): string => ktGlobalConfig.resolvedTheme], () => {
+  syncFramePageChrome(isFrame.value);
 });
 
 // Keep the native navigation title in sync with the demo locale.
@@ -109,7 +172,7 @@ watch(
 
 <template>
   <kt-config-provider :theme="demoState.theme" :locale="demoState.locale">
-    <view class="demo-root" :class="[isEmbed ? 'demo-root--embed' : '']">
+    <view class="demo-root" :class="[isEmbed ? 'demo-root--embed' : '', isFrame ? 'demo-frame' : '']">
       <view v-if="!isEmbed" class="demo-header">
         <text class="demo-header__title">{{ titleText }}</text>
         <text v-if="descText !== ''" class="demo-header__desc">{{ descText }}</text>
@@ -167,6 +230,24 @@ watch(
     padding-bottom: 8px;
     padding-left: 8px;
     padding-right: 8px;
+  }
+
+  .demo-frame {
+    width: 360px;
+    max-width: 100%;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: auto;
+    margin-right: auto;
+    min-height: 100vh;
+    background-color: var(--kt-background-2);
+    border-left-width: 1px;
+    border-left-style: solid;
+    border-left-color: var(--kt-border-color);
+    border-right-width: 1px;
+    border-right-style: solid;
+    border-right-color: var(--kt-border-color);
+    box-sizing: border-box;
   }
 
   .demo-header {
@@ -285,5 +366,13 @@ watch(
     font-size: var(--kt-font-size-xs);
     line-height: 16px;
     color: var(--kt-text-color-3);
+  }
+
+  @media (max-width: 480px) {
+    .demo-frame {
+      width: 100%;
+      border-left-width: 0px;
+      border-right-width: 0px;
+    }
   }
 </style>

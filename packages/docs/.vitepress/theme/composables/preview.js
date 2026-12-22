@@ -81,6 +81,7 @@ export function buildFullUrl({ route, group, block, theme, locale }) {
   if (block) parts.push("block=" + block);
   parts.push("theme=" + (theme === "dark" ? "dark" : "light"));
   parts.push("locale=" + (String(locale || "zh-CN").startsWith("zh") ? "zh-CN" : "en-US"));
+  parts.push("frame=1");
   return playgroundEntry + "#" + pagePathFor(route) + "?" + parts.join("&");
 }
 
