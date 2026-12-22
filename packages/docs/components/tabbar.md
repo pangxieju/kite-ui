@@ -1,23 +1,54 @@
 # Tabbar 标签栏
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 自定义底部标签栏，支持受控切换、固定底部与占位、底部安全区、角标与 beforeChange。
 
 标签：`<kt-tabbar>` · `<kt-tabbar-item>` · 分组：导航组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础用法（fixed）" route="tabbar" block="basic" desc="v-model 受控切换；fixed 与 placeholder 默认 true，底部安全区默认开启。">
 
 ```vue
 <kt-tabbar v-model="active">
   <kt-tabbar-item name="home" icon="home" text="首页" />
-  <kt-tabbar-item name="cart" icon="cart" text="购物车" badge="3" />
+  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+  <kt-tabbar-item name="message" icon="like" text="消息" />
+  <kt-tabbar-item name="user" icon="user" text="我的" />
 </kt-tabbar>
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/tabbar/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="角标与红点" route="tabbar" block="badge" desc="badge 显示数字角标，dot 显示红点。">
+
+```vue
+<kt-tabbar v-model="active" :fixed="false">
+  <kt-tabbar-item name="home" icon="home" text="首页" badge="2" />
+  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+  <kt-tabbar-item name="user" icon="user" text="我的" dot />
+</kt-tabbar>
+```
+
+</KtDemo>
+
+<KtDemo title="非固定" route="tabbar" block="non-fixed" desc="fixed=false 随文档流排布（适合嵌入页面/弹层）。">
+
+```vue
+<kt-tabbar v-model="active" :fixed="false" :safe-area-inset-bottom="false">
+  <kt-tabbar-item name="home" icon="home" text="首页" />
+  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+</kt-tabbar>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数                     | 说明                                                                       | 类型                                                     | 默认值      |
 | ------------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------- | ----------- |
@@ -41,16 +72,16 @@
 | `dot`                    | Red dot on the icon.                                                       | `boolean`                                                | `false`     |
 | `badge`                  | Badge content on the icon.                                                 | `string`                                                 | `''`        |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 | 事件              | 回调参数                  | 说明                            |
 | ----------------- | ------------------------- | ------------------------------- |
 | update:modelValue | (name: string) =&gt; void | v-model 切换                    |
 | change            | (name: string) =&gt; void | 标签切换（beforeChange 通过后） |
 
-## Slots
+### Slots
 
 | 名称    | 说明                           |
 | ------- | ------------------------------ |
@@ -58,11 +89,11 @@
 | icon    | kt-tabbar-item：图标插槽       |
 | default | kt-tabbar-item：文字插槽       |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

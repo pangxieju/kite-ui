@@ -11,14 +11,14 @@ function onItem(name: string): void {
 
 <template>
   <demo-page title="Grid 宫格" desc="宫格入口，支持列数、间距、边框、点击态、方形模式与图标角标。" note="square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接，逐端真机验证。">
-    <demo-block title="基础用法" desc="4 列 + 边框 + 点击反馈">
+    <demo-block block-id="basic" title="基础用法" desc="4 列 + 边框 + 点击反馈">
       <kt-grid :column-num="4">
         <kt-grid-item v-for="name in icons" :key="name" :icon="name" :text="name" @click="onItem(name)" />
       </kt-grid>
       <text class="demo-note">最近点击：{{ clicked === "" ? "无" : clicked }}</text>
     </demo-block>
 
-    <demo-block title="可点击 + 角标 + 红点" desc="grid clickable 让全部项可点">
+    <demo-block block-id="clickable" title="可点击 + 角标 + 红点" desc="grid clickable 让全部项可点">
       <kt-grid :column-num="4" clickable>
         <kt-grid-item icon="cart" text="购物车" badge="3" @click="onItem('cart')" />
         <kt-grid-item icon="user" text="我的" dot @click="onItem('user')" />
@@ -27,7 +27,7 @@ function onItem(name: string): void {
       </kt-grid>
     </demo-block>
 
-    <demo-block title="3 列与 5 列" desc="column-num 可调">
+    <demo-block block-id="column-num" title="3 列与 5 列" desc="column-num 可调">
       <kt-grid :column-num="3">
         <kt-grid-item icon="home" text="首页" />
         <kt-grid-item icon="cart" text="购物车" />
@@ -43,7 +43,7 @@ function onItem(name: string): void {
       </kt-grid>
     </demo-block>
 
-    <demo-block title="gutter = 12" desc="gutter 为 item 左右 padding">
+    <demo-block block-id="gutter" title="gutter = 12" desc="gutter 为 item 左右 padding">
       <kt-grid :column-num="4" :gutter="12" :border="false">
         <kt-grid-item icon="home" text="首页" />
         <kt-grid-item icon="cart" text="购物车" />
@@ -52,7 +52,7 @@ function onItem(name: string): void {
       </kt-grid>
     </demo-block>
 
-    <demo-block title="方形宫格" desc="square 模式，高度等于宽度（依赖百分比 padding）">
+    <demo-block block-id="square" title="方形宫格" desc="square 模式，高度等于宽度（依赖百分比 padding）">
       <kt-grid :column-num="4" :square="true" :border="false">
         <kt-grid-item icon="home" text="首页" />
         <kt-grid-item icon="cart" text="购物车" />

@@ -3,6 +3,7 @@ import { ref } from "vue";
 
 const active = ref("1");
 const active2 = ref("a");
+const activeDisabled = ref("x1");
 const lastChange = ref("");
 
 function onChange(name: string): void {
@@ -12,7 +13,7 @@ function onChange(name: string): void {
 
 <template>
   <demo-page title="Tabs 标签页" desc="等宽标签、静态指示条（0.2s 淡入）、懒渲染、禁用/红点、自定义主色与吸顶。" note="首期等宽均分、无横向滚动、无指示条位移动画、无 swipeable 手势（B 级）；单屏建议不超过 5 个标签；sticky 依赖 position: sticky。">
-    <demo-block title="基础用法" desc="内容懒渲染；disabled 标签不可点；dot 显示红点">
+    <demo-block block-id="basic" title="基础用法" desc="内容懒渲染（首次激活才渲染）">
       <kt-tabs v-model="active" @change="onChange">
         <kt-tab name="1" title="选项卡 1">
           <view class="tab-body"><text class="tab-text">内容 1</text></view>
@@ -20,23 +21,42 @@ function onChange(name: string): void {
         <kt-tab name="2" title="选项卡 2">
           <view class="tab-body"><text class="tab-text">内容 2（首次激活才渲染）</text></view>
         </kt-tab>
-        <kt-tab name="3" title="选项卡 3" dot>
-          <view class="tab-body"><text class="tab-text">内容 3（带红点）</text></view>
-        </kt-tab>
-        <kt-tab name="4" title="禁用" disabled>
-          <view class="tab-body"><text class="tab-text">不会显示</text></view>
-        </kt-tab>
       </kt-tabs>
       <text class="demo-note">最近 change：{{ lastChange === "" ? "无" : lastChange }}</text>
     </demo-block>
 
-    <demo-block title="自定义主色 + 吸顶 + 无边框" desc="color 覆盖主色，border=false，sticky">
-      <kt-tabs v-model="active2" sticky :offset-top="0" color="var(--kt-success-color)" :border="false" @change="onChange">
+    <demo-block block-id="disabled" title="禁用与红点" desc="disabled 标签不可点；dot 显示红点">
+      <kt-tabs v-model="activeDisabled" @change="onChange">
+        <kt-tab name="x1" title="可用">
+          <view class="tab-body"><text class="tab-text">可用标签内容</text></view>
+        </kt-tab>
+        <kt-tab name="x2" title="红点标签" dot>
+          <view class="tab-body"><text class="tab-text">红点标签内容</text></view>
+        </kt-tab>
+        <kt-tab name="x3" title="禁用" disabled>
+          <view class="tab-body"><text class="tab-text">不会显示</text></view>
+        </kt-tab>
+      </kt-tabs>
+    </demo-block>
+
+    <demo-block block-id="border" title="无边框" desc="border=false 去掉标题栏底部分隔线">
+      <kt-tabs v-model="active2" :border="false">
+        <kt-tab name="a" title="标签 A">
+          <view class="tab-body"><text class="tab-text">标签 A 内容</text></view>
+        </kt-tab>
+        <kt-tab name="b" title="标签 B">
+          <view class="tab-body"><text class="tab-text">标签 B 内容</text></view>
+        </kt-tab>
+      </kt-tabs>
+    </demo-block>
+
+    <demo-block block-id="custom" title="自定义主色与吸顶" desc="color 覆盖主色；sticky + offset-top 吸顶">
+      <kt-tabs v-model="active2" sticky :offset-top="0" color="var(--kt-success-color)" @change="onChange">
         <kt-tab name="a" title="绿色主色">
           <view class="tab-body"><text class="tab-text">自定义 color 生效</text></view>
         </kt-tab>
         <kt-tab name="b" title="标签 B">
-          <view class="tab-body"><text class="tab-text">标签 B 内容</text></view>
+          <view class="tab-body"><text class="tab-text">吸顶标签栏内容</text></view>
         </kt-tab>
       </kt-tabs>
     </demo-block>
@@ -47,8 +67,8 @@ function onChange(name: string): void {
   .tab-body {
     padding-top: 16px;
     padding-bottom: 16px;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 4px;
+    padding-right: 4px;
   }
 
   .tab-text {

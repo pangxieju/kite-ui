@@ -1,0 +1,199 @@
+<script setup>
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { useData } from "vitepress";
+
+const props = defineProps({
+  /** Demo title, e.g. 基础用法 (required) */
+  title: { type: String, required: true },
+  /** One-line description shown under the title */
+  desc: { type: String, default: "" },
+  /** Demo page route name, e.g. button / cell / layout (see packages/demo/pages) */
+  route: { type: String, default: "" },
+  /** demo-block id inside that page, used for ?block=<id> */
+  block: { type: String, default: "" },
+  /** Preview height in px; defaults to 480 (desktop) / 420 (<=1023px) */
+  height: { type: Number, default: 0 },
+  /** Whether the code block is expanded by default on desktop */
+  code: { type: Boolean, default: true },
+});
+
+const { isDark, lang } = useData();
+
+const siteBase =
+  typeof import.meta !== "undefined" && import.meta.env && import.meta.env.BASE_URL
+    ? import.meta.env.BASE_URL
+    : "/";
+const baseWithSlash = siteBase.endsWith("/") ? siteBase : siteBase + "/";
+// Playground (H5 build of packages/demo) is deployed on the same Pages site: {base}playground/index.html
+const playgroundEntry = baseWithSlash + "playground/index.html";
+
+const ready = ref(false);
+const probed = ref(false);
+const loading = ref(false);
+const failed = ref(false);
+const frameKey = ref(0);
+let timer = null;
+
+const themeParam = computed(() => (isDark.value ? "dark" : "light"));
+const localeParam = computed(() =>
+  String(lang.value || "zh-CN").startsWith("zh") ? "zh-CN" : "en-US",
+);
+
+const pagePath = computed(() => (props.route ? "/pages/" + props.route + "/index" : ""));
+
+const previewSrc = computed(() => {
+  if (!pagePath.value) return "";
+  const parts = ["embed=1"];
+  if (props.block) parts.push("block=" + props.block);
+  parts.push("theme=" + themeParam.value);
+  parts.push("locale=" + localeParam.value);
+  return playgroundEntry + "#" + pagePath.value + "?" + parts.join("&");
+});
+
+const fullPageUrl = computed(() => {
+  if (!pagePath.value) return playgroundEntry;
+  return (
+    playgroundEntry +
+    "#" +
+    pagePath.value +
+    "?theme=" +
+    themeParam.value +
+    "&locale=" +
+    localeParam.value
+  );
+});
+
+function clearTimer() {
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
+}
+
+function beginLoad() {
+  loading.value = true;
+  failed.value = false;
+  clearTimer();
+  timer = setTimeout(() => {
+    if (loading.value) {
+      loading.value = false;
+      failed.value = true;
+    }
+  }, 8000);
+}
+
+function onFrameLoad() {
+  loading.value = false;
+  clearTimer();
+}
+
+function onFrameError() {
+  loading.value = false;
+  failed.value = true;
+  clearTimer();
+}
+
+function reload() {
+  frameKey.value += 1;
+  beginLoad();
+}
+
+// Probe the playground build once; when missing show the placeholder card (never a 404 iframe).
+async function probePlayground() {
+  try {
+    const res = await fetch(playgroundEntry, { method: "HEAD" });
+    ready.value = !!res && res.ok;
+  } catch (_e) {
+    ready.value = false;
+  }
+  probed.value = true;
+  if (ready.value) beginLoad();
+}
+
+// Reload the preview when the docs theme / language changes (demo re-inits from query params).
+watch([themeParam, localeParam], () => {
+  if (ready.value) reload();
+});
+
+const narrow = ref(false);
+function syncWidth() {
+  if (typeof window !== "undefined") narrow.value = window.innerWidth <= 1023;
+}
+
+const frameHeight = computed(() => {
+  if (props.height && props.height > 0) return props.height;
+  return narrow.value ? 420 : 480;
+});
+
+const codeOpen = ref(true);
+function syncCodeDefault() {
+  const isDesktop = typeof window === "undefined" ? true : window.innerWidth >= 768;
+  codeOpen.value = props.code && isDesktop;
+}
+
+onMounted(() => {
+  syncWidth();
+  syncCodeDefault();
+  if (typeof window !== "undefined") window.addEventListener("resize", syncWidth);
+  probePlayground();
+});
+
+onUnmounted(() => {
+  if (typeof window !== "undefined") window.removeEventListener("resize", syncWidth);
+  clearTimer();
+});
+
+const frameTitle = computed(() => (props.title ? props.title + " 在线预览" : "Kite UI 在线预览"));
+</script>
+
+<template>
+  <div class="kite-demo">
+    <div class="kite-demo__head">
+      <div class="kite-demo__titles">
+        <div class="kite-demo__title">{{ title }}</div>
+        <div v-if="desc" class="kite-demo__desc">{{ desc }}</div>
+      </div>
+      <a class="kite-demo__open" :href="fullPageUrl" target="_blank" rel="noopener">新窗口打开 ↗</a>
+    </div>
+
+    <div class="kite-demo__preview" :style="{ height: frameHeight + 'px' }">
+      <template v-if="ready && !failed">
+        <div v-if="loading" class="kite-demo__state">预览加载中…</div>
+        <iframe
+          :key="frameKey"
+          class="kite-demo__frame"
+          :src="previewSrc"
+          :title="frameTitle"
+          loading="lazy"
+          @load="onFrameLoad"
+          @error="onFrameError"
+        ></iframe>
+      </template>
+      <div v-else-if="!probed" class="kite-demo__state">预览加载中…</div>
+      <div v-else class="kite-demo__fallback">
+        <p class="kite-demo__fallback-title">
+          {{
+            ready
+              ? "在线预览加载失败"
+              : "在线预览尚未发布：需要 HBuilderX 5.33+ 构建 packages/demo 的 H5 产物并执行 pnpm playground:publish"
+          }}
+        </p>
+        <p class="kite-demo__fallback-desc">
+          在线预览为 H5 端演示，App / iOS / HarmonyOS / 微信小程序以真机验收为准。
+        </p>
+        <a class="kite-demo__open" :href="fullPageUrl" target="_blank" rel="noopener"
+          >新窗口打开在线预览 ↗</a
+        >
+      </div>
+    </div>
+
+    <div class="kite-demo__code-bar">
+      <button class="kite-demo__code-toggle" type="button" @click="codeOpen = !codeOpen">
+        {{ codeOpen ? "收起代码" : "查看代码" }}
+      </button>
+    </div>
+    <div v-show="codeOpen" class="kite-demo__code">
+      <slot></slot>
+    </div>
+  </div>
+</template>

@@ -1,24 +1,69 @@
 # Collapse 折叠面板
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 折叠面板，支持手风琴、多开、禁用与自定义标题插槽。
 
 标签：`<kt-collapse>` · `<kt-collapse-item>` · 分组：展示组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础用法" route="collapse" block="basic" desc="v-model 为 string[]，点击标题切换。">
 
 ```vue
 <kt-collapse v-model="active">
-  <kt-collapse-item name="1" title="折叠标题" value="内容">
-    <text>折叠内容区</text>
-  </kt-collapse-item>
+  <kt-collapse-item name="1" title="标题一" value="内容">内容</kt-collapse-item>
+  <kt-collapse-item name="2" title="带描述" label="描述信息">内容</kt-collapse-item>
 </kt-collapse>
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/collapse/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="默认展开" route="collapse" block="default-open" desc="v-model 初值 ['1'] 即可默认展开。">
+
+```vue
+<kt-collapse v-model="activeDefault">
+  <kt-collapse-item name="1" title="默认展开项" value="内容">初始即展开</kt-collapse-item>
+</kt-collapse>
+```
+
+</KtDemo>
+
+<KtDemo title="禁用" route="collapse" block="disabled" desc="disabled 项不透明度 0.5 且不响应点击。">
+
+```vue
+<kt-collapse-item name="d1" title="禁用项" disabled>不会展开</kt-collapse-item>
+```
+
+</KtDemo>
+
+<KtDemo title="手风琴模式" route="collapse" block="accordion" desc="accordion：同时只展开一项（v-model 仍为数组）。">
+
+```vue
+<kt-collapse v-model="active2" accordion>
+  <kt-collapse-item name="a" title="手风琴 1">内容</kt-collapse-item>
+  <kt-collapse-item name="b" title="手风琴 2">内容</kt-collapse-item>
+</kt-collapse>
+```
+
+</KtDemo>
+
+<KtDemo title="多开 + 无边框 + 图标" route="collapse" block="multi" desc="border=false，左侧 icon。">
+
+```vue
+<kt-collapse v-model="active3" :border="false">
+  <kt-collapse-item name="a" title="项 A" icon="setting">A 内容</kt-collapse-item>
+  <kt-collapse-item name="b" title="项 B" icon="user">B 内容</kt-collapse-item>
+</kt-collapse>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数          | 说明                                                                                           | 类型       | 默认值                    |
 | ------------- | ---------------------------------------------------------------------------------------------- | ---------- | ------------------------- |
@@ -33,9 +78,9 @@
 | `is-link`     | Show the expand arrow. Default true.                                                           | `boolean`  | `true`                    |
 | `disabled`    | Disable toggling: opacity 0.5, no events.                                                      | `boolean`  | `false`                   |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 | 事件              | 回调参数                                   | 说明                               |
 | ----------------- | ------------------------------------------ | ---------------------------------- |
@@ -45,7 +90,7 @@
 | close             | (name: string) =&gt; void                  | kt-collapse：某项收起              |
 | clickTitle        | (name: string) =&gt; void                  | kt-collapse-item：点击标题         |
 
-## Slots
+### Slots
 
 | 名称    | 说明                         |
 | ------- | ---------------------------- |
@@ -53,11 +98,11 @@
 | title   | kt-collapse-item：标题插槽   |
 | value   | kt-collapse-item：右侧值插槽 |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

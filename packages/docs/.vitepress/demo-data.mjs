@@ -1,0 +1,732 @@
+// Per-component demo blocks for the docs pages (Vant 4 style: title + description + preview + code).
+// `route` is the packages/demo page name; `block` is the demo-block block-id inside that page
+// (the docs KtDemo loads /demo/#/pages/<route>/index?embed=1&block=<block>&theme=..&locale=..).
+//
+// Demo pages (15) -> component pages (20):
+//   button -> button | cell -> cell | icon -> icon | popup -> popup | toast -> toast | dialog -> dialog
+//   layout -> row-col, space | display -> text, divider, tag, badge | media -> image, empty
+//   grid -> grid | collapse -> collapse | nav -> navbar, sticky | tabs -> tabs | tabbar -> tabbar
+const d = (block, title, desc, code) => ({ block, title, desc, code });
+
+export const KITE_DEMOS = {
+  button: {
+    route: "button",
+    demos: [
+      d(
+        "types",
+        "按钮类型",
+        "type 支持 default / primary / success / warning / danger / text。",
+        `<kt-button type="default">Default</kt-button>
+<kt-button type="primary">Primary</kt-button>
+<kt-button type="success">Success</kt-button>
+<kt-button type="warning">Warning</kt-button>
+<kt-button type="danger">Danger</kt-button>
+<kt-button type="text">Text</kt-button>`,
+      ),
+      d(
+        "plain",
+        "朴素按钮",
+        "plain：透明底 + 类型色边框与文字。",
+        `<kt-button type="primary" plain>Primary</kt-button>
+<kt-button type="success" plain>Success</kt-button>
+<kt-button type="danger" plain>Danger</kt-button>`,
+      ),
+      d(
+        "sizes",
+        "按钮尺寸",
+        "large 56 / default 44 / small 32 / mini 24。",
+        `<kt-button type="primary" size="large">Large</kt-button>
+<kt-button type="primary">Default</kt-button>
+<kt-button type="primary" size="small">Small</kt-button>
+<kt-button type="primary" size="mini">Mini</kt-button>`,
+      ),
+      d(
+        "shape",
+        "形状与图标按钮",
+        "round 胶囊、square 直角、block 通栏、icon-only 仅图标。",
+        `<kt-button type="primary" round>Round</kt-button>
+<kt-button type="primary" square>Square</kt-button>
+<kt-button type="primary" icon-only icon="search" />
+<kt-button type="primary" block>通栏按钮</kt-button>`,
+      ),
+      d(
+        "icon-loading",
+        "图标与加载",
+        "icon 前置图标；loading 时显示加载指示且不触发 click。",
+        `<kt-button type="primary" icon="search">搜索</kt-button>
+<kt-button type="primary" :loading="loading" loading-text="提交中">提交</kt-button>`,
+      ),
+      d(
+        "disabled-block",
+        "禁用",
+        "disabled：不透明度 0.5，不派发 click。",
+        `<kt-button type="primary" disabled>Disabled</kt-button>
+<kt-button type="primary" plain disabled>Plain Disabled</kt-button>`,
+      ),
+      d(
+        "color",
+        "自定义颜色",
+        "首期无 color prop，用 custom-style 覆盖背景（Vant 差异见条目说明）。",
+        `<kt-button type="primary" custom-style="background-color: var(--kt-warning-color);">Warning 背景</kt-button>`,
+      ),
+    ],
+  },
+  cell: {
+    route: "cell",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "CellGroup 提供分组标题与边框，Cell 支持 title / label / value / icon。",
+        `<kt-cell-group title="基础用法">
+  <kt-cell title="单元格" value="内容" />
+  <kt-cell title="单元格" value="内容" label="描述信息" />
+  <kt-cell title="单元格" value="内容" icon="setting" is-link />
+</kt-cell-group>`,
+      ),
+      d(
+        "clickable",
+        "可点击与箭头",
+        "clickable / isLink 自动追加右箭头并触发 click。",
+        `<kt-cell title="可点击单元格" label="点击整行触发 click" clickable @click="onClick" />
+<kt-cell title="垂直居中" value="center" icon="user" center clickable />`,
+      ),
+      d(
+        "disabled",
+        "禁用",
+        "disabled：不透明度 0.5，不触发 click。",
+        `<kt-cell title="禁用单元格" value="disabled" clickable disabled />`,
+      ),
+      d(
+        "inset",
+        "分组与插槽",
+        "inset 圆角分组、size=large、#title 插槽与默认插槽。",
+        `<kt-cell-group inset title="分组标题">
+  <kt-cell title="大尺寸单元格" value="large" size="large" />
+  <kt-cell title="右侧默认插槽"><kt-button type="primary" size="mini">操作</kt-button></kt-cell>
+</kt-cell-group>`,
+      ),
+      d(
+        "value-slot",
+        "自定义右侧插槽",
+        "#value 插槽优先于 value 属性。",
+        `<kt-cell title="右侧值插槽">
+  <template v-slot:value><text>值插槽</text></template>
+</kt-cell>`,
+      ),
+    ],
+  },
+  icon: {
+    route: "icon",
+    demos: [
+      d(
+        "basic",
+        "全部图标",
+        "首期 30 个语义图标，默认 16px，颜色 --kt-text-color-3。",
+        `<kt-icon name="star-filled" :size="22" color="var(--kt-warning-color)" />
+<kt-icon name="success" :size="22" color="var(--kt-success-color)" />
+<kt-icon name="loading" :size="22" />`,
+      ),
+      d(
+        "sizes",
+        "尺寸档位",
+        "12 / 16 / 22 / 28 / 32。",
+        `<kt-icon name="star-filled" :size="12" />
+<kt-icon name="star-filled" :size="16" />
+<kt-icon name="star-filled" :size="22" />
+<kt-icon name="star-filled" :size="28" />
+<kt-icon name="star-filled" :size="32" />`,
+      ),
+      d(
+        "color-badge",
+        "着色与角标",
+        "color 任意 CSS 颜色；dot 显示 8px 红点。",
+        `<kt-icon name="fail" :size="22" color="var(--kt-danger-color)" />
+<kt-icon name="cart" :size="22" dot color="var(--kt-text-color)" />`,
+      ),
+      d(
+        "src",
+        "图片回退",
+        "未知图标名或字体不可用时，用 src 渲染图片。",
+        `<kt-icon name="custom" src="/static/demo-image.png" :size="28" />`,
+      ),
+    ],
+  },
+  popup: {
+    route: "popup",
+    demos: [
+      d(
+        "position",
+        "弹出位置",
+        "center / bottom / top / left / right，圆角与安全区自动处理。",
+        `<kt-popup v-model:show="centerShow" position="center">居中内容</kt-popup>
+<kt-popup v-model:show="bottomShow" position="bottom">底部内容</kt-popup>
+<kt-popup v-model:show="topShow" position="top">顶部内容</kt-popup>`,
+      ),
+      d(
+        "round",
+        "圆角与直角",
+        "round 默认 true；round=false 为直角面板。",
+        `<kt-popup v-model:show="show" position="center" :round="false">
+  <view>无圆角弹层</view>
+</kt-popup>`,
+      ),
+      d(
+        "overlay",
+        "遮罩与关闭事件",
+        "close-on-click-overlay=false 时必须点按钮关闭；open / closed / clickOverlay 事件。",
+        `<kt-popup v-model:show="show" position="bottom" :close-on-click-overlay="false"
+  @open="onOpen" @closed="onClosed" @click-overlay="onClickOverlay">...</kt-popup>`,
+      ),
+      d(
+        "options",
+        "动效时长",
+        "duration 单位秒，0 为立即显隐。",
+        `<kt-popup v-model:show="show" :duration="0">立即显示</kt-popup>`,
+      ),
+    ],
+  },
+  toast: {
+    route: "toast",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "页面挂载 <kt-toast> 宿主后调用函数式 API；默认 2000ms 自动关闭。",
+        `import { showToast } from '@/uni_modules/kite-ui/index'
+showToast({ message: '这是一条文字提示' })
+showToast({ message: '3 秒后关闭', duration: 3000 })`,
+      ),
+      d(
+        "position",
+        "位置",
+        "position 支持 center（默认）/ top / bottom（各距边 10% 屏高）。",
+        `showToast({ message: '顶部提示', position: 'top' })
+showToast({ message: '底部提示', position: 'bottom' })`,
+      ),
+      d(
+        "status",
+        "状态",
+        "loading / success / fail；加载态默认不自动关闭且拦截点击。",
+        `showLoadingToast({ message: '加载中...', forbidClick: true, duration: 0 })
+showSuccessToast({ message: '成功' })
+showFailToast({ message: '失败' })
+closeToast()`,
+      ),
+      d(
+        "options",
+        "禁止点击与时长",
+        "forbidClick 期间拦截底层点击；新提示替换旧提示并重置计时。",
+        `showToast({ message: '期间拦截点击', forbidClick: true, duration: 1500 })`,
+      ),
+    ],
+  },
+  dialog: {
+    route: "dialog",
+    demos: [
+      d(
+        "functional",
+        "函数式调用",
+        "showDialog 提示框（仅确认）、showConfirmDialog 确认框（取消 + 确认），返回 Promise<'confirm' | 'cancel'>。",
+        `import { showDialog, showConfirmDialog } from '@/uni_modules/kite-ui/index'
+showDialog({ title: '标题', message: '这是一段弹窗内容' })
+showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗？' }).then((action) => {})`,
+      ),
+      d(
+        "before-close",
+        "异步关闭 beforeClose",
+        "返回 Promise 时确认按钮进入加载态并禁止重复点击。",
+        `showConfirmDialog({
+  title: '异步拦截',
+  message: '点击确认后 1 秒才关闭',
+  beforeClose: (action) => new Promise((resolve) => setTimeout(() => resolve(true), 1000)),
+})`,
+      ),
+      d(
+        "component",
+        "组件式调用",
+        "v-model:show 控制显隐，支持 title / message / show-cancel-button 与 confirm / cancel 事件。",
+        `<kt-dialog v-model:show="show" title="组件式 Dialog" message="通过 props 与事件控制" show-cancel-button
+  @confirm="onConfirm" @cancel="onCancel" />`,
+      ),
+    ],
+  },
+  "row-col": {
+    route: "layout",
+    demos: [
+      d(
+        "basic",
+        "基础栅格",
+        "24 列栅格，通过 span 设置列宽。",
+        `<kt-row>
+  <kt-col :span="12"><view>A</view></kt-col>
+  <kt-col :span="12"><view>B</view></kt-col>
+</kt-row>
+<kt-row>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+</kt-row>`,
+      ),
+      d(
+        "gutter",
+        "列间距",
+        "gutter 为列间距（行负边距 + 列左右 padding）。",
+        `<kt-row :gutter="16">
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+</kt-row>`,
+      ),
+      d(
+        "justify-offset",
+        "对齐与偏移",
+        "justify / align 控制对齐；offset 以列数偏移。",
+        `<kt-row justify="center">
+  <kt-col :span="8"><view>center</view></kt-col>
+</kt-row>
+<kt-row justify="space-between">
+  <kt-col :span="8"><view>A</view></kt-col>
+  <kt-col :span="8"><view>B</view></kt-col>
+</kt-row>
+<kt-row>
+  <kt-col :span="8" :offset="8"><view>offset 8</view></kt-col>
+</kt-row>`,
+      ),
+    ],
+  },
+  space: {
+    route: "layout",
+    demos: [
+      d(
+        "sizes",
+        "尺寸档位",
+        "small 4 / default 8 / large 12。",
+        `<kt-space size="small"><view>A</view><view>B</view></kt-space>
+<kt-space><view>A</view><view>B</view></kt-space>
+<kt-space size="large"><view>A</view><view>B</view></kt-space>`,
+      ),
+      d(
+        "direction",
+        "方向与对齐",
+        "direction=column 纵向排列，align 控制交叉轴对齐，wrap 允许换行。",
+        `<kt-space direction="column" align="start">
+  <kt-tag type="primary">纵向 A</kt-tag>
+  <kt-tag type="success">纵向 B</kt-tag>
+</kt-space>
+<kt-space :size="8" wrap align="center">...</kt-space>`,
+      ),
+    ],
+  },
+  text: {
+    route: "display",
+    demos: [
+      d(
+        "text-basic",
+        "类型与样式",
+        "type 支持 default / primary / success / warning / danger / secondary / plain / strong / italic。",
+        `<kt-text type="primary" text="primary 主色文本" />
+<kt-text type="secondary" text="secondary 次要文本" />
+<kt-text type="strong" size="xl" text="strong 强调标题" />`,
+      ),
+      d(
+        "text-sizes",
+        "字号",
+        "xs~display 档位或数字 px。",
+        `<kt-text size="xs" text="xs 10" />
+<kt-text size="lg" text="lg 16" />
+<kt-text size="xxl" text="xxl 20" />
+<kt-text :size="24" text="24px" />`,
+      ),
+      d(
+        "text-clamp",
+        "单行省略",
+        "ellipsis 单行省略；多行按原样换行不截断。",
+        `<kt-text ellipsis text="这是一段很长很长很长很长很长很长的文本，用于验证单行省略号效果" />`,
+      ),
+      d(
+        "text-disabled",
+        "禁用",
+        "type=disabled 使用 --kt-text-color-4。",
+        `<kt-text type="disabled" text="disabled 禁用文本" />`,
+      ),
+    ],
+  },
+  divider: {
+    route: "display",
+    demos: [
+      d("divider-basic", "基础用法", "水平分割线，左右外边距 16。", `<kt-divider />`),
+      d(
+        "divider-content",
+        "内容位置",
+        "content 或默认插槽提供文字，content-position 控制左 / 中 / 右。",
+        `<kt-divider content="居中文字" />
+<kt-divider content="左侧文字" content-position="left" />
+<kt-divider content="右侧文字" content-position="right" />`,
+      ),
+      d(
+        "divider-dashed",
+        "虚线",
+        "dashed 使用 border-style: dashed（逐端验证）。",
+        `<kt-divider dashed content="虚线分割线" />`,
+      ),
+      d(
+        "divider-vertical",
+        "竖线",
+        "vertical：1px 宽、1em 高、左右 8px 间距。",
+        `<kt-divider vertical />`,
+      ),
+    ],
+  },
+  tag: {
+    route: "display",
+    demos: [
+      d(
+        "tag-types",
+        "类型与 plain",
+        "default / primary / success / warning / danger；实心与 plain 两态。",
+        `<kt-tag text="default" />
+<kt-tag type="primary" text="primary" />
+<kt-tag type="primary" plain text="plain primary" />
+<kt-tag type="danger" plain text="plain danger" />`,
+      ),
+      d(
+        "tag-sizes",
+        "尺寸",
+        "large：高 32、字号 14。",
+        `<kt-tag type="success" size="large" text="large" />`,
+      ),
+      d(
+        "tag-round",
+        "胶囊圆角",
+        "round 使用 --kt-radius-max。",
+        `<kt-tag type="primary" round text="round" />`,
+      ),
+      d(
+        "tag-closeable",
+        "可关闭",
+        "closeable 显示 12px 关闭图标并触发 close 事件。",
+        `<kt-tag type="primary" closeable text="closeable" @close="onClose" />`,
+      ),
+    ],
+  },
+  badge: {
+    route: "display",
+    demos: [
+      d(
+        "badge-basic",
+        "数字与上限",
+        "max 默认 99，超出显示 99+；content=0 且 showZero=false 时隐藏。",
+        `<kt-badge content="3" />
+<kt-badge content="120" :max="99" />
+<kt-badge content="0" :show-zero="false" />`,
+      ),
+      d("badge-dot", "圆点", "dot 显示 8×8 红点。", `<kt-badge dot />`),
+      d(
+        "badge-color",
+        "颜色",
+        "color 覆盖背景色（默认 --kt-danger-color）。",
+        `<kt-badge content="new" color="var(--kt-primary-color)" />`,
+      ),
+      d(
+        "badge-standalone",
+        "独立展示",
+        "无子元素时直接展示徽标。",
+        `<kt-badge content="独立徽标" />
+<kt-badge content="99+" />`,
+      ),
+      d(
+        "badge-wrapper",
+        "包裹角标",
+        "包裹子元素时角标绝对定位到右上角（absolute + translate(50%,-50%)）。",
+        `<kt-badge content="5"><view class="box"><kt-icon name="cart" :size="22" /></view></kt-badge>
+<kt-badge dot><view class="box"><kt-icon name="user" :size="22" /></view></kt-badge>`,
+      ),
+    ],
+  },
+  image: {
+    route: "media",
+    demos: [
+      d(
+        "image-basic",
+        "基础与 fit",
+        "fit 支持 fill / contain / cover（none、scale-down 近似映射到 uni image mode）。",
+        `<kt-image src="/static/demo-image.png" :width="110" :height="80" fit="fill" radius="4" />
+<kt-image src="/static/demo-image.png" :width="110" :height="80" fit="contain" radius="4" />
+<kt-image src="/static/demo-image.png" :width="110" :height="80" fit="cover" radius="4" />`,
+      ),
+      d(
+        "image-round",
+        "圆角与圆形",
+        "radius 数值圆角；round 为 50% 圆形。",
+        `<kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" />
+<kt-image src="/static/demo-image.png" :width="80" :height="80" round />`,
+      ),
+      d(
+        "image-loading-error",
+        "加载与失败占位",
+        "加载中显示内置占位；失败显示失败占位并触发 error；lazy-load 仅在 page / scroll-view 内生效。",
+        `<kt-image src="/static/not-exists.png" :width="100" :height="100" @error="onError" />
+<kt-image src="/static/demo-image.png" :width="120" :height="80" :lazy-load="true" />`,
+      ),
+      d(
+        "image-slots",
+        "自定义插槽",
+        "#error 插槽自定义失败占位（首期无 #loading 插槽）。",
+        `<kt-image src="/static/not-exists.png" :width="100" :height="100">
+  <template v-slot:error><text>加载失败</text></template>
+</kt-image>`,
+      ),
+    ],
+  },
+  empty: {
+    route: "media",
+    demos: [
+      d(
+        "empty-basic",
+        "默认插画",
+        "默认 120×120 自绘插画，按 ConfigProvider 解析后的主题切换 light/dark 资源。",
+        `<kt-empty />`,
+      ),
+      d(
+        "empty-custom-image",
+        "自定义图片",
+        "image 属性或 #image 插槽完全替换默认插画。",
+        `<kt-empty image="/static/demo-image.png" description="使用 image 属性替换" />`,
+      ),
+      d(
+        "empty-action",
+        "底部操作",
+        "description 覆盖描述（默认走 i18n）；底部默认插槽放操作按钮。",
+        `<kt-empty description="没有搜索结果">
+  <kt-button type="primary" size="small">刷新重试</kt-button>
+</kt-empty>`,
+      ),
+    ],
+  },
+  grid: {
+    route: "grid",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "4 列带边框宫格。",
+        `<kt-grid :column-num="4">
+  <kt-grid-item icon="home" text="首页" />
+  <kt-grid-item icon="cart" text="购物车" />
+  <kt-grid-item icon="user" text="我的" />
+  <kt-grid-item icon="setting" text="设置" />
+</kt-grid>`,
+      ),
+      d(
+        "clickable",
+        "可点击与角标",
+        "clickable 让全部项可点；item 支持 badge 与 dot。",
+        `<kt-grid :column-num="4" clickable>
+  <kt-grid-item icon="cart" text="购物车" badge="3" />
+  <kt-grid-item icon="user" text="我的" dot />
+  <kt-grid-item icon="star" text="收藏" badge="99+" />
+  <kt-grid-item icon="setting" text="设置" />
+</kt-grid>`,
+      ),
+      d(
+        "column-num",
+        "列数",
+        "column-num 支持 3 / 5 等任意列数。",
+        `<kt-grid :column-num="3">...</kt-grid>
+<kt-grid :column-num="5" :border="false">...</kt-grid>`,
+      ),
+      d(
+        "gutter",
+        "间距",
+        "gutter 为 item 左右 padding。",
+        `<kt-grid :column-num="4" :gutter="12" :border="false">...</kt-grid>`,
+      ),
+      d(
+        "square",
+        "方形宫格",
+        "square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）。",
+        `<kt-grid :column-num="4" :square="true" :border="false">
+  <kt-grid-item icon="home" text="首页" />
+  <kt-grid-item icon="cart" text="购物车" />
+  <kt-grid-item icon="user" text="我的" />
+  <kt-grid-item icon="setting" text="设置" />
+</kt-grid>`,
+      ),
+    ],
+  },
+  collapse: {
+    route: "collapse",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "v-model 为 string[]，点击标题切换。",
+        `<kt-collapse v-model="active">
+  <kt-collapse-item name="1" title="标题一" value="内容">内容</kt-collapse-item>
+  <kt-collapse-item name="2" title="带描述" label="描述信息">内容</kt-collapse-item>
+</kt-collapse>`,
+      ),
+      d(
+        "default-open",
+        "默认展开",
+        "v-model 初值 ['1'] 即可默认展开。",
+        `<kt-collapse v-model="activeDefault">
+  <kt-collapse-item name="1" title="默认展开项" value="内容">初始即展开</kt-collapse-item>
+</kt-collapse>`,
+      ),
+      d(
+        "disabled",
+        "禁用",
+        "disabled 项不透明度 0.5 且不响应点击。",
+        `<kt-collapse-item name="d1" title="禁用项" disabled>不会展开</kt-collapse-item>`,
+      ),
+      d(
+        "accordion",
+        "手风琴模式",
+        "accordion：同时只展开一项（v-model 仍为数组）。",
+        `<kt-collapse v-model="active2" accordion>
+  <kt-collapse-item name="a" title="手风琴 1">内容</kt-collapse-item>
+  <kt-collapse-item name="b" title="手风琴 2">内容</kt-collapse-item>
+</kt-collapse>`,
+      ),
+      d(
+        "multi",
+        "多开 + 无边框 + 图标",
+        "border=false，左侧 icon。",
+        `<kt-collapse v-model="active3" :border="false">
+  <kt-collapse-item name="a" title="项 A" icon="setting">A 内容</kt-collapse-item>
+  <kt-collapse-item name="b" title="项 B" icon="user">B 内容</kt-collapse-item>
+</kt-collapse>`,
+      ),
+    ],
+  },
+  sticky: {
+    route: "nav",
+    demos: [
+      d(
+        "sticky-basic",
+        "吸顶",
+        "基于 position: sticky，z-index 99，background 设置不透明底色。",
+        `<kt-sticky :offset-top="0" :z-index="99" background="var(--kt-background)">
+  <view>我是吸顶栏</view>
+</kt-sticky>`,
+      ),
+      d(
+        "sticky-offset",
+        "顶部偏移",
+        "offset-top 设置吸顶距顶距离（px）。",
+        `<kt-sticky :offset-top="8" background="var(--kt-background)">
+  <view>offset-top = 8</view>
+</kt-sticky>`,
+      ),
+    ],
+  },
+  navbar: {
+    route: "nav",
+    demos: [
+      d(
+        "navbar-basic",
+        "基础用法",
+        "title / left-text / right-text，事件 clickLeft、clickRight。",
+        `<kt-navbar title="Kite UI" left-text="返回" right-text="菜单"
+  @click-left="onBack" @click-right="onMenu" />`,
+      ),
+      d(
+        "navbar-slots",
+        "左右图标",
+        "left-arrow / left-icon / right-icon。",
+        `<kt-navbar title="搜索" :left-arrow="true" right-icon="search" />`,
+      ),
+      d(
+        "navbar-border",
+        "无边框",
+        "border=false 去掉底部分隔线。",
+        `<kt-navbar title="无边框导航栏" :border="false" left-text="返回" right-text="菜单" />`,
+      ),
+      d(
+        "navbar-fixed",
+        "固定顶部",
+        "fixed + placeholder 占位；safe-area-inset-top 适配状态栏（46px + 安全区）。",
+        `<kt-navbar title="固定导航栏" fixed :placeholder="true" :safe-area-inset-top="true" />`,
+      ),
+    ],
+  },
+  tabs: {
+    route: "tabs",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "v-model 为字符串 name；lazyRender 默认 true（首次激活才渲染内容）。",
+        `<kt-tabs v-model="active">
+  <kt-tab name="1" title="选项卡 1">内容 1</kt-tab>
+  <kt-tab name="2" title="选项卡 2">内容 2</kt-tab>
+</kt-tabs>`,
+      ),
+      d(
+        "disabled",
+        "禁用与红点",
+        "disabled 标签不可点；dot 在标题右上显示红点。",
+        `<kt-tabs v-model="active">
+  <kt-tab name="x1" title="可用">可用</kt-tab>
+  <kt-tab name="x2" title="红点标签" dot>红点标签</kt-tab>
+  <kt-tab name="x3" title="禁用" disabled>不会显示</kt-tab>
+</kt-tabs>`,
+      ),
+      d(
+        "border",
+        "无边框",
+        "border=false 去掉标题栏底部分隔线。",
+        `<kt-tabs v-model="active" :border="false">
+  <kt-tab name="a" title="标签 A">内容</kt-tab>
+  <kt-tab name="b" title="标签 B">内容</kt-tab>
+</kt-tabs>`,
+      ),
+      d(
+        "custom",
+        "自定义主色与吸顶",
+        "color 覆盖主色；sticky + offset-top 吸顶。首期等宽均分、无横向滚动与指示条位移（B 级差异）。",
+        `<kt-tabs v-model="active" sticky :offset-top="0" color="var(--kt-success-color)">
+  <kt-tab name="a" title="绿色主色">内容</kt-tab>
+  <kt-tab name="b" title="标签 B">内容</kt-tab>
+</kt-tabs>`,
+      ),
+    ],
+  },
+  tabbar: {
+    route: "tabbar",
+    demos: [
+      d(
+        "basic",
+        "基础用法（fixed）",
+        "v-model 受控切换；fixed 与 placeholder 默认 true，底部安全区默认开启。",
+        `<kt-tabbar v-model="active">
+  <kt-tabbar-item name="home" icon="home" text="首页" />
+  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+  <kt-tabbar-item name="message" icon="like" text="消息" />
+  <kt-tabbar-item name="user" icon="user" text="我的" />
+</kt-tabbar>`,
+      ),
+      d(
+        "badge",
+        "角标与红点",
+        "badge 显示数字角标，dot 显示红点。",
+        `<kt-tabbar v-model="active" :fixed="false">
+  <kt-tabbar-item name="home" icon="home" text="首页" badge="2" />
+  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+  <kt-tabbar-item name="user" icon="user" text="我的" dot />
+</kt-tabbar>`,
+      ),
+      d(
+        "non-fixed",
+        "非固定",
+        "fixed=false 随文档流排布（适合嵌入页面/弹层）。",
+        `<kt-tabbar v-model="active" :fixed="false" :safe-area-inset-bottom="false">
+  <kt-tabbar-item name="home" icon="home" text="首页" />
+  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+</kt-tabbar>`,
+      ),
+    ],
+  },
+};

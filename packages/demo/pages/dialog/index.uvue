@@ -45,16 +45,21 @@ function beforeCloseDialog(): void {
 
 <template>
   <demo-page title="Dialog 弹出框" desc="模态对话框，支持组件式 v-model:show 与函数式 showDialog / showConfirmDialog、异步 beforeClose 加载态。" note="函数式 API 需当前页面挂载 <kt-dialog> 宿主；beforeClose 返回 Promise 时确认按钮进入加载态。">
-    <demo-block title="函数式调用">
+    <demo-block block-id="functional" title="函数式调用" desc="showDialog 提示框 / showConfirmDialog 确认框">
       <view class="demo-row">
         <view class="demo-item"><kt-button type="primary" @click="basicDialog">基础弹窗</kt-button></view>
         <view class="demo-item"><kt-button type="primary" @click="confirmDialog">确认弹窗</kt-button></view>
-        <view class="demo-item"><kt-button type="primary" @click="beforeCloseDialog">异步 beforeClose</kt-button></view>
       </view>
       <text class="demo-note">结果：{{ functionalResult === "" ? "无" : functionalResult }}</text>
     </demo-block>
 
-    <demo-block title="组件式调用" desc="v-model:show + props / 事件">
+    <demo-block block-id="before-close" title="异步关闭 beforeClose" desc="返回 Promise 时确认按钮 loading 且禁止重复点击">
+      <view class="demo-row">
+        <view class="demo-item"><kt-button type="primary" @click="beforeCloseDialog">异步 beforeClose</kt-button></view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="component" title="组件式调用" desc="v-model:show + props / 事件">
       <view class="demo-row">
         <view class="demo-item"><kt-button @click="openComponent">组件式 Dialog</kt-button></view>
       </view>

@@ -11,6 +11,7 @@ import {
   KITE_PLATFORMS,
   KITE_STATUS,
 } from "../.vitepress/component-data.mjs";
+import { KITE_DEMOS } from "../.vitepress/demo-data.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(__dirname, "..");
@@ -112,27 +113,44 @@ function buildPage(comp) {
   const lines = [];
   lines.push(`# ${comp.name} ${comp.zh}`);
   lines.push("");
-  lines.push(
-    `> 状态：${KITE_STATUS}。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。`,
-  );
-  lines.push("");
   lines.push(comp.summary);
   lines.push("");
   lines.push(
     `标签：${comp.tags.map((t) => "`" + t + "`").join(" · ")} · 分组：${category ? category.title : comp.category}`,
   );
   lines.push("");
-  lines.push("## 基础用法");
-  lines.push("");
-  lines.push("```vue");
-  lines.push(comp.example);
-  lines.push("```");
-  lines.push("");
   lines.push(
-    `多端演示：见 demo 工程 \`packages/demo\` 的 \`${comp.demoPage}\`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。`,
+    `> 五端：${KITE_STATUS}。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。`,
   );
   lines.push("");
-  lines.push("## Props");
+  lines.push("## 代码演示");
+  lines.push("");
+  const demoSet = KITE_DEMOS[comp.id];
+  const demos =
+    demoSet && demoSet.demos && demoSet.demos.length > 0
+      ? demoSet.demos.map((item) => ({ ...item, route: demoSet.route }))
+      : [{ title: "基础用法", desc: "", block: "", route: "", code: comp.example }];
+  for (const demo of demos) {
+    const attrs = [`title="${escapeCell(demo.title).replace(/"/g, "&quot;")}"`];
+    if (demo.route) attrs.push(`route="${demo.route}"`);
+    if (demo.block) attrs.push(`block="${demo.block}"`);
+    if (demo.desc) attrs.push(`desc="${escapeCell(demo.desc).replace(/"/g, "&quot;")}"`);
+    lines.push(`<KtDemo ${attrs.join(" ")}>`);
+    lines.push("");
+    lines.push("```vue");
+    lines.push(demo.code);
+    lines.push("```");
+    lines.push("");
+    lines.push("</KtDemo>");
+    lines.push("");
+  }
+  lines.push(
+    "非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。",
+  );
+  lines.push("");
+  lines.push("## API");
+  lines.push("");
+  lines.push("### Props");
   lines.push("");
   lines.push(
     table(
@@ -142,22 +160,22 @@ function buildPage(comp) {
   );
   lines.push("");
   lines.push(
-    "所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。",
+    "所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。",
   );
   lines.push("");
-  lines.push("## Events");
+  lines.push("### Events");
   lines.push("");
   lines.push(table(["事件", "回调参数", "说明"], comp.events || []));
   lines.push("");
-  lines.push("## Slots");
+  lines.push("### Slots");
   lines.push("");
   lines.push(table(["名称", "说明"], comp.slots || []));
   lines.push("");
-  lines.push("## 方法");
+  lines.push("### 方法");
   lines.push("");
   lines.push(table(["方法", "说明"], comp.methods || []));
   lines.push("");
-  lines.push("## CSS 变量");
+  lines.push("### CSS 变量");
   lines.push("");
   lines.push(
     comp.cssVars && comp.cssVars.length > 0

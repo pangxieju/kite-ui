@@ -104,3 +104,141 @@
   font-size: 12px;
   color: var(--vp-c-brand-1);
 }
+
+/* KtDemo：Vant 风格示例卡片（头部 + 预览区 + 可折叠代码区） */
+.kite-demo {
+  margin: 16px 0;
+  border: 1px solid var(--kt-border-color);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg);
+  overflow: hidden;
+}
+
+.kite-demo__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--kt-border-color);
+}
+
+.kite-demo__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--kt-text-color-2);
+}
+
+.kite-demo__desc {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--kt-text-color-3);
+}
+
+.kite-demo__open {
+  font-size: 12px;
+  color: var(--kt-text-color-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kite-demo__open:hover {
+  color: var(--kt-primary-color);
+}
+
+.kite-demo__preview {
+  position: relative;
+  box-sizing: border-box;
+  width: 375px;
+  max-width: 100%;
+  margin: 16px auto;
+  border: 1px solid var(--kt-border-color);
+  border-radius: 8px;
+  background-color: var(--kt-background-2);
+  overflow: hidden;
+}
+
+.kite-demo__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: transparent;
+}
+
+.kite-demo__state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--kt-text-color-3);
+}
+
+.kite-demo__fallback {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.kite-demo__fallback-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--kt-text-color-2);
+}
+
+.kite-demo__fallback-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--kt-text-color-3);
+}
+
+.kite-demo__code-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 16px 8px;
+  border-top: 1px solid var(--kt-border-color);
+}
+
+.kite-demo__code-toggle {
+  padding: 6px 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--kt-text-color-3);
+}
+
+.kite-demo__code-toggle:hover {
+  color: var(--kt-primary-color);
+}
+
+.kite-demo__code {
+  border-top: 1px solid var(--kt-border-color);
+}
+
+.kite-demo__code > div {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.kite-demo__code .vp-code-group {
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .kite-demo__preview {
+    width: 100%;
+    margin: 12px;
+    max-width: calc(100% - 24px);
+  }
+}

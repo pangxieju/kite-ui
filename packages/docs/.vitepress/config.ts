@@ -98,6 +98,8 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    logo: { src: "/logo.svg", alt: "Kite UI" },
+    siteTitle: "Kite UI",
     socialLinks: [{ icon: "github", link: "https://github.com/pangxieju/kite-ui" }],
     // 本地搜索：构建时生成索引，无需外部服务
     search: {

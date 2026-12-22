@@ -1,12 +1,14 @@
 # NavBar 导航栏
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 顶部导航栏，固定高 46px，支持左右文案/图标、插槽、fixed 占位与顶部安全区。
 
 标签：`<kt-navbar>` · 分组：导航组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础用法" route="nav" block="navbar-basic" desc="title / left-text / right-text，事件 clickLeft、clickRight。">
 
 ```vue
 <kt-navbar
@@ -18,9 +20,37 @@
 />
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/nav/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="左右图标" route="nav" block="navbar-slots" desc="left-arrow / left-icon / right-icon。">
+
+```vue
+<kt-navbar title="搜索" :left-arrow="true" right-icon="search" />
+```
+
+</KtDemo>
+
+<KtDemo title="无边框" route="nav" block="navbar-border" desc="border=false 去掉底部分隔线。">
+
+```vue
+<kt-navbar title="无边框导航栏" :border="false" left-text="返回" right-text="菜单" />
+```
+
+</KtDemo>
+
+<KtDemo title="固定顶部" route="nav" block="navbar-fixed" desc="fixed + placeholder 占位；safe-area-inset-top 适配状态栏（46px + 安全区）。">
+
+```vue
+<kt-navbar title="固定导航栏" fixed :placeholder="true" :safe-area-inset-top="true" />
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数                  | 说明                                                                      | 类型      | 默认值         |
 | --------------------- | ------------------------------------------------------------------------- | --------- | -------------- |
@@ -37,16 +67,16 @@
 | `background`          | Background color; defaults to --kt-background.                            | `string`  | `''`           |
 | `z-index`             | z-index while fixed. Default 100.                                         | `number`  | `100`          |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 | 事件       | 回调参数      | 说明         |
 | ---------- | ------------- | ------------ |
 | clickLeft  | () =&gt; void | 点击左侧区域 |
 | clickRight | () =&gt; void | 点击右侧区域 |
 
-## Slots
+### Slots
 
 | 名称  | 说明     |
 | ----- | -------- |
@@ -54,11 +84,11 @@
 | title | 标题插槽 |
 | right | 右侧插槽 |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

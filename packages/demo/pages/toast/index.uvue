@@ -42,21 +42,21 @@ function forbidClick(): void {
 
 <template>
   <demo-page title="Toast 轻提示" desc="轻提示，支持文字、加载中、成功、失败与顶部/居中/底部位置，提供函数式 API。" note="函数式 API 需当前页面挂载 <kt-toast> 宿主；setTimeout 计时在后台页面的行为待真机验证。">
-    <demo-block title="基础用法">
+    <demo-block block-id="basic" title="基础用法">
       <view class="demo-row">
         <view class="demo-item"><kt-button type="primary" @click="text">文字提示</kt-button></view>
         <view class="demo-item"><kt-button type="primary" @click="longDuration">duration=3000</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block title="位置">
+    <demo-block block-id="position" title="位置">
       <view class="demo-row">
         <view class="demo-item"><kt-button @click="top">顶部位置</kt-button></view>
         <view class="demo-item"><kt-button @click="bottom">底部位置</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block title="状态">
+    <demo-block block-id="status" title="状态">
       <view class="demo-row">
         <view class="demo-item"><kt-button type="primary" @click="loading">加载中</kt-button></view>
         <view class="demo-item"><kt-button type="success" @click="success">成功</kt-button></view>
@@ -65,7 +65,7 @@ function forbidClick(): void {
       </view>
     </demo-block>
 
-    <demo-block title="交互控制" desc="forbidClick 期间拦截底层点击；新提示替换旧提示并重置计时">
+    <demo-block block-id="options" title="交互控制" desc="forbidClick 期间拦截底层点击；新提示替换旧提示并重置计时">
       <view class="demo-row">
         <view class="demo-item"><kt-button @click="forbidClick">forbidClick 1.5s</kt-button></view>
       </view>

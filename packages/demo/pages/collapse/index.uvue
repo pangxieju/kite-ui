@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
 
-const active1 = ref<string[]>(["1"]);
+const active0 = ref<string[]>([]);
+const activeDefault = ref<string[]>(["1"]);
 const active2 = ref<string[]>([]);
 const active3 = ref<string[]>(["a", "b"]);
 const lastEvent = ref("");
@@ -13,24 +14,40 @@ function onChange(name: string, active: boolean): void {
 
 <template>
   <demo-page title="Collapse 折叠面板" desc="折叠面板，支持手风琴、多开、默认展开、禁用与自定义标题插槽。" note="箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；首期无高度展开动画（B 级）。">
-    <demo-block title="基础用法" desc="默认展开第 1 项（v-model 初值 ['1']）">
-      <kt-collapse v-model="active1" @change="onChange">
-        <kt-collapse-item name="1" title="默认展开项" value="内容">
-          <text class="collapse-content">折叠内容区：通过 v-model（string[]）控制展开项。</text>
+    <demo-block block-id="basic" title="基础用法" desc="v-model 为 string[]，点击标题切换">
+      <kt-collapse v-model="active0" @change="onChange">
+        <kt-collapse-item name="1" title="标题一" value="内容">
+          <text class="collapse-content">通过 v-model（string[]）控制展开项。</text>
         </kt-collapse-item>
         <kt-collapse-item name="2" title="带描述" label="描述信息">
           <text class="collapse-content">第二项内容。</text>
         </kt-collapse-item>
-        <kt-collapse-item name="3" title="禁用项" disabled>
+      </kt-collapse>
+    </demo-block>
+
+    <demo-block block-id="default-open" title="默认展开" desc="v-model 初值 ['1']">
+      <kt-collapse v-model="activeDefault" @change="onChange">
+        <kt-collapse-item name="1" title="默认展开项" value="内容">
+          <text class="collapse-content">初始即展开。</text>
+        </kt-collapse-item>
+        <kt-collapse-item name="2" title="普通项">
+          <text class="collapse-content">第二项内容。</text>
+        </kt-collapse-item>
+      </kt-collapse>
+    </demo-block>
+
+    <demo-block block-id="disabled" title="禁用" desc="disabled 项不透明度 0.5 且不响应点击">
+      <kt-collapse v-model="active0">
+        <kt-collapse-item name="d1" title="禁用项" disabled>
           <text class="collapse-content">不会展开。</text>
         </kt-collapse-item>
       </kt-collapse>
     </demo-block>
 
-    <demo-block title="手风琴模式" desc="accordion：同时只展开一项">
+    <demo-block block-id="accordion" title="手风琴模式" desc="accordion：同时只展开一项（v-model 仍为数组）">
       <kt-collapse v-model="active2" accordion @change="onChange">
         <kt-collapse-item name="a" title="手风琴 1">
-          <text class="collapse-content">同时只展开一项（v-model 仍为数组）。</text>
+          <text class="collapse-content">同时只展开一项。</text>
         </kt-collapse-item>
         <kt-collapse-item name="b" title="手风琴 2">
           <text class="collapse-content">展开它会自动收起其它项。</text>
@@ -41,7 +58,7 @@ function onChange(name: string, active: boolean): void {
       </kt-collapse>
     </demo-block>
 
-    <demo-block title="多开 + 无边框 + 左侧图标">
+    <demo-block block-id="multi" title="多开 + 无边框 + 图标" desc="border=false，左侧 icon">
       <kt-collapse v-model="active3" :border="false">
         <kt-collapse-item name="a" title="项 A" icon="setting">
           <text class="collapse-content">A 内容。</text>

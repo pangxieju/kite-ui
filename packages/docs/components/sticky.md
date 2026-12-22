@@ -1,22 +1,38 @@
 # Sticky 吸顶
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 吸顶容器，基于 position: sticky 提供顶部偏移、层级与背景色。
 
 标签：`<kt-sticky>` · 分组：导航组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="吸顶" route="nav" block="sticky-basic" desc="基于 position: sticky，z-index 99，background 设置不透明底色。">
 
 ```vue
-<kt-sticky :offset-top="0" background="var(--kt-background)">
+<kt-sticky :offset-top="0" :z-index="99" background="var(--kt-background)">
   <view>我是吸顶栏</view>
 </kt-sticky>
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/nav/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="顶部偏移" route="nav" block="sticky-offset" desc="offset-top 设置吸顶距顶距离（px）。">
+
+```vue
+<kt-sticky :offset-top="8" background="var(--kt-background)">
+  <view>offset-top = 8</view>
+</kt-sticky>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数         | 说明                                                                         | 类型     | 默认值 |
 | ------------ | ---------------------------------------------------------------------------- | -------- | ------ |
@@ -24,23 +40,23 @@
 | `z-index`    | Stacking order while stuck. Default 99.                                      | `number` | `99`   |
 | `background` | Optional opaque background color applied while the sticky container scrolls. | `string` | `''`   |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 _无_
 
-## Slots
+### Slots
 
 | 名称    | 说明     |
 | ------- | -------- |
 | default | 吸顶内容 |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

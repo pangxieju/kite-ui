@@ -4,7 +4,7 @@
 
 ## 环境要求
 
-- **HBuilderX >= 5.33（蒸汽模式）**（含 uni-app x 编译器；最低与推荐版本均为 5.33+）。低于 5.33（含 5.26）不在支持范围，请升级；`kt-space` 的 CSS `gap` 在 App 端需 5.33+ 才生效。
+- **HBuilderX >= 5.33（蒸汽模式）**（含 uni-app X 编译器；最低与推荐版本均为 5.33+）。低于 5.33（含 5.26）不在支持范围，请升级；`kt-space` 的 CSS `gap` 在 App 端需 5.33+ 才生效。
 - **微信小程序端**：平台要求 HBuilderX 4.41+，但 Kite UI 整体基线为 >= 5.33；仅支持微信/支付宝小程序，Skyline 渲染为实验特性。
 - **Node.js >= 22**（仅 monorepo 工具链、文档站与脚本使用；业务工程不依赖 Node）。
 - 真机调试：Android / iOS / HarmonyOS next 对应设备与 HBuilderX 运行基座。
@@ -79,7 +79,7 @@ npm 包 `@kite-ui/uni` 对应 `packages/components`，其 `files` 直接打包 `
 
 ## 使用组件
 
-组件标签统一使用 `kt-` 前缀（kebab-case），Props 使用 kebab-case，事件通过 `emit` 暴露，样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`。
+组件标签统一使用 `kt-` 前缀（kebab-case），Props 使用 kebab-case，事件通过 `emit` 暴露，样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`。
 
 ```vue
 <template>

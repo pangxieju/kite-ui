@@ -1,22 +1,40 @@
 <script setup lang="ts">
+import { computed, inject, ref, type ComputedRef } from "vue";
+
 defineOptions({
   name: "demo-block",
 });
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title?: string;
     desc?: string;
+    /** Stable id used by docs online preview (`?block=<id>`). */
+    blockId?: string;
   }>(),
   {
     title: "",
     desc: "",
+    blockId: "",
   }
 );
+
+const registry = inject<string[]>("demo-block-registry", []);
+if (props.blockId !== "") registry.push(props.blockId);
+
+const activeBlock = inject<ComputedRef<string>>(
+  "demo-active-block",
+  computed((): string => "")
+);
+
+const visible = computed((): boolean => {
+  if (activeBlock.value === "") return true;
+  return props.blockId === activeBlock.value;
+});
 </script>
 
 <template>
-  <view class="demo-block">
+  <view v-if="visible" class="demo-block">
     <text v-if="title !== ''" class="demo-block__title">{{ title }}</text>
     <text v-if="desc !== ''" class="demo-block__desc">{{ desc }}</text>
     <view class="demo-block__body">

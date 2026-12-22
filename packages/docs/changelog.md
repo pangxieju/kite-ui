@@ -17,7 +17,7 @@
 ### 分发与工程
 
 - 真源 `packages/components/uni_modules/kite-ui`；`pnpm sync:demo` 幂等同步到 `packages/demo/uni_modules/kite-ui`（gitignore）。
-- `@kite-ui/uni` npm 为**实验性次要分发**：`files` 直接打包 `uni_modules/kite-ui` 与 `README.md`（`LICENSE` 自动包含），不再生成 `dist-npm` 镜像；uni-app x 中 npm 内 `.vue`/`.uvue` 编译尚未实测，推荐 uni_modules 接入。
+- `@kite-ui/uni` npm 为**实验性次要分发**：`files` 直接打包 `uni_modules/kite-ui` 与 `README.md`（`LICENSE` 自动包含），不再生成 `dist-npm` 镜像；uni-app X 中 npm 内 `.vue`/`.uvue` 编译尚未实测，推荐 uni_modules 接入。
 - `pnpm build:npm` 校验包清单必需文件并执行 `npm pack --dry-run`。
 - 文档站（VitePress 中文为主 + `/en/` 两个英文页标注 partial、逐组件 20 页、本地搜索、组件卡片网格）、协作模板（Issue/PR/标签）、Changesets、GitHub Actions（`lint.yml`、`docs.yml`、`release.yml`）与架构/验收文档。
 - demo 工程：20 组件演示（共享 `demo-page` / `demo-block` / `compat-block` 组件与模块级 `demo-settings`，跨页保持主题与语言）。

@@ -9,7 +9,7 @@ const spans: number[] = [24, 12, 8, 6];
       <text class="demo-group-desc">24 栅格、gutter 间距、justify / align / offset</text>
     </view>
 
-    <demo-block title="基础栅格 24 列">
+    <demo-block block-id="basic" title="基础栅格 24 列">
       <kt-row>
         <kt-col :span="24"><view class="grid-a"><text class="grid-text">span 24</text></view></kt-col>
       </kt-row>
@@ -27,7 +27,7 @@ const spans: number[] = [24, 12, 8, 6];
       </kt-row>
     </demo-block>
 
-    <demo-block title="间距 gutter = 16" desc="行负边距 + 列左右 padding">
+    <demo-block block-id="gutter" title="间距 gutter = 16" desc="行负边距 + 列左右 padding">
       <kt-row :gutter="16">
         <kt-col :span="8"><view class="grid-a"><text class="grid-text">8</text></view></kt-col>
         <kt-col :span="8"><view class="grid-b"><text class="grid-text">8</text></view></kt-col>
@@ -35,7 +35,7 @@ const spans: number[] = [24, 12, 8, 6];
       </kt-row>
     </demo-block>
 
-    <demo-block title="对齐与偏移" desc="justify=center / space-between，offset=8">
+    <demo-block block-id="justify-offset" title="对齐与偏移" desc="justify=center / space-between，offset=8">
       <kt-row justify="center">
         <kt-col :span="8"><view class="grid-a"><text class="grid-text">center</text></view></kt-col>
       </kt-row>
@@ -53,7 +53,7 @@ const spans: number[] = [24, 12, 8, 6];
       <text class="demo-group-desc">方向、三档尺寸（small 4 / default 8 / large 12）、对齐与换行</text>
     </view>
 
-    <demo-block title="方向与档位">
+    <demo-block block-id="sizes" title="方向与档位">
       <kt-space size="small">
         <kt-button size="small" type="primary">small 4</kt-button>
         <kt-button size="small" type="primary">small 4</kt-button>
@@ -75,7 +75,7 @@ const spans: number[] = [24, 12, 8, 6];
       </kt-space>
     </demo-block>
 
-    <demo-block title="换行与对齐" desc="wrap + align=start">
+    <demo-block block-id="direction" title="换行与对齐" desc="wrap + align=start">
       <kt-space :size="8" wrap align="center">
         <kt-tag type="primary">标签一</kt-tag>
         <kt-tag type="success">标签二</kt-tag>

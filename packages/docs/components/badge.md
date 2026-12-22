@@ -1,22 +1,62 @@
 # Badge 徽标
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 徽标用于展示数字、红点或包裹子元素显示右上角角标。
 
 标签：`<kt-badge>` · 分组：展示组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="数字与上限" route="display" block="badge-basic" desc="max 默认 99，超出显示 99+；content=0 且 showZero=false 时隐藏。">
 
 ```vue
 <kt-badge content="3" />
 <kt-badge content="120" :max="99" />
-<kt-badge dot><view class="box"><kt-icon name="cart" :size="22" /></view></kt-badge>
+<kt-badge content="0" :show-zero="false" />
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/display/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="圆点" route="display" block="badge-dot" desc="dot 显示 8×8 红点。">
+
+```vue
+<kt-badge dot />
+```
+
+</KtDemo>
+
+<KtDemo title="颜色" route="display" block="badge-color" desc="color 覆盖背景色（默认 --kt-danger-color）。">
+
+```vue
+<kt-badge content="new" color="var(--kt-primary-color)" />
+```
+
+</KtDemo>
+
+<KtDemo title="独立展示" route="display" block="badge-standalone" desc="无子元素时直接展示徽标。">
+
+```vue
+<kt-badge content="独立徽标" />
+<kt-badge content="99+" />
+```
+
+</KtDemo>
+
+<KtDemo title="包裹角标" route="display" block="badge-wrapper" desc="包裹子元素时角标绝对定位到右上角（absolute + translate(50%,-50%)）。">
+
+```vue
+<kt-badge content="5"><view class="box"><kt-icon name="cart" :size="22" /></view></kt-badge>
+<kt-badge dot><view class="box"><kt-icon name="user" :size="22" /></view></kt-badge>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数        | 说明                                                              | 类型      | 默认值  |
 | ----------- | ----------------------------------------------------------------- | --------- | ------- |
@@ -27,23 +67,23 @@
 | `show-zero` | Show the badge when content is 0. Default true.                   | `boolean` | `true`  |
 | `visible`   | Visibility switch. Default true.                                  | `boolean` | `true`  |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 _无_
 
-## Slots
+### Slots
 
 | 名称    | 说明                                     |
 | ------- | ---------------------------------------- |
 | default | 被包裹的子元素（传入后角标定位到右上角） |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

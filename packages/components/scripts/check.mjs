@@ -82,6 +82,7 @@ const report = (label, file, msg) => {
 // with "Failed to resolve import source" otherwise (e.g. a component importing ./types
 // that lives in another folder).
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["'](\.[^"']+)["']/g;
+let skippedMirrorImports = 0;
 function checkRelativeImports(file, source) {
   IMPORT_RE.lastIndex = 0;
   let m;
@@ -90,6 +91,13 @@ function checkRelativeImports(file, source) {
     const base = resolve(dirname(file), spec);
     const candidates = [base, base + ".ts", base + ".uvue", join(base, "index.ts")];
     if (!candidates.some((c) => existsSync(c))) {
+      // The demo project imports the git-ignored mirror `packages/demo/uni_modules/kite-ui`,
+      // which only exists after `pnpm sync:demo`. Treat those as a note, not a failure, so CI
+      // without the mirror stays green (the uni_modules source itself is still fully checked).
+      if (spec.includes("uni_modules/")) {
+        skippedMirrorImports += 1;
+        continue;
+      }
       report("IMPORT", file, `cannot resolve "${spec}"`);
     }
   }
@@ -194,6 +202,11 @@ if (existsSync(tokensPath)) {
   }
 }
 
+if (skippedMirrorImports > 0) {
+  console.log(
+    `[check] note: ${skippedMirrorImports} demo imports point into packages/demo/uni_modules/kite-ui (git-ignored mirror) - run pnpm sync:demo to also verify them.`,
+  );
+}
 console.log(
   `[check] ${files.length} source files, ${jsonFiles.length} json files, errors: ${errors}`,
 );

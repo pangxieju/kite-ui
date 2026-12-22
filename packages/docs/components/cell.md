@@ -1,23 +1,68 @@
 # Cell 单元格
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 列表项与分组容器，支持标题、描述、右侧值、图标、箭头与点击态。
 
 标签：`<kt-cell>` · `<kt-cell-group>` · 分组：基础组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础用法" route="cell" block="basic" desc="CellGroup 提供分组标题与边框，Cell 支持 title / label / value / icon。">
 
 ```vue
-<kt-cell-group title="分组标题">
+<kt-cell-group title="基础用法">
   <kt-cell title="单元格" value="内容" />
-  <kt-cell title="可点击" label="描述信息" clickable @click="onClick" />
+  <kt-cell title="单元格" value="内容" label="描述信息" />
+  <kt-cell title="单元格" value="内容" icon="setting" is-link />
 </kt-cell-group>
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/cell/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="可点击与箭头" route="cell" block="clickable" desc="clickable / isLink 自动追加右箭头并触发 click。">
+
+```vue
+<kt-cell title="可点击单元格" label="点击整行触发 click" clickable @click="onClick" />
+<kt-cell title="垂直居中" value="center" icon="user" center clickable />
+```
+
+</KtDemo>
+
+<KtDemo title="禁用" route="cell" block="disabled" desc="disabled：不透明度 0.5，不触发 click。">
+
+```vue
+<kt-cell title="禁用单元格" value="disabled" clickable disabled />
+```
+
+</KtDemo>
+
+<KtDemo title="分组与插槽" route="cell" block="inset" desc="inset 圆角分组、size=large、#title 插槽与默认插槽。">
+
+```vue
+<kt-cell-group inset title="分组标题">
+  <kt-cell title="大尺寸单元格" value="large" size="large" />
+  <kt-cell title="右侧默认插槽"><kt-button type="primary" size="mini">操作</kt-button></kt-cell>
+</kt-cell-group>
+```
+
+</KtDemo>
+
+<KtDemo title="自定义右侧插槽" route="cell" block="value-slot" desc="#value 插槽优先于 value 属性。">
+
+```vue
+<kt-cell title="右侧值插槽">
+  <template v-slot:value><text>值插槽</text></template>
+</kt-cell>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数        | 说明                                                                        | 类型                  | 默认值     |
 | ----------- | --------------------------------------------------------------------------- | --------------------- | ---------- |
@@ -38,15 +83,15 @@
 | `inset`     | Inset card style: 16px side margin, 8px radius, clipped content.            | `boolean`             | `false`    |
 | `border`    | Divider on the last cell of the group. Default true.                        | `boolean`             | `true`     |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 | 事件  | 回调参数           | 说明                           |
 | ----- | ------------------ | ------------------------------ |
 | click | (event) =&gt; void | kt-cell：点击可点/带箭头单元格 |
 
-## Slots
+### Slots
 
 | 名称    | 说明                                          |
 | ------- | --------------------------------------------- |
@@ -55,11 +100,11 @@
 | default | kt-cell-group：单元格内容                     |
 | title   | kt-cell-group：分组标题插槽                   |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

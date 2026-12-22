@@ -27,7 +27,7 @@ function logEvent(name: string): void {
 
 <template>
   <demo-page title="Popup 弹出层" desc="遮罩与弹出面板，支持五个方向、圆角、遮罩点击关闭与进出场动效。" note="fixed 全屏层级、transform 位移动效、遮罩点击与安全区逐端真机验证。">
-    <demo-block title="弹出位置">
+    <demo-block block-id="position" title="弹出位置">
       <view class="demo-row">
         <view class="demo-item"><kt-button type="primary" @click="open('center')">居中 Center</kt-button></view>
         <view class="demo-item"><kt-button type="primary" @click="open('bottom')">底部 Bottom</kt-button></view>
@@ -37,19 +37,19 @@ function logEvent(name: string): void {
       </view>
     </demo-block>
 
-    <demo-block title="圆角与无圆角" desc="round 默认 true；关闭后为直角面板">
+    <demo-block block-id="round" title="圆角与无圆角" desc="round 默认 true；关闭后为直角面板">
       <view class="demo-row">
         <view class="demo-item"><kt-button @click="plainShow = true">直角居中弹层</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block title="遮罩点击关闭" desc="close-on-click-overlay=false 时必须点按钮关闭">
+    <demo-block block-id="overlay" title="遮罩点击关闭" desc="close-on-click-overlay=false 时必须点按钮关闭">
       <view class="demo-row">
         <view class="demo-item"><kt-button @click="lockedShow = true">遮罩不可关闭</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block title="动效时长与事件" desc="duration=0 立即显隐；open / closed 事件反馈">
+    <demo-block block-id="options" title="动效时长与事件" desc="duration=0 立即显隐；open / closed 事件反馈">
       <view class="demo-row">
         <view class="demo-item"><kt-button @click="immediateShow = true">duration=0 立即打开</kt-button></view>
       </view>

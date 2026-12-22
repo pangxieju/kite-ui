@@ -15,7 +15,7 @@ function onTagClose(): void {
       <text class="demo-group-desc">语义色、字号档位、单行省略</text>
     </view>
 
-    <demo-block title="类型" desc="default / primary / success / warning / danger / secondary / plain / disabled / strong / italic">
+    <demo-block block-id="text-basic" title="类型与样式" desc="default / primary / success / warning / danger / secondary / plain / strong / italic">
       <kt-text type="default" size="lg" text="default / 16px" />
       <kt-text type="primary" text="primary 主色文本" />
       <kt-text type="success" text="success 成功文本" />
@@ -23,12 +23,11 @@ function onTagClose(): void {
       <kt-text type="danger" text="danger 危险文本" />
       <kt-text type="secondary" text="secondary 次要文本" />
       <kt-text type="plain" text="plain 辅助文本" />
-      <kt-text type="disabled" text="disabled 禁用文本" />
       <kt-text type="strong" size="xl" text="strong 强调标题" />
       <kt-text type="italic" text="italic 斜体（待真机验证）" />
     </demo-block>
 
-    <demo-block title="字号档位" desc="xs 10 / sm 12 / md 14 / lg 16 / xl 18 / xxl 20，也支持数字 px">
+    <demo-block block-id="text-sizes" title="字号档位" desc="xs 10 / sm 12 / md 14 / lg 16 / xl 18 / xxl 20，也支持数字 px">
       <view class="demo-row">
         <view class="demo-item"><kt-text size="xs" text="xs 10" /></view>
         <view class="demo-item"><kt-text size="sm" text="sm 12" /></view>
@@ -40,8 +39,12 @@ function onTagClose(): void {
       </view>
     </demo-block>
 
-    <demo-block title="单行省略" desc="ellipsis；多行按原样换行不截断">
+    <demo-block block-id="text-clamp" title="单行省略" desc="ellipsis；多行按原样换行不截断">
       <kt-text ellipsis text="这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证单行省略号效果" />
+    </demo-block>
+
+    <demo-block block-id="text-disabled" title="禁用" desc="type=disabled 使用 --kt-text-color-4">
+      <kt-text type="disabled" text="disabled 禁用文本" />
     </demo-block>
 
     <view class="demo-group">
@@ -49,12 +52,21 @@ function onTagClose(): void {
       <text class="demo-group-desc">内容位置、虚线、竖线</text>
     </view>
 
-    <demo-block title="分割线样式">
+    <demo-block block-id="divider-basic" title="基础用法">
       <kt-divider />
+    </demo-block>
+
+    <demo-block block-id="divider-content" title="内容位置" desc="content-position: left / center / right">
       <kt-divider content="居中文字" />
       <kt-divider content="左侧文字" content-position="left" />
       <kt-divider content="右侧文字" content-position="right" />
+    </demo-block>
+
+    <demo-block block-id="divider-dashed" title="虚线" desc="dashed 使用 border-style: dashed">
       <kt-divider dashed content="虚线分割线" />
+    </demo-block>
+
+    <demo-block block-id="divider-vertical" title="竖线" desc="vertical：1px 宽、1em 高、左右 8px 间距">
       <view class="divider-row">
         <kt-text text="文本" />
         <kt-divider vertical />
@@ -69,7 +81,7 @@ function onTagClose(): void {
       <text class="demo-group-desc">类型、朴素、圆角、大号、可关闭</text>
     </view>
 
-    <demo-block title="基础与类型">
+    <demo-block block-id="tag-types" title="类型与 plain" desc="default / primary / success / warning / danger；实心与 plain 两态">
       <view class="demo-row">
         <view class="demo-item"><kt-tag text="default" /></view>
         <view class="demo-item"><kt-tag type="primary" text="primary" /></view>
@@ -77,36 +89,68 @@ function onTagClose(): void {
         <view class="demo-item"><kt-tag type="warning" text="warning" /></view>
         <view class="demo-item"><kt-tag type="danger" text="danger" /></view>
       </view>
-    </demo-block>
-
-    <demo-block title="朴素、圆角、大号与关闭">
       <view class="demo-row">
         <view class="demo-item"><kt-tag plain type="primary" text="plain primary" /></view>
         <view class="demo-item"><kt-tag plain type="danger" text="plain danger" /></view>
-        <view class="demo-item"><kt-tag type="primary" round text="round" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="tag-sizes" title="尺寸" desc="size=large：高 32、字号 14">
+      <view class="demo-row">
         <view class="demo-item"><kt-tag type="success" size="large" text="large" /></view>
+        <view class="demo-item"><kt-tag type="primary" size="large" text="large" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="tag-round" title="胶囊圆角" desc="round 使用 --kt-radius-max">
+      <view class="demo-row">
+        <view class="demo-item"><kt-tag type="primary" round text="round" /></view>
         <view class="demo-item"><kt-tag type="primary" plain round size="large" text="large plain round" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="tag-closeable" title="可关闭" desc="closeable 显示 12px 关闭图标，点击触发 close">
+      <view class="demo-row">
         <view class="demo-item"><kt-tag type="primary" closeable text="closeable" @close="onTagClose" /></view>
+        <view class="demo-item"><kt-tag type="danger" plain closeable text="plain closeable" @close="onTagClose" /></view>
       </view>
       <kt-text type="plain" size="sm" :text="'关闭次数：' + closeCount" />
     </demo-block>
 
     <view class="demo-group">
       <text class="demo-group-title">Badge 徽标</text>
-      <text class="demo-group-desc">独立展示、上限 99+、圆点、自定义色、容器角标</text>
+      <text class="demo-group-desc">数字上限、圆点、独立展示、自定义色、容器角标</text>
     </view>
 
-    <demo-block title="独立展示">
+    <demo-block block-id="badge-basic" title="数字与上限" desc="max 默认 99，超出显示 99+；content=0 且 showZero=false 时隐藏">
       <view class="demo-row">
         <view class="demo-item"><kt-badge content="3" /></view>
         <view class="demo-item"><kt-badge content="120" :max="99" /></view>
-        <view class="demo-item"><kt-badge dot /></view>
-        <view class="demo-item"><kt-badge content="new" color="var(--kt-primary-color)" /></view>
         <view class="demo-item"><kt-badge content="0" :show-zero="false" /></view>
       </view>
     </demo-block>
 
-    <demo-block title="容器角标" desc="包裹子元素时绝对定位到右上角">
+    <demo-block block-id="badge-dot" title="圆点" desc="dot 显示 8×8 红点">
+      <view class="demo-row">
+        <view class="demo-item"><kt-badge dot /></view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="badge-color" title="自定义颜色" desc="color 覆盖背景色（默认 --kt-danger-color）">
+      <view class="demo-row">
+        <view class="demo-item"><kt-badge content="new" color="var(--kt-primary-color)" /></view>
+        <view class="demo-item"><kt-badge content="热" color="var(--kt-warning-color)" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="badge-standalone" title="独立展示">
+      <view class="demo-row">
+        <view class="demo-item"><kt-badge content="独立徽标" /></view>
+        <view class="demo-item"><kt-badge content="99+" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="badge-wrapper" title="包裹角标" desc="包裹子元素时绝对定位到右上角">
       <view class="demo-row badge-row">
         <view class="demo-item"><kt-badge content="5"><view class="badge-box"><kt-icon name="cart" :size="22" /></view></kt-badge></view>
         <view class="demo-item"><kt-badge dot><view class="badge-box"><kt-icon name="user" :size="22" /></view></kt-badge></view>

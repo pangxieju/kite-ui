@@ -10,7 +10,7 @@
 
 ## 支持哪些端？微信小程序有什么限制？
 
-目标五端：Android、iOS、HarmonyOS next、Web/H5、微信小程序。Kite UI 的 HBuilderX 基线统一为 **>= 5.33（蒸汽模式）**；微信小程序平台要求 4.41+，但整体基线仍为 5.33+，5.26 及低于 5.33 不在支持范围。官方 uni-app x 目前仅支持微信/支付宝小程序，Skyline 为实验特性；逻辑层/视图层分离，不能依赖同步 DOM 测量。详见 [兼容性表格](/compatibility)。
+目标五端：Android、iOS、HarmonyOS next、Web/H5、微信小程序。Kite UI 的 HBuilderX 基线统一为 **>= 5.33（蒸汽模式）**；微信小程序平台要求 4.41+，但整体基线仍为 5.33+，5.26 及低于 5.33 不在支持范围。官方 uni-app X 目前仅支持微信/支付宝小程序，Skyline 为实验特性；逻辑层/视图层分离，不能依赖同步 DOM 测量。详见 [兼容性表格](/compatibility)。
 
 ## 为什么项目里还有 HBuilderX 版本要求？CI 能编译 uni-app X 吗？
 

@@ -1,6 +1,6 @@
 # Kite UI Demo (HBuilderX project)
 
-Minimal uni-app x HBuilderX project that exercises the stage A components on all five target platforms.
+Minimal uni-app X HBuilderX project that exercises the stage A components on all five target platforms.
 
 ## Layout
 

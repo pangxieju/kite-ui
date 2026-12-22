@@ -1,22 +1,57 @@
 # Icon 图标
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 基于内置图标字体（30 个首期图标），可任意着色，支持加载圆环与图片回退。
 
 标签：`<kt-icon>` · 分组：基础组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="全部图标" route="icon" block="basic" desc="首期 30 个语义图标，默认 16px，颜色 --kt-text-color-3。">
 
 ```vue
 <kt-icon name="star-filled" :size="22" color="var(--kt-warning-color)" />
+<kt-icon name="success" :size="22" color="var(--kt-success-color)" />
 <kt-icon name="loading" :size="22" />
-<kt-icon name="image" src="/static/fallback.png" />
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/icon/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="尺寸档位" route="icon" block="sizes" desc="12 / 16 / 22 / 28 / 32。">
+
+```vue
+<kt-icon name="star-filled" :size="12" />
+<kt-icon name="star-filled" :size="16" />
+<kt-icon name="star-filled" :size="22" />
+<kt-icon name="star-filled" :size="28" />
+<kt-icon name="star-filled" :size="32" />
+```
+
+</KtDemo>
+
+<KtDemo title="着色与角标" route="icon" block="color-badge" desc="color 任意 CSS 颜色；dot 显示 8px 红点。">
+
+```vue
+<kt-icon name="fail" :size="22" color="var(--kt-danger-color)" />
+<kt-icon name="cart" :size="22" dot color="var(--kt-text-color)" />
+```
+
+</KtDemo>
+
+<KtDemo title="图片回退" route="icon" block="src" desc="未知图标名或字体不可用时，用 src 渲染图片。">
+
+```vue
+<kt-icon name="custom" src="/static/demo-image.png" :size="28" />
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数    | 说明                                                                           | 类型               | 默认值                     |
 | ------- | ------------------------------------------------------------------------------ | ------------------ | -------------------------- |
@@ -26,21 +61,21 @@
 | `dot`   | Show a red dot on the top-right corner.                                        | `boolean`          | `false`                    |
 | `src`   | Image fallback used when the icon font is unavailable or the name is unknown.  | `string`           | `''`                       |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
-
-_无_
-
-## Slots
+### Events
 
 _无_
 
-## 方法
+### Slots
 
 _无_
 
-## CSS 变量
+### 方法
+
+_无_
+
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

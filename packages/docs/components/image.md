@@ -1,22 +1,56 @@
 # Image 图片
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 图片组件，支持填充模式、圆角/圆形、懒加载与加载中/失败占位。
 
 标签：`<kt-image>` · 分组：展示组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础与 fit" route="media" block="image-basic" desc="fit 支持 fill / contain / cover（none、scale-down 近似映射到 uni image mode）。">
+
+```vue
+<kt-image src="/static/demo-image.png" :width="110" :height="80" fit="fill" radius="4" />
+<kt-image src="/static/demo-image.png" :width="110" :height="80" fit="contain" radius="4" />
+<kt-image src="/static/demo-image.png" :width="110" :height="80" fit="cover" radius="4" />
+```
+
+</KtDemo>
+
+<KtDemo title="圆角与圆形" route="media" block="image-round" desc="radius 数值圆角；round 为 50% 圆形。">
 
 ```vue
 <kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" />
-<kt-image src="/static/demo-image.png" :width="80" :height="80" round fit="cover" />
-<kt-image src="/static/not-exists.png" :width="100" :height="100" @error="onError" />
+<kt-image src="/static/demo-image.png" :width="80" :height="80" round />
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/media/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="加载与失败占位" route="media" block="image-loading-error" desc="加载中显示内置占位；失败显示失败占位并触发 error；lazy-load 仅在 page / scroll-view 内生效。">
+
+```vue
+<kt-image src="/static/not-exists.png" :width="100" :height="100" @error="onError" />
+<kt-image src="/static/demo-image.png" :width="120" :height="80" :lazy-load="true" />
+```
+
+</KtDemo>
+
+<KtDemo title="自定义插槽" route="media" block="image-slots" desc="#error 插槽自定义失败占位（首期无 #loading 插槽）。">
+
+```vue
+<kt-image src="/static/not-exists.png" :width="100" :height="100">
+  <template v-slot:error><text>加载失败</text></template>
+</kt-image>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数           | 说明                                                                                                               | 类型               | 默认值    |
 | -------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------ | --------- |
@@ -31,9 +65,9 @@
 | `show-error`   | Show the error state when loading fails. Default true.                                                             | `boolean`          | `true`    |
 | `alt`          | Accessibility text (used as alt where supported).                                                                  | `string`           | `''`      |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 | 事件  | 回调参数           | 说明         |
 | ----- | ------------------ | ------------ |
@@ -41,17 +75,17 @@
 | error | (event) =&gt; void | 图片加载失败 |
 | click | (event) =&gt; void | 点击图片     |
 
-## Slots
+### Slots
 
 | 名称  | 说明                   |
 | ----- | ---------------------- |
 | error | 加载失败时的自定义占位 |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

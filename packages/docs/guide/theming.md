@@ -81,7 +81,7 @@ import "./kt-tokens.css";
 | 字号 | `--kt-font-size-sm` / `--kt-font-size-md`   | `12px` / `14px`       |
 | 动效 | `--kt-duration-base` / `--kt-duration-fast` | `0.3s` / `0.2s`       |
 
-> 完整变量清单以 `tokens.json` 与各组件页的 CSS 变量表格为准。样式扩展请优先使用 uni-app x 样式隔离 2.0 的 `externalClass`，避免直接依赖浏览器专属 CSS 能力。
+> 完整变量清单以 `tokens.json` 与各组件页的 CSS 变量表格为准。样式扩展请优先使用 uni-app X 样式隔离 2.0 的 `externalClass`，避免直接依赖浏览器专属 CSS 能力。
 
 ## 相关
 

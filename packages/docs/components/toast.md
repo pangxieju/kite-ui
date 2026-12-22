@@ -1,38 +1,67 @@
 # Toast 轻提示
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 轻提示，支持文字、加载中、成功、失败与顶部/居中/底部位置，提供函数式 API。
 
 标签：`<kt-toast>` · 分组：反馈组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础用法" route="toast" block="basic" desc="页面挂载 &lt;kt-toast&gt; 宿主后调用函数式 API；默认 2000ms 自动关闭。">
 
 ```vue
-// 页面挂载宿主：
-<kt-toast></kt-toast>
-import { showToast, showSuccessToast, showLoadingToast, closeToast } from
-'@/uni_modules/kite-ui/index' showToast({ message: '这是一条文字提示' }) showSuccessToast({ message:
-'成功' }) showLoadingToast({ message: '加载中...', forbidClick: true, duration: 0 })
+import { showToast } from '@/uni_modules/kite-ui/index' showToast({ message: '这是一条文字提示' })
+showToast({ message: '3 秒后关闭', duration: 3000 })
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/toast/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="位置" route="toast" block="position" desc="position 支持 center（默认）/ top / bottom（各距边 10% 屏高）。">
+
+```vue
+showToast({ message: '顶部提示', position: 'top' }) showToast({ message: '底部提示', position:
+'bottom' })
+```
+
+</KtDemo>
+
+<KtDemo title="状态" route="toast" block="status" desc="loading / success / fail；加载态默认不自动关闭且拦截点击。">
+
+```vue
+showLoadingToast({ message: '加载中...', forbidClick: true, duration: 0 }) showSuccessToast({
+message: '成功' }) showFailToast({ message: '失败' }) closeToast()
+```
+
+</KtDemo>
+
+<KtDemo title="禁止点击与时长" route="toast" block="options" desc="forbidClick 期间拦截底层点击；新提示替换旧提示并重置计时。">
+
+```vue
+showToast({ message: '期间拦截点击', forbidClick: true, duration: 1500 })
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 _无_
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
-
-_无_
-
-## Slots
+### Events
 
 _无_
 
-## 方法
+### Slots
+
+_无_
+
+### 方法
 
 | 方法                                               | 说明                                     |
 | -------------------------------------------------- | ---------------------------------------- |
@@ -42,7 +71,7 @@ _无_
 | closeToast()                                       | 关闭当前提示                             |
 | &lt;kt-toast&gt; 实例 show(options) / close()      | 组件方法，等价于上述函数                 |
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

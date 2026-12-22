@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, onMounted, provide, reactive } from "vue";
 import {
   DEMO_PLATFORMS,
   cycleDemoTheme,
+  demoEmbed,
   demoLocaleLabel,
   demoState,
   demoThemeLabel,
@@ -15,13 +16,9 @@ defineOptions({
 
 const props = withDefaults(
   defineProps<{
-    /** Component title, e.g. "Button 按钮" */
     title: string;
-    /** One-line description */
     desc?: string;
-    /** Known differences / notes shown in the five-platform compatibility block */
     note?: string;
-    /** Show the structured five-platform compatibility block. Default true. */
     compat?: boolean;
   }>(),
   {
@@ -33,12 +30,54 @@ const props = withDefaults(
 
 const themeText = computed((): string => "切换主题：" + demoThemeLabel());
 const localeText = computed((): string => "语言：" + demoLocaleLabel());
+
+const isEmbed = computed((): boolean => demoEmbed.embed);
+
+// Block registry: demo-blocks register their blockId; `?block=<id>` only shows that block.
+// Unknown block ids fall back to showing every block.
+const blockRegistry = reactive<string[]>([]);
+provide("demo-block-registry", blockRegistry);
+
+const activeBlock = computed((): string => {
+  if (!demoEmbed.embed) return "";
+  const wanted = demoEmbed.block;
+  if (wanted === "") return "";
+  return blockRegistry.includes(wanted) ? wanted : "";
+});
+provide("demo-active-block", activeBlock);
+
+function hideNavigationInEmbed(): void {
+  if (!demoEmbed.embed) return;
+  try {
+    uni.hideNavigationBar();
+  } catch (_e) {
+    // not supported on this platform
+  }
+  // #ifdef WEB
+  try {
+    const doc = (globalThis as any).document;
+    if (doc != null) {
+      const selectors = ["uni-page-head", ".uni-page-head", "uni-nav-bar"];
+      for (let i = 0; i < selectors.length; i++) {
+        const el = doc.querySelector(selectors[i]);
+        if (el != null && el.style != null) el.style.display = "none";
+      }
+    }
+  } catch (_e) {
+    // ignore DOM access failures
+  }
+  // #endif
+}
+
+onMounted(() => {
+  hideNavigationInEmbed();
+});
 </script>
 
 <template>
   <kt-config-provider :theme="demoState.theme" :locale="demoState.locale">
-    <view class="demo-root">
-      <view class="demo-header">
+    <view class="demo-root" :class="[isEmbed ? 'demo-root--embed' : '']">
+      <view v-if="!isEmbed" class="demo-header">
         <text class="demo-header__title">{{ title }}</text>
         <text v-if="desc !== ''" class="demo-header__desc">{{ desc }}</text>
         <view class="demo-header__meta">
@@ -58,7 +97,7 @@ const localeText = computed((): string => "语言：" + demoLocaleLabel());
 
       <slot></slot>
 
-      <view v-if="compat" class="demo-compat">
+      <view v-if="compat && !isEmbed" class="demo-compat">
         <text class="demo-compat__title">五端兼容性</text>
         <view v-for="platform in DEMO_PLATFORMS" :key="platform" class="demo-compat__row">
           <text class="demo-compat__platform">{{ platform }}</text>
@@ -84,6 +123,13 @@ const localeText = computed((): string => "语言：" + demoLocaleLabel());
     padding-left: 16px;
     padding-right: 16px;
     background-color: var(--kt-background-2);
+  }
+
+  .demo-root--embed {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
   }
 
   .demo-header {

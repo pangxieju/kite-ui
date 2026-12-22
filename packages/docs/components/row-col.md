@@ -1,23 +1,63 @@
 # Layout Row / Col 布局 栅格
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 基于 flex 的 24 栅格布局，支持 gutter、justify、align、offset 与换行。
 
 标签：`<kt-row>` · `<kt-col>` · 分组：基础组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础栅格" route="layout" block="basic" desc="24 列栅格，通过 span 设置列宽。">
 
 ```vue
-<kt-row :gutter="16">
-  <kt-col :span="12"><view>span 12</view></kt-col>
-  <kt-col :span="12"><view>span 12</view></kt-col>
+<kt-row>
+  <kt-col :span="12"><view>A</view></kt-col>
+  <kt-col :span="12"><view>B</view></kt-col>
+</kt-row>
+<kt-row>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
 </kt-row>
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/layout/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="列间距" route="layout" block="gutter" desc="gutter 为列间距（行负边距 + 列左右 padding）。">
+
+```vue
+<kt-row :gutter="16">
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+</kt-row>
+```
+
+</KtDemo>
+
+<KtDemo title="对齐与偏移" route="layout" block="justify-offset" desc="justify / align 控制对齐；offset 以列数偏移。">
+
+```vue
+<kt-row justify="center">
+  <kt-col :span="8"><view>center</view></kt-col>
+</kt-row>
+<kt-row justify="space-between">
+  <kt-col :span="8"><view>A</view></kt-col>
+  <kt-col :span="8"><view>B</view></kt-col>
+</kt-row>
+<kt-row>
+  <kt-col :span="8" :offset="8"><view>offset 8</view></kt-col>
+</kt-row>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数      | 说明                                                           | 类型           | 默认值    |
 | --------- | -------------------------------------------------------------- | -------------- | --------- |
@@ -28,23 +68,23 @@
 | `span`    | Columns out of 24 (0..24). 0 means flex auto width. Default 0. | `number`       | `0`       |
 | `offset`  | Left offset in columns (0..24). Default 0.                     | `number`       | `0`       |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 _无_
 
-## Slots
+### Slots
 
 | 名称    | 说明                |
 | ------- | ------------------- |
 | default | 栅格列 / 单元格内容 |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

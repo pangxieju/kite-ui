@@ -1,22 +1,52 @@
 # Dialog 弹出框
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 模态对话框，支持组件式 v-model:show 与函数式 showDialog / showConfirmDialog、异步 beforeClose 加载态。
 
 标签：`<kt-dialog>` · 分组：反馈组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="函数式调用" route="dialog" block="functional" desc="showDialog 提示框（仅确认）、showConfirmDialog 确认框（取消 + 确认），返回 Promise&lt;'confirm' \| 'cancel'&gt;。">
 
 ```vue
-<kt-dialog v-model:show="show" title="标题" message="内容" show-cancel-button />
-// 函数式 import { showConfirmDialog } from '@/uni_modules/kite-ui/index' showConfirmDialog({ title:
-'确认操作', message: '确定要执行该操作吗？' }).then((action) => {})
+import { showDialog, showConfirmDialog } from '@/uni_modules/kite-ui/index' showDialog({ title:
+'标题', message: '这是一段弹窗内容' }) showConfirmDialog({ title: '确认操作', message:
+'确定要执行该操作吗？' }).then((action) => {})
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/dialog/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="异步关闭 beforeClose" route="dialog" block="before-close" desc="返回 Promise 时确认按钮进入加载态并禁止重复点击。">
+
+```vue
+showConfirmDialog({ title: '异步拦截', message: '点击确认后 1 秒才关闭', beforeClose: (action) =>
+new Promise((resolve) => setTimeout(() => resolve(true), 1000)), })
+```
+
+</KtDemo>
+
+<KtDemo title="组件式调用" route="dialog" block="component" desc="v-model:show 控制显隐，支持 title / message / show-cancel-button 与 confirm / cancel 事件。">
+
+```vue
+<kt-dialog
+  v-model:show="show"
+  title="组件式 Dialog"
+  message="通过 props 与事件控制"
+  show-cancel-button
+  @confirm="onConfirm"
+  @cancel="onCancel"
+/>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数                     | 说明                                                                      | 类型                                                               | 默认值      |
 | ------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------- |
@@ -33,9 +63,9 @@
 | `close-on-click-overlay` | Close when the overlay is clicked. Default false.                         | `boolean`                                                          | `false`     |
 | `before-close`           | Intercept close: return false (or resolve false) to keep the dialog open. | `(action: KtDialogAction) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 | 事件           | 回调参数                       | 说明                   |
 | -------------- | ------------------------------ | ---------------------- |
@@ -45,14 +75,14 @@
 | open / opened  | () =&gt; void                  | 打开开始 / 结束        |
 | close / closed | () =&gt; void                  | 关闭开始 / 结束        |
 
-## Slots
+### Slots
 
 | 名称    | 说明                           |
 | ------- | ------------------------------ |
 | default | 正文内容（message 为空时渲染） |
 | title   | 标题插槽                       |
 
-## 方法
+### 方法
 
 | 方法                                             | 说明                                                  |
 | ------------------------------------------------ | ----------------------------------------------------- |
@@ -60,7 +90,7 @@
 | showDialog(options) / showConfirmDialog(options) | 函数式 API，返回 Promise&lt;'confirm' \| 'cancel'&gt; |
 | closeDialog(action?)                             | 函数式模式下主动关闭                                  |
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

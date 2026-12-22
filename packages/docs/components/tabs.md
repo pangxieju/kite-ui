@@ -1,23 +1,63 @@
 # Tabs 标签页
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 标签页，支持等宽标签、懒渲染、禁用/红点、自定义主色与吸顶。
 
 标签：`<kt-tabs>` · `<kt-tab>` · 分组：导航组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础用法" route="tabs" block="basic" desc="v-model 为字符串 name；lazyRender 默认 true（首次激活才渲染内容）。">
 
 ```vue
-<kt-tabs v-model="active" @change="onChange">
-  <kt-tab name="1" title="选项 1"><text>内容 1</text></kt-tab>
-  <kt-tab name="2" title="选项 2" dot><text>内容 2</text></kt-tab>
+<kt-tabs v-model="active">
+  <kt-tab name="1" title="选项卡 1">内容 1</kt-tab>
+  <kt-tab name="2" title="选项卡 2">内容 2</kt-tab>
 </kt-tabs>
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/tabs/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="禁用与红点" route="tabs" block="disabled" desc="disabled 标签不可点；dot 在标题右上显示红点。">
+
+```vue
+<kt-tabs v-model="active">
+  <kt-tab name="x1" title="可用">可用</kt-tab>
+  <kt-tab name="x2" title="红点标签" dot>红点标签</kt-tab>
+  <kt-tab name="x3" title="禁用" disabled>不会显示</kt-tab>
+</kt-tabs>
+```
+
+</KtDemo>
+
+<KtDemo title="无边框" route="tabs" block="border" desc="border=false 去掉标题栏底部分隔线。">
+
+```vue
+<kt-tabs v-model="active" :border="false">
+  <kt-tab name="a" title="标签 A">内容</kt-tab>
+  <kt-tab name="b" title="标签 B">内容</kt-tab>
+</kt-tabs>
+```
+
+</KtDemo>
+
+<KtDemo title="自定义主色与吸顶" route="tabs" block="custom" desc="color 覆盖主色；sticky + offset-top 吸顶。首期等宽均分、无横向滚动与指示条位移（B 级差异）。">
+
+```vue
+<kt-tabs v-model="active" sticky :offset-top="0" color="var(--kt-success-color)">
+  <kt-tab name="a" title="绿色主色">内容</kt-tab>
+  <kt-tab name="b" title="标签 B">内容</kt-tab>
+</kt-tabs>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数          | 说明                                                                   | 类型      | 默认值  |
 | ------------- | ---------------------------------------------------------------------- | --------- | ------- |
@@ -37,26 +77,26 @@
 | `disabled`    | Disable tapping this tab.                                              | `boolean` | `false` |
 | `dot`         | Red dot on the nav label.                                              | `boolean` | `false` |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 | 事件              | 回调参数                  | 说明         |
 | ----------------- | ------------------------- | ------------ |
 | update:modelValue | (name: string) =&gt; void | v-model 切换 |
 | change            | (name: string) =&gt; void | 标签切换     |
 
-## Slots
+### Slots
 
 | 名称    | 说明                                   |
 | ------- | -------------------------------------- |
 | default | kt-tab 实例；kt-tab 默认插槽为标签内容 |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 

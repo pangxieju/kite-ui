@@ -15,24 +15,31 @@ function onImageError(): void {
       <text class="demo-group-desc">圆角、圆形、填充模式、加载占位与失败占位</text>
     </view>
 
-    <demo-block title="基础用法" desc="radius=8 与 round 圆形">
+    <demo-block block-id="image-basic" title="基础与填充模式" desc="fill / contain / cover（none、scale-down 为近似映射）">
+      <view class="demo-row">
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="110" :height="80" fit="fill" radius="4" /></view>
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="110" :height="80" fit="contain" radius="4" /></view>
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="110" :height="80" fit="cover" radius="4" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="image-round" title="圆角与圆形" desc="radius=8 与 round 圆形">
       <view class="demo-row">
         <view class="demo-item"><kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" /></view>
         <view class="demo-item"><kt-image src="/static/demo-image.png" :width="80" :height="80" round /></view>
       </view>
     </demo-block>
 
-    <demo-block title="填充模式" desc="fill / contain / cover（none、scale-down 为近似映射）">
-      <view class="demo-row">
-        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="fill" radius="4" /></view>
-        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="contain" radius="4" /></view>
-        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="cover" round /></view>
-      </view>
-    </demo-block>
-
-    <demo-block title="加载失败与 error 插槽" desc="内置 image 图标占位；可通过 #error 插槽自定义">
+    <demo-block block-id="image-loading-error" title="加载占位与失败" desc="加载中显示内置占位；失败显示占位并触发 error">
       <view class="demo-row">
         <view class="demo-item"><kt-image src="/static/not-exists.png" :width="100" :height="100" radius="8" @error="onImageError" /></view>
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" :lazy-load="true" /></view>
+      </view>
+      <text class="demo-note">error 次数：{{ errorCount }}（lazy-load 仅在 page / scroll-view 内生效）</text>
+    </demo-block>
+
+    <demo-block block-id="image-slots" title="自定义插槽" desc="#error 插槽自定义失败占位（首期无 #loading 插槽，加载中为内置占位）">
+      <view class="demo-row">
         <view class="demo-item">
           <kt-image src="/static/not-exists-2.png" :width="100" :height="100" radius="8">
             <template v-slot:error>
@@ -41,11 +48,6 @@ function onImageError(): void {
           </kt-image>
         </view>
       </view>
-      <text class="demo-note">error 次数：{{ errorCount }}</text>
-    </demo-block>
-
-    <demo-block title="懒加载" desc="lazy-load 仅在 page / scroll-view 内生效（逐端验证）">
-      <kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" :lazy-load="true" />
     </demo-block>
 
     <view class="demo-group">
@@ -53,18 +55,18 @@ function onImageError(): void {
       <text class="demo-group-desc">默认插画（亮/暗两套）、描述国际化、image 属性与 #image 插槽替换</text>
     </view>
 
-    <demo-block title="默认插画" desc="切换页头主题为暗色查看 light/dark 两套插画">
+    <demo-block block-id="empty-basic" title="默认插画" desc="切换页头主题为暗色查看 light/dark 两套插画">
       <kt-empty />
     </demo-block>
 
-    <demo-block title="自定义描述与底部操作">
+    <demo-block block-id="empty-custom-image" title="自定义图片" desc="image 属性或 #image 插槽完全替换默认插画">
+      <kt-empty image="/static/demo-image.png" description="使用 image 属性替换" :image-size="120" />
+    </demo-block>
+
+    <demo-block block-id="empty-action" title="自定义描述与底部操作">
       <kt-empty description="没有搜索结果" :image-size="120">
         <kt-button type="primary" size="small">刷新重试</kt-button>
       </kt-empty>
-    </demo-block>
-
-    <demo-block title="image 属性替换插画">
-      <kt-empty image="/static/demo-image.png" description="使用自定义插画" :image-size="120" />
     </demo-block>
   </demo-page>
 </template>

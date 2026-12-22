@@ -1,23 +1,74 @@
 # Grid 宫格
 
-> 状态：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
-
 宫格入口，支持列数、间距、边框、点击态、方形模式与图标角标。
 
 标签：`<kt-grid>` · `<kt-grid-item>` · 分组：导航组件
 
-## 基础用法
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+
+## 代码演示
+
+<KtDemo title="基础用法" route="grid" block="basic" desc="4 列带边框宫格。">
 
 ```vue
-<kt-grid :column-num="4" clickable>
-  <kt-grid-item icon="home" text="首页" badge="3" />
+<kt-grid :column-num="4">
+  <kt-grid-item icon="home" text="首页" />
   <kt-grid-item icon="cart" text="购物车" />
+  <kt-grid-item icon="user" text="我的" />
+  <kt-grid-item icon="setting" text="设置" />
 </kt-grid>
 ```
 
-多端演示：见 demo 工程 `packages/demo` 的 `/pages/grid/index`（H5 / App / 微信小程序五端运行入口）；真机截图在验收后补充。
+</KtDemo>
 
-## Props
+<KtDemo title="可点击与角标" route="grid" block="clickable" desc="clickable 让全部项可点；item 支持 badge 与 dot。">
+
+```vue
+<kt-grid :column-num="4" clickable>
+  <kt-grid-item icon="cart" text="购物车" badge="3" />
+  <kt-grid-item icon="user" text="我的" dot />
+  <kt-grid-item icon="star" text="收藏" badge="99+" />
+  <kt-grid-item icon="setting" text="设置" />
+</kt-grid>
+```
+
+</KtDemo>
+
+<KtDemo title="列数" route="grid" block="column-num" desc="column-num 支持 3 / 5 等任意列数。">
+
+```vue
+<kt-grid :column-num="3">...</kt-grid>
+<kt-grid :column-num="5" :border="false">...</kt-grid>
+```
+
+</KtDemo>
+
+<KtDemo title="间距" route="grid" block="gutter" desc="gutter 为 item 左右 padding。">
+
+```vue
+<kt-grid :column-num="4" :gutter="12" :border="false">...</kt-grid>
+```
+
+</KtDemo>
+
+<KtDemo title="方形宫格" route="grid" block="square" desc="square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）。">
+
+```vue
+<kt-grid :column-num="4" :square="true" :border="false">
+  <kt-grid-item icon="home" text="首页" />
+  <kt-grid-item icon="cart" text="购物车" />
+  <kt-grid-item icon="user" text="我的" />
+  <kt-grid-item icon="setting" text="设置" />
+</kt-grid>
+```
+
+</KtDemo>
+
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+
+## API
+
+### Props
 
 | 参数         | 说明                                                                                          | 类型      | 默认值  |
 | ------------ | --------------------------------------------------------------------------------------------- | --------- | ------- |
@@ -32,26 +83,26 @@
 | `badge`      | Badge content at the icon's top right.                                                        | `string`  | `''`    |
 | `clickable`  | Override the grid's clickable flag.                                                           | `boolean` | `false` |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app x 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-## Events
+### Events
 
 | 事件  | 回调参数           | 说明                                                       |
 | ----- | ------------------ | ---------------------------------------------------------- |
 | click | (event) =&gt; void | kt-grid-item：点击宫格项（grid 或 item clickable 为 true） |
 
-## Slots
+### Slots
 
 | 名称    | 说明                   |
 | ------- | ---------------------- |
 | icon    | kt-grid-item：图标插槽 |
 | default | kt-grid-item：附加内容 |
 
-## 方法
+### 方法
 
 _无_
 
-## CSS 变量
+### CSS 变量
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 
