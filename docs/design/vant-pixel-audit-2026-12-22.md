@@ -89,6 +89,56 @@
 3. **组件逐个改**（按 §3）：Button → Dialog → Tag → Empty → Popup → Divider → Tabbar → NavBar → Toast → Badge → CellGroup。
 4. 我按规范 §5 出每个组件的三图/像素差，P0 清零后复审。
 
+---
+
+## 五、二轮复核（PR #26 @ 02390db，2026-12-22）
+
+复核环境：分支 `docs-vant-impl` @ `02390db` 本地 `pnpm docs:build`（DOCS_BASE=/kite-ui/），用静态服务器直服 dist 量测（`vitepress preview` 在子路径下首页路由会误报 404，非产物问题）；ego-browser 1440×900 / 390×844，亮/暗、中/英。
+证据：`C:/Users/gtr7/ego/kite-pixel/audit-v3/`（`s-kite-button-1440-light.png`、`s-kite-button-1440-dark.png`、`s-kite-design-1440-light.png`、`s-kite-button-390-light.png`、`diff-h1.png`、`diff-header.png`）。
+
+### 5.1 Token（源码核对，全部通过）
+`tokens.json`：text-2 `#969799`/暗 `#707070`、text-3 `#c8c9cc`/`#4d4d4d`、background 亮 `#f7f8fa`/`#fff`/`#fff`、暗 `#000`/`#1c1c1e`/`#37363b`、gray-7 `#646566`、gray-4 `#dcdee0`、padding-lg 24 / xl 32、radius-xl 16 —— 与 Vant 4.10.2 一致。
+
+### 5.2 文档站数值（1440，全部达标）
+| 项 | Vant | Kite 实测 | 结果 |
+| --- | --- | --- | --- |
+| header 高/底 | 64 / `#011f3c` | 64 / `rgb(1,31,60)` | ✅ |
+| 左侧导航宽 | 220 | 220 | ✅ |
+| 正文宽 | 767 | 767 | ✅ |
+| H1 | 34/51/400 | 34/51/400 | ✅ |
+| H2 | 26/39/400, margin 52 0 20 | 同 | ✅ |
+| H3 | 20/32/600, mb 16 | 同 | ✅ |
+| p | 15/26 `#34495e` | 同（`rgb(52,73,94)`） | ✅ |
+| 表格 | 14/21；th 14/600 pad 8 10 8 0；td 8 8 8 0 | 同 | ✅ |
+| 代码块 | radius 20 / bg `#f7f8fa` | 同 | ✅ |
+| demo 卡 | 767 / radius 20 / pad 28 28 32 / mb 32 | 同 | ✅ |
+| 模拟器 | 360×640 / top 96 / 右 32 | dock 360 / top 96 / 右 32 | ✅ |
+| 390 横向溢出 | — | `scrollWidth 375 = clientWidth`（表格容器内滚） | ✅ |
+| 中/英 | — | 中英同值（EN h1/h2/h3/p/table 同上） | ✅ |
+
+### 5.3 文档站 P0（阻塞）
+1. **顶栏导航文字在深色底上不可读**：`.VPNavBarMenuLink` 实际颜色 `#323233`（亮/暗均测），底色 `#011f3c`；pixel-v3 的 `color:#fff` 被 VitePress 带 scoped 属性的规则（`.VPNavBarMenuLink[data-v-…]{color:var(--vp-c-text-1)}`，特指度更高）压过。修：`.VPNavBarMenu .VPNavBarMenuLink, .VPNavBarMenuLink.active, .VPNavBarMenuLink:hover { color:#fff !important }`（或 `.VPNav .VPNavBarMenuLink` 并加 `!important`）；悬停主色同样需压过。
+2. **设计资源页右侧「本页目录」压住正文**：正文 `l252→r1019`（767），aside `l777→r1001`（224），重叠 224px，正文被盖。根因：Vant 文档本就没有右侧目录；≥1440 应**隐藏 VPDocAside**（组件页因 dock 已隐藏，指南页仍在）。修：`@media(min-width:1440px){ .VPDocAside{display:none} }` 并确保正文列 767 不再为 aside 预留。
+
+### 5.4 文档站 P1
+1. **设计资源页文案仍是旧 logo 描述**：页面写「菱形风筝 4 个双色切面 + 12° 倾角 + 蓝底方」，与 v2 logo（等距三切面渐变/白色菱形/无底框）不一致；`docs/design/design-resources-page-content.md` 已更新，请同步页面正文与「使用规则」。
+2. **移动端顶栏底色**：390 实测 `.VPNavBar` 底 `#f7f8fa`（灰）而非 `#011f3c`；规范要求顶栏深蓝（<768 只收导航项，不换底色）。
+3. **移动端字号未回落**：390 下 H1 仍 34/51、H2 26/39（v2 响应式应缩小，如 H1 24/H2 20）；§4 只要求 ≥1440 像素级，<1440 应回到 v2 移动字号，避免大标题挤压。
+4. **<1440 侧栏宽**：`--kt-doc-sidebar-w`/wide 均设为 220，导致 1280/1366 侧栏 220（v2 为 280/300）；<1440 应恢复 v2 值，仅 ≥1440 用 220。
+
+### 5.5 P2
+- H1 单行截图差异 10%（`diff-h1.png`）：两端 computed 完全一致（34/51/400/#323233），差异来自 1–2px 基线/字宽微差与抗锯齿；建议对齐 `.vp-doc h1` 宽度（Vant 749 vs Kite 767）后再测。
+- 模拟器壳带 `box-shadow`，Vant 模拟器无明显投影（可保留，P2）。
+- 顶栏 header 像素差 9.7%（`diff-header.png`）主要来自品牌（Vant logo/名称 vs Kite v2 logo）与导航文案，属允许差异；含上述 P0-1 文字色差。
+
+### 5.6 组件（源码级，渲染待 H5）
+源码核对通过：Button radius-md 4 / large 50 / padding 15 / font 14 / default 边框 gray-4；Tag 16/20、medium 2 6；Dialog radius-xl 16 / header 26·16 / message padding 24；TabbarItem 图标 22 margin-top 4；CellGroup 标题 14/16；NavBar 46/16·22；Divider 14/24 content 16 margin 16；Toast padding 16/radius8/14·20；Badge 16/pad 3；Popup radius 16；GridItem pad 16 8；Tabs 44/14·20；Empty 160/32 0。
+**渲染逐像素（三图+pixelmatch）仍被 #7 阻塞**：playground H5 产物是旧构建（HBuilderX 未重编），iframe 中组件仍是旧样式；待 owner 发布新 H5 后按 §5 对每组件出三图差异。
+
+### 5.7 本轮结论
+- 文档站版式/排版数值已与 Vant 4.10.2 一致；**仍不通过**：2 项 P0（顶栏导航文字不可读、设计资源页目录压正文）+ 4 项 P1（旧 logo 文案、移动顶栏底色、移动字号、<1440 侧栏宽）。
+- 组件：源码级通过，渲染级待 H5 产物。
+
 ## 四、证据
 
 - 文档站实测：`C:/Users/gtr7/ego/kite-review-20261222-v2/`（r2-*）与 `C:/Users/gtr7/ego/kite-recheck/`（开发侧）；Vant 文档实测截图 `vant-button-1440.png`、`vant-button-390.png`。
