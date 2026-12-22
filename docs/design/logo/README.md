@@ -46,15 +46,29 @@
 
 已放入文档站公共目录（`packages/docs/public/`，VitePress 自动随站点部署）：
 
-- `logo.svg`（导航/文档用图标母版）
+- `logo.svg`（导航/文档用图标母版，兼容旧路径）
 - `logo.png`（240px PNG，备用）
 - `favicon.ico`、`favicon.png`（32）、`apple-touch-icon.png`（180）
+
+### 三套交付（亮 / 暗 / 单色）与文档站 `/logo/` 目录（v2，2026-12-22）
+
+`packages/docs/public/logo/`（设计资源页与站点引用用，全部透明底 PNG + SVG）：
+
+| 套系 | SVG | PNG 透明底 | 适用 |
+| --- | --- | --- | --- |
+| 亮（light） | `logo-mark.svg`、`logo-lockup-light.svg` | `logo-mark-512.png`、`logo-mark-1024.png`、`logo-lockup-light-512.png` | 亮底；图标亮暗通用 |
+| 暗（dark） | `logo-lockup-dark.svg` | `logo-lockup-dark-512.png` | 暗底（仅字标变 `#f5f5f5`，图标同亮套） |
+| 单色（mono） | `logo-mark-mono.svg`、`logo-lockup-mono.svg`（`currentColor`） | `logo-mark-mono-black-512/1024.png`、`logo-mark-mono-white-512/1024.png`、`logo-lockup-mono-black/white-512.png` | 单色印刷、水印、受限色场景 |
+
+- 单色构造：圆角方 + 风筝/尾绳镂空（透明），单色 `currentColor`；作为 `<img>` 引用时默认黑色，白色用 white PNG 或内联 SVG 设 `color`。
+- 尺寸清单：favicon 16/32/48/64（`favicon.ico` + `favicon.png` 32）、apple-touch-icon 180（不透明方底）、顶栏 28px（≥1440 可 32px）、首页 hero 72px、README/封面锁排高 80–160（大图用 `-512.png` 或 SVG）、应用图标 512 / 1024。
+- 生成脚本 `gen-logo.py` 已同步（`py docs/design/logo/gen-logo.py`，需 Pillow）；母版目录 `docs/design/logo/` 保留 16/32/48/192/512/1024 图标与 160 高锁排 PNG。
 
 ## 5. 文档站接入（交给高级开发）
 
 1. `packages/docs/.vitepress/config.ts` 的 `themeConfig` 增加：
    ```ts
-   logo: { src: '/logo.svg', alt: 'Kite UI' },
+   logo: { src: '/logo/logo-mark.svg', alt: 'Kite UI', width: 28, height: 28 },
    ```
    VitePress 会自动处理 `/kite-ui/` 基路径；构建后在页面里确认 nav 左侧同时出现图标与「Kite UI」标题。
 2. `head` 增加站点图标（**注意 Pages 基路径 `/kite-ui/`**：先写 `/favicon.ico`，构建后检查 HTML 是否已带基路径；若未自动加前缀，改为 `/kite-ui/favicon.ico`、`/kite-ui/apple-touch-icon.png`）：
