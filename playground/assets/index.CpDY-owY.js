@@ -1,0 +1,1 @@
+import{O as n}from"./index-BbMsUTNC.js";const l={"zh-CN":{confirm:"确认",cancel:"取消",loading:"加载中...",empty:"暂无数据",close:"关闭"},"en-US":{confirm:"Confirm",cancel:"Cancel",loading:"Loading...",empty:"No data",close:"Close"}};function o(o,c){const e=null!=c&&""!=c?c:n.locale,a=l[e];if(null!=a&&null!=a[o])return a[o];const t=l["zh-CN"];return null!=t&&null!=t[o]?t[o]:o}export{o as k};
