@@ -4,7 +4,7 @@ Brand marks, illustrations, design tokens and component design guidelines for Ki
 
 ## Logo {#logo}
 
-The Kite UI mark follows the Vant 4 logo style: an isometric three-facet gradient mark with a white negative-space kite (diamond), no tile and no outline. Green-teal / cyan / blue facets surround the white diamond on a transparent background. Three sets: light, dark and mono. Prefer SVG; PNG is provided where SVG is not supported.
+The Kite UI mark follows the Vant 4 logo style: multi-facet linear gradients, no tile, no outline. An upright kite with four gradient facets, a white cross-frame and a segmented tail with three bow diamonds — unmistakably a kite. Three sets: light, dark and mono. Prefer SVG; PNG is provided where SVG is not supported.
 
 <div class="kt-resource-row">
   <div class="kt-resource-card">
@@ -28,8 +28,8 @@ Usage rules:
 
 - Minimum icon size 16px (favicon floor); docs top bar 28px (32px at >=1440px).
 - Clear space >= 10% of the icon size on all sides.
-- Use the same isometric mark on light and dark backgrounds (the white diamond center works on both); only the wordmark switches color (`#323233` light / `#f5f5f5` dark). The mono version is for single-color print, watermarks and color-restricted contexts.
-- Don't: change facet colors or angle, stretch or squash, add outlines/shadows/glows, crop facets, or keep only part of the kite.
+- Use the same kite mark on light and dark backgrounds (white cross-frame works on both); only the wordmark switches color (`#323233` light / `#f5f5f5` dark). The mono version is for single-color print, watermarks and color-restricted contexts.
+- Don't: change the kite shape/facet colors or remove the tail, stretch or squash, add outlines/shadows/glows, or place the color version on low-contrast backgrounds.
 - The mono SVG uses `currentColor` (black when referenced via `<img>`); use `logo-mark-mono-white-*.png` or inline SVG with a `color` for white.
 
 | File (under `/logo/`)                                               | Format             | Size                  | Usage                                        |
