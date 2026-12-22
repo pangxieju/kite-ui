@@ -10,12 +10,16 @@ Requires Pillow. Run from repo root:
   C:/Users/gtr7/AppData/Local/Programs/Python/Python312/python.exe docs/design/logo/gen-logo.py
 """
 from pathlib import Path
+import os
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "docs/design/logo"
+OUT = Path(os.environ.get("LOGO_OUT", str(ROOT / "docs/design/logo")))
 PUB = ROOT / "packages/docs/public"
 PUB_LOGO = PUB / "logo"
+
+# Counter-clockwise tilt (degrees) so the kite visually fills the square canvas.
+ANGLE = float(os.environ.get("LOGO_ROT", "45"))
 
 WHITE = (255, 255, 255, 255)
 TEXT_LIGHT = (50, 50, 51, 255)
@@ -66,6 +70,21 @@ def diamond(center, r):
     return [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]
 
 
+def finish(layer: Image.Image, size: int, margin: float = 0.94) -> Image.Image:
+    """Rotate CCW about the 120-grid centre, crop to content, and fit square (margin)."""
+    rot = layer.rotate(ANGLE, resample=Image.BICUBIC, center=(p(60), p(60)))
+    bbox = rot.getbbox()
+    if not bbox:
+        return rot.resize((size, size), Image.LANCZOS)
+    crop = rot.crop(bbox)
+    target = max(1, int(size * margin))
+    sc = min(target / crop.width, target / crop.height)
+    crop = crop.resize((max(1, int(crop.width * sc)), max(1, int(crop.height * sc))), Image.LANCZOS)
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    out.alpha_composite(crop, ((size - crop.width) // 2, (size - crop.height) // 2))
+    return out
+
+
 def mark_img(size: int) -> Image.Image:
     img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
     for pts, c1, c2 in FACETS:
@@ -93,7 +112,7 @@ def mark_img(size: int) -> Image.Image:
         layer = Image.new("RGBA", (N, N), (0, 0, 0, 0)); layer.alpha_composite(grad, (x0, y0))
         img.paste(layer, (0, 0), mask)
         d.polygon([(p(x), p(y)) for x, y in pts], outline=WHITE, width=vsize(1.2))
-    return img.resize((size, size), Image.LANCZOS)
+    return finish(img, size)
 
 
 def mono_mark(size: int, color) -> Image.Image:
@@ -107,7 +126,7 @@ def mono_mark(size: int, color) -> Image.Image:
     for (cx, cy), r in BOWS:
         md.polygon([(p(x), p(y)) for x, y in diamond((cx, cy), r)], fill=255)
     img.paste(solid, (0, 0), mask)
-    return img.resize((size, size), Image.LANCZOS)
+    return finish(img, size)
 
 
 def app_icon(size: int) -> Image.Image:
@@ -193,24 +212,52 @@ TAIL_SVG = (
 )
 
 
+def _rot_pt(pt, deg):
+    import math
+    a = math.radians(deg)
+    dx, dy = pt[0] - 60, pt[1] - 60
+    return (60 + dx * math.cos(a) - dy * math.sin(a), 60 + dx * math.sin(a) + dy * math.cos(a))
+
+
+def fit_params(margin=0.94):
+    """(tx, ty, s) mapping rotate(-ANGLE 60 60) geometry into a 120 square."""
+    pts = [T, L, R, B, C] + list(TAIL_STRING)
+    for (cx, cy), r in BOWS:
+        pts += diamond((cx, cy), r)
+    rp = [_rot_pt(pt, ANGLE) for pt in pts]
+    xs = [q[0] for q in rp]; ys = [q[1] for q in rp]
+    xmin, xmax, ymin, ymax = min(xs), max(xs), min(ys), max(ys)
+    s = (120 * margin) / max(xmax - xmin, ymax - ymin)
+    cx, cy = (xmin + xmax) / 2, (ymin + ymax) / 2
+    return 60 - s * cx, 60 - s * cy, s
+
+
+def _wrap(inner: str) -> str:
+    tx, ty, s = fit_params()
+    return (f'  <g transform="translate({tx:.3f} {ty:.3f}) scale({s:.4f})">\n'
+            f'    <g transform="rotate(-{ANGLE:g} 60 60)">\n' + inner + '    </g>\n  </g>\n')
+
+
 def svg_mark(mono: bool = False) -> str:
+    head = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
     if mono:
-        return (
-            '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
-            '  <g fill="currentColor">\n'
-            '    <polygon points="60,6 92,46 60,96 28,46"/>\n'
-            '    <path d="M60 96 56 104 62 110 70 113 78 114" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>\n'
-            '    <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>\n'
-            '    <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>\n'
-            '    <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>\n'
-            '  </g>\n'
-            '</svg>\n'
+        inner = (
+            '      <g fill="currentColor">\n'
+            '        <polygon points="60,6 92,46 60,96 28,46"/>\n'
+            '        <path d="M60 96 56 104 62 110 70 113 78 114" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>\n'
+            '        <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>\n'
+            '        <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>\n'
+            '        <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>\n'
+            '      </g>\n'
         )
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
+        return head + _wrap(inner) + '</svg>\n'
+    inner = (
+        '    <g>\n'
         + GRADS + BODY_SVG + TAIL_SVG +
-        '</svg>\n'
+        '    </g>\n'
     )
+    return head + _wrap(inner) + '</svg>\n'
+
 
 
 def svg_lockup(dark: bool, mono: bool = False) -> str:
@@ -219,17 +266,18 @@ def svg_lockup(dark: bool, mono: bool = False) -> str:
     tw = ImageDraw.Draw(Image.new("RGBA", (10, 10))).textbbox((0, 0), "Kite UI", font=f)[2]
     w = 120 + 21 + int(tw * 120 / 160) + 6
     if mono:
-        mark = (
-            '  <g fill="currentColor">\n'
-            '    <polygon points="60,6 92,46 60,96 28,46"/>\n'
-            '    <path d="M60 96 56 104 62 110 70 113 78 114" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>\n'
-            '    <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>\n'
-            '    <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>\n'
-            '    <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>\n'
-            '  </g>\n'
+        inner = (
+            '      <g fill="currentColor">\n'
+            '        <polygon points="60,6 92,46 60,96 28,46"/>\n'
+            '        <path d="M60 96 56 104 62 110 70 113 78 114" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>\n'
+            '        <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>\n'
+            '        <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>\n'
+            '        <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>\n'
+            '      </g>\n'
         )
     else:
-        mark = GRADS + BODY_SVG + TAIL_SVG
+        inner = '    <g>\n' + GRADS + BODY_SVG + TAIL_SVG + '    </g>\n'
+    mark = _wrap(inner)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="120" viewBox="0 0 {w} 120" role="img" aria-label="Kite UI">\n'
         + mark

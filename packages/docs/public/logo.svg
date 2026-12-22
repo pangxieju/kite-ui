@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">
+  <g transform="translate(-14.022 -22.725) scale(1.2067)">
+    <g transform="rotate(-45 60 60)">
+    <g>
   <defs>
     <linearGradient id="kt-f1" x1="43" y1="6" x2="43" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#2fd08a"/><stop offset="1" stop-color="#0e9f76"/></linearGradient>
     <linearGradient id="kt-f2" x1="76" y1="6" x2="76" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
@@ -16,5 +19,8 @@
     <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>
     <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>
     <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>
+  </g>
+    </g>
+    </g>
   </g>
 </svg>
