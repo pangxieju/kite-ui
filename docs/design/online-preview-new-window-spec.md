@@ -31,7 +31,7 @@
 | 页面（body）背景 | `var(--kt-background)`（亮 `#f7f8fa` / 暗 `#000`） |
 | 手机列 | 宽 **360px**，`margin: 0 auto`，`min-height: 100vh`，背景 `var(--kt-background-2)`（亮 `#fff` / 暗 `#1c1c1e`） |
 | 侧边分隔 | 左右各 1px `var(--kt-border-color)`（亮 `#ebedf0` / 暗 `#3a3a3c`），仅 ≥480px 显示；不加阴影、不加圆角 |
-| 列内布局 | 与 dock 内 360 宽视口一致：demo 页原有页头（标题/描述）+ demo 块 + 底部兼容性说明；宽度、字号、间距全部沿用现有 demo 页样式（不新增内边距） |
+| 列内布局 | 与 dock 内 360 宽视口一致：demo 页原有页头（标题/描述）+ demo 块 + 底部兼容性说明；宽度、字号、间距沿用现有 demo 页样式。列左右各预留 **7px padding + 1px 边框（等效 8px inset）**，使列内 `.demo-block` 宽 **344px**，与 dock/embed 在 360 视口下的 block 宽完全一致 |
 | 滚动 | 页面纵向滚动；横向不滚动（`overflow-x: hidden` 仅作用于列外背景，不裁内容） |
 | 主题 | 跟随 `theme` 参数（ConfigProvider），暗色下 body `#000`、列 `#1c1c1e`、边框 `#3a3a3c` |
 
@@ -50,7 +50,7 @@
 1. `packages/docs/.vitepress/theme/composables/preview.js`：`buildFullUrl()` 在 query 末尾追加 `frame=1`（有 `group/block/theme/locale` 时用 `&`）。
 2. `packages/demo`（仅 `#ifdef H5`）：
    - 读取 hash query 的 `frame`；`frame=1 && !embed` 时给页面根节点加 class `demo-frame`（或设置全局 `demo-settings.frame`）。
-   - `demo-frame` 样式：`page/body` 背景 `var(--kt-background)`；根容器 `width:360px; max-width:100%; margin:0 auto; min-height:100vh; background:var(--kt-background-2); border-left:1px solid var(--kt-border-color); border-right:1px solid var(--kt-border-color); box-sizing:border-box`；`@media (max-width:480px)` 去掉宽度/边框（`width:100%; border:0`）。
+   - `demo-frame` 样式：`page/body` 背景 `var(--kt-background)`；根容器 `width:360px; max-width:100%; margin:0 auto; min-height:100vh; background:var(--kt-background-2); border-left:1px solid var(--kt-border-color); border-right:1px solid var(--kt-border-color); box-sizing:border-box; padding:0 7px 32px`（左右 7px + 1px 边框 = 等效 8px inset，列内 `.demo-block` 宽 344，与 dock/embed 一致；垂直间距与非 frame 一致）；`@media (max-width:480px)` 去掉宽度/边框/水平 padding（`width:100%; border:0; padding-left:0; padding-right:0`）。
    - 不改 demo 内容宽度相关样式（保持 360 视口下的既有排版）；`block` 仍走现有非 embed 定位逻辑。
    - `embed=1` 时忽略 `frame`；未知/缺失按裸页。
 3. 文档站 `KtDemo.vue` / `KtPreviewDock.vue` / 抽屉的「新窗口打开」统一走 `buildFullUrl()`（已统一，无需改组件）。
