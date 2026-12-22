@@ -163,7 +163,7 @@
 ### 图标规范（`packages/icons` → Icon 组件）
 
 - 画板：`16×16` viewBox，单色 `fill/stroke = currentColor`；线型图标 1.5px 线宽、圆头圆角；实心图标用 `-filled` 后缀命名。
-- **尺寸档位（统一）**：`12`（辅助、Tag 关闭、内联小标记）/ `16`（默认：Cell、列表、Button、内联文字）/ `22`（导航与入口：NavBar 左右图标、Tabbar 图标）/ `28`（宫格：GridItem 图标）/ `32`（大状态：Toast 成功/失败、Image 加载失败占位）。Icon 组件默认 16，允许传其他尺寸但设计验收按上述五档截图对比。Empty 插图（160）不属于图标集。
+- **尺寸档位（统一）**：`12`（辅助、Tag 关闭、内联小标记）/ `16`（默认：Cell、列表、Button、内联文字）/ `22`（导航与入口：NavBar 左右图标、Tabbar 图标）/ `28`（宫格：GridItem 图标）/ `32`（大状态：Toast 成功/失败、Image 加载失败占位）。Icon 组件默认 16，允许传其他尺寸但设计验收按上述五档截图对比。Empty 插图（展示 120）不属于图标集。
 - 图标必须与文字视觉居中：容器内垂直 `align-items: center`；图标与文字间距 4（Button 内）/ 8（通用）。
 - **着色可行性**：uni-app x 的 uvue 不支持内联 `<svg>`、`filter`、`mask-image`，`<image>` 加载 SVG 资源无法按 `color` 动态变色。纯 SVG 图片资源只能按预设色版生成多套（`color` 只能枚举预设色：`--kt-text-color-3`、`--kt-text-color`、`--kt-primary-color`、`--kt-success-color`、`--kt-danger-color`、`--kt-warning-color`、`--kt-white`、禁用态），不能接受任意色值。
 - **推荐双轨（字体优先、图片兑底）**：SVG 为设计真源；构建产物① iconfont（ttf/css，`color` 可任意着色，与 Vant 同路）；②同一图标生成 SVG/PNG 固定色版资源，供字体加载不可靠的端降级。Icon 组件以 `name` 为输入、对上层隐藏模式差异；`color` 在字体模式任意，在图片模式仅支持预设色（文档标注）。字体 vs 资源形态由高级开发实测后定稿，两种方案共用本清单与尺寸规范。
@@ -224,7 +224,8 @@
 - 多端注意：负边距在 uvue 需验证（备选：Row 用 `gap` 或列内 padding 方案 —— 若负边距不可用，改为 Row 不加负边距、Col 左右 padding gutter/2 并由 Row 加左右 -gutter/2 的等价格式；逐端验证后定）。无状态/交互。
 
 **8. Space `kt-space`**
-- flex 行/列（`direction="row|column"`），子项间距 `size`（默认 8，支持 small=4 / default=8 / large=12 或数字）；支持 `align`（start/center/end/baseline）与 `wrap`；纯装饰，无交互。
+- flex 行/列（`direction="row|column"`），子项间距 `size`（默认 8，支持 small=4 / default=8 / large=12 或数字），实现为 flex + `gap`（uni-app x 不支持 render 函数/JSX 包裹子项，不做子项 margin 注入）；支持 `align`（start/center/end/baseline）与 `wrap`；纯装饰，无交互。
+- 多端注意：`gap` 官方兼容 = Web 全版本、App 蒸汽模式 HBuilderX 5.33+（VDOM 不支持）。**App 5.26 及以下（含 VDOM）间距为 0** → 文档标 B 级差异并给替代（Row/Col gutter 或自加 margin），推荐工具链基线 HBuilderX 5.33+。
 
 **9. Typography / Text `kt-text`**
 - 类型：`primary`（主色）、`success`、`danger`、`warning`、`secondary`（`--kt-text-color-2`）、`plain`（`--kt-text-color-3`）、`disabled`（`--kt-text-color-4`，或 opacity 0.5）。`type="strong"` 600、`type="italic"` 斜体（uvue 斜体兼容性验证，不支持时降级不倾斜并在文档标注）。
@@ -235,8 +236,8 @@
 - 水平线 1px `--kt-border-color`，左右 margin 16（可 `--kt-divider-margin` 覆盖），文字区字号 12、`--kt-text-color-3`、左右 8；`dashed` 虚线（uvue 支持验证，降级实线）；`vertical` 竖线高 1em，左右 margin 8。纯装饰不拦截事件。
 
 **11. Tag `kt-tag`**
-- 尺寸：默认高 20（字号 12，左右 4，单行），large 高 32（字号 14，左右 8，圆角 4）；`round` 胶囊形；颜色类型 primary/success/danger/warning（浅底 `-light` + 对应色文字）与实心 `plain=false` 用实色+白字；`plain` 空心用透明底+边框+文字色；`closeable` 带 12px 关闭图标（热区补足）。
-- 无按压态（不可点默认）；`clickable` 时按压 opacity 0.6。暗色用暗色 `-light` 值。
+- 尺寸：默认高 20（字号 12，左右 4，单行），large 高 32（字号 14，左右 8，圆角 4）；`round` 胶囊形；颜色类型 primary/success/danger/warning，另支持 default。**两态对齐 Vant 4**：`plain=false`（默认，实心）= 类型实色底 + `--kt-white` 白字（default 用 `--kt-background-3` 底 + `--kt-text-color-2` 字）；`plain=true`（空心）= 透明底 + 1px 边框 + 类型文字色（default 用 `--kt-border-color` 边框 + `--kt-text-color-2` 字）；`closeable` 带 12px 关闭图标（热区补足）。
+- 无按压态（不可点默认）；`clickable` 时按压 opacity 0.6。暗色沿用暗色 token（实心类型底色同亮色，default 实心底用暗 `background-3`）。**`*-light` 浅底 token 不在 Tag 消费**，保留给后续 Alert/Notice 等；不新增 Tag 第三态 `light`。
 
 **12. Badge `kt-badge`**
 - 独立 `kt-badge` 内容：背景 danger（`color` 可覆盖）、白字、字号 12、高 16、左右 4、圆角 max（胶囊）或 50%（`dot` 为 8×8 圆点）；`max` 上限超出显示 `99+`；可点击时热区 44。
@@ -248,8 +249,17 @@
 - 多端注意：object-fit 支持情况逐端验证；不支持时降级为等比缩放。
 
 **14. Empty `kt-empty`**
-- 居中，纵向排列：插画（默认空态图，宽 160 高 160，`image-size` 可调）→ 间距 8 → 描述文字 14 `--kt-text-color-3`（默认「暂无数据」）→ 间距 16 → 底部插槽（默认按钮由使用方提供）。最小上下 padding 32。`image` 可替换图片/插画，`description` 文案可改。
-- 暗色：插画提供两套或使用透明底 + 中性色；描述文字用 `--kt-text-color-3`。
+- 居中，纵向排列：插画（默认空态插画，展示 120×120，`image-size` 可调）→ 间距 8 → 描述文字 14 `--kt-text-color-3`（默认「暂无数据」）→ 间距 16 → 底部插槽（默认按钮由使用方提供）。最小上下 padding 32。`image` 可替换图片/插画，`description` 文案可改。
+- **默认空态插画（v1 已交付 2026-12-22；产品侧定：不用灰底占位、不沿用 Vant 空态图）**：透明底 PNG，画板 120×120，亮/暗各一套 2x/3x：
+  - `packages/components/uni_modules/kite-ui/static/empty/empty-light@2x.png`（240）、`empty-light@3x.png`（360）
+  - `packages/components/uni_modules/kite-ui/static/empty/empty-dark@2x.png`（240）、`empty-dark@3x.png`（360）
+  - 设计源：`docs/design/tools/gen-empty-illustration.py`（改图先改脚本再重新生成，不手改 PNG）。
+  - 构图：开口托盘内插一张倾斜 8° 的内容卡片 + 浮动圆点；主色仅两处点缀（卡片圆点 + 右上浮点）。中性、克制，贴合 Vant 4 语境。
+  - 插画调色板（仅资源生成色，不进组件 token）：亮 — 阴影 #f0f2f5、盒体 #f7f8fa、描边 #e3e6ec、内壁 #e9ecf1、卡片 #ffffff、卡片线 #e3e6ec、主色点 #1989fa、软点 #d9dde4；暗 — 阴影 #1c1c1e、盒体 #2c2c2e、描边 #3a3a3c、内壁 #1c1c1e、卡片 #333336、卡片线 #48484a、主色点 #3b9bff、软点 #48484a。
+  - 主题切换：Empty 按当前主题自动选择 light / dark 资源（由 ConfigProvider 主题驱动，不用 CSS filter/着色）；用户传 `image` 或 `#image` 时完全替换默认插画（仍按 `image-size` 默认 120 展示）。
+  - 资源选型：默认引用 `@3x`（360 文件显示 120，~16KB）；`@2x` 供低倍率/体积敏感场景；透明 PNG 经 `<image>` 加载，无 SVG/字体依赖。
+  - 验收：白底页面（#fff）与暗底（#000 页面底 / #1c1c1e 卡片）下轮廓清晰；120×120 展示不糊；暗色不出现白底方块。
+- 暗色：描述文字用 `--kt-text-color-3`（暗色自动取值 `#6c6c70`）。
 
 ### 阶段 C（导航与容器，6）
 
@@ -303,6 +313,12 @@
 - **字体图标**：不等 `@font-face`（App 平台伪元素不可用，字体图标需 unicode 直显），改用 `uni.loadFontFace`（Web/微信小程序/Android/iOS/鸿蒙兼容表支持；Android 不支持 woff/woff2 → 用 ttf；base64 4.33+）；失败回退 `src` 图片。真机待测。
 - **口径确认（2026-12-22，已写入第 4/5 节）**：Button 实心按压主色用 `-active`、success/warning/danger 用 opacity 0.6 不换底；Button 字号维持 mini 10 / small 12 / default+large 16（600）；`loading` 图标为 CSS 圆环；对比度约 3.2:1 的事实写进文档备注。
 
+阶段 B 回填（2026-12-22，8 个组件已提交 main 4a7bdac，未新增 token）：
+- **Space `gap`**：官方兼容表 gap = Web 全版本、App 蒸汽模式 HBuilderX 5.33+，VDOM 不支持；本机 5.26 → 实现在 App 5.26 及以下间距为 0。定稿：接受 flex + `gap`，不做子项包裹（uni-app x 无 render 函数/JSX）；文档标 **B 级差异**（App 5.26 及以下 / VDOM 间距为 0），替代方案 Row/Col gutter 或自加 margin；工具链基线推荐 HBuilderX 5.33+。
+- **Tag 色彩**：按 Vant 4 两态实现（实心 / 空心，见第 5 节 Tag）；`--kt-primary-color-light` / `--kt-danger-color-light` / `--kt-warning-color-light` 阶段 B 无组件消费，**保留**给后续 Alert/Notice 等，不在 Tag 加第三态 light。
+- **Empty 默认插画（2026-12-22 产品侧定）**：不用灰底占位；已交付透明底 PNG 亮/暗各一套（120×120 展示，2x=240 / 3x=360）至 `static/empty/`，设计源 `docs/design/tools/gen-empty-illustration.py`；Empty 按主题切换 light/dark 资源，默认展示 120（`image-size`），`image` / `#image` 可替换。待高级开发接入（默认引用 `@3x`）。
+- 待真机项（文档核实 · 真机待测）：Text italic 斜体、Divider `dashed`（border dashed 在 ucss）、Badge absolute + translate(50%,-50%)、Image `@load`/`@error`/mode 映射/lazy-load、Row/Col 负边距 gutter；真机跑通后回填。
+
 仍待阶段 B/C 或真机回填：
 - 真机复测上述 CSS 变量 / 选择器与内联 style / 安全区 / transition+rotate / loadFontFace 在 Android、iOS、HarmonyOS next、Web/H5、微信小程序的实际情况；
 - `position: sticky`（Sticky）、负边距（Row gutter）、`line-clamp` 多行省略、Tab 指示条位移、Collapse 高度展开动画；
@@ -330,4 +346,7 @@
 - [x] 高级开发回填（文档级）：变量/选择器/安全区/动效/字体图标/Toast·Dialog 挂载/口径偏差（第 6 节）
 - [x] 按回填更新图标形态（iconfont 优先 + src 回退）与 Button/loading 差异
 - [ ] 真机验收复测五端上述项并回填，不符处改 B 级标注
+- [x] 阶段 B 回填（Space gap B 级、Tag 两态、Empty 默认插画）
+- [x] kt-empty 默认空态插画：透明 PNG light/dark 2x+3x（static/empty/）+ 设计源脚本 gen-empty-illustration.py
+- [ ] 高级开发接入 Empty 默认插画后真机确认亮/暗切换与 120 展示清晰度
 - [ ] 阶段 B/C 实测项（sticky、负边距、line-clamp、Tab 指示条、Collapse 高度动画）回填
