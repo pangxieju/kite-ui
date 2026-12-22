@@ -31,6 +31,7 @@ const t = (key: string): string => demoT(key);
 
 const titleText = computed((): string => (props.titleKey !== "" ? t(props.titleKey) : props.title));
 const descText = computed((): string => (props.descKey !== "" ? t(props.descKey) : props.desc));
+const blockElementId = computed((): string => (props.blockId === "" ? "" : "block-" + props.blockId));
 
 const registry = inject<string[]>("demo-block-registry", []);
 if (props.blockId !== "") registry.push(props.blockId);
@@ -49,7 +50,7 @@ const visible = computed((): boolean => {
 </script>
 
 <template>
-  <view v-if="visible" class="demo-block">
+  <view v-if="visible" class="demo-block" :id="blockElementId">
     <text v-if="titleText !== ''" class="demo-block__title">{{ titleText }}</text>
     <text v-if="descText !== ''" class="demo-block__desc">{{ descText }}</text>
     <view class="demo-block__body">
