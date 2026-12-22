@@ -1,12 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="337" height="120" viewBox="0 0 337 120" role="img" aria-label="Kite UI">
   <defs>
-    <linearGradient id="kt-f1" x1="33" y1="4" x2="33" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#2fd08a"/><stop offset="1" stop-color="#0e9f76"/></linearGradient>
-    <linearGradient id="kt-f2" x1="87" y1="4" x2="87" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
-    <linearGradient id="kt-f3" x1="60" y1="60" x2="60" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <linearGradient id="kt-f1" x1="43" y1="6" x2="43" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#2fd08a"/><stop offset="1" stop-color="#0e9f76"/></linearGradient>
+    <linearGradient id="kt-f2" x1="76" y1="6" x2="76" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+    <linearGradient id="kt-f3" x1="43" y1="46" x2="43" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <linearGradient id="kt-f4" x1="76" y1="46" x2="76" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1e40af"/></linearGradient>
+    <linearGradient id="kt-bow" x1="60" y1="96" x2="80" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
   </defs>
-  <polygon points="60,4 6,60 36,60 60,40" fill="url(#kt-f1)"/>
-  <polygon points="60,4 60,40 84,60 114,60" fill="url(#kt-f2)"/>
-  <polygon points="6,60 60,116 114,60 84,60 60,84 36,60" fill="url(#kt-f3)"/>
-  <polygon points="60,40 84,60 60,84 36,60" fill="#ffffff"/>
+  <polygon points="60,6 28,46 60,46" fill="url(#kt-f1)"/>
+  <polygon points="60,6 60,46 92,46" fill="url(#kt-f2)"/>
+  <polygon points="28,46 60,46 60,96" fill="url(#kt-f3)"/>
+  <polygon points="60,46 92,46 60,96" fill="url(#kt-f4)"/>
+  <path d="M60 6V96M28 46H92" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M60 96 56 104 62 110 70 113 78 114" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="url(#kt-bow)" stroke="#ffffff" stroke-width="1.2">
+    <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>
+    <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>
+    <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>
+  </g>
   <text x="141" y="80" font-family="Segoe UI, PingFang SC, Helvetica Neue, Arial, sans-serif" font-size="63" font-weight="600" fill="#323233">Kite UI</text>
 </svg>

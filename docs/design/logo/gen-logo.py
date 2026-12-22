@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Kite UI logo generator — v2 "Vant-style" isometric kite (design source, 2026-12-22).
+"""Kite UI logo generator — v3 "Vant-style kite" (design source, 2026-12-22).
 
-Style reference: Vant 4 logo (isometric 3-facet gradient mark with white negative-space
-center, no tile, flat/geometric). Kite version: the negative space is a diamond (kite),
-three gradient facets (green-teal / cyan / blue), transparent background.
+Style reference: Vant 4 logo (isometric multi-facet gradients, no tile, flat/geometric).
+Kite version: an upright kite with 4 gradient facets split by white spars (cross frame),
+plus a segmented tail with three bows — clearly a kite, drawn in Vant's gradient-facet language.
 
 Exports SVG masters + PNG (mark, lockups light/dark/mono, favicon, apple-touch, preview).
 Requires Pillow. Run from repo root:
@@ -18,21 +18,25 @@ PUB = ROOT / "packages/docs/public"
 PUB_LOGO = PUB / "logo"
 
 WHITE = (255, 255, 255, 255)
-TEXT_LIGHT = (50, 50, 51, 255)   # --kt-text-color #323233
-TEXT_DARK = (245, 245, 245, 255) # dark --kt-text-color #f5f5f5
+TEXT_LIGHT = (50, 50, 51, 255)
+TEXT_DARK = (245, 245, 245, 255)
 
 S = 8
 N = 120 * S
 
-# Facet polygons on the 120 design grid (outer diamond minus inner diamond).
-# O: top(60,4) right(114,60) bottom(60,116) left(6,60); I: t(60,40) r(84,60) b(60,84) l(36,60)
+# Kite body (upright): top, left, right, tail-bottom, centre
+T, L, R, B, C = (60, 6), (28, 46), (92, 46), (60, 96), (60, 46)
 FACETS = [
-    # (points, gradient top color, gradient bottom color)
-    ([(60, 4), (6, 60), (36, 60), (60, 40)], (47, 208, 138), (14, 159, 118)),    # top-left  green-teal
-    ([(60, 4), (60, 40), (84, 60), (114, 60)], (56, 189, 248), (14, 165, 233)),  # top-right cyan
-    ([(6, 60), (60, 116), (114, 60), (84, 60), (60, 84), (36, 60)], (59, 130, 246), (37, 99, 235)),  # bottom blue
+    ([T, L, C], (47, 208, 138), (14, 159, 118)),    # top-left  green-teal
+    ([T, C, R], (56, 189, 248), (14, 165, 233)),    # top-right cyan
+    ([L, C, B], (59, 130, 246), (37, 99, 235)),     # bottom-left sky blue
+    ([C, R, B], (37, 99, 235), (30, 64, 175)),      # bottom-right deep blue
 ]
-INNER = [(60, 40), (84, 60), (60, 84), (36, 60)]
+SPARS = [((60, 6), (60, 96)), ((28, 46), (92, 46))]  # white cross frame
+TAIL_STRING = [(60, 96), (56, 104), (62, 110), (70, 113), (78, 114)]
+BOWS = [((60, 106), 4.2), ((69, 112), 5.6), ((79, 114), 5.2)]
+BOW_GRAD = ((56, 189, 248), (37, 99, 235))
+STRING_COLOR = (125, 211, 252, 255)  # sky-300, visible on white and dark
 
 FONT_CANDIDATES = [
     "C:/Windows/Fonts/seguisb.ttf",
@@ -45,53 +49,70 @@ def p(v: float) -> float:
     return v * S
 
 
+def vsize(v: float) -> int:
+    return max(1, int(round(v * S)))
+
+
 def gradient_fill(w: int, h: int, c1, c2) -> Image.Image:
-    """Vertical linear gradient image (w x h)."""
-    col = Image.new("RGBA", (1, h))
-    for y in range(h):
+    col = Image.new("RGBA", (1, max(1, h)))
+    for y in range(max(1, h)):
         t = y / max(1, h - 1)
         col.putpixel((0, y), tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3)) + (255,))
-    return col.resize((w, h), Image.NEAREST)
+    return col.resize((max(1, w), max(1, h)), Image.NEAREST)
+
+
+def diamond(center, r):
+    cx, cy = center
+    return [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]
 
 
 def mark_img(size: int) -> Image.Image:
     img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
     for pts, c1, c2 in FACETS:
-        xs = [p(x) for x, _ in pts]
-        ys = [p(y) for _, y in pts]
-        x0, y0 = int(min(xs)), int(min(ys))
-        w, h = int(max(xs)) - x0, int(max(ys)) - y0
+        xs = [p(x) for x, _ in pts]; ys = [p(y) for _, y in pts]
+        x0, y0 = int(min(xs)), int(min(ys)); w, h = int(max(xs)) - x0, int(max(ys)) - y0
         grad = gradient_fill(w, h, c1, c2)
         mask = Image.new("L", (N, N), 0)
         ImageDraw.Draw(mask).polygon([(p(x), p(y)) for x, y in pts], fill=255)
-        layer = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-        layer.alpha_composite(grad, (x0, y0))
+        layer = Image.new("RGBA", (N, N), (0, 0, 0, 0)); layer.alpha_composite(grad, (x0, y0))
         img.paste(layer, (0, 0), mask)
-    # white kite negative space (opaque white, same as Vant's white center)
     d = ImageDraw.Draw(img)
-    d.polygon([(p(x), p(y)) for x, y in INNER], fill=WHITE)
+    # white spars (cross frame) — negative-space separators like Vant's clean facets
+    for (a, b) in SPARS:
+        d.line([p(a[0]), p(a[1]), p(b[0]), p(b[1])], fill=WHITE, width=vsize(2.2))
+    # tail string
+    d.line([(p(x), p(y)) for x, y in TAIL_STRING], fill=STRING_COLOR, width=vsize(1.8), joint="curve")
+    # tail bows (gradient diamonds with white outline)
+    for (cx, cy), r in BOWS:
+        pts = diamond((cx, cy), r)
+        xs = [p(x) for x, _ in pts]; ys = [p(y) for _, y in pts]
+        x0, y0 = int(min(xs)), int(min(ys)); w, h = int(max(xs)) - x0, int(max(ys)) - y0
+        grad = gradient_fill(w, h, *BOW_GRAD)
+        mask = Image.new("L", (N, N), 0)
+        ImageDraw.Draw(mask).polygon([(p(x), p(y)) for x, y in pts], fill=255)
+        layer = Image.new("RGBA", (N, N), (0, 0, 0, 0)); layer.alpha_composite(grad, (x0, y0))
+        img.paste(layer, (0, 0), mask)
+        d.polygon([(p(x), p(y)) for x, y in pts], outline=WHITE, width=vsize(1.2))
     return img.resize((size, size), Image.LANCZOS)
 
 
 def mono_mark(size: int, color) -> Image.Image:
-    """Single-color ring: outer diamond minus inner diamond (transparent center hole)."""
+    """Single-color kite silhouette: body diamond + tail bows (all one color)."""
     img = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
+    solid = Image.new("RGBA", (N, N), tuple(color)[:3] + (255,))
     mask = Image.new("L", (N, N), 0)
     md = ImageDraw.Draw(mask)
-    md.polygon([(p(x), p(y)) for x, y in [(60, 4), (114, 60), (60, 116), (6, 60)]], fill=255)
-    md.polygon([(p(x), p(y)) for x, y in INNER], fill=0)
-    solid = Image.new("RGBA", (N, N), tuple(color)[:3] + (255,))
+    md.line([(p(x), p(y)) for x, y in TAIL_STRING], fill=255, width=vsize(1.8), joint="curve")
+    md.polygon([(p(x), p(y)) for x, y in [T, R, B, L]], fill=255)
+    for (cx, cy), r in BOWS:
+        md.polygon([(p(x), p(y)) for x, y in diamond((cx, cy), r)], fill=255)
     img.paste(solid, (0, 0), mask)
     return img.resize((size, size), Image.LANCZOS)
 
 
 def app_icon(size: int) -> Image.Image:
-    """Opaque white square with the mark inset (iOS will round it)."""
     img = Image.new("RGBA", (N, N), WHITE)
-    scale = 0.82
-    m = mark_img(int(N * scale))
-    off = (N - m.width) // 2
+    m = mark_img(int(N * 0.82)); off = (N - m.width) // 2
     img.alpha_composite(m, (off, off))
     return img.resize((size, size), Image.LANCZOS)
 
@@ -125,21 +146,18 @@ def preview() -> Image.Image:
     img = Image.new("RGBA", (W, H), (247, 248, 250, 255))
     d = ImageDraw.Draw(img)
     d.rectangle([W // 2, 0, W, H], fill=(0, 0, 0, 255))
-    for i, (dark, x0) in enumerate(((False, 0), (True, W // 2))):
+    for dark, x0 in ((False, 0), (True, W // 2)):
         lock = lockup(dark)
         sc = min(1.0, (W // 2 - 120) / lock.width)
         li = lock.resize((int(lock.width * sc), int(lock.height * sc)), Image.LANCZOS)
         img.alpha_composite(li, (x0 + (W // 2 - li.width) // 2, 100))
-    sizes = [64, 48, 32, 24, 16]
     x = 60
-    for sz in sizes:
-        img.alpha_composite(mark_img(sz), (x, 470))
-        img.alpha_composite(mark_img(sz), (W // 2 + x, 470))
-        d.text((x, 542), f"{sz}px", font=font(22), fill=(100, 101, 102, 255))
-        d.text((W // 2 + x, 542), f"{sz}px", font=font(22), fill=(166, 166, 171, 255))
+    for sz in [64, 48, 32, 24, 16]:
+        img.alpha_composite(mark_img(sz), (x, 470)); img.alpha_composite(mark_img(sz), (W // 2 + x, 470))
+        d.text((x, 552), f"{sz}px", font=font(22), fill=(100, 101, 102, 255))
+        d.text((W // 2 + x, 552), f"{sz}px", font=font(22), fill=(166, 166, 171, 255))
         x += sz + 46
-    img.alpha_composite(mono_mark(64, TEXT_LIGHT), (60, 620))
-    img.alpha_composite(mono_mark(64, TEXT_DARK), (W // 2 + 60, 620))
+    img.alpha_composite(mono_mark(64, TEXT_LIGHT), (60, 620)); img.alpha_composite(mono_mark(64, TEXT_DARK), (W // 2 + 60, 620))
     d.text((150, 642), "Mono (ink #323233 / #f5f5f5)", font=font(22), fill=(100, 101, 102, 255))
     d.text((W // 2 + 150, 642), "Mono", font=font(22), fill=(166, 166, 171, 255))
     d.text((60, 40), "Light", font=font(28), fill=(100, 101, 102, 255))
@@ -147,24 +165,50 @@ def preview() -> Image.Image:
     return img
 
 
+GRADS = (
+    '  <defs>\n'
+    '    <linearGradient id="kt-f1" x1="43" y1="6" x2="43" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#2fd08a"/><stop offset="1" stop-color="#0e9f76"/></linearGradient>\n'
+    '    <linearGradient id="kt-f2" x1="76" y1="6" x2="76" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>\n'
+    '    <linearGradient id="kt-f3" x1="43" y1="46" x2="43" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>\n'
+    '    <linearGradient id="kt-f4" x1="76" y1="46" x2="76" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1e40af"/></linearGradient>\n'
+    '    <linearGradient id="kt-bow" x1="60" y1="96" x2="80" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient>\n'
+    '  </defs>\n'
+)
+
+BODY_SVG = (
+    '  <polygon points="60,6 28,46 60,46" fill="url(#kt-f1)"/>\n'
+    '  <polygon points="60,6 60,46 92,46" fill="url(#kt-f2)"/>\n'
+    '  <polygon points="28,46 60,46 60,96" fill="url(#kt-f3)"/>\n'
+    '  <polygon points="60,46 92,46 60,96" fill="url(#kt-f4)"/>\n'
+    '  <path d="M60 6V96M28 46H92" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>\n'
+)
+
+TAIL_SVG = (
+    '  <path d="M60 96 56 104 62 110 70 113 78 114" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>\n'
+    '  <g fill="url(#kt-bow)" stroke="#ffffff" stroke-width="1.2">\n'
+    '    <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>\n'
+    '    <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>\n'
+    '    <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>\n'
+    '  </g>\n'
+)
+
+
 def svg_mark(mono: bool = False) -> str:
     if mono:
         return (
             '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
-            '  <path fill="currentColor" fill-rule="evenodd" d="M60 4 L114 60 L60 116 L6 60 Z M60 40 L84 60 L60 84 L36 60 Z"/>\n'
+            '  <g fill="currentColor">\n'
+            '    <polygon points="60,6 92,46 60,96 28,46"/>\n'
+            '    <path d="M60 96 56 104 62 110 70 113 78 114" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>\n'
+            '    <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>\n'
+            '    <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>\n'
+            '    <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>\n'
+            '  </g>\n'
             '</svg>\n'
         )
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kite UI">\n'
-        '  <defs>\n'
-        '    <linearGradient id="kt-f1" x1="33" y1="4" x2="33" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#2fd08a"/><stop offset="1" stop-color="#0e9f76"/></linearGradient>\n'
-        '    <linearGradient id="kt-f2" x1="87" y1="4" x2="87" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>\n'
-        '    <linearGradient id="kt-f3" x1="60" y1="60" x2="60" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>\n'
-        '  </defs>\n'
-        '  <polygon points="60,4 6,60 36,60 60,40" fill="url(#kt-f1)"/>\n'
-        '  <polygon points="60,4 60,40 84,60 114,60" fill="url(#kt-f2)"/>\n'
-        '  <polygon points="6,60 60,116 114,60 84,60 60,84 36,60" fill="url(#kt-f3)"/>\n'
-        '  <polygon points="60,40 84,60 60,84 36,60" fill="#ffffff"/>\n'
+        + GRADS + BODY_SVG + TAIL_SVG +
         '</svg>\n'
     )
 
@@ -175,19 +219,17 @@ def svg_lockup(dark: bool, mono: bool = False) -> str:
     tw = ImageDraw.Draw(Image.new("RGBA", (10, 10))).textbbox((0, 0), "Kite UI", font=f)[2]
     w = 120 + 21 + int(tw * 120 / 160) + 6
     if mono:
-        mark = '  <path fill="currentColor" fill-rule="evenodd" d="M60 4 L114 60 L60 116 L6 60 Z M60 40 L84 60 L60 84 L36 60 Z"/>\n'
-    else:
         mark = (
-            '  <defs>\n'
-            '    <linearGradient id="kt-f1" x1="33" y1="4" x2="33" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#2fd08a"/><stop offset="1" stop-color="#0e9f76"/></linearGradient>\n'
-            '    <linearGradient id="kt-f2" x1="87" y1="4" x2="87" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>\n'
-            '    <linearGradient id="kt-f3" x1="60" y1="60" x2="60" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#2563eb"/></linearGradient>\n'
-            '  </defs>\n'
-            '  <polygon points="60,4 6,60 36,60 60,40" fill="url(#kt-f1)"/>\n'
-            '  <polygon points="60,4 60,40 84,60 114,60" fill="url(#kt-f2)"/>\n'
-            '  <polygon points="6,60 60,116 114,60 84,60 60,84 36,60" fill="url(#kt-f3)"/>\n'
-            '  <polygon points="60,40 84,60 60,84 36,60" fill="#ffffff"/>\n'
+            '  <g fill="currentColor">\n'
+            '    <polygon points="60,6 92,46 60,96 28,46"/>\n'
+            '    <path d="M60 96 56 104 62 110 70 113 78 114" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>\n'
+            '    <polygon points="60,101.8 64.2,106 60,110.2 55.8,106"/>\n'
+            '    <polygon points="69,106.4 74.6,112 69,117.6 63.4,112"/>\n'
+            '    <polygon points="79,108.8 84.2,114 79,119.2 73.8,114"/>\n'
+            '  </g>\n'
         )
+    else:
+        mark = GRADS + BODY_SVG + TAIL_SVG
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="120" viewBox="0 0 {w} 120" role="img" aria-label="Kite UI">\n'
         + mark
@@ -241,7 +283,7 @@ def main() -> None:
 
     preview().save(OUT / "logo-preview.png")
     mark_img(240).save(PUB / "logo.png")
-    print("v2 Vant-style logo assets written")
+    print("v3 Vant-style kite logo assets written")
 
 
 if __name__ == "__main__":
