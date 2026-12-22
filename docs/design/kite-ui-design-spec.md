@@ -285,9 +285,9 @@
 - 多端注意：顶部安全区在 H5/小程序/App/鸿蒙的取值为 0 或 env 支持不一，逐端验证；`fixed` 时占位高度由 46 + 安全区算出，安全区为 0 的端保持一致。
 
 **19. Tabs / Tab `kt-tabs` / `kt-tab`**
-- 标题栏：高 44，白底 + 底部 1px `--kt-border-color`（`border=false` 可关）；标签项文字 14 `--kt-text-color-2`，选中 `--kt-text-color` + 字重 500 + 指示条（高 3、宽约文字宽、圆角 max、主色，过渡 0.2s 位移）；`type="line"`（默认）；`type="card"`（后续）；不换行、可横向滑动（`swipe-threshold` 超出滚动到可视区，滚动动画按端可用性）；每条 padding 左右 12、行高 44；`dot` 提示红点；`disabled` 标签 opacity 0.5 不可点。
+- 标题栏：高 44，白底 + 底部 1px `--kt-border-color`（`border=false` 可关）；标签项文字 14 `--kt-text-color-2`，选中 `--kt-text-color` + 字重 500 + 指示条（高 3、宽约文字宽、圆角 999、主色）；**首期布局（2026-12-22 定）**：标签等宽均分（`flex: 1`）、不换行、不横向滚动；指示条静态跟随选中项（不做 0.2s 位移过渡，可选 0.2s 透明度淡入）；单屏建议 ≤ 5 个标签，超出时文档指引改用其他导航结构；每条 padding 左右 12、行高 44；`dot` 提示红点；`disabled` 标签 opacity 0.5 不可点。横向滚动与指示条位移动效列为 v2（当前标 B 级差异：无横向滚动 / 无位移动效）。
 - 内容：`kt-tab` 内容区（受 `animated` 控制切换过渡 0.2s 淡入或滑动；`swipeable` 手势在 uni-app x 跨端首期不做，仅 onClick 切换，文档标注）；`lazy-render` 默认 true；`sticky` 吸顶（依赖 Sticky，按端可用性）。
-- 交互：点击标签切换 → `change`/`update:modelValue`；激活标签自动滚入可视区；内容不重复挂载已渲染标签（懒渲染）。
+- 交互：点击标签切换 → `change`/`update:modelValue`；内容不重复挂载已渲染标签（懒渲染）。
 
 **20. Tabbar / TabbarItem `kt-tabbar` / `kt-tabbar-item`**
 - 容器：高 50 + 底部安全区（`--kt-safe-area-bottom`，`safe-area-inset-bottom` 属性）；默认白底 + 顶部 1px `--kt-border-color`；`fixed` 时占位；`z-index: 200`；`border=false` 可关；`route` 路由模式可选（H5/小程序/App 路由差异大，首期默认 `v-model` 受控 + `route` 可选，逐端验证后文档标注）。
@@ -316,12 +316,19 @@
 阶段 B 回填（2026-12-22，8 个组件已提交 main 4a7bdac，未新增 token）：
 - **Space `gap`**：官方兼容表 gap = Web 全版本、App 蒸汽模式 HBuilderX 5.33+，VDOM 不支持；本机 5.26 → 实现在 App 5.26 及以下间距为 0。定稿：接受 flex + `gap`，不做子项包裹（uni-app x 无 render 函数/JSX）；文档标 **B 级差异**（App 5.26 及以下 / VDOM 间距为 0），替代方案 Row/Col gutter 或自加 margin；工具链基线推荐 HBuilderX 5.33+。
 - **Tag 色彩**：按 Vant 4 两态实现（实心 / 空心，见第 5 节 Tag）；`--kt-primary-color-light` / `--kt-danger-color-light` / `--kt-warning-color-light` 阶段 B 无组件消费，**保留**给后续 Alert/Notice 等，不在 Tag 加第三态 light。
-- **Empty 默认插画（2026-12-22 产品侧定）**：不用灰底占位；已交付透明底 PNG 亮/暗各一套（120×120 展示，2x=240 / 3x=360）至 `static/empty/`，设计源 `docs/design/tools/gen-empty-illustration.py`；Empty 按主题切换 light/dark 资源，默认展示 120（`image-size`），`image` / `#image` 可替换。待高级开发接入（默认引用 `@3x`）。
+- **Empty 默认插画（2026-12-22 产品侧定）**：不用灰底占位；已交付透明底 PNG 亮/暗各一套（120×120 展示，2x=240 / 3x=360）至 `static/empty/`，设计源 `docs/design/tools/gen-empty-illustration.py`；Empty 按主题切换 light/dark 资源，默认展示 120（`image-size`），`image` / `#image` 可替换。已接入（01ef8d0，见阶段 C 回填）。
 - 待真机项（文档核实 · 真机待测）：Text italic 斜体、Divider `dashed`（border dashed 在 ucss）、Badge absolute + translate(50%,-50%)、Image `@load`/`@error`/mode 映射/lazy-load、Row/Col 负边距 gutter；真机跑通后回填。
 
+阶段 C 交付回填（2026-12-22，6 组已提交 0071119，未新增 token；Empty 插画接入 01ef8d0）：
+- **Empty 插画接入（01ef8d0）**：默认 120×120（`image-size` 默认 120、可调），默认引用 `/uni_modules/kite-ui/static/empty/empty-{light,dark}@3x.png`（@2x 随资源备用）；`ktGlobalConfig.resolvedTheme` 由 ConfigProvider 写入解析后的 light/dark（含 auto 跟随系统结果），Empty 据此切换 light/dark 资源，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换默认插画（插槽优先）；原灰底占位与图标已删。待真机：uni_modules 下 static 路径（App / 微信小程序）解析、120 展示清晰度（像素/渲染）。
+- **Space / Tag / Text**：Space 按 owner 基线 HBuilderX ≥ 5.33 写为「支持（需 5.33+ 基线）」，旧版给 Row/Col gutter 或 margin 替代；Tag 保持两态；Text 单行 ellipsis、多行不截断、italic 待真机验证。
+- **兼容性说明统一口径**：各组件页写「代码已实现，待真机验收 / 文档核实 · 真机待测」。
+- **阶段 C 设计结论（2026-12-22）**：① Tabs 首期等宽均分标签、不横向滚动、指示条静态跟随（高 3 / 圆角 999 / 主色，不做位移动效，可选 0.2s 透明度淡入）；横向滚动与指示条位移列 v2，并标 B 级差异；② Grid `square` 依赖 `padding-top: 100%`（ucss 百分比 padding 待测），不支持端降 B 级并用固定 `min-height: 88` 兜底；③ Sticky 不支持端降级为普通流（B 级、文档标注）；④ Collapse 箭头展开旋转 180°、Tabs/Tabbar/Grid 1px 边框拼接、Tabbar 角标定位（Badge 偏移）按规范；⑤ NavBar/Tabbar `fixed` 占位高度 = 46 / 50 + 安全区（`--kt-safe-area-top/bottom`）。
+- **阶段 C 待真机实测项**（文档核实 · 真机待测）：`position: sticky`（Sticky、Tabs sticky）；NavBar/Tabbar `fixed` + 占位 + 安全区；Grid `square` 的 `padding-top: 100%`；Grid 边框线拼接；Collapse 箭头 rotate；Tabs 等宽布局（无横向滚动、无指示条位移，B 级）；Tabbar 角标定位；Collapse 高度展开动画（uvue 不支持自动高度动画时的定稿方案）。
+
 仍待阶段 B/C 或真机回填：
-- 真机复测上述 CSS 变量 / 选择器与内联 style / 安全区 / transition+rotate / loadFontFace 在 Android、iOS、HarmonyOS next、Web/H5、微信小程序的实际情况；
-- `position: sticky`（Sticky）、负边距（Row gutter）、`line-clamp` 多行省略、Tab 指示条位移、Collapse 高度展开动画；
+- 真机复测上述 CSS 变量 / 选择器与内联 style / 安全区 / transition+rotate / loadFontFace / Tabs·Tabbar / Grid / Collapse / Sticky 在 Android、iOS、HarmonyOS next、Web/H5、微信小程序的实际情况；
+- `line-clamp` 多行省略、Tabs 横向滚动与指示条位移动效（v2）；
 - 系统「减少动态效果」读取能力；
 - 组件 API 因 uni-app x 限制需偏离 Vant 的项（如 `custom-class` → `externalClass`），以开发定稿写入文档。
 
@@ -349,4 +356,5 @@
 - [x] 阶段 B 回填（Space gap B 级、Tag 两态、Empty 默认插画）
 - [x] kt-empty 默认空态插画：透明 PNG light/dark 2x+3x（static/empty/）+ 设计源脚本 gen-empty-illustration.py
 - [ ] 高级开发接入 Empty 默认插画后真机确认亮/暗切换与 120 展示清晰度
-- [ ] 阶段 B/C 实测项（sticky、负边距、line-clamp、Tab 指示条、Collapse 高度动画）回填
+- [x] 阶段 C 回填（Empty 接入 01ef8d0、Space 基线口径、Tabs 首期静态指示条/无横向滚动、Grid square 兜底、待真机项清单）
+- [ ] 阶段 B/C 真机实测项（sticky、Grid square 百分比 padding、NavBar/Tabbar fixed+安全区、Collapse 箭头与高度展开、Tabbar 角标、Tabs 等宽、line-clamp 多行）回填
