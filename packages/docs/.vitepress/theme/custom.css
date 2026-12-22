@@ -1,11 +1,106 @@
-/* Kite UI 文档站基础样式（品牌色对齐 --kt-primary-color: #1989fa）。 */
+/* Kite UI 文档站样式：品牌色全部取自 --kt-* token（由 kt-tokens.css 提供亮/暗两套）。 */
 :root {
-  --vp-c-brand-1: var(--kt-color-primary, #1989fa);
-  --vp-c-brand-2: var(--kt-color-primary, #1989fa);
-  --vp-c-brand-3: #0f6fd1;
+  --vp-c-brand-1: var(--kt-primary-color, #1989fa);
+  --vp-c-brand-2: var(--kt-primary-color, #1989fa);
+  --vp-c-brand-3: var(--kt-primary-color-active, #0e7be5);
+  --vp-c-brand-soft: var(--kt-primary-color-light, rgba(25, 137, 250, 0.14));
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(
+    120deg,
+    var(--kt-primary-color, #1989fa) 30%,
+    #41d1ff
+  );
+}
+
+.dark {
+  --vp-c-brand-1: var(--kt-primary-color, #3b9bff);
+  --vp-c-brand-2: var(--kt-primary-color, #3b9bff);
+  --vp-c-brand-3: var(--kt-primary-color-active, #2a86e6);
+  --vp-c-brand-soft: var(--kt-primary-color-light, #16273b);
 }
 
 .vp-home .name,
 .vp-home .text {
   letter-spacing: 0.01em;
+}
+
+/* Hero 文案不拆词：限制字号与宽度 */
+.vp-home .VPHero .text {
+  max-width: 100%;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.25;
+}
+
+.vp-home .VPHero .tagline {
+  max-width: 560px;
+}
+
+/* 组件卡片网格（ComponentGrid.vue） */
+.kt-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.kt-comp-card {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg);
+  text-decoration: none !important;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.kt-comp-card:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: var(--vp-shadow-2);
+}
+
+.kt-comp-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.kt-comp-card__name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.kt-comp-card__zh {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+.kt-comp-card__tags {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kt-comp-card__tags code {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+}
+
+.kt-comp-card__desc {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+
+.kt-comp-card__status {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--vp-c-brand-1);
 }

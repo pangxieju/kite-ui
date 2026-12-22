@@ -1,4 +1,14 @@
 import { defineConfig } from "vitepress";
+import { KITE_COMPONENTS, KITE_CATEGORIES } from "./component-data.mjs";
+
+const componentNavItems = (link: string, textOf: (c) => string) =>
+  KITE_CATEGORIES.map((cat) => ({
+    text: cat.title,
+    items: KITE_COMPONENTS.filter((c) => c.category === cat.key).map((c) => ({
+      text: textOf(c),
+      link: `${link}${c.id}`,
+    })),
+  }));
 
 const zhSidebar = [
   {
@@ -15,20 +25,27 @@ const zhSidebar = [
     text: "组件",
     items: [
       { text: "组件总览", link: "/components/" },
-      { text: "基础组件", link: "/components/basic" },
-      { text: "反馈组件", link: "/components/feedback" },
-      { text: "展示组件", link: "/components/display" },
-      { text: "导航组件", link: "/components/navigation" },
-      { text: "表单组件", link: "/components/form" },
-      { text: "业务组件", link: "/components/business" },
+      { text: "表单组件（二期）", link: "/components/form" },
+      { text: "业务组件（二期）", link: "/components/business" },
     ],
   },
+  ...componentNavItems("/components/", (c) => `${c.name} ${c.zh}`),
   {
     text: "参考",
     items: [
       { text: "兼容性表格", link: "/compatibility" },
       { text: "更新日志", link: "/changelog" },
       { text: "FAQ", link: "/faq" },
+    ],
+  },
+];
+
+const enSidebar = [
+  {
+    text: "Guide",
+    items: [
+      { text: "Getting Started", link: "/en/guide/getting-started" },
+      { text: "概览（简体中文）", link: "/" },
     ],
   },
 ];
@@ -58,22 +75,38 @@ export default defineConfig({
       },
     },
     en: {
-      label: "English",
+      label: "English (partial)",
       lang: "en-US",
       link: "/en/",
       themeConfig: {
-        nav: [{ text: "Guide", link: "/en/guide/getting-started" }],
-        sidebar: [
-          {
-            text: "Guide",
-            items: [{ text: "Getting Started", link: "/en/guide/getting-started" }],
-          },
+        nav: [
+          { text: "Guide", link: "/en/guide/getting-started" },
+          { text: "Components (中文)", link: "/components/" },
         ],
+        sidebar: enSidebar,
       },
     },
   },
   themeConfig: {
     socialLinks: [{ icon: "github", link: "https://github.com/pangxieju/kite-ui" }],
+    // 本地搜索：构建时生成索引，无需外部服务
+    search: {
+      provider: "local",
+      options: {
+        translations: {
+          button: { buttonText: "搜索文档", buttonAriaLabel: "搜索文档" },
+          modal: {
+            noResultsText: "没有找到相关结果",
+            resetButtonTitle: "清除查询",
+            footer: {
+              selectText: "选择",
+              navigateText: "切换",
+              closeText: "关闭",
+            },
+          },
+        },
+      },
+    },
     outline: { level: [2, 3], label: "本页目录" },
     docFooter: { prev: "上一页", next: "下一页" },
     returnToTopLabel: "回到顶部",

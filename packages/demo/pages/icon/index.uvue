@@ -1,98 +1,57 @@
 <script setup lang="ts">
 const names: string[] = [
-  'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down',
-  'close', 'check', 'plus', 'minus', 'more', 'search',
-  'delete', 'edit', 'refresh', 'setting',
-  'success', 'fail', 'warn', 'info', 'loading', 'clock',
-  'star', 'star-filled', 'like', 'like-filled', 'eye', 'eye-close', 'image',
-  'home', 'cart', 'user'
-]
+  "arrow-left", "arrow-right", "arrow-up", "arrow-down",
+  "close", "check", "plus", "minus", "more", "search",
+  "delete", "edit", "refresh", "setting",
+  "success", "fail", "warn", "info", "loading", "clock",
+  "star", "star-filled", "like", "like-filled", "eye", "eye-close", "image",
+  "home", "cart", "user",
+];
 
-const sizes: number[] = [12, 16, 22, 28, 32]
+const sizes: number[] = [12, 16, 22, 28, 32];
 </script>
 
 <template>
-  <kt-config-provider theme="auto">
-    <view class="demo-page">
-      <view class="demo-block">
-        <text class="demo-block-title">30 个首期图标（默认 16px / --kt-text-color-3）</text>
-        <view class="demo-icon-grid">
-          <view v-for="name in names" :key="name" class="demo-icon-cell">
-            <kt-icon :name="name" :size="22" />
-            <text class="demo-icon-name">{{ name }}</text>
-          </view>
+  <demo-page title="Icon 图标" desc="基于内置图标字体（30 个首期图标），可任意着色，支持加载圆环与图片回退。">
+    <demo-block title="30 个首期图标" desc="默认 16px，颜色 --kt-text-color-3">
+      <view class="demo-icon-grid">
+        <view v-for="name in names" :key="name" class="demo-icon-cell">
+          <kt-icon :name="name" :size="22" />
+          <text class="demo-icon-name">{{ name }}</text>
         </view>
       </view>
+    </demo-block>
 
-      <view class="demo-block">
-        <text class="demo-block-title">尺寸档位 12 / 16 / 22 / 28 / 32</text>
-        <view class="demo-row">
-          <view v-for="s in sizes" :key="s" class="demo-item">
-            <kt-icon name="star-filled" :size="s" color="var(--kt-warning-color)" />
-          </view>
-          <view class="demo-item"><kt-icon name="loading" :size="22" color="var(--kt-primary-color)" /></view>
+    <demo-block title="尺寸档位" desc="12 / 16 / 22 / 28 / 32">
+      <view class="demo-row">
+        <view v-for="s in sizes" :key="s" class="demo-item">
+          <kt-icon name="star-filled" :size="s" color="var(--kt-warning-color)" />
         </view>
+        <view class="demo-item"><kt-icon name="loading" :size="22" color="var(--kt-primary-color)" /></view>
       </view>
+    </demo-block>
 
-      <view class="demo-block">
-        <text class="demo-block-title">着色与角标</text>
-        <view class="demo-row">
-          <view class="demo-item"><kt-icon name="success" :size="22" color="var(--kt-success-color)" /></view>
-          <view class="demo-item"><kt-icon name="fail" :size="22" color="var(--kt-danger-color)" /></view>
-          <view class="demo-item"><kt-icon name="warn" :size="22" color="var(--kt-warning-color)" /></view>
-          <view class="demo-item"><kt-icon name="info" :size="22" color="var(--kt-primary-color)" /></view>
-          <view class="demo-item"><kt-icon name="cart" :size="22" dot color="var(--kt-text-color)" /></view>
-          <view class="demo-item"><kt-icon name="user" :size="22" color="var(--kt-text-color)" /></view>
-        </view>
+    <demo-block title="着色与角标">
+      <view class="demo-row">
+        <view class="demo-item"><kt-icon name="success" :size="22" color="var(--kt-success-color)" /></view>
+        <view class="demo-item"><kt-icon name="fail" :size="22" color="var(--kt-danger-color)" /></view>
+        <view class="demo-item"><kt-icon name="warn" :size="22" color="var(--kt-warning-color)" /></view>
+        <view class="demo-item"><kt-icon name="info" :size="22" color="var(--kt-primary-color)" /></view>
+        <view class="demo-item"><kt-icon name="cart" :size="22" dot color="var(--kt-text-color)" /></view>
+        <view class="demo-item"><kt-icon name="user" :size="22" color="var(--kt-text-color)" /></view>
       </view>
+    </demo-block>
 
-      <view class="demo-block">
-        <text class="demo-block-title">兼容性说明</text>
-        <text class="demo-note">形态：内嵌 iconfont（kt-icon.ttf，由 uni.loadFontFace 以 base64 加载，任意 color 着色、可旋转）。加载失败或未知名称时可回退 src 图片（仅预设色）。说明：iconfont 在微信小程序 / 鸿蒙 next 的加载待真机实测；loading 用 CSS 圆环实现，不依赖字体。图标许可：@vant/icons（MIT）。</text>
+    <demo-block title="图片回退" desc="未知图标名 + src 时渲染图片；loading 为 CSS 圆环">
+      <view class="demo-row">
+        <view class="demo-item"><kt-icon name="custom" :src="'/static/demo-image.png'" :size="28" /></view>
+        <view class="demo-item"><kt-icon name="loading" :size="32" color="var(--kt-text-color-2)" /></view>
       </view>
-    </view>
-  </kt-config-provider>
+    </demo-block>
+  </demo-page>
 </template>
 
 <style>
-  .demo-page {
-    flex: 1;
-    padding-top: 16px;
-    padding-bottom: 32px;
-  }
-
-  .demo-block {
-    padding-left: 16px;
-    padding-right: 16px;
-    margin-bottom: 16px;
-  }
-
-  .demo-block-title {
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 600;
-    color: var(--kt-text-color);
-    margin-bottom: 8px;
-  }
-
-  .demo-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .demo-item {
-    margin-right: 12px;
-    margin-bottom: 8px;
-  }
-
-  .demo-note {
-    font-size: 12px;
-    line-height: 18px;
-    color: var(--kt-text-color-3);
-  }
-
   .demo-icon-grid {
     display: flex;
     flex-direction: row;

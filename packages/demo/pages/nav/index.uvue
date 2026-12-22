@@ -1,99 +1,68 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from "vue";
 
-const lastEvent = ref('')
-const showFixed = ref(false)
+const lastEvent = ref("");
+const showFixed = ref(false);
 
 function logEvent(name: string): void {
-  lastEvent.value = name
+  lastEvent.value = name;
 }
 
 function toggleFixed(): void {
-  showFixed.value = !showFixed.value
+  showFixed.value = !showFixed.value;
 }
 </script>
 
 <template>
-  <kt-config-provider theme="auto">
-    <view class="demo-page">
-      <view class="demo-block">
-        <text class="demo-block-title">NavBar 基础</text>
-      </view>
-      <kt-navbar title="Kite UI" left-text="返回" right-text="菜单" @click-left="logEvent('click-left')" @click-right="logEvent('click-right')" />
-
-      <view class="demo-block">
-        <text class="demo-block-title">带图标 / 插槽</text>
-      </view>
-      <kt-navbar title="搜索" left-arrow :right-icon="'search'" @click-right="logEvent('click-right-icon')" />
-
-      <view class="demo-block">
-        <text class="demo-block-title">固定顶部（fixed + placeholder + 安全区）</text>
-        <kt-button type="primary" size="small" @click="toggleFixed">{{ showFixed ? '关闭固定 NavBar' : '显示固定 NavBar' }}</kt-button>
-      </view>
-
-      <view v-if="showFixed" class="demo-fixed-wrap">
-        <kt-navbar title="固定导航栏" fixed :placeholder="true" :safe-area-inset-top="true" @click-left="toggleFixed" />
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">Sticky 吸顶（滚动查看）</text>
-        <kt-sticky :offset-top="0" :z-index="99" background="var(--kt-background)">
-          <view class="demo-sticky-head">
-            <text class="demo-sticky-text">我是吸顶栏（position: sticky）</text>
-          </view>
-        </kt-sticky>
-      </view>
-
-      <view class="demo-block">
-        <kt-cell-group :border="false">
-          <kt-cell v-for="i in 12" :key="i" :title="'滚动内容 ' + i" :value="i % 2 == 0 ? '偶数' : '奇数'" />
-        </kt-cell-group>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-note">最近事件：{{ lastEvent == '' ? '无' : lastEvent }}</text>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">兼容性说明</text>
-        <text class="demo-note">NavBar 固定定位与 placeholder 高度按 46px + --kt-safe-area-top 计算；Sticky 依赖 position: sticky，官方支持情况需逐端真机验证，不支持端降级为普通流式排布；当前状态：代码已实现，待真机验收。</text>
-      </view>
+  <demo-page title="NavBar 导航栏 / Sticky 吸顶" desc="顶部导航栏与 position: sticky 吸顶容器。" note="NavBar fixed 时 placeholder 高度 = 46px + --kt-safe-area-top，不做动态测高；Sticky 依赖 position: sticky，不支持端降级普通流式（B 级）。">
+    <view class="demo-group">
+      <text class="demo-group-title">NavBar 导航栏</text>
+      <text class="demo-group-desc">左右文案与图标、插槽、fixed 占位与安全区</text>
     </view>
-  </kt-config-provider>
+
+    <demo-block title="基础用法" desc="left-text / right-text + click-left / click-right">
+      <kt-navbar title="Kite UI" left-text="返回" right-text="菜单" @click-left="logEvent('click-left')" @click-right="logEvent('click-right')" />
+    </demo-block>
+
+    <demo-block title="带图标" desc="right-icon / left-arrow">
+      <kt-navbar title="搜索" :left-arrow="true" right-icon="search" @click-right="logEvent('click-right-icon')" />
+    </demo-block>
+
+    <demo-block title="无边框" desc="border=false">
+      <kt-navbar title="无边框导航栏" :border="false" left-text="返回" right-text="菜单" />
+    </demo-block>
+
+    <demo-block title="固定顶部" desc="fixed + placeholder + safe-area-inset-top">
+      <kt-button type="primary" size="small" @click="toggleFixed">{{ showFixed ? "关闭固定 NavBar" : "显示固定 NavBar" }}</kt-button>
+    </demo-block>
+
+    <view v-if="showFixed">
+      <kt-navbar title="固定导航栏" fixed :placeholder="true" :safe-area-inset-top="true" @click-left="toggleFixed" />
+    </view>
+
+    <view class="demo-group">
+      <text class="demo-group-title">Sticky 吸顶</text>
+      <text class="demo-group-desc">滚动页面观察顶部吸顶栏（position: sticky）</text>
+    </view>
+
+    <kt-sticky :offset-top="0" :z-index="99" background="var(--kt-background)">
+      <view class="sticky-head">
+        <text class="sticky-text">我是吸顶栏（position: sticky）</text>
+      </view>
+    </kt-sticky>
+
+    <kt-cell-group :border="false">
+      <kt-cell v-for="i in 12" :key="i" :title="'滚动内容 ' + i" :value="i % 2 === 0 ? '偶数' : '奇数'" />
+    </kt-cell-group>
+
+    <demo-block title="事件">
+      <text class="demo-note">最近事件：{{ lastEvent === "" ? "无" : lastEvent }}</text>
+    </demo-block>
+  </demo-page>
 </template>
 
 <style>
-  .demo-page {
-    flex: 1;
-    padding-top: 16px;
-    padding-bottom: 32px;
-  }
-
-  .demo-block {
-    padding-left: 16px;
-    padding-right: 16px;
-    margin-bottom: 16px;
-  }
-
-  .demo-block-title {
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 600;
-    color: var(--kt-text-color);
-    margin-bottom: 8px;
-  }
-
-  .demo-note {
-    font-size: 12px;
-    line-height: 18px;
-    color: var(--kt-text-color-3);
-  }
-
-  .demo-fixed-wrap {
-    margin-bottom: 12px;
-  }
-
-  .demo-sticky-head {
+  .sticky-head {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -103,7 +72,7 @@ function toggleFixed(): void {
     background-color: var(--kt-primary-color-light);
   }
 
-  .demo-sticky-text {
+  .sticky-text {
     font-size: 12px;
     color: var(--kt-primary-color);
   }

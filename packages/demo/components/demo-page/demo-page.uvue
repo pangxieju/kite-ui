@@ -1,0 +1,206 @@
+<script setup lang="ts">
+import { computed } from "vue";
+import {
+  DEMO_PLATFORMS,
+  cycleDemoTheme,
+  demoLocaleLabel,
+  demoState,
+  demoThemeLabel,
+  toggleDemoLocale,
+} from "../../common/demo-settings";
+
+defineOptions({
+  name: "demo-page",
+});
+
+const props = withDefaults(
+  defineProps<{
+    /** Component title, e.g. "Button 按钮" */
+    title: string;
+    /** One-line description */
+    desc?: string;
+    /** Known differences / notes shown in the five-platform compatibility block */
+    note?: string;
+    /** Show the structured five-platform compatibility block. Default true. */
+    compat?: boolean;
+  }>(),
+  {
+    desc: "",
+    note: "",
+    compat: true,
+  }
+);
+
+const themeText = computed((): string => "切换主题：" + demoThemeLabel());
+const localeText = computed((): string => "语言：" + demoLocaleLabel());
+</script>
+
+<template>
+  <kt-config-provider :theme="demoState.theme" :locale="demoState.locale">
+    <view class="demo-root">
+      <view class="demo-header">
+        <text class="demo-header__title">{{ title }}</text>
+        <text v-if="desc !== ''" class="demo-header__desc">{{ desc }}</text>
+        <view class="demo-header__meta">
+          <view class="demo-header__status">
+            <text class="demo-header__status-text">代码已实现，待真机验收</text>
+          </view>
+        </view>
+        <view class="demo-header__actions">
+          <view class="demo-header__action">
+            <kt-button size="small" plain type="primary" @click="cycleDemoTheme">{{ themeText }}</kt-button>
+          </view>
+          <view class="demo-header__action">
+            <kt-button size="small" plain type="primary" @click="toggleDemoLocale">{{ localeText }}</kt-button>
+          </view>
+        </view>
+      </view>
+
+      <slot></slot>
+
+      <view v-if="compat" class="demo-compat">
+        <text class="demo-compat__title">五端兼容性</text>
+        <view v-for="platform in DEMO_PLATFORMS" :key="platform" class="demo-compat__row">
+          <text class="demo-compat__platform">{{ platform }}</text>
+          <view class="demo-compat__chip">
+            <text class="demo-compat__chip-text">代码已实现，待真机验收</text>
+          </view>
+        </view>
+        <text v-if="note !== ''" class="demo-compat__note">差异 / 说明：{{ note }}</text>
+        <text class="demo-compat__hint">状态口径与实测清单见 packages/components/COMPATIBILITY.md；真机验收前不写“已通过”。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-root {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding-top: 16px;
+    padding-bottom: 32px;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: var(--kt-background-2);
+  }
+
+  .demo-header {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+  }
+
+  .demo-header__title {
+    font-size: var(--kt-font-size-xxl);
+    line-height: 28px;
+    font-weight: var(--kt-font-weight-bold);
+    color: var(--kt-text-color);
+  }
+
+  .demo-header__desc {
+    margin-top: 4px;
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    color: var(--kt-text-color-2);
+  }
+
+  .demo-header__meta {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .demo-header__status {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: var(--kt-radius-max);
+    background-color: var(--kt-primary-color-light);
+  }
+
+  .demo-header__status-text {
+    font-size: var(--kt-font-size-sm);
+    line-height: 16px;
+    color: var(--kt-primary-color);
+  }
+
+  .demo-header__actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .demo-header__action {
+    margin-right: 8px;
+    margin-bottom: 4px;
+  }
+
+  .demo-compat {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    margin-top: 4px;
+    padding: 16px;
+    background-color: var(--kt-background);
+    border-radius: var(--kt-radius-lg);
+  }
+
+  .demo-compat__title {
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    font-weight: var(--kt-font-weight-medium);
+    color: var(--kt-text-color-2);
+  }
+
+  .demo-compat__row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .demo-compat__platform {
+    font-size: var(--kt-font-size-sm);
+    line-height: 18px;
+    color: var(--kt-text-color);
+  }
+
+  .demo-compat__chip {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: var(--kt-radius-max);
+    background-color: var(--kt-background-3);
+  }
+
+  .demo-compat__chip-text {
+    font-size: var(--kt-font-size-xs);
+    line-height: 14px;
+    color: var(--kt-text-color-3);
+  }
+
+  .demo-compat__note {
+    margin-top: 12px;
+    font-size: var(--kt-font-size-sm);
+    line-height: 18px;
+    color: var(--kt-text-color-2);
+  }
+
+  .demo-compat__hint {
+    margin-top: 8px;
+    font-size: var(--kt-font-size-xs);
+    line-height: 16px;
+    color: var(--kt-text-color-3);
+  }
+</style>

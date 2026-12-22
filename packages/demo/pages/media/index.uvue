@@ -1,92 +1,76 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from "vue";
 
-const errorCount = ref(0)
+const errorCount = ref(0);
 
 function onImageError(): void {
-  errorCount.value = errorCount.value + 1
+  errorCount.value = errorCount.value + 1;
 }
 </script>
 
 <template>
-  <kt-config-provider theme="auto">
-    <view class="demo-page">
-      <view class="demo-block">
-        <text class="demo-block-title">Image 基础</text>
-        <view class="demo-row">
-          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" /></view>
-          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="80" :height="80" round /></view>
-        </view>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">fit 裁剪模式（fill / contain / cover）</text>
-        <view class="demo-row">
-          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="fill" radius="4" /></view>
-          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="contain" radius="4" /></view>
-          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="cover" round /></view>
-        </view>
-        <text class="demo-note">none / scale-down 在 uni image mode 下分别近似为 center / aspectFit。</text>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">加载失败占位</text>
-        <view class="demo-row">
-          <view class="demo-img-item"><kt-image src="/static/not-exists.png" :width="100" :height="100" radius="8" @error="onImageError" /></view>
-        </view>
-        <text class="demo-note">error 次数：{{ errorCount }}</text>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">Empty 空状态</text>
-        <kt-empty />
-        <kt-empty description="没有搜索结果" :image-size="120">
-          <kt-button type="primary" size="small">刷新重试</kt-button>
-        </kt-empty>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">兼容性说明</text>
-        <text class="demo-note">Image：@load/@error 事件、mode 映射、lazy-load、圆角裁剪需逐端实测。Empty 默认插画 120×120，按 ConfigProvider 解析后的亮/暗主题切换 light/dark 资源（不用 CSS filter）；传入 image 属性或 #image 插槽时完全替换；描述文案接入 i18n（暂无数据 / No data）。当前状态：代码已实现，待真机验收。</text>
-      </view>
+  <demo-page title="Image 图片 / Empty 空状态" desc="图片裁剪与占位，空状态插画与操作。" note="Image fit 映射 uni image mode（none→center、scale-down→aspectFit），@load/@error、lazy-load 逐端真机验证；Empty 默认插画按主题切换 static/empty/empty-{light,dark}@3x.png，uni_modules static 路径待真机验证。">
+    <view class="demo-group">
+      <text class="demo-group-title">Image 图片</text>
+      <text class="demo-group-desc">圆角、圆形、填充模式、加载占位与失败占位</text>
     </view>
-  </kt-config-provider>
+
+    <demo-block title="基础用法" desc="radius=8 与 round 圆形">
+      <view class="demo-row">
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" /></view>
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="80" :height="80" round /></view>
+      </view>
+    </demo-block>
+
+    <demo-block title="填充模式" desc="fill / contain / cover（none、scale-down 为近似映射）">
+      <view class="demo-row">
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="fill" radius="4" /></view>
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="contain" radius="4" /></view>
+        <view class="demo-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="cover" round /></view>
+      </view>
+    </demo-block>
+
+    <demo-block title="加载失败与 error 插槽" desc="内置 image 图标占位；可通过 #error 插槽自定义">
+      <view class="demo-row">
+        <view class="demo-item"><kt-image src="/static/not-exists.png" :width="100" :height="100" radius="8" @error="onImageError" /></view>
+        <view class="demo-item">
+          <kt-image src="/static/not-exists-2.png" :width="100" :height="100" radius="8">
+            <template v-slot:error>
+              <text class="media-error-slot">加载失败</text>
+            </template>
+          </kt-image>
+        </view>
+      </view>
+      <text class="demo-note">error 次数：{{ errorCount }}</text>
+    </demo-block>
+
+    <demo-block title="懒加载" desc="lazy-load 仅在 page / scroll-view 内生效（逐端验证）">
+      <kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" :lazy-load="true" />
+    </demo-block>
+
+    <view class="demo-group">
+      <text class="demo-group-title">Empty 空状态</text>
+      <text class="demo-group-desc">默认插画（亮/暗两套）、描述国际化、image 属性与 #image 插槽替换</text>
+    </view>
+
+    <demo-block title="默认插画" desc="切换页头主题为暗色查看 light/dark 两套插画">
+      <kt-empty />
+    </demo-block>
+
+    <demo-block title="自定义描述与底部操作">
+      <kt-empty description="没有搜索结果" :image-size="120">
+        <kt-button type="primary" size="small">刷新重试</kt-button>
+      </kt-empty>
+    </demo-block>
+
+    <demo-block title="image 属性替换插画">
+      <kt-empty image="/static/demo-image.png" description="使用自定义插画" :image-size="120" />
+    </demo-block>
+  </demo-page>
 </template>
 
 <style>
-  .demo-page {
-    flex: 1;
-    padding-top: 16px;
-    padding-bottom: 32px;
-  }
-
-  .demo-block {
-    padding-left: 16px;
-    padding-right: 16px;
-    margin-bottom: 16px;
-  }
-
-  .demo-block-title {
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 600;
-    color: var(--kt-text-color);
-    margin-bottom: 8px;
-  }
-
-  .demo-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .demo-img-item {
-    margin-right: 8px;
-    margin-bottom: 8px;
-  }
-
-  .demo-note {
+  .media-error-slot {
     font-size: 12px;
     line-height: 18px;
     color: var(--kt-text-color-3);

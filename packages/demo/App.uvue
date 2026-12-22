@@ -14,4 +14,48 @@ page {
   background-color: var(--kt-background-2);
   color: var(--kt-text-color);
 }
+
+/* 页面级共享工具类（样式隔离 2.0 下页面可引用全局 class；组件内部不引用） */
+.demo-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.demo-item {
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.demo-gap {
+  height: 8px;
+}
+
+.demo-group {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.demo-group-title {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--kt-text-color);
+}
+
+.demo-group-desc {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--kt-text-color-3);
+}
+
+.demo-note {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--kt-text-color-3);
+}
 </style>

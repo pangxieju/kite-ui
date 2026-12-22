@@ -1,6 +1,6 @@
 # Getting Started
 
-> English documentation is a placeholder for now. Please refer to the [简体中文快速开始](/guide/getting-started) for complete details.
+> English documentation is partial (this page + the home page only). Please refer to the [简体中文快速开始](/guide/getting-started) and [组件总览](/components/) for complete details.
 
 ## Requirements
 

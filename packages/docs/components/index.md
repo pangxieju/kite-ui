@@ -1,44 +1,29 @@
 # 组件总览
 
-Kite UI 首期精做 **20 个基础组件**（含子组件），视觉与命名对齐 Vant 4，统一使用 `kt-` 标签前缀与 `--kt-*` CSS 变量。当前真源位于 `packages/components/uni_modules/kite-ui`：P0 基座与阶段 A 6 个组件已实现，其余组件规划中。
+Kite UI 首期精做 **20 个基础组件**（含子组件），视觉与命名对齐 Vant 4，统一使用 `kt-` 标签前缀与 `--kt-*` CSS 变量。真源位于 `packages/components/uni_modules/kite-ui`，**20 个组件代码已全部实现**。
 
-> 状态说明：**待真机验证（代码已实现）** = 代码已落地并通过静态检查，等待五端真机验收；**规划中** = 接口与实现落地中；**已交付** = 五端验收结果已登记到 [兼容性表格](/compatibility)。组件页会在交付时补充多端演示、Props / Events / Slots / 方法 / CSS 变量表格。
+> 状态说明：全站统一口径 **代码已实现，待真机验收（文档核实 · 真机待测）**。首期要求五端（Android / iOS / HarmonyOS next / Web H5 / 微信小程序）全部达到 A 或 B 级；真机验收前不得写“已通过”。状态定义、能力实测单（C1–C19）与逐组件待测项唯一来源：仓库 `packages/components/COMPATIBILITY.md`；验收结果回填到 [兼容性表格](/compatibility)。
 
-## 分组导航
+## 组件卡片
 
-| 分组     | 页面                               | 首期组件                                                                       |
-| -------- | ---------------------------------- | ------------------------------------------------------------------------------ |
-| 基础组件 | [基础组件](/components/basic)      | Button、Icon、Cell / CellGroup、Layout（Row/Col）、Space、Popup                |
-| 反馈组件 | [反馈组件](/components/feedback)   | Toast、Dialog                                                                  |
-| 展示组件 | [展示组件](/components/display)    | Typography（Text）、Divider、Tag、Badge、Image、Empty、Collapse / CollapseItem |
-| 导航组件 | [导航组件](/components/navigation) | Grid / GridItem、Sticky、NavBar、Tabs / Tab、Tabbar / TabbarItem               |
-| 表单组件 | [表单组件](/components/form)       | 首期暂无（候补：Form / Field、Input 等）                                       |
-| 业务组件 | [业务组件](/components/business)   | 首期暂无（候补：AddressEdit、ContactCard、Coupon 等）                          |
+<ComponentGrid />
 
-## 首期 20 个组件清单
+## 分组入口
 
-| 序号 | 组件                    | 标签                                   | 分组 | 阶段   | 状态                     |
-| ---- | ----------------------- | -------------------------------------- | ---- | ------ | ------------------------ |
-| 1    | Button                  | `<kt-button>`                          | 基础 | 阶段 A | 待真机验证（代码已实现） |
-| 2    | Cell / CellGroup        | `<kt-cell>` / `<kt-cell-group>`        | 基础 | 阶段 A | 待真机验证（代码已实现） |
-| 3    | Icon                    | `<kt-icon>`                            | 基础 | 阶段 A | 待真机验证（代码已实现） |
-| 4    | Popup                   | `<kt-popup>`                           | 基础 | 阶段 A | 待真机验证（代码已实现） |
-| 5    | Toast                   | `<kt-toast>`                           | 反馈 | 阶段 A | 待真机验证（代码已实现） |
-| 6    | Dialog                  | `<kt-dialog>`                          | 反馈 | 阶段 A | 待真机验证（代码已实现） |
-| 7    | Layout（Row / Col）     | `<kt-row>` / `<kt-col>`                | 基础 | 阶段 B | 规划中                   |
-| 8    | Space                   | `<kt-space>`                           | 基础 | 阶段 B | 规划中                   |
-| 9    | Typography（Text）      | `<kt-text>`                            | 展示 | 阶段 B | 规划中                   |
-| 10   | Divider                 | `<kt-divider>`                         | 展示 | 阶段 B | 规划中                   |
-| 11   | Tag                     | `<kt-tag>`                             | 展示 | 阶段 B | 规划中                   |
-| 12   | Badge                   | `<kt-badge>`                           | 展示 | 阶段 B | 规划中                   |
-| 13   | Image                   | `<kt-image>`                           | 展示 | 阶段 B | 规划中                   |
-| 14   | Empty                   | `<kt-empty>`                           | 展示 | 阶段 B | 规划中                   |
-| 15   | Grid / GridItem         | `<kt-grid>` / `<kt-grid-item>`         | 导航 | 阶段 C | 规划中                   |
-| 16   | Collapse / CollapseItem | `<kt-collapse>` / `<kt-collapse-item>` | 展示 | 阶段 C | 规划中                   |
-| 17   | Sticky                  | `<kt-sticky>`                          | 导航 | 阶段 C | 规划中                   |
-| 18   | NavBar                  | `<kt-nav-bar>`                         | 导航 | 阶段 C | 规划中                   |
-| 19   | Tabs / Tab              | `<kt-tabs>` / `<kt-tab>`               | 导航 | 阶段 C | 规划中                   |
-| 20   | Tabbar / TabbarItem     | `<kt-tabbar>` / `<kt-tabbar-item>`     | 导航 | 阶段 C | 规划中                   |
+| 分组     | 页面                               | 首期组件                                                         |
+| -------- | ---------------------------------- | ---------------------------------------------------------------- |
+| 基础组件 | [基础组件](/components/basic)      | Button、Cell / CellGroup、Icon、Popup、Row / Col、Space          |
+| 反馈组件 | [反馈组件](/components/feedback)   | Toast、Dialog                                                    |
+| 展示组件 | [展示组件](/components/display)    | Text、Divider、Tag、Badge、Image、Empty、Collapse / CollapseItem |
+| 导航组件 | [导航组件](/components/navigation) | Grid / GridItem、Sticky、NavBar、Tabs / Tab、Tabbar / TabbarItem |
+| 表单组件 | [表单组件](/components/form)       | 二期（Form / Field、Input 等，见 issue #7、#8 等组件需求）       |
+| 业务组件 | [业务组件](/components/business)   | 二期（AddressEdit、ContactCard、Coupon 等）                      |
+
+## 逐组件文档
+
+每个组件一页（侧栏按分组逐组件列出）：多端演示入口 + 代码示例 + Props / Events / Slots / 方法 / CSS 变量表 + 五端兼容性表 + 与 Vant 4 的 API 差异链接。示例：[Button 按钮](/components/button)、[Popup 弹出层](/components/popup)、[Tabs 标签页](/components/tabs)。
+
+> 真机截图与逐端验收结果待五端验收后回填（见 issue #15、#9）。
 
 ## P0 基座能力（不计入 20 个组件）
 
@@ -58,5 +43,6 @@ Kite UI 首期精做 **20 个基础组件**（含子组件），视觉与命名�
 ## 相关
 
 - [兼容性表格](/compatibility)
+- [与 Vant 4 的 API 差异](/guide/api-differences)
 - [快速开始](/guide/getting-started)
 - [主题定制](/guide/theming)

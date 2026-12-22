@@ -1,108 +1,64 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from "vue";
 
-const active1 = ref<string[]>(['1'])
-const active2 = ref<string[]>([])
-const active3 = ref<string[]>(['a', 'b'])
-const lastEvent = ref('')
+const active1 = ref<string[]>(["1"]);
+const active2 = ref<string[]>([]);
+const active3 = ref<string[]>(["a", "b"]);
+const lastEvent = ref("");
 
 function onChange(name: string, active: boolean): void {
-  lastEvent.value = name + ' -> ' + (active ? 'open' : 'close')
+  lastEvent.value = name + " -> " + (active ? "open" : "close");
 }
 </script>
 
 <template>
-  <kt-config-provider theme="auto">
-    <view class="demo-page">
+  <demo-page title="Collapse 折叠面板" desc="折叠面板，支持手风琴、多开、默认展开、禁用与自定义标题插槽。" note="箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；首期无高度展开动画（B 级）。">
+    <demo-block title="基础用法" desc="默认展开第 1 项（v-model 初值 ['1']）">
       <kt-collapse v-model="active1" @change="onChange">
-        <kt-collapse-item name="1" title="基础用法" value="内容">
-          <text class="demo-content">折叠内容区：通过 v-model（string[]）控制展开项。</text>
+        <kt-collapse-item name="1" title="默认展开项" value="内容">
+          <text class="collapse-content">折叠内容区：通过 v-model（string[]）控制展开项。</text>
         </kt-collapse-item>
         <kt-collapse-item name="2" title="带描述" label="描述信息">
-          <text class="demo-content">第二项内容。</text>
+          <text class="collapse-content">第二项内容。</text>
         </kt-collapse-item>
         <kt-collapse-item name="3" title="禁用项" disabled>
-          <text class="demo-content">不会展开。</text>
+          <text class="collapse-content">不会展开。</text>
         </kt-collapse-item>
       </kt-collapse>
+    </demo-block>
 
-      <view class="demo-gap"></view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">手风琴模式（accordion）</text>
-      </view>
-      <kt-collapse v-model="active2" accordion>
+    <demo-block title="手风琴模式" desc="accordion：同时只展开一项">
+      <kt-collapse v-model="active2" accordion @change="onChange">
         <kt-collapse-item name="a" title="手风琴 1">
-          <text class="demo-content">同时只展开一项。</text>
+          <text class="collapse-content">同时只展开一项（v-model 仍为数组）。</text>
         </kt-collapse-item>
         <kt-collapse-item name="b" title="手风琴 2">
-          <text class="demo-content">展开它会自动收起其它项。</text>
+          <text class="collapse-content">展开它会自动收起其它项。</text>
         </kt-collapse-item>
         <kt-collapse-item name="c" title="手风琴 3">
-          <text class="demo-content">第三项。</text>
+          <text class="collapse-content">第三项。</text>
         </kt-collapse-item>
       </kt-collapse>
+    </demo-block>
 
-      <view class="demo-gap"></view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">多开 + 无边框 + 左侧图标</text>
-      </view>
+    <demo-block title="多开 + 无边框 + 左侧图标">
       <kt-collapse v-model="active3" :border="false">
         <kt-collapse-item name="a" title="项 A" icon="setting">
-          <text class="demo-content">A 内容。</text>
+          <text class="collapse-content">A 内容。</text>
         </kt-collapse-item>
         <kt-collapse-item name="b" title="项 B" icon="user">
-          <text class="demo-content">B 内容。</text>
+          <text class="collapse-content">B 内容。</text>
         </kt-collapse-item>
       </kt-collapse>
-
-      <view class="demo-block">
-        <text class="demo-note">最近事件：{{ lastEvent == '' ? '无' : lastEvent }}</text>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">兼容性说明</text>
-        <text class="demo-note">展开/收起使用 v-if 渐显（不做高度动画，符合规范 B 级允许）；箭头 rotate(180deg) 过渡待真机验证；当前状态：代码已实现，待真机验收。</text>
-      </view>
-    </view>
-  </kt-config-provider>
+      <text class="demo-note">最近事件：{{ lastEvent === "" ? "无" : lastEvent }}</text>
+    </demo-block>
+  </demo-page>
 </template>
 
 <style>
-  .demo-page {
-    flex: 1;
-    padding-top: 16px;
-    padding-bottom: 32px;
-  }
-
-  .demo-block {
-    padding-left: 16px;
-    padding-right: 16px;
-    margin-bottom: 16px;
-  }
-
-  .demo-block-title {
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 600;
-    color: var(--kt-text-color);
-    margin-bottom: 8px;
-  }
-
-  .demo-content {
+  .collapse-content {
     font-size: 12px;
     line-height: 20px;
     color: var(--kt-text-color-2);
-  }
-
-  .demo-note {
-    font-size: 12px;
-    line-height: 18px;
-    color: var(--kt-text-color-3);
-  }
-
-  .demo-gap {
-    height: 12px;
   }
 </style>

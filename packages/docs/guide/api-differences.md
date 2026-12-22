@@ -1,0 +1,27 @@
+# 与 Vant 4 的 API 差异
+
+首期以 uni-app x（Android / iOS / HarmonyOS next / Web / 微信小程序，HBuilderX >= 5.33 蒸汽模式）的可实现性为前提，对 Vant 4 的部分 API 做了有意识的取舍。
+
+**唯一清单（细节、原因与后续计划以它为准）**：[`packages/components/README.md` → 与 Vant 4 的 API 差异（首期）](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)。本页只做索引，不重复维护细节；组件页、兼容性表按条目编号引用。
+
+| #   | 差异项                                | 一句话摘要                                                                                    |
+| --- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| 1   | Collapse `v-model`                    | 固定为 `string[]`（accordion 也只保留一项，仍传数组）                                         |
+| 2   | Tabs / Tabbar `v-model` 名称          | 固定为 `string`                                                                               |
+| 3   | Tabs 布局与指示条                     | 等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入）、仅 line 风格、无 swipeable（B 级） |
+| 4   | Tabbar 模式                           | 仅 `v-model` 受控，无 `route` 模式；`fixed` 与 `placeholder` 默认 true                        |
+| 5   | NavBar 高度                           | 固定 46px，不做动态测高与滚动渐变                                                             |
+| 6   | Sticky                                | `position: sticky`，不支持端降级普通流式（B 级）                                              |
+| 7   | Grid 方形模式与边框                   | `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接        |
+| 8   | Space 间距实现                        | flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33 基线                                       |
+| 9   | Typography 省略                       | 仅单行 `ellipsis`；多行按原样换行不截断；`type` 为单值枚举                                    |
+| 10  | Empty 默认插画                        | 自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）；`image` / `#image` 替换     |
+| 11  | Tabs 手势切换（swipeable / animated） | 首期不做，仅点击切换                                                                          |
+
+> 对某条差异有异议或希望二期支持：欢迎在 [GitHub Issues](https://github.com/pangxieju/kite-ui/issues) 提出（首期差异的二期跟进项见 issue #17–#22）。
+
+## 相关
+
+- [组件总览](/components/)
+- [兼容性表格](/compatibility)
+- [主题定制](/guide/theming)

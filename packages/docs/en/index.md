@@ -17,7 +17,7 @@ features:
   - title: Vant 4 aligned
     details: Component naming, APIs and design tokens follow Vant 4 conventions.
   - title: English docs in progress
-    details: The Chinese documentation is the source of truth for now. English pages are placeholders.
+    details: The Simplified Chinese documentation is the source of truth. Only this home page and Getting Started are translated so far; the language switch is labelled "English (partial)".
 ---
 
 ## Note

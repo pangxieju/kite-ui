@@ -1,0 +1,59 @@
+<script setup lang="ts">
+defineOptions({
+  name: "demo-block",
+});
+
+withDefaults(
+  defineProps<{
+    title?: string;
+    desc?: string;
+  }>(),
+  {
+    title: "",
+    desc: "",
+  }
+);
+</script>
+
+<template>
+  <view class="demo-block">
+    <text v-if="title !== ''" class="demo-block__title">{{ title }}</text>
+    <text v-if="desc !== ''" class="demo-block__desc">{{ desc }}</text>
+    <view class="demo-block__body">
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<style>
+  /* Vant 风格 demo block：白底卡片、圆角 8、内边距 16、块间距 12 */
+  .demo-block {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 16px;
+    margin-bottom: 12px;
+    background-color: var(--kt-background);
+    border-radius: var(--kt-radius-lg);
+  }
+
+  .demo-block__title {
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    font-weight: var(--kt-font-weight-medium);
+    color: var(--kt-text-color-2);
+  }
+
+  .demo-block__desc {
+    margin-top: 4px;
+    font-size: var(--kt-font-size-sm);
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .demo-block__body {
+    display: flex;
+    flex-direction: column;
+    margin-top: 12px;
+  }
+</style>

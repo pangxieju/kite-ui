@@ -1,140 +1,123 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from "vue";
 
-const closeCount = ref(0)
+const closeCount = ref(0);
 
 function onTagClose(): void {
-  closeCount.value = closeCount.value + 1
+  closeCount.value = closeCount.value + 1;
 }
 </script>
 
 <template>
-  <kt-config-provider theme="auto">
-    <view class="demo-page">
-      <view class="demo-block">
-        <text class="demo-block-title">Typography 文本</text>
-        <kt-text type="default" size="lg" text="default / 16px" />
-        <kt-text type="primary" text="primary 主色文本" />
-        <kt-text type="success" text="success 成功文本" />
-        <kt-text type="warning" text="warning 警告文本" />
-        <kt-text type="danger" text="danger 危险文本" />
-        <kt-text type="secondary" text="secondary 次要文本" />
-        <kt-text type="plain" text="plain 辅助文本" />
-        <kt-text type="disabled" text="disabled 禁用文本" />
-        <kt-text type="strong" size="xl" text="strong 强调标题" />
-        <kt-text type="italic" text="italic 斜体（真机待测）" />
-        <kt-text :size="20" text="自定义 size=20" />
-        <view class="demo-ellipsis-box">
-          <kt-text ellipsis text="这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证单行省略号效果" />
-        </view>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">Divider 分割线</text>
-        <kt-divider />
-        <kt-divider content="居中文字" />
-        <kt-divider content="左侧文字" content-position="left" />
-        <kt-divider content="右侧文字" content-position="right" />
-        <kt-divider dashed />
-        <view class="demo-divider-row">
-          <kt-text text="上方" />
-          <kt-divider vertical />
-          <kt-text text="竖线 vertical" />
-        </view>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">Tag 标签</text>
-        <view class="demo-row">
-          <view class="demo-item"><kt-tag text="default" /></view>
-          <view class="demo-item"><kt-tag type="primary" text="primary" /></view>
-          <view class="demo-item"><kt-tag type="success" text="success" /></view>
-          <view class="demo-item"><kt-tag type="warning" text="warning" /></view>
-          <view class="demo-item"><kt-tag type="danger" text="danger" /></view>
-        </view>
-        <view class="demo-row">
-          <view class="demo-item"><kt-tag plain type="primary" text="plain primary" /></view>
-          <view class="demo-item"><kt-tag plain type="danger" text="plain danger" /></view>
-          <view class="demo-item"><kt-tag type="primary" round text="round" /></view>
-          <view class="demo-item"><kt-tag type="success" size="large" text="large" /></view>
-          <view class="demo-item"><kt-tag type="primary" closeable text="closeable" @close="onTagClose" /></view>
-        </view>
-        <kt-text type="plain" size="sm" :text="'关闭次数：' + closeCount" />
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">Badge 徽标</text>
-        <view class="demo-row">
-          <view class="demo-item"><kt-badge content="3" /></view>
-          <view class="demo-item"><kt-badge content="120" :max="99" /></view>
-          <view class="demo-item"><kt-badge dot /></view>
-          <view class="demo-item"><kt-badge content="new" color="var(--kt-primary-color)" /></view>
-          <view class="demo-item"><kt-badge content="0" :show-zero="false" /></view>
-        </view>
-        <view class="demo-row demo-row--badge">
-          <view class="demo-item"><kt-badge content="5"><view class="demo-box"><kt-icon name="cart" :size="22" /></view></kt-badge></view>
-          <view class="demo-item"><kt-badge dot><view class="demo-box"><kt-icon name="user" :size="22" /></view></kt-badge></view>
-          <view class="demo-item"><kt-badge content="99+"><view class="demo-box"><kt-icon name="home" :size="22" /></view></kt-badge></view>
-        </view>
-      </view>
-
-      <view class="demo-block">
-        <text class="demo-block-title">兼容性说明</text>
-        <text class="demo-note">Text 多行 line-clamp、italic 斜体、Divider 虚线 border 样式、Badge 角标绝对定位与 translate(50%,-50%) 需逐端真机实测后回填。单行省略使用 overflow/white-space/text-overflow。</text>
-      </view>
+  <demo-page title="展示组件" desc="Text 文本、Divider 分割线、Tag 标签、Badge 徽标。" note="Text 仅单行省略（多行不截断）、italic 待实测；Divider dashed/vertical 渲染待实测；Badge 角标 absolute + translate 定位待实测。">
+    <view class="demo-group">
+      <text class="demo-group-title">Text 文本</text>
+      <text class="demo-group-desc">语义色、字号档位、单行省略</text>
     </view>
-  </kt-config-provider>
+
+    <demo-block title="类型" desc="default / primary / success / warning / danger / secondary / plain / disabled / strong / italic">
+      <kt-text type="default" size="lg" text="default / 16px" />
+      <kt-text type="primary" text="primary 主色文本" />
+      <kt-text type="success" text="success 成功文本" />
+      <kt-text type="warning" text="warning 警告文本" />
+      <kt-text type="danger" text="danger 危险文本" />
+      <kt-text type="secondary" text="secondary 次要文本" />
+      <kt-text type="plain" text="plain 辅助文本" />
+      <kt-text type="disabled" text="disabled 禁用文本" />
+      <kt-text type="strong" size="xl" text="strong 强调标题" />
+      <kt-text type="italic" text="italic 斜体（待真机验证）" />
+    </demo-block>
+
+    <demo-block title="字号档位" desc="xs 10 / sm 12 / md 14 / lg 16 / xl 18 / xxl 20，也支持数字 px">
+      <view class="demo-row">
+        <view class="demo-item"><kt-text size="xs" text="xs 10" /></view>
+        <view class="demo-item"><kt-text size="sm" text="sm 12" /></view>
+        <view class="demo-item"><kt-text size="md" text="md 14" /></view>
+        <view class="demo-item"><kt-text size="lg" text="lg 16" /></view>
+        <view class="demo-item"><kt-text size="xl" text="xl 18" /></view>
+        <view class="demo-item"><kt-text size="xxl" text="xxl 20" /></view>
+        <view class="demo-item"><kt-text :size="24" text="24px" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block title="单行省略" desc="ellipsis；多行按原样换行不截断">
+      <kt-text ellipsis text="这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证单行省略号效果" />
+    </demo-block>
+
+    <view class="demo-group">
+      <text class="demo-group-title">Divider 分割线</text>
+      <text class="demo-group-desc">内容位置、虚线、竖线</text>
+    </view>
+
+    <demo-block title="分割线样式">
+      <kt-divider />
+      <kt-divider content="居中文字" />
+      <kt-divider content="左侧文字" content-position="left" />
+      <kt-divider content="右侧文字" content-position="right" />
+      <kt-divider dashed content="虚线分割线" />
+      <view class="divider-row">
+        <kt-text text="文本" />
+        <kt-divider vertical />
+        <kt-text text="竖线 vertical" />
+        <kt-divider vertical dashed />
+        <kt-text text="虚线竖线" />
+      </view>
+    </demo-block>
+
+    <view class="demo-group">
+      <text class="demo-group-title">Tag 标签</text>
+      <text class="demo-group-desc">类型、朴素、圆角、大号、可关闭</text>
+    </view>
+
+    <demo-block title="基础与类型">
+      <view class="demo-row">
+        <view class="demo-item"><kt-tag text="default" /></view>
+        <view class="demo-item"><kt-tag type="primary" text="primary" /></view>
+        <view class="demo-item"><kt-tag type="success" text="success" /></view>
+        <view class="demo-item"><kt-tag type="warning" text="warning" /></view>
+        <view class="demo-item"><kt-tag type="danger" text="danger" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block title="朴素、圆角、大号与关闭">
+      <view class="demo-row">
+        <view class="demo-item"><kt-tag plain type="primary" text="plain primary" /></view>
+        <view class="demo-item"><kt-tag plain type="danger" text="plain danger" /></view>
+        <view class="demo-item"><kt-tag type="primary" round text="round" /></view>
+        <view class="demo-item"><kt-tag type="success" size="large" text="large" /></view>
+        <view class="demo-item"><kt-tag type="primary" plain round size="large" text="large plain round" /></view>
+        <view class="demo-item"><kt-tag type="primary" closeable text="closeable" @close="onTagClose" /></view>
+      </view>
+      <kt-text type="plain" size="sm" :text="'关闭次数：' + closeCount" />
+    </demo-block>
+
+    <view class="demo-group">
+      <text class="demo-group-title">Badge 徽标</text>
+      <text class="demo-group-desc">独立展示、上限 99+、圆点、自定义色、容器角标</text>
+    </view>
+
+    <demo-block title="独立展示">
+      <view class="demo-row">
+        <view class="demo-item"><kt-badge content="3" /></view>
+        <view class="demo-item"><kt-badge content="120" :max="99" /></view>
+        <view class="demo-item"><kt-badge dot /></view>
+        <view class="demo-item"><kt-badge content="new" color="var(--kt-primary-color)" /></view>
+        <view class="demo-item"><kt-badge content="0" :show-zero="false" /></view>
+      </view>
+    </demo-block>
+
+    <demo-block title="容器角标" desc="包裹子元素时绝对定位到右上角">
+      <view class="demo-row badge-row">
+        <view class="demo-item"><kt-badge content="5"><view class="badge-box"><kt-icon name="cart" :size="22" /></view></kt-badge></view>
+        <view class="demo-item"><kt-badge dot><view class="badge-box"><kt-icon name="user" :size="22" /></view></kt-badge></view>
+        <view class="demo-item"><kt-badge content="99+"><view class="badge-box"><kt-icon name="home" :size="22" /></view></kt-badge></view>
+      </view>
+    </demo-block>
+  </demo-page>
 </template>
 
 <style>
-  .demo-page {
-    flex: 1;
-    padding-top: 16px;
-    padding-bottom: 32px;
-  }
-
-  .demo-block {
-    padding-left: 16px;
-    padding-right: 16px;
-    margin-bottom: 16px;
-  }
-
-  .demo-block-title {
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 600;
-    color: var(--kt-text-color);
-    margin-bottom: 8px;
-  }
-
-  .demo-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .demo-row--badge {
-    margin-top: 12px;
-  }
-
-  .demo-item {
-    margin-right: 8px;
-    margin-bottom: 8px;
-  }
-
-  .demo-note {
-    font-size: 12px;
-    line-height: 18px;
-    color: var(--kt-text-color-3);
-  }
-
-  .demo-ellipsis-box {
-    width: 100%;
-    margin-top: 4px;
-  }
-
-  .demo-divider-row {
+  .divider-row {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -142,7 +125,12 @@ function onTagClose(): void {
     padding-right: 8px;
   }
 
-  .demo-box {
+  .badge-row {
+    margin-top: 4px;
+    padding-top: 8px;
+  }
+
+  .badge-box {
     display: flex;
     flex-direction: row;
     align-items: center;

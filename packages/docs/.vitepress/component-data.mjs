@@ -1,0 +1,502 @@
+// Kite UI documentation component metadata (single source for sidebar, overview cards and component pages).
+// Field reference:
+//   id            route segment: /components/<id>
+//   name / zh     English + Chinese display names
+//   tags          component tags (kebab-case, easycom)
+//   category      basic | feedback | display | navigation
+//   summary       one-line description (zh)
+//   apiTypes      paths (relative to packages/components/uni_modules/kite-ui/components) whose *Props interfaces are parsed for the Props table
+//   events/slots/methods/cssVars  curated API tables (props are auto-extracted from apiTypes)
+//   example       minimal usage snippet shown at the top of the page
+//   demoPage      demo page route inside packages/demo
+//   status        default status label for the five-platform compatibility table
+//   compatNotes   per-platform known differences/risks (B-level candidates)
+
+export const KITE_STATUS = "代码已实现，待真机验收（文档核实 · 真机待测）";
+
+export const KITE_PLATFORMS = ["Android", "iOS", "HarmonyOS next", "Web / H5", "微信小程序"];
+
+export const KITE_CATEGORIES = [
+  { key: "basic", title: "基础组件", desc: "最常用的交互与布局能力，是其它组件的基础。" },
+  { key: "feedback", title: "反馈组件", desc: "操作结果提示与轻量交互确认。" },
+  { key: "display", title: "展示组件", desc: "信息呈现、标记与内容折叠。" },
+  { key: "navigation", title: "导航组件", desc: "页面级导航、标签切换与宫格入口。" },
+];
+
+export const KITE_COMPONENTS = [
+  {
+    id: "button",
+    name: "Button",
+    zh: "按钮",
+    tags: ["<kt-button>"],
+    category: "basic",
+    summary: "按钮用于触发操作，支持类型、尺寸、朴素、圆角、加载与禁用。",
+    apiTypes: ["kt-button/types.ts"],
+    example: `<kt-button type="primary" @click="onClick">主要按钮</kt-button>
+<kt-button type="primary" plain round>朴素圆角</kt-button>
+<kt-button type="primary" :loading="loading" loading-text="提交中">提交</kt-button>`,
+    events: [["click", "(event) => void", "点击按钮；禁用或加载中不触发"]],
+    slots: [["default", "按钮文案（优先于 text 属性）"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/button/index",
+    compatNotes: { 微信小程序: "loading 旋转依赖 transform 动画，受限端降级为静态圆环" },
+  },
+  {
+    id: "cell",
+    name: "Cell",
+    zh: "单元格",
+    tags: ["<kt-cell>", "<kt-cell-group>"],
+    category: "basic",
+    summary: "列表项与分组容器，支持标题、描述、右侧值、图标、箭头与点击态。",
+    apiTypes: ["kt-cell/types.ts", "kt-cell-group/types.ts"],
+    example: `<kt-cell-group title="分组标题">
+  <kt-cell title="单元格" value="内容" />
+  <kt-cell title="可点击" label="描述信息" clickable @click="onClick" />
+</kt-cell-group>`,
+    events: [["click", "(event) => void", "kt-cell：点击可点/带箭头单元格"]],
+    slots: [
+      ["default", "kt-cell：右侧 value 插槽（优先于 value 属性）"],
+      ["title", "kt-cell：标题插槽"],
+      ["default", "kt-cell-group：单元格内容"],
+      ["title", "kt-cell-group：分组标题插槽"],
+    ],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/cell/index",
+    compatNotes: {},
+  },
+  {
+    id: "icon",
+    name: "Icon",
+    zh: "图标",
+    tags: ["<kt-icon>"],
+    category: "basic",
+    summary: "基于内置图标字体（30 个首期图标），可任意着色，支持加载圆环与图片回退。",
+    apiTypes: ["kt-icon/types.ts"],
+    example: `<kt-icon name="star-filled" :size="22" color="var(--kt-warning-color)" />
+<kt-icon name="loading" :size="22" />
+<kt-icon name="image" src="/static/fallback.png" />`,
+    events: [],
+    slots: [],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/icon/index",
+    compatNotes: {
+      微信小程序: "图标字体经 uni.loadFontFace(base64 ttf) 加载，需真机验证；失败时用 src 图片回退",
+      "HarmonyOS next": "图标字体加载待真机验证",
+    },
+  },
+  {
+    id: "popup",
+    name: "Popup",
+    zh: "弹出层",
+    tags: ["<kt-popup>"],
+    category: "basic",
+    summary: "遮罩与弹出面板，支持 center / bottom / top / left / right 五个方向与进出场动效。",
+    apiTypes: ["kt-popup/types.ts"],
+    example: `<kt-popup v-model:show="show" position="bottom">
+  <view>弹层内容</view>
+</kt-popup>`,
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show 更新"],
+      ["open", "() => void", "开始打开"],
+      ["opened", "() => void", "打开动画结束"],
+      ["close", "() => void", "开始关闭"],
+      ["closed", "() => void", "关闭动画结束"],
+      ["clickOverlay", "() => void", "点击遮罩（close-on-click-overlay 为 true 时）"],
+    ],
+    slots: [["default", "弹层内容"]],
+    methods: [
+      ["open()", "打开弹层（不改变 props.show）"],
+      ["close()", "关闭弹层（不改变 props.show）"],
+    ],
+    cssVars: [["--kt-popup-radius", "16px", "bottom / top / left / right 弹层的圆角"]],
+    demoPage: "/pages/popup/index",
+    compatNotes: { 全部: "fixed 全屏层级、transform 位移动效、遮罩点击与安全区逐端真机验证" },
+  },
+  {
+    id: "row-col",
+    name: "Layout Row / Col",
+    zh: "布局 栅格",
+    tags: ["<kt-row>", "<kt-col>"],
+    category: "basic",
+    summary: "基于 flex 的 24 栅格布局，支持 gutter、justify、align、offset 与换行。",
+    apiTypes: ["kt-row/types.ts", "kt-col/types.ts"],
+    example: `<kt-row :gutter="16">
+  <kt-col :span="12"><view>span 12</view></kt-col>
+  <kt-col :span="12"><view>span 12</view></kt-col>
+</kt-row>`,
+    events: [],
+    slots: [["default", "栅格列 / 单元格内容"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/layout/index",
+    compatNotes: { 全部: "gutter 使用行负边距 + 列左右 padding，负边距逐端真机验证" },
+  },
+  {
+    id: "space",
+    name: "Space",
+    zh: "间距",
+    tags: ["<kt-space>"],
+    category: "basic",
+    summary: "控制子元素间距的 flex 容器，支持行/列方向、三档尺寸与对齐。",
+    apiTypes: ["kt-space/types.ts"],
+    example: `<kt-space size="large">
+  <kt-button size="small">一</kt-button>
+  <kt-button size="small">二</kt-button>
+</kt-space>`,
+    events: [],
+    slots: [["default", "间距容器的子元素"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/layout/index",
+    compatNotes: {
+      全部: "基于 CSS gap：Web 全版本可用；App 蒸汽模式需 HBuilderX >= 5.33 基线，低版本间距为 0（用 Row/Col gutter 或 margin 替代）",
+    },
+  },
+  {
+    id: "text",
+    name: "Typography Text",
+    zh: "文本",
+    tags: ["<kt-text>"],
+    category: "display",
+    summary: "语义色与字重的文本呈现组件，支持字号档位与单行省略。",
+    apiTypes: ["kt-text/types.ts"],
+    example: `<kt-text type="secondary" text="次要文本" />
+<kt-text type="strong" size="xl" text="强调标题" />
+<kt-text ellipsis text="很长很长的一段单行省略文本" />`,
+    events: [],
+    slots: [["default", "文本内容（优先于 text 属性）"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/display/index",
+    compatNotes: { 全部: "首期仅单行省略，多行按原样换行；italic 斜体待真机验证" },
+  },
+  {
+    id: "divider",
+    name: "Divider",
+    zh: "分割线",
+    tags: ["<kt-divider>"],
+    category: "display",
+    summary: "分割线，支持带内容、内容位置、虚线与竖线。",
+    apiTypes: ["kt-divider/types.ts"],
+    example: `<kt-divider content="居中文字" />
+<kt-divider content="左侧文字" content-position="left" dashed />
+<kt-divider vertical />`,
+    events: [],
+    slots: [["default", "分割线文字内容（优先于 content 属性）"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/display/index",
+    compatNotes: { 全部: "dashed 使用 border-style: dashed、竖线使用 1px 宽度，逐端真机验证" },
+  },
+  {
+    id: "tag",
+    name: "Tag",
+    zh: "标签",
+    tags: ["<kt-tag>"],
+    category: "display",
+    summary: "标签用于标记与分类，支持类型、朴素、圆角、大号与可关闭。",
+    apiTypes: ["kt-tag/types.ts"],
+    example: `<kt-tag type="primary" text="primary" />
+<kt-tag type="primary" plain round text="plain round" />
+<kt-tag type="success" closeable text="closeable" @close="onClose" />`,
+    events: [
+      ["click", "(event) => void", "clickable 为 true 时点击标签"],
+      ["close", "(event) => void", "点击关闭图标（closeable）"],
+    ],
+    slots: [["default", "标签文本（优先于 text 属性）"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/display/index",
+    compatNotes: {},
+  },
+  {
+    id: "badge",
+    name: "Badge",
+    zh: "徽标",
+    tags: ["<kt-badge>"],
+    category: "display",
+    summary: "徽标用于展示数字、红点或包裹子元素显示右上角角标。",
+    apiTypes: ["kt-badge/types.ts"],
+    example: `<kt-badge content="3" />
+<kt-badge content="120" :max="99" />
+<kt-badge dot><view class="box"><kt-icon name="cart" :size="22" /></view></kt-badge>`,
+    events: [],
+    slots: [["default", "被包裹的子元素（传入后角标定位到右上角）"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/display/index",
+    compatNotes: { 全部: "角标使用 position: absolute + translate(50%, -50%) 定位，逐端真机验证" },
+  },
+  {
+    id: "image",
+    name: "Image",
+    zh: "图片",
+    tags: ["<kt-image>"],
+    category: "display",
+    summary: "图片组件，支持填充模式、圆角/圆形、懒加载与加载中/失败占位。",
+    apiTypes: ["kt-image/types.ts"],
+    example: `<kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" />
+<kt-image src="/static/demo-image.png" :width="80" :height="80" round fit="cover" />
+<kt-image src="/static/not-exists.png" :width="100" :height="100" @error="onError" />`,
+    events: [
+      ["load", "(event) => void", "图片加载完成"],
+      ["error", "(event) => void", "图片加载失败"],
+      ["click", "(event) => void", "点击图片"],
+    ],
+    slots: [["error", "加载失败时的自定义占位"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/media/index",
+    compatNotes: {
+      全部: "fit 映射到 uni image mode（none→center、scale-down→aspectFit），@load/@error、lazy-load 逐端真机验证",
+    },
+  },
+  {
+    id: "empty",
+    name: "Empty",
+    zh: "空状态",
+    tags: ["<kt-empty>"],
+    category: "display",
+    summary: "空状态占位，内置 120×120 亮/暗双套插画，可按主题切换，支持替换图片与底部操作插槽。",
+    apiTypes: ["kt-empty/types.ts"],
+    example: `<kt-empty />
+<kt-empty description="没有搜索结果" :image-size="120">
+  <kt-button type="primary" size="small">刷新重试</kt-button>
+</kt-empty>
+<kt-empty image="/static/custom-empty.png" />`,
+    events: [],
+    slots: [
+      ["image", "自定义插画（优先于 image 属性与默认插画）"],
+      ["default", "底部操作区（如按钮）"],
+    ],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/media/index",
+    compatNotes: {
+      全部: "默认插画按 ConfigProvider 解析后的亮/暗主题切换 static/empty/empty-{light,dark}@3x.png，uni_modules static 路径逐端真机验证",
+    },
+  },
+  {
+    id: "collapse",
+    name: "Collapse",
+    zh: "折叠面板",
+    tags: ["<kt-collapse>", "<kt-collapse-item>"],
+    category: "display",
+    summary: "折叠面板，支持手风琴、多开、禁用与自定义标题插槽。",
+    apiTypes: ["kt-collapse/types.ts", "kt-collapse-item/types.ts"],
+    example: `<kt-collapse v-model="active">
+  <kt-collapse-item name="1" title="折叠标题" value="内容">
+    <text>折叠内容区</text>
+  </kt-collapse-item>
+</kt-collapse>`,
+    events: [
+      ["update:modelValue", "(value: string[]) => void", "kt-collapse：v-model（始终为数组）"],
+      ["change", "(name: string, active: boolean) => void", "kt-collapse：展开状态变化"],
+      ["open", "(name: string) => void", "kt-collapse：某项展开"],
+      ["close", "(name: string) => void", "kt-collapse：某项收起"],
+      ["clickTitle", "(name: string) => void", "kt-collapse-item：点击标题"],
+    ],
+    slots: [
+      ["default", "kt-collapse-item：折叠内容"],
+      ["title", "kt-collapse-item：标题插槽"],
+      ["value", "kt-collapse-item：右侧值插槽"],
+    ],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/collapse/index",
+    compatNotes: { 全部: "箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；无高度动画" },
+  },
+  {
+    id: "toast",
+    name: "Toast",
+    zh: "轻提示",
+    tags: ["<kt-toast>"],
+    category: "feedback",
+    summary: "轻提示，支持文字、加载中、成功、失败与顶部/居中/底部位置，提供函数式 API。",
+    apiTypes: [],
+    example: `// 页面挂载宿主：<kt-toast></kt-toast>
+import { showToast, showSuccessToast, showLoadingToast, closeToast } from '@/uni_modules/kite-ui/index'
+showToast({ message: '这是一条文字提示' })
+showSuccessToast({ message: '成功' })
+showLoadingToast({ message: '加载中...', forbidClick: true, duration: 0 })`,
+    events: [],
+    slots: [],
+    methods: [
+      ["showToast(options)", "显示文字提示（默认 2000ms 自动关闭）"],
+      ["showLoadingToast(options)", "显示加载提示（默认不自动关闭、拦截点击）"],
+      ["showSuccessToast(options) / showFailToast(options)", "显示成功 / 失败提示"],
+      ["closeToast()", "关闭当前提示"],
+      ["<kt-toast> 实例 show(options) / close()", "组件方法，等价于上述函数"],
+    ],
+    cssVars: [],
+    demoPage: "/pages/toast/index",
+    compatNotes: {
+      全部: "函数式 API 需在当前页面挂载 <kt-toast></kt-toast>（无全局视图挂载点）；setTimeout 计时在后台页面的行为待真机验证",
+    },
+  },
+  {
+    id: "dialog",
+    name: "Dialog",
+    zh: "弹出框",
+    tags: ["<kt-dialog>"],
+    category: "feedback",
+    summary:
+      "模态对话框，支持组件式 v-model:show 与函数式 showDialog / showConfirmDialog、异步 beforeClose 加载态。",
+    apiTypes: ["kt-dialog/types.ts"],
+    example: `<kt-dialog v-model:show="show" title="标题" message="内容" show-cancel-button />
+// 函数式
+import { showConfirmDialog } from '@/uni_modules/kite-ui/index'
+showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗？' }).then((action) => {})`,
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show 更新"],
+      ["confirm", "(action: 'confirm') => void", "确认"],
+      ["cancel", "(action: 'cancel') => void", "取消（取消按钮或遮罩）"],
+      ["open / opened", "() => void", "打开开始 / 结束"],
+      ["close / closed", "() => void", "关闭开始 / 结束"],
+    ],
+    slots: [
+      ["default", "正文内容（message 为空时渲染）"],
+      ["title", "标题插槽"],
+    ],
+    methods: [
+      ["confirm() / cancel()", "组件实例方法，等价点击确认/取消"],
+      [
+        "showDialog(options) / showConfirmDialog(options)",
+        "函数式 API，返回 Promise<'confirm' | 'cancel'>",
+      ],
+      ["closeDialog(action?)", "函数式模式下主动关闭"],
+    ],
+    cssVars: [],
+    demoPage: "/pages/dialog/index",
+    compatNotes: {
+      全部: "函数式 API 需在当前页面挂载 <kt-dialog></kt-dialog>；beforeClose 返回 Promise 时确认按钮进入加载态；层级与遮罩逐端真机验证",
+    },
+  },
+  {
+    id: "grid",
+    name: "Grid",
+    zh: "宫格",
+    tags: ["<kt-grid>", "<kt-grid-item>"],
+    category: "navigation",
+    summary: "宫格入口，支持列数、间距、边框、点击态、方形模式与图标角标。",
+    apiTypes: ["kt-grid/types.ts", "kt-grid-item/types.ts"],
+    example: `<kt-grid :column-num="4" clickable>
+  <kt-grid-item icon="home" text="首页" badge="3" />
+  <kt-grid-item icon="cart" text="购物车" />
+</kt-grid>`,
+    events: [
+      ["click", "(event) => void", "kt-grid-item：点击宫格项（grid 或 item clickable 为 true）"],
+    ],
+    slots: [
+      ["icon", "kt-grid-item：图标插槽"],
+      ["default", "kt-grid-item：附加内容"],
+    ],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/grid/index",
+    compatNotes: {
+      全部: "square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接",
+    },
+  },
+  {
+    id: "sticky",
+    name: "Sticky",
+    zh: "吸顶",
+    tags: ["<kt-sticky>"],
+    category: "navigation",
+    summary: "吸顶容器，基于 position: sticky 提供顶部偏移、层级与背景色。",
+    apiTypes: ["kt-sticky/types.ts"],
+    example: `<kt-sticky :offset-top="0" background="var(--kt-background)">
+  <view>我是吸顶栏</view>
+</kt-sticky>`,
+    events: [],
+    slots: [["default", "吸顶内容"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/nav/index",
+    compatNotes: { 全部: "依赖 position: sticky；不支持端降级为普通流式（B 级）" },
+  },
+  {
+    id: "navbar",
+    name: "NavBar",
+    zh: "导航栏",
+    tags: ["<kt-navbar>"],
+    category: "navigation",
+    summary: "顶部导航栏，固定高 46px，支持左右文案/图标、插槽、fixed 占位与顶部安全区。",
+    apiTypes: ["kt-navbar/types.ts"],
+    example: `<kt-navbar title="Kite UI" left-text="返回" right-text="菜单"
+  @click-left="onBack" @click-right="onMenu" />`,
+    events: [
+      ["clickLeft", "() => void", "点击左侧区域"],
+      ["clickRight", "() => void", "点击右侧区域"],
+    ],
+    slots: [
+      ["left", "左侧插槽"],
+      ["title", "标题插槽"],
+      ["right", "右侧插槽"],
+    ],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/nav/index",
+    compatNotes: {
+      全部: "fixed 时 placeholder 高度 = 46px + --kt-safe-area-top（safe-area-inset-top 为 true）；不做动态测高/滚动渐变",
+    },
+  },
+  {
+    id: "tabs",
+    name: "Tabs",
+    zh: "标签页",
+    tags: ["<kt-tabs>", "<kt-tab>"],
+    category: "navigation",
+    summary: "标签页，支持等宽标签、懒渲染、禁用/红点、自定义主色与吸顶。",
+    apiTypes: ["kt-tabs/types.ts", "kt-tab/types.ts"],
+    example: `<kt-tabs v-model="active" @change="onChange">
+  <kt-tab name="1" title="选项 1"><text>内容 1</text></kt-tab>
+  <kt-tab name="2" title="选项 2" dot><text>内容 2</text></kt-tab>
+</kt-tabs>`,
+    events: [
+      ["update:modelValue", "(name: string) => void", "v-model 切换"],
+      ["change", "(name: string) => void", "标签切换"],
+    ],
+    slots: [["default", "kt-tab 实例；kt-tab 默认插槽为标签内容"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/tabs/index",
+    compatNotes: {
+      全部: "首期等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入），无 swipeable 手势（B 级）；单屏建议 <= 5 个标签",
+    },
+  },
+  {
+    id: "tabbar",
+    name: "Tabbar",
+    zh: "标签栏",
+    tags: ["<kt-tabbar>", "<kt-tabbar-item>"],
+    category: "navigation",
+    summary: "自定义底部标签栏，支持受控切换、固定底部与占位、底部安全区、角标与 beforeChange。",
+    apiTypes: ["kt-tabbar/types.ts", "kt-tabbar-item/types.ts"],
+    example: `<kt-tabbar v-model="active">
+  <kt-tabbar-item name="home" icon="home" text="首页" />
+  <kt-tabbar-item name="cart" icon="cart" text="购物车" badge="3" />
+</kt-tabbar>`,
+    events: [
+      ["update:modelValue", "(name: string) => void", "v-model 切换"],
+      ["change", "(name: string) => void", "标签切换（beforeChange 通过后）"],
+    ],
+    slots: [
+      ["default", "kt-tabbar：kt-tabbar-item 列表"],
+      ["icon", "kt-tabbar-item：图标插槽"],
+      ["default", "kt-tabbar-item：文字插槽"],
+    ],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/tabbar/index",
+    compatNotes: {
+      全部: "fixed 默认 true + placeholder 占位（50px + --kt-safe-area-bottom）；无 route 路由模式（B 级）；角标定位逐端真机验证",
+    },
+  },
+];
+
+export const KITE_COMPONENT_MAP = Object.fromEntries(KITE_COMPONENTS.map((c) => [c.id, c]));
