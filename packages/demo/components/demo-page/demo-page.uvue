@@ -129,7 +129,7 @@ function syncFramePageChrome(active: boolean): void {
           const key = keys[k];
           if (typeof tokens[key] === "string") style.setProperty(key, tokens[key]);
         }
-        style.setProperty("background-color", "var(--kt-background-2)");
+        style.setProperty("background-color", "var(--kt-background)");
       }
       frameChromeApplied = true;
     } else {
@@ -240,7 +240,7 @@ watch(
     margin-left: auto;
     margin-right: auto;
     min-height: 100vh;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
     border-left-width: 1px;
     border-left-style: solid;
     border-left-color: var(--kt-border-color);
