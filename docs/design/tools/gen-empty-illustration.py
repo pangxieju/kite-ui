@@ -8,12 +8,16 @@ Requires Pillow (PIL). Run from repo root:
   python docs/design/tools/gen-empty-illustration.py
 """
 from pathlib import Path
+import os
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "packages/components/uni_modules/kite-ui/static/empty"
-S = 8            # supersample factor on the 120 design grid -> 960
-BASE = 120
+
+# Design grid size (Vant 4 Empty image = 160; legacy Kite = 120). Override with EMPTY_BASE.
+BASE = int(os.environ.get("EMPTY_BASE", "120"))
+OUT = Path(os.environ.get("EMPTY_OUT", str(ROOT / "packages/components/uni_modules/kite-ui/static/empty")))
+S = 8            # supersample factor on the design grid
+SCALE = BASE / 120.0
 N = BASE * S
 
 LIGHT = dict(
@@ -41,7 +45,7 @@ DARK = dict(
 
 
 def p(v: float) -> float:
-    return v * S
+    return v * S * SCALE
 
 
 def render(pal: dict) -> Image.Image:
