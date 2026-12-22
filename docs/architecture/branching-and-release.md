@@ -96,7 +96,7 @@ node -e "const l=require('./.github/labels.json');for(const x of l)console.log([
 
 ### 4.4 首次发布前置条件（需仓库 owner 完成）
 
-- GitHub 上创建组织 `kite-ui` 与仓库 `kite-ui/kite-ui`，并推送 `main`。
+- GitHub 上仓库 `pangxieju/kite-ui`（个人账号下的公开仓库；后续如有组织再迁移），并推送 `main`。
 - npm 上注册/拥有 `@kite-ui` scope，创建具有 publish 权限的 **Granular Access Token**（或 Automation Token），写入仓库 Secret `NPM_TOKEN`。
 - 两个 workspace 包已存在（`@kite-ui/uni`、`@kite-ui/icons`，初始版本 `0.1.0`，`license: MIT`）。`@kite-ui/uni` 使用 `files` 直接打包，首次发布前请确认包含 `LICENSE` 与 `README.md`；`pnpm build:npm` 的 `npm pack --dry-run` 会校验。
 - 若采用“合并 changeset 触发 publish”的流程，需在 `main` 上合并首个 changeset（若直接以 0.1.0 发布，可先执行 `pnpm changeset` 选择 minor 并按团队版本策略决定是否改为 0.2.0）。
@@ -124,7 +124,7 @@ node -e "const l=require('./.github/labels.json');for(const x of l)console.log([
 
 - Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
 - `docs.yml` 在 `main` push 后构建 VitePress（`base: /kite-ui/`，可由 `DOCS_BASE` 覆盖）并上传 `packages/docs/.vitepress/dist`，通过 `actions/deploy-pages@v4` 部署。
-- 默认站点地址：`https://kite-ui.github.io/kite-ui/`；如绑定自定义域名，可覆盖 `DOCS_BASE=/` 并配置 CNAME。
+- 默认站点地址：`https://pangxieju.github.io/kite-ui/`；如绑定自定义域名，可覆盖 `DOCS_BASE=/` 并配置 CNAME。
 - 需在仓库 Settings → Actions 中允许 workflow 使用 `pages: write` 与 `id-token: write`（workflow 已声明权限）。
 
 ## 7. 合入前检查清单

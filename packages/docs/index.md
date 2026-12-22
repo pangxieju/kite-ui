@@ -54,4 +54,4 @@ Kite UI 是面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端
 
 ## 协议
 
-Kite UI 以 [MIT 许可](https://github.com/kite-ui/kite-ui/blob/main/LICENSE) 开源。
+Kite UI 以 [MIT 许可](https://github.com/pangxieju/kite-ui/blob/main/LICENSE) 开源。

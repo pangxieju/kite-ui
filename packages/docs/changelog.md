@@ -1,6 +1,6 @@
 # 更新日志
 
-本页同步仓库根目录 `CHANGELOG.md` 的重要变更。后续版本号与条目由 [Changesets](https://github.com/changesets/changesets) 在发布时维护；完整历史请查看 [GitHub Releases](https://github.com/kite-ui/kite-ui/releases) 或仓库 `CHANGELOG.md`。
+本页同步仓库根目录 `CHANGELOG.md` 的重要变更。后续版本号与条目由 [Changesets](https://github.com/changesets/changesets) 在发布时维护；完整历史请查看 [GitHub Releases](https://github.com/pangxieju/kite-ui/releases) 或仓库 `CHANGELOG.md`。
 
 ## 0.1.0（基座 + 阶段 A）
 

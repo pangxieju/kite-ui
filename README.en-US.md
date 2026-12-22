@@ -2,7 +2,7 @@
 
 **A mobile UI component library for [uni-app X](https://doc.dcloud.net.cn/uni-app-x/)**: Vant 4 design language, typed UTS/TS, an explicit five-platform compatibility matrix, and docs built from the same source as the on-device demo.
 
-[简体中文](./README.md) · [Docs](https://kite-ui.github.io/kite-ui/) · [Contributing](./CONTRIBUTING.en-US.md) · [MIT License](./LICENSE)
+[简体中文](./README.md) · [Docs](https://pangxieju.github.io/kite-ui/) · [Contributing](./CONTRIBUTING.en-US.md) · [MIT License](./LICENSE)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-07c160.svg)](./LICENSE)
 [![uni-app X](https://img.shields.io/badge/uni--app%20X-HBuilderX%205.33%2B-1989fa.svg)](https://doc.dcloud.net.cn/uni-app-x/)

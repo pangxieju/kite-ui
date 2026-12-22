@@ -101,7 +101,7 @@
 
 ### 5.1 仓库与组织
 
-- 创建 GitHub org `kite-ui` 与仓库 `kite-ui/kite-ui`，将本分支合并到 `main` 后推送（本机无 gh CLI、无凭据，未 push）。
+- 创建 GitHub 仓库 `pangxieju/kite-ui`（个人账号公开仓库），将本分支合并到 `main` 后推送。
 - Settings → Actions → General：允许 GitHub Actions 创建/批准 Pull Requests（Changesets Version PR 需要）；建议 workflow permissions 使用仓库设置（`lint.yml`、`docs.yml`、`release.yml` 已显式声明所需权限）。
 - Settings → Branches / Rulesets：保护 `main`，要求 PR、至少 1 位维护者 approve、必需状态检查 `Format, ESLint, package validation & Docs build`，禁止 force push/删除，启用 linear history（Squash merge）。
 - 如需 Projects 看板或 Discussions（Issue `config.yml` 已链接 Discussions），在仓库启用。
@@ -120,7 +120,7 @@
 
 - Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
 - `docs.yml` 权限已声明 `contents: read`、`pages: write`、`id-token: write`，`environment: github-pages`；构建时 `DOCS_BASE=/kite-ui/`。
-- 默认站点地址：`https://kite-ui.github.io/kite-ui/`；如绑定自定义域名，可将 `DOCS_BASE` 改为 `/` 并配置自定义域名/CNAME。
+- 默认站点地址：`https://pangxieju.github.io/kite-ui/`；如绑定自定义域名，可将 `DOCS_BASE` 改为 `/` 并配置自定义域名/CNAME。
 - 需 owner 先生成仓库并推送 `main` 才能首次触发部署；本轮未在远端执行。
 
 ### 5.4 标签导入

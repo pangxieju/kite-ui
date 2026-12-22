@@ -14,12 +14,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/kite-ui/kite-ui.git",
+    "url": "https://github.com/pangxieju/kite-ui.git",
     "directory": "packages/components"
   },
-  "homepage": "https://github.com/kite-ui/kite-ui#readme",
+  "homepage": "https://github.com/pangxieju/kite-ui#readme",
   "bugs": {
-    "url": "https://github.com/kite-ui/kite-ui/issues"
+    "url": "https://github.com/pangxieju/kite-ui/issues"
   },
   "files": [
     "uni_modules/kite-ui",

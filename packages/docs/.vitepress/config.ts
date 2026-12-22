@@ -73,7 +73,7 @@ export default defineConfig({
     },
   },
   themeConfig: {
-    socialLinks: [{ icon: "github", link: "https://github.com/kite-ui/kite-ui" }],
+    socialLinks: [{ icon: "github", link: "https://github.com/pangxieju/kite-ui" }],
     outline: { level: [2, 3], label: "本页目录" },
     docFooter: { prev: "上一页", next: "下一页" },
     returnToTopLabel: "回到顶部",
@@ -85,7 +85,7 @@ export default defineConfig({
       copyright: "Copyright © 2026 Kite UI contributors",
     },
     editLink: {
-      pattern: "https://github.com/kite-ui/kite-ui/edit/main/packages/docs/:path",
+      pattern: "https://github.com/pangxieju/kite-ui/edit/main/packages/docs/:path",
       text: "在 GitHub 上编辑此页",
     },
   },

@@ -2,7 +2,7 @@
 
 ## 为什么 npm 包名是 `@kite-ui/uni`，而不是 `kite-ui`？
 
-`kite-ui` 这个 npm 包名已被占用，因此 Kite UI 使用 scope 包名 `@kite-ui/uni`。GitHub 组织使用 `kite-ui`（`https://github.com/kite-ui/kite-ui`）。发布前 npm scope 需要由 owner 注册。
+`kite-ui` 这个 npm 包名已被占用，因此 Kite UI 使用 scope 包名 `@kite-ui/uni`。代码仓库当前托管在个人账号下（`https://github.com/pangxieju/kite-ui`），后续如迁移到组织再更新地址。发布前 npm scope 需要由 owner 注册。
 
 ## 为什么推荐 uni_modules 方式接入？
 
