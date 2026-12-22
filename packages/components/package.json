@@ -1,0 +1,30 @@
+{
+  "name": "@kite-ui/uni",
+  "version": "0.1.0",
+  "description": "面向 uni-app X 的移动端 UI 组件库：Vant 4 设计语言，覆盖 Android / iOS / HarmonyOS next / Web(H5) / 微信小程序",
+  "private": false,
+  "license": "MIT",
+  "keywords": [
+    "kite-ui",
+    "uni-app-x",
+    "ui",
+    "vue3",
+    "vant",
+    "uni_modules"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kite-ui/kite-ui.git",
+    "directory": "packages/components"
+  },
+  "homepage": "https://github.com/kite-ui/kite-ui#readme",
+  "bugs": {
+    "url": "https://github.com/kite-ui/kite-ui/issues"
+  },
+  "files": [
+    "uni_modules/kite-ui",
+    "README.md"
+  ],
+  "main": "uni_modules/kite-ui/index.ts",
+  "types": "uni_modules/kite-ui/index.ts"
+}

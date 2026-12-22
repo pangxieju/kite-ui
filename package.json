@@ -1,0 +1,39 @@
+{
+  "name": "kite-ui-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kite UI — 面向 uni-app X 的移动端 UI 组件库 monorepo",
+  "license": "MIT",
+  "packageManager": "pnpm@10.4.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "pnpm format:check && pnpm lint:eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:eslint": "eslint .",
+    "docs:dev": "pnpm --filter @kite-ui/docs dev",
+    "docs:build": "pnpm --filter @kite-ui/docs build",
+    "docs:preview": "pnpm --filter @kite-ui/docs preview",
+    "sync:demo": "node scripts/sync-demo.mjs",
+    "build:npm": "node scripts/build-npm.mjs",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "changeset": "changeset",
+    "changeset:status": "changeset status",
+    "changeset:version": "changeset version",
+    "changeset:publish": "changeset publish",
+    "release:if-token": "node scripts/publish-if-token.mjs"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.1",
+    "@eslint/js": "^9.39.5",
+    "@eslint/json": "^2.1.2",
+    "@eslint/markdown": "^9.1.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

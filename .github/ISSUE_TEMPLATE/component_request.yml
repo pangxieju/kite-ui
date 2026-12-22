@@ -1,0 +1,73 @@
+name: 组件需求
+description: 申请新增或增强 Kite UI 组件（对齐 Vant 4）
+title: "[Component]: "
+labels:
+  - "type:component"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量对照 Vant 4 组件命名与 API 描述需求。首期范围为 20 个基础组件，其余需求会进入候补池按优先级排期。
+  - type: input
+    id: component
+    attributes:
+      label: 组件名称
+      description: 建议同时给出 Vant 4 对应组件名
+      placeholder: "例如 Vant 4 的 Loading / Skeleton / Form"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 优先级
+      options:
+        - P0（首期范围，阻塞业务）
+        - P1（二期高优）
+        - P2（候补）
+      default: P1（二期高优）
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: 使用场景
+      description: 业务中如何使用该组件？为什么现有组件无法满足？
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: 期望的 API / 交互
+      description: 对照 Vant 4 说明需要的 Props、Events、Slots、方法或子组件
+      placeholder: |
+        Props: ...
+        Events: ...
+        Slots: ...
+    validations:
+      required: true
+  - type: textarea
+    id: platforms
+    attributes:
+      label: 五端预期
+      description: 说明 Android / iOS / HarmonyOS next / Web H5 / 微信小程序 的可用性预期与差异（例如仅 H5 可用需要说明理由）
+      placeholder: 例如：两端可用；鸿蒙 next 因 xxx API 未对齐标为 B 级差异
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考设计 / 竞品
+      description: Vant 4 文档链接、设计稿或其他组件库实现
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 检查清单
+      options:
+        - label: 我已搜索现有 issues，确认不是重复组件需求
+          required: true
+        - label: 我理解该组件需要给出五端兼容性验收口径
+          required: true
+        - label: 我愿意协助实现或认领该组件
+          required: false

@@ -1,0 +1,54 @@
+name: 文档反馈
+description: 反馈文档站、README、示例或 API 文档的问题
+title: "[Docs]: "
+labels:
+  - "type:docs"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助改进 Kite UI 文档！请尽量给出页面路径或链接，方便定位。
+  - type: input
+    id: location
+    attributes:
+      label: 文档位置
+      description: 页面路径、链接或仓库文件路径
+      placeholder: "例如 packages/docs/guide/getting-started.md 或 /guide/i18n"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 内容错误 / 过时
+        - 缺少说明
+        - 示例无法运行
+        - 链接失效 / 格式问题
+        - 翻译问题
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 当前文档写了什么？哪里不正确或不清楚？
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议修改
+      description: 可直接给出期望的文案或代码示例
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 检查清单
+      options:
+        - label: 我已搜索现有 issues，确认不是重复问题
+          required: true
+        - label: 我愿意提交 PR 修改文档
+          required: false

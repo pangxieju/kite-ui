@@ -1,0 +1,62 @@
+name: Lint
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "fix/**"
+      - "docs/**"
+      - "ci/**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lint-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Format, ESLint, package validation & Docs build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prettier check
+        run: pnpm format:check
+
+      - name: ESLint
+        run: pnpm lint:eslint
+
+      - name: Verify generated token artifacts are up to date
+        run: |
+          pnpm tokens:build
+          git diff --exit-code -- \
+            packages/components/uni_modules/kite-ui/theme/vars.scss \
+            packages/components/uni_modules/kite-ui/theme/tokens.ts \
+            packages/docs/.vitepress/theme/kt-tokens.css
+
+      - name: Validate npm package (npm pack --dry-run)
+        run: pnpm build:npm
+
+      - name: Build docs
+        run: pnpm docs:build

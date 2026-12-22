@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用问答 / Q&A（GitHub Discussions）
+    url: https://github.com/kite-ui/kite-ui/discussions
+    about: 使用问题、接入咨询与经验分享请先在 Discussions 提问，提交 issue 前请先搜索现有讨论。
+  - name: 在线文档
+    url: https://kite-ui.github.io/kite-ui/
+    about: 快速开始、主题定制、暗黑模式、国际化、组件文档与兼容性表格。
+  - name: 贡献指南
+    url: https://github.com/kite-ui/kite-ui/blob/main/CONTRIBUTING.md
+    about: 分支、提交信息、PR 流程、Changeset 与五端验收要求。

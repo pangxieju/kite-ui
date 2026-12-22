@@ -1,0 +1,30 @@
+# package manager
+pnpm-lock.yaml
+
+# dependencies and build output
+node_modules/
+dist/
+unpackage/
+**/.vitepress/cache/
+**/.vitepress/dist/
+
+# generated mirror consumed by HBuilderX
+packages/demo/uni_modules/
+
+# advanced-dev owned directories (root Prettier gate skips these until component team aligns formatting)
+packages/components/uni_modules/**
+packages/components/README.md
+packages/icons/**
+packages/demo/**
+docs/design/**
+
+# generated token artifacts (produced by scripts/build-tokens.mjs; kept as generated shapes)
+packages/components/uni_modules/kite-ui/theme/vars.scss
+packages/docs/.vitepress/theme/kt-tokens.css
+
+# framework-specific source (formatted by HBuilderX / prettier plugins when available)
+**/*.uvue
+**/*.uts
+
+# version-control
+.git/
