@@ -11,7 +11,7 @@ const props = defineProps({
   published: { type: Boolean, default: true },
   comingSoon: { type: String, default: "预览即将开放" },
   note: { type: String, default: "" },
-  resize: { type: String, default: "" },
+  scale: { type: Number, default: 1 },
 });
 
 const emit = defineEmits(["load", "error"]);
@@ -20,7 +20,12 @@ const showFrame = computed(() => props.published && !props.failed);
 </script>
 
 <template>
-  <div class="kt-phone" :class="resize ? 'kt-phone--' + resize : ''">
+  <div
+    class="kt-phone"
+    :style="
+      scale < 1 ? { transform: 'scale(' + scale + ')', transformOrigin: 'top left' } : undefined
+    "
+  >
     <div class="kt-phone__shell">
       <div class="kt-phone__screen">
         <div class="kt-phone__status">

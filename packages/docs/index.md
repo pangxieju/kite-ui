@@ -4,6 +4,11 @@ hero:
   name: Kite UI
   text: uni-app X 组件库
   tagline: Vant 4 设计语言 · 五端兼容 · UTS 强类型
+  image:
+    src: /logo/logo-mark.svg
+    alt: Kite UI
+    width: 72
+    height: 72
   actions:
     - theme: brand
       text: 快速开始

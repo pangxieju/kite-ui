@@ -3,7 +3,12 @@ layout: home
 hero:
   name: Kite UI
   text: Component library for uni-app X
-  tagline: Vant 4 design language · five-platform compatibility · typed UTS
+  tagline: Vant 4 design · five platforms · typed UTS
+  image:
+    src: /logo/logo-mark.svg
+    alt: Kite UI
+    width: 72
+    height: 72
   actions:
     - theme: brand
       text: Get started

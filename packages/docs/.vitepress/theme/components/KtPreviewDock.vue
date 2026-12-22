@@ -55,6 +55,7 @@ const fullUrl = computed(() =>
 );
 
 const wide = ref(true);
+const scale = ref(1);
 const loading = ref(false);
 const failed = ref(false);
 const frameKey = ref(0);
@@ -93,7 +94,12 @@ function onFrameError() {
 }
 
 function syncWidth() {
-  if (typeof window !== "undefined") wide.value = window.innerWidth >= 1280;
+  if (typeof window === "undefined") return;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  // Dock only at >=1440 (P0-1: 1280-1439 must not overlap the content column).
+  wide.value = w >= 1440;
+  scale.value = Math.max(0.4, Math.min(1, (w - 32) / 395, (h * 0.9 - 64) / 832));
 }
 
 function onKeydown(e) {
@@ -268,23 +274,28 @@ watch(previewState, () => {
               </svg>
             </button>
           </div>
-          <KtPhoneFrame
-            :key="frameKey"
-            :src="src"
-            :title="componentName + ' ' + ui.preview.title"
-            :loading="loading"
-            :failed="failed"
-            :published="previewReady"
-            :coming-soon="ui.preview.comingSoon"
-            :note="
-              isEn
-                ? 'H5 demo not published yet; App / iOS / HarmonyOS / WeChat Mini Program are verified on device.'
-                : 'H5 演示尚未发布；App / iOS / HarmonyOS / 微信小程序以真机验收为准。'
-            "
-            resize="fit"
-            @load="onFrameLoad"
-            @error="onFrameError"
-          />
+          <div
+            class="kt-preview-modal__scale"
+            :style="{ width: 395 * scale + 'px', height: 832 * scale + 'px' }"
+          >
+            <KtPhoneFrame
+              :key="frameKey"
+              :src="src"
+              :title="componentName + ' ' + ui.preview.title"
+              :loading="loading"
+              :failed="failed"
+              :published="previewReady"
+              :coming-soon="ui.preview.comingSoon"
+              :scale="scale"
+              :note="
+                isEn
+                  ? 'H5 demo not published yet; App / iOS / HarmonyOS / WeChat Mini Program are verified on device.'
+                  : 'H5 演示尚未发布；App / iOS / HarmonyOS / 微信小程序以真机验收为准。'
+              "
+              @load="onFrameLoad"
+              @error="onFrameError"
+            />
+          </div>
           <a
             v-if="previewReady"
             class="kt-preview-modal__link"
