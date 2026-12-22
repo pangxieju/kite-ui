@@ -1,0 +1,94 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const errorCount = ref(0)
+
+function onImageError(): void {
+  errorCount.value = errorCount.value + 1
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">Image 基础</text>
+        <view class="demo-row">
+          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" /></view>
+          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="80" :height="80" round /></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">fit 裁剪模式（fill / contain / cover）</text>
+        <view class="demo-row">
+          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="fill" radius="4" /></view>
+          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="contain" radius="4" /></view>
+          <view class="demo-img-item"><kt-image src="/static/demo-image.png" :width="100" :height="100" fit="cover" round /></view>
+        </view>
+        <text class="demo-note">none / scale-down 在 uni image mode 下分别近似为 center / aspectFit。</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">加载失败占位</text>
+        <view class="demo-row">
+          <view class="demo-img-item"><kt-image src="/static/not-exists.png" :width="100" :height="100" radius="8" @error="onImageError" /></view>
+        </view>
+        <text class="demo-note">error 次数：{{ errorCount }}</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">Empty 空状态</text>
+        <kt-empty />
+        <kt-empty description="没有搜索结果" :image-size="120">
+          <kt-button type="primary" size="small">刷新重试</kt-button>
+        </kt-empty>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">Image：@load/@error 事件、mode 映射、lazy-load、圆角裁剪需逐端实测；默认插画为内置占位图形，image 属性或 #image 插槽可替换。Empty 描述文案接入 i18n（暂无数据 / No data）。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .demo-img-item {
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+</style>

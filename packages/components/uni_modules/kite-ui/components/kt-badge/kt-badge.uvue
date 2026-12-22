@@ -1,0 +1,121 @@
+<script setup lang="ts">
+import { computed, useSlots } from 'vue'
+import type { KtBadgeProps } from './types'
+
+defineOptions({
+  name: 'kt-badge'
+})
+
+const props = withDefaults(defineProps<KtBadgeProps>(), {
+  content: '',
+  max: 99,
+  dot: false,
+  color: '',
+  showZero: true,
+  visible: true,
+  customClass: '',
+  customStyle: ''
+})
+
+const slots = useSlots()
+
+const hasSlot = computed((): boolean => slots.default != null)
+
+const isNumeric = computed((): boolean => {
+  const c = props.content
+  if (c == '') return false
+  const n = Number(c)
+  return !isNaN(n)
+})
+
+const displayContent = computed((): string => {
+  if (props.dot) return ''
+  if (props.content == '') return ''
+  if (isNumeric.value) {
+    const n = Number(props.content)
+    if (n == 0 && !props.showZero) return ''
+    if (n > props.max) return props.max + '+'
+    return props.content
+  }
+  return props.content
+})
+
+const shown = computed((): boolean => {
+  if (!props.visible) return false
+  if (props.dot) return true
+  return displayContent.value != ''
+})
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (hasSlot.value) list.push('kt-badge-wrap--host')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const badgeClass = computed((): string[] => {
+  const list: string[] = []
+  if (hasSlot.value) list.push('kt-badge--corner')
+  if (props.dot) list.push('kt-badge--dot')
+  return list
+})
+
+const badgeStyle = computed((): string => {
+  if (props.color != '') return 'background-color:' + props.color + ';'
+  return ''
+})
+</script>
+
+<template>
+  <view class="kt-badge-wrap" :class="rootClass" :style="customStyle">
+    <slot></slot>
+    <view v-if="shown" class="kt-badge" :class="badgeClass" :style="badgeStyle">
+      <text v-if="!dot" class="kt-badge__text">{{ displayContent }}</text>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-badge-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-self: flex-start;
+  }
+
+  .kt-badge {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 16px;
+    min-width: 16px;
+    padding-left: 4px;
+    padding-right: 4px;
+    border-radius: var(--kt-radius-max);
+    background-color: var(--kt-danger-color);
+  }
+
+  .kt-badge--corner {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    transform: translate(50%, -50%);
+  }
+
+  .kt-badge--dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .kt-badge__text {
+    font-size: var(--kt-font-size-sm);
+    line-height: 14px;
+    color: var(--kt-white);
+    text-align: center;
+  }
+</style>

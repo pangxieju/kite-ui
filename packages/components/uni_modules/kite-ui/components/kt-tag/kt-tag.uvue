@@ -1,0 +1,226 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import type { KtTagProps } from './types'
+
+defineOptions({
+  name: 'kt-tag'
+})
+
+const props = withDefaults(defineProps<KtTagProps>(), {
+  type: 'default',
+  size: 'default',
+  plain: false,
+  round: false,
+  closeable: false,
+  clickable: false,
+  text: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  close: [event: any]
+  click: [event: any]
+}>()
+
+const pressed = ref(false)
+
+function toneOf(): string {
+  if (props.type == 'default') return 'default'
+  return props.plain ? props.type : 'white'
+}
+
+const textTone = computed((): string => toneOf())
+
+const iconColor = computed((): string => {
+  const tone = textTone.value
+  if (tone == 'primary') return 'var(--kt-primary-color)'
+  if (tone == 'success') return 'var(--kt-success-color)'
+  if (tone == 'warning') return 'var(--kt-warning-color)'
+  if (tone == 'danger') return 'var(--kt-danger-color)'
+  if (tone == 'white') return 'var(--kt-white)'
+  return 'var(--kt-text-color-2)'
+})
+
+const rootClass = computed((): string[] => {
+  const list: string[] = [
+    'kt-tag--type-' + props.type,
+    'kt-tag--size-' + props.size
+  ]
+  if (props.plain) list.push('kt-tag--plain')
+  if (props.round) list.push('kt-tag--round')
+  if (props.clickable) list.push('kt-tag--clickable')
+  if (pressed.value && props.clickable) list.push('kt-tag--pressed')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+function onPressStart(): void {
+  if (!props.clickable) return
+  pressed.value = true
+}
+
+function onPressEnd(): void {
+  pressed.value = false
+}
+
+function onClick(event: any): void {
+  if (!props.clickable) return
+  emit('click', event)
+}
+
+function onClose(event: any): void {
+  emit('close', event)
+}
+</script>
+
+<template>
+  <view
+    class="kt-tag"
+    :class="rootClass"
+    :style="customStyle"
+    @touchstart="onPressStart"
+    @touchend="onPressEnd"
+    @touchcancel="onPressEnd"
+    @touchmove="onPressEnd"
+    @click="onClick"
+  >
+    <text class="kt-tag__text" :class="['kt-tag__text--' + textTone, 'kt-tag__text--size-' + size]"><slot>{{ text }}</slot></text>
+    <view v-if="closeable" class="kt-tag__close" @click.stop="onClose">
+      <kt-icon name="close" :size="12" :color="iconColor" />
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-tag {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: 0px;
+    border-color: transparent;
+  }
+
+  .kt-tag--size-default {
+    height: 20px;
+    padding-left: 4px;
+    padding-right: 4px;
+    border-radius: var(--kt-radius-sm);
+  }
+
+  .kt-tag--size-large {
+    height: 32px;
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: var(--kt-radius-md);
+  }
+
+  .kt-tag--round {
+    border-radius: var(--kt-radius-max);
+  }
+
+  .kt-tag--pressed {
+    opacity: var(--kt-active-opacity);
+  }
+
+  /* Solid backgrounds */
+  .kt-tag--type-default {
+    background-color: var(--kt-background-3);
+  }
+
+  .kt-tag--type-primary {
+    background-color: var(--kt-primary-color);
+  }
+
+  .kt-tag--type-success {
+    background-color: var(--kt-success-color);
+  }
+
+  .kt-tag--type-warning {
+    background-color: var(--kt-warning-color);
+  }
+
+  .kt-tag--type-danger {
+    background-color: var(--kt-danger-color);
+  }
+
+  /* Plain (outline) */
+  .kt-tag--plain.kt-tag--type-default {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-border-color);
+  }
+
+  .kt-tag--plain.kt-tag--type-primary {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-primary-color);
+  }
+
+  .kt-tag--plain.kt-tag--type-success {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-success-color);
+  }
+
+  .kt-tag--plain.kt-tag--type-warning {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-warning-color);
+  }
+
+  .kt-tag--plain.kt-tag--type-danger {
+    background-color: transparent;
+    border-width: 1px;
+    border-color: var(--kt-danger-color);
+  }
+
+  .kt-tag__text {
+    line-height: var(--kt-line-height-tight);
+  }
+
+  .kt-tag__text--size-default {
+    font-size: var(--kt-font-size-sm);
+  }
+
+  .kt-tag__text--size-large {
+    font-size: var(--kt-font-size-md);
+  }
+
+  .kt-tag__text--default {
+    color: var(--kt-text-color-2);
+  }
+
+  .kt-tag__text--primary {
+    color: var(--kt-primary-color);
+  }
+
+  .kt-tag__text--success {
+    color: var(--kt-success-color);
+  }
+
+  .kt-tag__text--warning {
+    color: var(--kt-warning-color);
+  }
+
+  .kt-tag__text--danger {
+    color: var(--kt-danger-color);
+  }
+
+  .kt-tag__text--white {
+    color: var(--kt-white);
+  }
+
+  .kt-tag__close {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-left: 2px;
+  }
+</style>

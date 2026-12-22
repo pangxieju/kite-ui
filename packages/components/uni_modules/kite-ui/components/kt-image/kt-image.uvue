@@ -1,0 +1,141 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import type { KtImageFit, KtImageProps } from './types'
+
+defineOptions({
+  name: 'kt-image'
+})
+
+const props = withDefaults(defineProps<KtImageProps>(), {
+  src: '',
+  width: '100%',
+  height: '160px',
+  fit: 'fill',
+  radius: 0,
+  round: false,
+  lazyLoad: false,
+  showLoading: true,
+  showError: true,
+  alt: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  load: [event: any]
+  error: [event: any]
+  click: [event: any]
+}>()
+
+const loading = ref(true)
+const failed = ref(false)
+
+watch(
+  () => props.src,
+  () => {
+    loading.value = true
+    failed.value = false
+  }
+)
+
+function toLength(value: string | number): string {
+  if (typeof value == 'number') return value + 'px'
+  const str = String(value)
+  if (str.length == 0) return '0px'
+  const numeric = str.split('').every((c: string): boolean => (c >= '0' && c <= '9') || c == '.')
+  return numeric ? str + 'px' : str
+}
+
+const mode = computed((): string => {
+  const fit: KtImageFit = props.fit
+  if (fit == 'contain') return 'aspectFit'
+  if (fit == 'cover') return 'aspectFill'
+  if (fit == 'none') return 'center'
+  if (fit == 'scale-down') return 'aspectFit'
+  return 'scaleToFill'
+})
+
+const rootStyle = computed((): string => {
+  let style = 'width:' + toLength(props.width) + ';height:' + toLength(props.height) + ';'
+  if (props.round) {
+    style += 'border-radius:50%;'
+  } else {
+    const r = props.radius
+    if (r == 'max') {
+      style += 'border-radius:var(--kt-radius-max);'
+    } else {
+      const radiusValue = toLength(r)
+      if (radiusValue != '0px') style += 'border-radius:' + radiusValue + ';'
+    }
+  }
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+
+function onLoad(event: any): void {
+  loading.value = false
+  failed.value = false
+  emit('load', event)
+}
+
+function onError(event: any): void {
+  loading.value = false
+  failed.value = true
+  emit('error', event)
+}
+
+function onClick(event: any): void {
+  emit('click', event)
+}
+</script>
+
+<template>
+  <view class="kt-image" :class="[customClass]" :style="rootStyle" @click="onClick">
+    <image
+      v-if="src != '' && !failed"
+      class="kt-image__img"
+      :src="src"
+      :mode="mode"
+      :lazy-load="lazyLoad"
+      @load="onLoad"
+      @error="onError"
+    />
+    <view v-if="loading && showLoading && !failed" class="kt-image__placeholder">
+      <kt-icon name="loading" :size="22" color="var(--kt-text-color-3)" />
+    </view>
+    <view v-if="failed && showError" class="kt-image__placeholder">
+      <slot name="error">
+        <kt-icon name="image" :size="32" color="var(--kt-text-color-3)" />
+      </slot>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-image {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--kt-background-3);
+  }
+
+  .kt-image__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .kt-image__placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--kt-background-3);
+  }
+</style>

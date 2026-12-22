@@ -1,0 +1,155 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const closeCount = ref(0)
+
+function onTagClose(): void {
+  closeCount.value = closeCount.value + 1
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">Typography 文本</text>
+        <kt-text type="default" size="lg" text="default / 16px" />
+        <kt-text type="primary" text="primary 主色文本" />
+        <kt-text type="success" text="success 成功文本" />
+        <kt-text type="warning" text="warning 警告文本" />
+        <kt-text type="danger" text="danger 危险文本" />
+        <kt-text type="secondary" text="secondary 次要文本" />
+        <kt-text type="plain" text="plain 辅助文本" />
+        <kt-text type="disabled" text="disabled 禁用文本" />
+        <kt-text type="strong" size="xl" text="strong 强调标题" />
+        <kt-text type="italic" text="italic 斜体（真机待测）" />
+        <kt-text :size="20" text="自定义 size=20" />
+        <view class="demo-ellipsis-box">
+          <kt-text ellipsis text="这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证单行省略号效果" />
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">Divider 分割线</text>
+        <kt-divider />
+        <kt-divider content="居中文字" />
+        <kt-divider content="左侧文字" content-position="left" />
+        <kt-divider content="右侧文字" content-position="right" />
+        <kt-divider dashed />
+        <view class="demo-divider-row">
+          <kt-text text="上方" />
+          <kt-divider vertical />
+          <kt-text text="竖线 vertical" />
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">Tag 标签</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-tag text="default" /></view>
+          <view class="demo-item"><kt-tag type="primary" text="primary" /></view>
+          <view class="demo-item"><kt-tag type="success" text="success" /></view>
+          <view class="demo-item"><kt-tag type="warning" text="warning" /></view>
+          <view class="demo-item"><kt-tag type="danger" text="danger" /></view>
+        </view>
+        <view class="demo-row">
+          <view class="demo-item"><kt-tag plain type="primary" text="plain primary" /></view>
+          <view class="demo-item"><kt-tag plain type="danger" text="plain danger" /></view>
+          <view class="demo-item"><kt-tag type="primary" round text="round" /></view>
+          <view class="demo-item"><kt-tag type="success" size="large" text="large" /></view>
+          <view class="demo-item"><kt-tag type="primary" closeable text="closeable" @close="onTagClose" /></view>
+        </view>
+        <kt-text type="plain" size="sm" :text="'关闭次数：' + closeCount" />
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">Badge 徽标</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-badge content="3" /></view>
+          <view class="demo-item"><kt-badge content="120" :max="99" /></view>
+          <view class="demo-item"><kt-badge dot /></view>
+          <view class="demo-item"><kt-badge content="new" color="var(--kt-primary-color)" /></view>
+          <view class="demo-item"><kt-badge content="0" :show-zero="false" /></view>
+        </view>
+        <view class="demo-row demo-row--badge">
+          <view class="demo-item"><kt-badge content="5"><view class="demo-box"><kt-icon name="cart" :size="22" /></view></kt-badge></view>
+          <view class="demo-item"><kt-badge dot><view class="demo-box"><kt-icon name="user" :size="22" /></view></kt-badge></view>
+          <view class="demo-item"><kt-badge content="99+"><view class="demo-box"><kt-icon name="home" :size="22" /></view></kt-badge></view>
+        </view>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">Text 多行 line-clamp、italic 斜体、Divider 虚线 border 样式、Badge 角标绝对定位与 translate(50%,-50%) 需逐端真机实测后回填。单行省略使用 overflow/white-space/text-overflow。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .demo-row--badge {
+    margin-top: 12px;
+  }
+
+  .demo-item {
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .demo-ellipsis-box {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .demo-divider-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .demo-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--kt-radius-md);
+    background-color: var(--kt-background-3);
+  }
+</style>

@@ -1,0 +1,117 @@
+<script setup lang="ts">
+import { computed, useSlots } from 'vue'
+import type { KtDividerProps } from './types'
+
+defineOptions({
+  name: 'kt-divider'
+})
+
+const props = withDefaults(defineProps<KtDividerProps>(), {
+  vertical: false,
+  dashed: false,
+  contentPosition: 'center',
+  content: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const slots = useSlots()
+
+const hasContent = computed((): boolean => !props.vertical && (props.content != '' || slots.default != null))
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.vertical) {
+    list.push('kt-divider--vertical')
+    list.push(props.dashed ? 'kt-divider--vertical-dashed' : 'kt-divider--vertical-solid')
+  }
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const lineClass = computed((): string => props.dashed ? 'kt-divider__line--dashed' : 'kt-divider__line--solid')
+
+const beforeLineClass = computed((): string[] => {
+  const list: string[] = [lineClass.value]
+  if (props.contentPosition == 'left') list.push('kt-divider__line--short')
+  return list
+})
+
+const afterLineClass = computed((): string[] => {
+  const list: string[] = [lineClass.value]
+  if (props.contentPosition == 'right') list.push('kt-divider__line--short')
+  return list
+})
+</script>
+
+<template>
+  <view class="kt-divider" :class="rootClass" :style="customStyle">
+    <template v-if="!vertical">
+      <view class="kt-divider__line" :class="beforeLineClass"></view>
+      <view v-if="hasContent" class="kt-divider__content">
+        <text class="kt-divider__text"><slot>{{ content }}</slot></text>
+      </view>
+      <view v-if="hasContent" class="kt-divider__line" :class="afterLineClass"></view>
+    </template>
+  </view>
+</template>
+
+<style>
+  .kt-divider {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 16px;
+    margin-bottom: 16px;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .kt-divider__line--solid {
+    flex: 1;
+    height: 1px;
+    background-color: var(--kt-border-color);
+  }
+
+  .kt-divider__line--dashed {
+    flex: 1;
+    height: 0px;
+    border-top-width: 1px;
+    border-top-style: dashed;
+    border-top-color: var(--kt-border-color);
+  }
+
+  .kt-divider__line--short {
+    flex: 0 0 10%;
+  }
+
+  .kt-divider__content {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .kt-divider__text {
+    font-size: var(--kt-font-size-sm);
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .kt-divider--vertical {
+    margin-top: 0px;
+    margin-bottom: 0px;
+    height: 1em;
+    align-self: center;
+  }
+
+  .kt-divider--vertical-solid {
+    width: 1px;
+    background-color: var(--kt-border-color);
+  }
+
+  .kt-divider--vertical-dashed {
+    width: 0px;
+    border-left-width: 1px;
+    border-left-style: dashed;
+    border-left-color: var(--kt-border-color);
+  }
+</style>

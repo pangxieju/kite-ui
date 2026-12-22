@@ -7,6 +7,9 @@ Minimal uni-app x HBuilderX project that exercises the stage A components on all
 - `main.ts`, `App.uvue`, `manifest.json`, `pages.json`, `theme.json`, `uni.scss`
 - `pages/index/index.uvue` — entry: theme / locale toggles + component list
 - `pages/{button,cell,icon,popup,toast,dialog}/index.uvue` — one page per stage A component
+- `pages/layout/index.uvue` — Row/Col/Space
+- `pages/display/index.uvue` — Text/Divider/Tag/Badge
+- `pages/media/index.uvue` — Image/Empty
 - `uni_modules/kite-ui` — Windows directory junction to `packages/components/uni_modules/kite-ui` (git-ignored; run `scripts/sync-demo-uni-modules.*` from the repo root or recreate with `mklink /J`)
 
 ## Run (HBuilderX 5.x, 蒸汽模式)

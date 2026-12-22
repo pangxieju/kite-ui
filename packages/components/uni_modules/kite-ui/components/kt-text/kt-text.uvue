@@ -1,0 +1,107 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { KtTextProps } from './types'
+
+defineOptions({
+  name: 'kt-text'
+})
+
+const props = withDefaults(defineProps<KtTextProps>(), {
+  type: 'default',
+  size: 'md',
+  ellipsis: false,
+  text: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const SIZE_TOKENS: Record<string, string> = {
+  xs: 'var(--kt-font-size-xs)',
+  sm: 'var(--kt-font-size-sm)',
+  md: 'var(--kt-font-size-md)',
+  lg: 'var(--kt-font-size-lg)',
+  xl: 'var(--kt-font-size-xl)',
+  xxl: 'var(--kt-font-size-xxl)',
+  xxxl: 'var(--kt-font-size-xxxl)',
+  display: 'var(--kt-font-size-display)'
+}
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-text--' + props.type]
+  if (props.ellipsis) list.push('kt-text--ellipsis')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const rootStyle = computed((): string => {
+  const s = props.size
+  let size = ''
+  if (typeof s == 'number') {
+    size = s + 'px'
+  } else {
+    const token = SIZE_TOKENS[s]
+    size = token != null ? token : 'var(--kt-font-size-md)'
+  }
+  let style = 'font-size:' + size + ';'
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+</script>
+
+<template>
+  <text class="kt-text" :class="rootClass" :style="rootStyle"><slot>{{ text }}</slot></text>
+</template>
+
+<style>
+  .kt-text {
+    line-height: var(--kt-line-height-base);
+  }
+
+  .kt-text--default {
+    color: var(--kt-text-color);
+  }
+
+  .kt-text--primary {
+    color: var(--kt-primary-color);
+  }
+
+  .kt-text--success {
+    color: var(--kt-success-color);
+  }
+
+  .kt-text--warning {
+    color: var(--kt-warning-color);
+  }
+
+  .kt-text--danger {
+    color: var(--kt-danger-color);
+  }
+
+  .kt-text--secondary {
+    color: var(--kt-text-color-2);
+  }
+
+  .kt-text--plain {
+    color: var(--kt-text-color-3);
+  }
+
+  .kt-text--disabled {
+    color: var(--kt-text-color-4);
+  }
+
+  .kt-text--strong {
+    font-weight: var(--kt-font-weight-bold);
+    color: var(--kt-text-color);
+  }
+
+  .kt-text--italic {
+    font-style: italic;
+    color: var(--kt-text-color);
+  }
+
+  .kt-text--ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+</style>

@@ -44,6 +44,24 @@
       "style": {
         "navigationBarTitleText": "Dialog 弹出框"
       }
+    },
+    {
+      "path": "pages/layout/index",
+      "style": {
+        "navigationBarTitleText": "Layout 布局 / Space"
+      }
+    },
+    {
+      "path": "pages/display/index",
+      "style": {
+        "navigationBarTitleText": "Text / Divider / Tag / Badge"
+      }
+    },
+    {
+      "path": "pages/media/index",
+      "style": {
+        "navigationBarTitleText": "Image / Empty"
+      }
     }
   ],
   "globalStyle": {

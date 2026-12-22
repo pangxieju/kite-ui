@@ -1,0 +1,55 @@
+<script setup lang="ts">
+import { computed, inject, ref, type Ref } from 'vue'
+import type { KtColProps } from './types'
+
+defineOptions({
+  name: 'kt-col'
+})
+
+const props = withDefaults(defineProps<KtColProps>(), {
+  span: 0,
+  offset: 0,
+  customClass: '',
+  customStyle: ''
+})
+
+const injectedGutter = inject<Ref<number>>('kt-row-gutter', ref(0))
+
+const rootStyle = computed((): string => {
+  let style = ''
+  const span = props.span
+  if (span != null && span > 0) {
+    const clamped = span > 24 ? 24 : span
+    style += 'width:' + ((clamped / 24) * 100).toFixed(4) + '%;'
+  } else {
+    style += 'flex:1;'
+  }
+  const offset = props.offset
+  if (offset != null && offset > 0) {
+    const clampedOffset = offset > 24 ? 24 : offset
+    style += 'margin-left:' + ((clampedOffset / 24) * 100).toFixed(4) + '%;'
+  }
+  const gutter = injectedGutter.value
+  if (gutter != null && gutter > 0) {
+    const half = gutter / 2
+    style += 'padding-left:' + half + 'px;padding-right:' + half + 'px;'
+  }
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+</script>
+
+<template>
+  <view class="kt-col" :class="[customClass]" :style="rootStyle">
+    <slot></slot>
+  </view>
+</template>
+
+<style>
+  .kt-col {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+</style>

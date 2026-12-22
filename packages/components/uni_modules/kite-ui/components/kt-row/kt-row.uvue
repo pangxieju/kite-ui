@@ -1,0 +1,96 @@
+<script setup lang="ts">
+import { computed, provide } from 'vue'
+import type { KtRowProps } from './types'
+
+defineOptions({
+  name: 'kt-row'
+})
+
+const props = withDefaults(defineProps<KtRowProps>(), {
+  gutter: 0,
+  justify: 'start',
+  align: 'top',
+  wrap: true,
+  customClass: '',
+  customStyle: ''
+})
+
+const gutterPx = computed((): number => {
+  const g = props.gutter
+  return g != null && g > 0 ? g : 0
+})
+
+// kt-col injects this to apply half of the gutter as horizontal padding.
+provide('kt-row-gutter', gutterPx)
+
+const rootClass = computed((): string[] => {
+  const list: string[] = [
+    'kt-row--justify-' + props.justify,
+    'kt-row--align-' + props.align
+  ]
+  if (!props.wrap) list.push('kt-row--nowrap')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const rootStyle = computed((): string => {
+  let style = ''
+  if (gutterPx.value > 0) {
+    const half = gutterPx.value / 2
+    style += 'margin-left:-' + half + 'px;margin-right:-' + half + 'px;'
+  }
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+</script>
+
+<template>
+  <view class="kt-row" :class="rootClass" :style="rootStyle">
+    <slot></slot>
+  </view>
+</template>
+
+<style>
+  .kt-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+  }
+
+  .kt-row--nowrap {
+    flex-wrap: nowrap;
+  }
+
+  .kt-row--justify-start {
+    justify-content: flex-start;
+  }
+
+  .kt-row--justify-center {
+    justify-content: center;
+  }
+
+  .kt-row--justify-end {
+    justify-content: flex-end;
+  }
+
+  .kt-row--justify-space-around {
+    justify-content: space-around;
+  }
+
+  .kt-row--justify-space-between {
+    justify-content: space-between;
+  }
+
+  .kt-row--align-top {
+    align-items: flex-start;
+  }
+
+  .kt-row--align-center {
+    align-items: center;
+  }
+
+  .kt-row--align-bottom {
+    align-items: flex-end;
+  }
+</style>

@@ -24,6 +24,19 @@ Stage A components:
 | `<kt-dialog>` | `components/kt-dialog` | `showDialog` / `showConfirmDialog` / `closeDialog` |
 | `<kt-config-provider>` | `components/kt-config-provider` | `ktGlobalConfig` |
 
+Stage B components:
+
+| Tag | Folder | Notes |
+| --- | --- | --- |
+| `<kt-row>` / `<kt-col>` | `components/kt-row`, `components/kt-col` | 24-column flex grid, `gutter` via provide/inject + negative row margins, percentage widths |
+| `<kt-space>` | `components/kt-space` | flex container using CSS `gap` (Web all versions; App vapor needs HBuilderX 5.33+, otherwise gap = 0 — B-level difference) |
+| `<kt-text>` | `components/kt-text` | semantic colors/weights, size tokens, single-line ellipsis |
+| `<kt-divider>` | `components/kt-divider` | horizontal/vertical, content left/center/right, dashed |
+| `<kt-tag>` | `components/kt-tag` | types, plain, round, large, closeable, optional click |
+| `<kt-badge>` | `components/kt-badge` | standalone or wrapping (`#default` slot), max/99+, dot, custom color |
+| `<kt-image>` | `components/kt-image` | fit modes, radius/round, loading + error placeholders, lazyLoad |
+| `<kt-empty>` | `components/kt-empty` | built-in placeholder illustration, description (i18n), bottom slot |
+
 ## Usage
 
 1. Copy `packages/components/uni_modules/kite-ui` into your project's `uni_modules/` (or install `@kite-ui/uni` once the npm mirror is verified on your HBuilderX version).
@@ -63,11 +76,21 @@ uni-app x has no app-wide view layer, so there is no implicit global mount point
 - App CSS is a ucss subset: only class selectors, no pseudo-elements, no descendant combinators in component styles; `var()` with fallback is used (`var(--kt-safe-area-bottom, 0px)`).
 - Safe-area tokens: `--kt-safe-area-top` / `--kt-safe-area-bottom` default to `var(--uni-safe-area-inset-*, env(safe-area-inset-*, 0px))`. A page shell can override them with a fixed px value when `env()` is unavailable.
 
+## Static checks
+
+Run before every commit (no HBuilderX required; borrows `@vue/compiler-sfc` + `esbuild` from the local HBuilderX install, override with `HBUILDERX_HOME`):
+
+```bash
+node packages/components/scripts/check.mjs
+```
+
+It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts` with esbuild, validates JSON files and checks that `theme/vars.scss` / `theme/tokens.ts` cover every token in `theme/tokens.json`.
+
 ## Verification status (honest)
 
 Static checks done in this pass:
 
-- `@vue/compiler-sfc` parse + template compile and esbuild TS transform over all 35 files in `packages/` — 0 errors.
+- `@vue/compiler-sfc` parse + template compile and esbuild TS transform over all files in `packages/` (`packages/components/scripts/check.mjs`) — 0 errors.
 - JSON validation (`tokens.json`, `icons.json`, `manifest.json`, `pages.json`, `theme.json`).
 
 Not done yet (requires HBuilderX GUI/CLI with project open and real devices):
