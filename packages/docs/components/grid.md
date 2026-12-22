@@ -1,3 +1,8 @@
+---
+demoRoute: grid
+demoGroup: grid
+---
+
 # Grid 宫格
 
 宫格入口，支持列数、间距、边框、点击态、方形模式与图标角标。
@@ -6,9 +11,56 @@
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
-## 代码演示
+## 引入 {#import}
 
-<KtDemo title="基础用法" route="grid" block="basic" desc="4 列带边框宫格。">
+Kite UI 以 uni_modules 提供，组件通过 easycom 自动注册，无需手动 import。
+
+### uni_modules（推荐） {#import-uni}
+
+```text
+your-uni-app-x-project/
+  uni_modules/
+    kite-ui/
+      components/  # easycom auto-registers <kt-*>
+      theme/       # tokens.json -> vars.scss / tokens.ts
+      locale/      # 39 language packs
+      index.ts
+```
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+### easycom（pages.json） {#import-easycom}
+
+```json
+{ "easycom": { "autoscan": true } }
+```
+
+### npm（实验性） {#import-npm}
+
+```bash
+pnpm add @kite-ui/uni
+```
+
+### 使用 {#import-usage}
+
+```vue
+<kt-grid :column-num="4" clickable>
+  <kt-grid-item icon="home" text="首页" badge="3" />
+  <kt-grid-item icon="cart" text="购物车" />
+</kt-grid>
+```
+
+## 代码演示 {#demos}
+
+### 基础用法 {#demo-basic}
+
+4 列带边框宫格。
+
+<KtDemo title="基础用法" route="grid" group="grid" block="basic">
 
 ```vue
 <kt-grid :column-num="4">
@@ -21,7 +73,11 @@
 
 </KtDemo>
 
-<KtDemo title="可点击与角标" route="grid" block="clickable" desc="clickable 让全部项可点；item 支持 badge 与 dot。">
+### 可点击与角标 {#demo-clickable}
+
+clickable 让全部项可点；item 支持 badge 与 dot。
+
+<KtDemo title="可点击与角标" route="grid" group="grid" block="clickable">
 
 ```vue
 <kt-grid :column-num="4" clickable>
@@ -34,7 +90,11 @@
 
 </KtDemo>
 
-<KtDemo title="列数" route="grid" block="column-num" desc="column-num 支持 3 / 5 等任意列数。">
+### 列数 {#demo-column-num}
+
+column-num 支持 3 / 5 等任意列数。
+
+<KtDemo title="列数" route="grid" group="grid" block="column-num">
 
 ```vue
 <kt-grid :column-num="3">...</kt-grid>
@@ -43,7 +103,11 @@
 
 </KtDemo>
 
-<KtDemo title="间距" route="grid" block="gutter" desc="gutter 为 item 左右 padding。">
+### 间距 {#demo-gutter}
+
+gutter 为 item 左右 padding。
+
+<KtDemo title="间距" route="grid" group="grid" block="gutter">
 
 ```vue
 <kt-grid :column-num="4" :gutter="12" :border="false">...</kt-grid>
@@ -51,7 +115,11 @@
 
 </KtDemo>
 
-<KtDemo title="方形宫格" route="grid" block="square" desc="square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）。">
+### 方形宫格 {#demo-square}
+
+square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）。
+
+<KtDemo title="方形宫格" route="grid" group="grid" block="square">
 
 ```vue
 <kt-grid :column-num="4" :square="true" :border="false">
@@ -64,11 +132,11 @@
 
 </KtDemo>
 
-非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供浏览器实时预览，真机截图与验收结论待五端验收后回填。
 
-## API
+## API {#api}
 
-### Props
+### Props {#props}
 
 | 参数         | 说明                                                                 | 类型      | 默认值  |
 | ------------ | -------------------------------------------------------------------- | --------- | ------- |
@@ -84,30 +152,43 @@
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-### Events
+### Events {#events}
 
-| 事件  | 回调参数           | 说明                                                       |
-| ----- | ------------------ | ---------------------------------------------------------- |
-| click | (event) =&gt; void | kt-grid-item：点击宫格项（grid 或 item clickable 为 true） |
+| 事件名  | 回调参数             | 说明                                                       |
+| ------- | -------------------- | ---------------------------------------------------------- |
+| `click` | `(event) =&gt; void` | kt-grid-item：点击宫格项（grid 或 item clickable 为 true） |
 
-### Slots
+### Slots {#slots}
 
-| 名称    | 说明                   |
-| ------- | ---------------------- |
-| icon    | kt-grid-item：图标插槽 |
-| default | kt-grid-item：附加内容 |
+| 名称      | 作用域参数             | 说明 |
+| --------- | ---------------------- | ---- |
+| `icon`    | kt-grid-item：图标插槽 |
+| `default` | kt-grid-item：附加内容 |
 
-### 方法
+### 方法 {#methods}
 
-_无_
+_None_
 
-### CSS 变量
+### 类型定义 {#types}
+
+| 类型              | 来源文件                |
+| ----------------- | ----------------------- |
+| `KtGridProps`     | `kt-grid/types.ts`      |
+| `KtGridItemProps` | `kt-grid-item/types.ts` |
+
+## 主题定制 {#theming}
+
+组件级 CSS 变量（全部为 `--kt-*` token）；完整 token 表见主题定制指南。
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 
-## 五端兼容性
+完整变量表见 [主题定制](/guide/theming)。
 
-| 平台           | 状态                   | 差异 / 说明                                                                                                  |
+## 五端兼容性 {#compatibility}
+
+状态唯一来源为 `packages/components/COMPATIBILITY.md`；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+
+| 端             | 状态                   | 差异 / 说明                                                                                                  |
 | -------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
 | Android        | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
 | iOS            | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
@@ -115,15 +196,17 @@ _无_
 | Web / H5       | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
 | 微信小程序     | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
 
-级别定义与完整验收口径见 [兼容性表格](/compatibility)；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异
+## 与 Vant 4 的 API 差异 {#vant-diff}
 
-- [`#7`](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)：square 用 padding-top:100%（min-height:88px 兜底）；边框为外框 + item 边框拼接
+首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-完整清单（含原因与后续计划）见仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」，本页只列本组件相关条目。
+| #   | 说明                                                                                        |
+| --- | ------------------------------------------------------------------------------------------- |
+| #7  | Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接 |
 
-## 相关
+## 相关 {#related}
 
 - [兼容性表格](/compatibility)
 - [主题定制](/guide/theming) · [暗黑模式](/guide/dark-mode) · [国际化](/guide/i18n)

@@ -4,6 +4,11 @@ hero:
   name: Kite UI
   text: uni-app X 组件库
   tagline: Vant 4 设计语言 · 五端兼容 · UTS 强类型
+  image:
+    src: /logo/logo-mark.svg
+    alt: Kite UI
+    width: 72
+    height: 72
   actions:
     - theme: brand
       text: 快速开始
@@ -21,29 +26,56 @@ features:
     details: 组件命名、Props/Events/Slots 与视觉 token 对齐 Vant 4 设计体系，迁移成本低。
   - title: 强类型 UTS
     details: 组件以 UTS 实现，提供类型产物与编辑器诊断，降低跨端运行时差异带来的隐患。
-  - title: 首期 20 个基础组件
-    details: Button、Cell、Icon、Popup、Toast、Dialog、Row/Col、Space、Text、Divider、Tag、Badge、Image、Empty、Grid、Collapse、Sticky、NavBar、Tabs、Tabbar 全部已实现（kt- 前缀）。
-  - title: 真源单一
-    details: 唯一真源是 uni_modules/kite-ui，demo 同步与 npm 产物均由脚本从同一份源码派生。
+  - title: 21 个组件文档页
+    details: 20 个基础组件 + ConfigProvider 均已实现，每个组件页含代码演示、API、样式变量与五端兼容性。
+  - title: 内置 39 个语言包
+    details: Locale.use / add 切换，按语言单独引入，默认仅打包 zh-CN。
   - title: 开源协作
     details: MIT 许可，issues 驱动缺陷与需求，Changesets 管理语义化版本与变更日志。
 ---
 
-## 项目定位
+## 项目定位 {#overview}
 
-Kite UI 是面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端 UI 组件库。它希望为使用 uni-app X 的团队与个人开发者提供一套 **Vant 4 风格**、**类型友好**、**五端兼容性可查** 的组件与设计 token。
+Kite UI 是面向 <span class="kt-nowrap">uni-app X</span> 的移动端 UI 组件库。它为使用 <span class="kt-nowrap">uni-app X</span> 的团队与个人开发者提供一套 **Vant 4 风格**、**类型友好**、**五端兼容性可查** 的组件与设计 token。
 
-> 当前状态：首期 **20 个组件**（阶段 A 6 + 阶段 B 8 + 阶段 C 6）与 P0 基座（token / ConfigProvider / 图标 / 国际化）代码已全部实现，通过 `pnpm check:components` 静态检查（0 错），demo 微信小程序编译已通过；**五端真机验收进行中**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。组件独立文档页已上线，真机截图与验收结果在验收后回填。
+> 当前状态：首期 **20 个基础组件 + ConfigProvider** 代码已全部实现，通过 `pnpm check:components` 静态检查，demo 微信小程序编译已通过；**五端真机验收进行中**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。
 
-## 快速链接
+## 特性 {#features}
 
-- [快速开始](/guide/getting-started)：环境要求、easycom 配置与第一个组件示例。
-- [主题定制](/guide/theming)：`--kt-*` CSS 变量、`tokens.json` 与 `pnpm tokens:build`。
-- [兼容性表格](/compatibility)：五端验收口径 A/B/C 级与首期 20 个组件兼容性矩阵。
-- [API 差异（与 Vant 4）](/guide/api-differences)：首期有意识取舍的唯一清单入口。
-- [贡献指南](/guide/contributing)：分支、提交、Issue / PR 与五端验收流程。
+- **一套代码，五端运行**：Android / iOS / HarmonyOS next / Web(H5) / 微信小程序，逐组件在兼容性表登记状态。
+- **对齐 Vant 4**：组件标签、API、CSS 变量与视觉 token 命名一致，便于从 Vant 迁移。
+- **强类型 UTS**：类型产物与编辑器诊断，降低跨端运行时差异。
+- **多语言**：内置 39 个语言包，`Locale.use/add` 动态切换，默认仅打包 zh-CN。
 
-## 五端支持
+## 快速开始 {#quick-start}
+
+```bash
+# 拷贝 uni_modules 后开启 easycom
+# pages.json -> "easycom": { "autoscan": true }
+```
+
+```vue
+<template>
+  <kt-config-provider theme="auto" locale="zh-CN">
+    <kt-button type="primary">主要按钮</kt-button>
+  </kt-config-provider>
+</template>
+```
+
+完整步骤见 [快速开始](/guide/getting-started) 与 [进阶用法](/guide/advanced)。
+
+## 维护状态 {#status}
+
+| 项       | 值                                            |
+| -------- | --------------------------------------------- |
+| 当前版本 | `v0.1.0`                                      |
+| 状态     | 代码已实现，待真机验收（文档核实 · 真机待测） |
+| 组件数   | 20 个基础组件 + ConfigProvider                |
+| 文档语言 | 简体中文 / English                            |
+| 语言包   | 39 个（与 Vant 4 对齐）                       |
+| 许可     | MIT                                           |
+
+## 五端支持 {#platforms}
 
 | 平台           | 说明                                                                  |
 | -------------- | --------------------------------------------------------------------- |
@@ -53,6 +85,15 @@ Kite UI 是面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端
 | Web / H5       | 浏览器渲染，文档站演示与 H5 验收                                      |
 | 微信小程序     | 平台自 HBuilderX 4.41+ 支持，Kite UI 基线 >= 5.33；Skyline 为实验特性 |
 
-## 协议
+## 链接 {#links}
+
+- [快速开始](/guide/getting-started)
+- [组件总览](/components/)
+- [主题定制](/guide/theming) · [暗黑模式](/guide/dark-mode) · [国际化](/guide/i18n)
+- [兼容性表格](/compatibility) · [与 Vant 4 的 API 差异](/guide/api-differences)
+- [设计资源](/guide/design-resources) · [贡献指南](/guide/contributing)
+- [GitHub 仓库](https://github.com/pangxieju/kite-ui) · [Issues](https://github.com/pangxieju/kite-ui/issues)
+
+## 协议 {#license}
 
 Kite UI 以 [MIT 许可](https://github.com/pangxieju/kite-ui/blob/main/LICENSE) 开源。

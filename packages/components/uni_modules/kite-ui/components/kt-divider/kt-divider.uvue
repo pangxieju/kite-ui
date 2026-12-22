@@ -63,8 +63,8 @@ const afterLineClass = computed((): string[] => {
     align-items: center;
     margin-top: 16px;
     margin-bottom: 16px;
-    margin-left: 16px;
-    margin-right: 16px;
+    margin-left: 0px;
+    margin-right: 0px;
   }
 
   .kt-divider__line--solid {
@@ -86,14 +86,14 @@ const afterLineClass = computed((): string[] => {
   }
 
   .kt-divider__content {
-    padding-left: 8px;
-    padding-right: 8px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .kt-divider__text {
-    font-size: var(--kt-font-size-sm);
-    line-height: 18px;
-    color: var(--kt-text-color-3);
+    font-size: var(--kt-font-size-md);
+    line-height: 24px;
+    color: var(--kt-text-color-2);
   }
 
   .kt-divider--vertical {

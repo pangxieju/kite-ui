@@ -1,5 +1,5 @@
 export type KtSpaceDirection = 'row' | 'column'
-export type KtSpaceSize = 'small' | 'default' | 'large' | number
+export type KtSpaceSize = 'small' | 'middle' | 'default' | 'large' | number
 export type KtSpaceAlign = 'start' | 'center' | 'end' | 'baseline'
 
 export interface KtSpaceProps {

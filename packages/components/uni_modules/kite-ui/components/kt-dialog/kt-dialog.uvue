@@ -219,7 +219,7 @@ defineExpose({
       :class="[visible ? 'kt-dialog__overlay--show' : '']"
       @click="onOverlayClick"
     ></view>
-    <view class="kt-dialog__panel" :class="[visible ? 'kt-dialog__panel--show' : '']" :style="panelStyle">
+    <view class="kt-dialog__panel" :class="[visible ? 'kt-dialog__panel--show' : '', hasTitle ? 'kt-dialog--has-title' : '']" :style="panelStyle">
       <view v-if="hasTitle" class="kt-dialog__header">
         <text class="kt-dialog__title"><slot name="title">{{ options.title }}</slot></text>
       </view>
@@ -295,8 +295,8 @@ defineExpose({
     flex-direction: column;
     width: 90%;
     max-width: 320px;
-    background-color: var(--kt-background);
-    border-radius: var(--kt-radius-lg);
+    background-color: var(--kt-background-2);
+    border-radius: var(--kt-radius-xl);
     overflow: hidden;
     opacity: 0;
     transition-property: opacity;
@@ -309,13 +309,13 @@ defineExpose({
   }
 
   .kt-dialog__header {
-    padding-top: 16px;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-top: 26px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   .kt-dialog__title {
-    font-size: var(--kt-font-size-xxl);
+    font-size: var(--kt-font-size-lg);
     line-height: 24px;
     font-weight: var(--kt-font-weight-bold);
     color: var(--kt-text-color);
@@ -323,16 +323,20 @@ defineExpose({
   }
 
   .kt-dialog__body {
-    padding-top: 16px;
-    padding-bottom: 16px;
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   .kt-dialog__message {
     font-size: var(--kt-font-size-md);
     line-height: 20px;
-    color: var(--kt-text-color-2);
+    color: var(--kt-text-color);
+  }
+
+  .kt-dialog--has-title .kt-dialog__message {
+    color: var(--kt-gray-7);
   }
 
   .kt-dialog__message--center {

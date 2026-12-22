@@ -1,4 +1,10 @@
 import { reactive } from "vue";
+import { Locale } from "../uni_modules/kite-ui/index";
+import enUS from "../uni_modules/kite-ui/locale/lang/en-US";
+
+// Register the English pack up-front so <kt-config-provider locale> and the
+// docs preview `locale` param work without extra app wiring.
+Locale.use("en-US", enUS);
 
 export type DemoTheme = "auto" | "light" | "dark";
 
@@ -17,11 +23,13 @@ export const demoState = reactive<DemoState>({
 export interface DemoEmbedState {
   embed: boolean;
   block: string;
+  group: string;
 }
 
 export const demoEmbed = reactive<DemoEmbedState>({
   embed: false,
   block: "",
+  group: "",
 });
 
 export function cycleDemoTheme(): void {
@@ -69,6 +77,7 @@ export function applyDemoQueryString(raw: string): void {
     const value = pair.length > 1 ? decodeURIComponent(pair[1]) : "";
     if (key === "embed") demoEmbed.embed = value === "1" || value === "true";
     else if (key === "block") demoEmbed.block = value;
+    else if (key === "group") demoEmbed.group = value;
     else if (key === "theme") {
       if (value === "light" || value === "dark" || value === "auto") demoState.theme = value;
     } else if (key === "locale") {

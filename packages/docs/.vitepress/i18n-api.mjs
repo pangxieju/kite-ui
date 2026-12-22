@@ -178,3 +178,166 @@ export const PROP_ZH = {
   "tabbar-item.dot": "图标上红点",
   "tabbar-item.badge": "图标上角标内容",
 };
+
+// --- v2 additions: template strings, FAQ and Vant-diff rows (zh) ---
+
+export const TEMPLATE_ZH = {
+  tagsLabel: "标签",
+  groupLabel: "分组",
+  statusCallout: (status) => `五端：${status}。[查看验收口径](/compatibility)`,
+  importTitle: "引入 {#import}",
+  importIntro: "Kite UI 以 uni_modules 提供，组件通过 easycom 自动注册，无需手动 import。",
+  importUni: "uni_modules（推荐）",
+  importEasycom: "easycom（pages.json）",
+  importNpm: "npm（实验性）",
+  importFunctional: "函数式 API",
+  importFunctionalNote: "函数式 API（Toast / Dialog）需要在当前页面挂载对应宿主组件。",
+  demosTitle: "代码演示 {#demos}",
+  demosNote: "每个示例都在 playground 中渲染真实组件；代码块即预览源码。",
+  nonH5Note:
+    "非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供浏览器实时预览，真机截图与验收结论待五端验收后回填。",
+  apiTitle: "API {#api}",
+  propsTitle: "Props {#props}",
+  eventsTitle: "Events {#events}",
+  slotsTitle: "Slots {#slots}",
+  methodsTitle: "方法 {#methods}",
+  typesTitle: "类型定义 {#types}",
+  themingTitle: "主题定制 {#theming}",
+  themingIntro: "组件级 CSS 变量（全部为 `--kt-*` token）；完整 token 表见主题定制指南。",
+  themingLink: "完整变量表见 [主题定制](/guide/theming)。",
+  compatTitle: "五端兼容性 {#compatibility}",
+  compatIntro:
+    "状态唯一来源为 `packages/components/COMPATIBILITY.md`；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。",
+  compatLink: "级别定义与验收口径见 [兼容性表格](/compatibility)。",
+  diffTitle: "与 Vant 4 的 API 差异 {#vant-diff}",
+  diffIntro:
+    "首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。",
+  faqTitle: "常见问题 {#faq}",
+  relatedTitle: "相关 {#related}",
+  param: "参数",
+  description: "说明",
+  type: "类型",
+  default: "默认值",
+  event: "事件名",
+  callback: "回调参数",
+  slotName: "名称",
+  scope: "作用域参数",
+  method: "方法名",
+  methodDesc: "说明",
+  platform: "端",
+  status: "状态",
+  notes: "差异 / 说明",
+  none: "_无_",
+  customClassNote:
+    "所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。",
+  noCssVars:
+    "本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。",
+  relatedLinks: [
+    "[兼容性表格](/compatibility)",
+    "[主题定制](/guide/theming) · [暗黑模式](/guide/dark-mode) · [国际化](/guide/i18n)",
+    "缺陷与需求：[GitHub Issues](https://github.com/pangxieju/kite-ui/issues)",
+  ],
+};
+
+export const FAQ_ZH = {
+  button: [
+    [
+      "如何自定义按钮颜色？",
+      '首期没有 `color` 属性，可用 `custom-style="background-color: ..."`，或在容器上覆盖 `--kt-primary-color`。',
+    ],
+  ],
+  icon: [
+    [
+      "图标显示为空白方块怎么办？",
+      "该端图标字体可能未加载。请尽早调用 `loadKtIconFont()`（ConfigProvider 会调用），或传入 `src` 用图片回退。",
+    ],
+  ],
+  text: [
+    [
+      "`kt-text` 支持多行 line-clamp 吗？",
+      "不支持。首期仅单行 `ellipsis`，多行文本按原样换行（Vant TextEllipsis 在 Kite 中没有直接对应组件）。",
+    ],
+  ],
+  image: [
+    [
+      "为什么 playground 中本地图片不显示？",
+      "H5 playground 只能访问自身 static 目录下的资源，请使用网络图片或把图片放进 demo 工程的 `static/` 目录。",
+    ],
+  ],
+  empty: [
+    [
+      "为什么空状态不使用 Vant 的图片？",
+      "Kite UI 自带 120×120 亮/暗插画以保持品牌一致；传入 `image` 或使用 `#image` 插槽可完全替换。",
+    ],
+  ],
+  toast: [
+    [
+      "调用 `showToast` 没有反应？",
+      "请确保当前页面挂载了唯一的 `<kt-toast></kt-toast>`。uni-app X 没有全局视图层，不存在隐式全局挂载点。",
+    ],
+  ],
+  dialog: [
+    [
+      "如何异步关闭弹窗？",
+      "给 `showConfirmDialog` 传 `beforeClose` 并返回 Promise：确认按钮进入加载态，resolve false 保持打开。",
+    ],
+  ],
+  sticky: [
+    [
+      "吸顶容器不吸顶怎么办？",
+      "滚动容器裁剪或该端不支持 `position: sticky`。Kite UI 会降级为普通流式，可改用 fixed NavBar。",
+    ],
+  ],
+  tabs: [
+    [
+      "标签很多时可以横向滚动吗？",
+      "首期等宽均分、不支持横向滚动；请控制标签数量，或改用 Grid 宫格入口。",
+    ],
+  ],
+  "config-provider": [
+    [
+      "ConfigProvider 应该放在哪里？",
+      "放在应用或页面根节点，并且只放一个，包裹全部 Kite UI 组件，以保证主题、语言与层级同步。",
+    ],
+  ],
+};
+
+export const VANT_DIFF_ZH = {
+  1: "Collapse `v-model` 固定为 `string[]`（accordion 也只保留一项，仍传数组）",
+  2: "Tabs / Tabbar `v-model` 名称固定为 `string`",
+  3: "Tabs 布局与指示条：等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入），仅 line 风格",
+  4: "Tabbar 仅 `v-model` 受控，无 `route` 模式；`fixed` 与 `placeholder` 默认 true",
+  5: "NavBar 高度固定 46px，不做动态测高与滚动渐变",
+  6: "Sticky 基于 `position: sticky`，不支持端降级普通流式（B 级）",
+  7: "Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接",
+  8: "Space 间距用 flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33",
+  9: "Typography 省略仅单行 `ellipsis`；多行按原样换行；`type` 为单值枚举",
+  10: "Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）",
+  11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
+};
+
+export const VANT_DIFF_EN = {
+  1: "Collapse `v-model` is a `string[]` (accordion keeps only one entry but still uses an array)",
+  2: "Tabs / Tabbar `v-model` names are always `string`",
+  3: "Tabs layout: equal widths, no horizontal scroll and no sliding indicator (0.2s opacity fade), line style only",
+  4: "Tabbar is controlled by `v-model` only; no `route` mode; `fixed` and `placeholder` default to true",
+  5: "NavBar has a fixed 46px height, no dynamic measurement or scroll gradient",
+  6: "Sticky uses `position: sticky`; unsupported platforms degrade to normal flow (B level)",
+  7: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders",
+  8: "Space uses flex + CSS `gap`; App steam mode requires HBuilderX >= 5.33",
+  9: "Typography supports single-line `ellipsis` only; multiple lines wrap as-is; `type` is a single value",
+  10: "Empty ships a 120×120 illustration that switches light/dark assets with the theme (no CSS filter)",
+  11: "No swipeable / animated gesture switching for Tabs in phase 1",
+};
+
+export const VANT_DIFF_BY_COMPONENT = {
+  collapse: [1],
+  tabs: [2, 3, 11],
+  tabbar: [2, 4],
+  navbar: [5],
+  sticky: [6],
+  grid: [7],
+  space: [8],
+  text: [9],
+  empty: [10],
+};

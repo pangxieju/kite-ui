@@ -1,0 +1,777 @@
+// English copy for the generated component pages + demo titles/descriptions.
+// Keys here mirror component-data.mjs `events/slots/methods/cssVars` rows: [name, params, desc]
+// (zh rows live in component-data.mjs; the generator picks index 2 for zh and the `descEn` here for en).
+
+export const TEMPLATE_EN = {
+  tagsLabel: "Tags",
+  groupLabel: "Group",
+  statusCallout: (status) => `Five platforms: ${status}. [Acceptance criteria](/en/compatibility)`,
+  importTitle: "Import {#import}",
+  importIntro:
+    "Kite UI is distributed as a uni_modules package; components are registered automatically through easycom.",
+  importUni: "uni_modules (recommended)",
+  importEasycom: "easycom (pages.json)",
+  importNpm: "npm (experimental)",
+  importFunctional: "Functional API",
+  importFunctionalNote:
+    "Functional APIs (Toast / Dialog) need their host component mounted on the current page.",
+  demosTitle: "Demos {#demos}",
+  demosNote:
+    "Every demo renders the real component in the playground; the code block is the exact source of the preview.",
+  nonH5Note:
+    "Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no live preview in the browser; screenshots and acceptance results are filled in after device testing.",
+  demosSection: "Demos",
+  apiTitle: "API {#api}",
+  propsTitle: "Props {#props}",
+  eventsTitle: "Events {#events}",
+  slotsTitle: "Slots {#slots}",
+  methodsTitle: "Methods {#methods}",
+  typesTitle: "Type definitions {#types}",
+  themingTitle: "Theming {#theming}",
+  themingIntro:
+    "Component-level CSS variables (all `--kt-*` tokens). The full token list lives on the theming guide.",
+  themingLink: "See [Theming](/en/guide/theming) for the complete token table.",
+  compatTitle: "Five-platform compatibility {#compatibility}",
+  compatIntro:
+    'The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".',
+  compatLink: "Status definitions and acceptance criteria: [Compatibility](/en/compatibility).",
+  diffTitle: "API differences from Vant 4 {#vant-diff}",
+  diffIntro:
+    'Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.',
+  faqTitle: "FAQ {#faq}",
+  relatedTitle: "Related {#related}",
+  param: "Prop",
+  description: "Description",
+  type: "Type",
+  default: "Default",
+  event: "Event",
+  callback: "Callback params",
+  slotName: "Name",
+  scope: "Scope",
+  method: "Method",
+  methodDesc: "Description",
+  platform: "Platform",
+  status: "Status",
+  notes: "Differences / Notes",
+  none: "None",
+  customClassNote:
+    "All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).",
+  noCssVars:
+    "This component only consumes semantic tokens (`--kt-*`, see [Theming](/en/guide/theming)); it defines no component-level CSS variables.",
+  relatedLinks: [
+    ["[Compatibility](/en/compatibility)"],
+    ["[Theming](/en/guide/theming) · [Dark mode](/en/guide/dark-mode) · [I18n](/en/guide/i18n)"],
+    ["Bugs and requests: [GitHub Issues](https://github.com/pangxieju/kite-ui/issues)"],
+  ],
+};
+
+// route.block -> { title, desc } (English)
+export const DEMO_EN = {
+  "button.types": {
+    title: "Button types",
+    desc: "`type` accepts default / primary / success / warning / danger / text.",
+  },
+  "button.plain": {
+    title: "Plain button",
+    desc: "`plain`: transparent background with type-colored border and text.",
+  },
+  "button.sizes": { title: "Button sizes", desc: "large 56 / default 44 / small 32 / mini 24." },
+  "button.shape": {
+    title: "Shape and icon buttons",
+    desc: "`round` pill, `square` right angles, `block` full width, `icon-only` icon-only button.",
+  },
+  "button.icon-loading": {
+    title: "Icon and loading",
+    desc: "`icon` renders a leading icon; a loading button shows a spinner and does not emit click.",
+  },
+  "button.disabled-block": {
+    title: "Disabled",
+    desc: "`disabled`: 0.5 opacity and no click event.",
+  },
+  "button.color": {
+    title: "Custom color",
+    desc: "Phase 1 has no `color` prop; override the background with `custom-style` (see the Vant difference entry).",
+  },
+  "cell.basic": {
+    title: "Basic usage",
+    desc: "CellGroup provides the group title and borders; Cell supports title / label / value / icon.",
+  },
+  "cell.clickable": {
+    title: "Clickable and arrow",
+    desc: "`clickable` / `isLink` appends the arrow and emits click.",
+  },
+  "cell.disabled": { title: "Disabled", desc: "`disabled`: 0.5 opacity, click is not emitted." },
+  "cell.inset": {
+    title: "Inset group and slots",
+    desc: "`inset` rounded group, `size=large`, #title slot and the default slot.",
+  },
+  "cell.value-slot": {
+    title: "Custom value slot",
+    desc: "The #value slot takes precedence over the value prop.",
+  },
+  "icon.basic": {
+    title: "All icons",
+    desc: "30 semantic icons in phase 1, 16px by default, color defaults to --kt-text-color-3.",
+  },
+  "icon.sizes": { title: "Size scale", desc: "12 / 16 / 22 / 28 / 32." },
+  "icon.color-badge": {
+    title: "Color and dot",
+    desc: "`color` accepts any CSS color; `dot` shows an 8px red dot.",
+  },
+  "icon.src": {
+    title: "Image fallback",
+    desc: "When the icon name is unknown or the font is unavailable, render the `src` image.",
+  },
+  "popup.position": {
+    title: "Position",
+    desc: "center / bottom / top / left / right; radius and safe area are handled automatically.",
+  },
+  "popup.round": {
+    title: "Round and square",
+    desc: "`round` defaults to true; `round=false` renders square corners.",
+  },
+  "popup.overlay": {
+    title: "Overlay and close events",
+    desc: "With `close-on-click-overlay=false` only the button closes it; open / closed / clickOverlay events.",
+  },
+  "popup.options": {
+    title: "Transition duration",
+    desc: "`duration` is in seconds; 0 shows/hides immediately.",
+  },
+  "toast.basic": {
+    title: "Basic usage",
+    desc: "Mount the `<kt-toast>` host then call the functional API; closes after 2000ms by default.",
+  },
+  "toast.position": {
+    title: "Position",
+    desc: "position accepts center (default) / top / bottom.",
+  },
+  "toast.status": {
+    title: "Status",
+    desc: "loading / success / fail; loading does not auto-close and blocks clicks by default.",
+  },
+  "toast.options": {
+    title: "Forbid click and duration",
+    desc: "`forbidClick` blocks the page while shown; a new toast replaces the previous one and restarts the timer.",
+  },
+  "dialog.functional": {
+    title: "Functional API",
+    desc: "showDialog shows an alert; showConfirmDialog shows cancel + confirm and resolves to 'confirm' | 'cancel'.",
+  },
+  "dialog.before-close": {
+    title: "Async beforeClose",
+    desc: "Returning a Promise puts the confirm button into a loading state and prevents double clicks.",
+  },
+  "dialog.component": {
+    title: "Component usage",
+    desc: "Control visibility with v-model:show; supports title / message / show-cancel-button and confirm / cancel events.",
+  },
+  "row-col.basic": {
+    title: "Basic grid",
+    desc: "24-column grid; set the column width with `span`.",
+  },
+  "row-col.gutter": {
+    title: "Column gutter",
+    desc: "`gutter` adds a row negative margin and column padding.",
+  },
+  "row-col.justify-offset": {
+    title: "Justify and offset",
+    desc: "`justify` / `align` control alignment; `offset` shifts by columns.",
+  },
+  "space.sizes": { title: "Size scale", desc: "small 4 / default 8 / large 12." },
+  "space.direction": {
+    title: "Direction and alignment",
+    desc: "`direction=column` stacks vertically, `align` controls cross-axis alignment, `wrap` allows wrapping.",
+  },
+  "text.text-basic": {
+    title: "Type and style",
+    desc: "type supports default / primary / success / warning / danger / secondary / plain / strong / italic.",
+  },
+  "text.text-sizes": { title: "Sizes", desc: "xs..display scale or a numeric px value." },
+  "text.text-clamp": {
+    title: "Single-line ellipsis",
+    desc: "`ellipsis` truncates one line; multiple lines wrap as-is.",
+  },
+  "text.text-disabled": { title: "Disabled", desc: "`type=disabled` uses --kt-text-color-4." },
+  "divider.divider-basic": {
+    title: "Basic usage",
+    desc: "Horizontal divider with 16px horizontal margins.",
+  },
+  "divider.divider-content": {
+    title: "Content position",
+    desc: "`content` or the default slot provides the text; `content-position` controls left / center / right.",
+  },
+  "divider.divider-dashed": {
+    title: "Dashed",
+    desc: "`dashed` uses border-style: dashed (verify per platform).",
+  },
+  "divider.divider-vertical": {
+    title: "Vertical",
+    desc: "`vertical`: 1px wide, 1em high, 8px horizontal margins.",
+  },
+  "tag.tag-types": {
+    title: "Types and plain",
+    desc: "default / primary / success / warning / danger; solid and plain variants.",
+  },
+  "tag.tag-sizes": { title: "Sizes", desc: "large: 32px high, 14px font size." },
+  "tag.tag-round": { title: "Round", desc: "`round` uses --kt-radius-max." },
+  "tag.tag-closeable": {
+    title: "Closeable",
+    desc: "`closeable` shows a 12px close icon and emits close.",
+  },
+  "badge.badge-basic": {
+    title: "Numbers and max",
+    desc: "`max` defaults to 99 (larger values render 99+); content=0 hides the badge when show-zero=false.",
+  },
+  "badge.badge-dot": { title: "Dot", desc: "`dot` shows an 8×8 red dot." },
+  "badge.badge-color": {
+    title: "Color",
+    desc: "`color` overrides the background (default --kt-danger-color).",
+  },
+  "badge.badge-standalone": {
+    title: "Standalone",
+    desc: "Without children the badge renders on its own.",
+  },
+  "badge.badge-wrapper": {
+    title: "Wrapped badge",
+    desc: "With children the badge is absolutely positioned at the top-right corner.",
+  },
+  "image.image-basic": {
+    title: "Basic and fit",
+    desc: "fit supports fill / contain / cover (none and scale-down map to uni image modes).",
+  },
+  "image.image-round": {
+    title: "Radius and circle",
+    desc: "`radius` sets pixel/px radius; `round` renders a 50% circle.",
+  },
+  "image.image-loading-error": {
+    title: "Loading and error placeholders",
+    desc: "Shows a loading placeholder, a failure placeholder and emits error; `lazy-load` only works inside page / scroll-view.",
+  },
+  "image.image-slots": {
+    title: "Custom slots",
+    desc: "`#error` customizes the failure placeholder (no `#loading` slot in phase 1).",
+  },
+  "empty.empty-basic": {
+    title: "Default illustration",
+    desc: "Default 120×120 illustration that switches light/dark assets with the resolved ConfigProvider theme.",
+  },
+  "empty.empty-custom-image": {
+    title: "Custom image",
+    desc: "The `image` prop or #image slot fully replaces the default illustration.",
+  },
+  "empty.empty-action": {
+    title: "Bottom action",
+    desc: "`description` overrides the text (default from locale); the default slot hosts action buttons.",
+  },
+  "grid.basic": { title: "Basic usage", desc: "4-column grid with borders." },
+  "grid.clickable": {
+    title: "Clickable and badge",
+    desc: "`clickable` makes every item clickable; items support `badge` and `dot`.",
+  },
+  "grid.column-num": {
+    title: "Column count",
+    desc: "`column-num` supports any count such as 3 or 5.",
+  },
+  "grid.gutter": { title: "Gutter", desc: "`gutter` is the horizontal padding of each item." },
+  "grid.square": {
+    title: "Square grid",
+    desc: "`square` makes height equal to width (padding-top: 100%, min-height: 88px fallback).",
+  },
+  "collapse.basic": {
+    title: "Basic usage",
+    desc: "v-model is a string[]; click a title to toggle.",
+  },
+  "collapse.default-open": {
+    title: "Default open",
+    desc: "Initialize v-model with `['1']` to open an item.",
+  },
+  "collapse.disabled": {
+    title: "Disabled",
+    desc: "Disabled items use 0.5 opacity and ignore clicks.",
+  },
+  "collapse.accordion": {
+    title: "Accordion",
+    desc: "`accordion` keeps a single item open (v-model stays an array).",
+  },
+  "collapse.multi": {
+    title: "Multiple, borderless, icon",
+    desc: "border=false, with a leading icon per item.",
+  },
+  "sticky.sticky-basic": {
+    title: "Sticky",
+    desc: "Based on position: sticky, z-index 99; set an opaque background.",
+  },
+  "sticky.sticky-offset": {
+    title: "Top offset",
+    desc: "`offset-top` sets the sticky distance from the top in px.",
+  },
+  "navbar.navbar-basic": {
+    title: "Basic usage",
+    desc: "title / left-text / right-text, with clickLeft and clickRight events.",
+  },
+  "navbar.navbar-slots": { title: "Icons", desc: "left-arrow / left-icon / right-icon." },
+  "navbar.navbar-border": { title: "Borderless", desc: "border=false removes the bottom divider." },
+  "navbar.navbar-fixed": {
+    title: "Fixed top",
+    desc: "fixed + placeholder; safe-area-inset-top accounts for the status bar (46px + safe area).",
+  },
+  "tabs.basic": {
+    title: "Basic usage",
+    desc: "v-model is a string name; lazyRender defaults to true (content renders on first activation).",
+  },
+  "tabs.disabled": {
+    title: "Disabled and dot",
+    desc: "Disabled tabs cannot be clicked; `dot` shows a red dot on the title.",
+  },
+  "tabs.border": {
+    title: "Borderless",
+    desc: "border=false removes the bottom divider of the tab bar.",
+  },
+  "tabs.custom": {
+    title: "Custom color and sticky",
+    desc: "color overrides the primary color; sticky + offset-top pins the tab bar. Phase 1 uses equal widths, no horizontal scrolling and no sliding indicator (B-level difference).",
+  },
+  "tabbar.basic": {
+    title: "Basic usage (fixed)",
+    desc: "v-model controlled; fixed and placeholder default to true and the bottom safe area is enabled.",
+  },
+  "tabbar.badge": {
+    title: "Badge and dot",
+    desc: "`badge` shows a number badge, `dot` shows a red dot.",
+  },
+  "tabbar.non-fixed": {
+    title: "Non-fixed",
+    desc: "fixed=false keeps the tabbar in the document flow.",
+  },
+  "config-provider.theme": {
+    title: "Theme",
+    desc: "theme accepts light / dark / auto; auto follows the host system theme.",
+  },
+  "config-provider.locale": {
+    title: "Locale",
+    desc: "Switch the current language at runtime; messages come from the locale packs registered with Locale.use.",
+  },
+  "config-provider.theme-vars": {
+    title: "Theme variables",
+    desc: "theme-vars overrides any --kt-* token for the subtree.",
+  },
+};
+
+// English API tables + notes per component.
+export const COMPONENT_EN = {
+  button: {
+    summary: "Buttons trigger actions; supports type, size, plain, round, loading and disabled.",
+    events: [
+      ["click", "(event) => void", "Emitted on click; disabled or loading buttons do not emit"],
+    ],
+    slots: [["default", "Button content (takes precedence over the text prop)"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Loading spinner relies on transform animation; restricted platforms fall back to a static ring.",
+    },
+    diff: [
+      { no: 1, text: "No `color` prop in phase 1; use `custom-style` to override the background." },
+    ],
+    faq: [
+      [
+        "How do I customize the button color?",
+        'Phase 1 has no `color` prop. Pass `custom-style="background-color: ..."` or override `--kt-primary-color` on a container.',
+      ],
+    ],
+  },
+  cell: {
+    summary:
+      "List item and group container with title, label, value, icon, arrow and pressed state.",
+    events: [["click", "(event) => void", "kt-cell: emitted when a clickable cell is clicked"]],
+    slots: [
+      ["default", "kt-cell: value slot on the right (takes precedence over the value prop)"],
+      ["title", "kt-cell: title slot"],
+      ["default", "kt-cell-group: cells"],
+      ["title", "kt-cell-group: group title slot"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {},
+    diff: [],
+  },
+  icon: {
+    summary:
+      "Icon font based (30 icons in phase 1), colorable, with loading ring and image fallback.",
+    events: [],
+    slots: [],
+    methods: [],
+    cssVars: [],
+    compat: {
+      "WeChat Mini Program":
+        "Icon font loads through uni.loadFontFace(base64 ttf); verify on device, use `src` image as fallback.",
+      "HarmonyOS next": "Icon font loading needs device verification.",
+    },
+    diff: [],
+    faq: [
+      [
+        "The icon renders as a blank square — why?",
+        "The icon font may not be loaded on that platform. Call `loadKtIconFont()` early (ConfigProvider does it) or pass `src` to render an image instead.",
+      ],
+    ],
+  },
+  popup: {
+    summary:
+      "Overlay and popup panel with center / bottom / top / left / right positions and enter/leave transitions.",
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show update"],
+      ["open", "() => void", "Opening starts"],
+      ["opened", "() => void", "Opening animation finished"],
+      ["close", "() => void", "Closing starts"],
+      ["closed", "() => void", "Closing animation finished"],
+      ["clickOverlay", "() => void", "Overlay click (when close-on-click-overlay is true)"],
+    ],
+    slots: [["default", "Popup content"]],
+    methods: [
+      ["open()", "Open the popup without changing props.show"],
+      ["close()", "Close the popup without changing props.show"],
+    ],
+    cssVars: [["--kt-popup-radius", "16px", "Radius for bottom / top / left / right popups"]],
+    compat: {
+      all: "Full-screen fixed layering, transform transitions, overlay click and safe area need device verification.",
+    },
+    diff: [],
+  },
+  "row-col": {
+    summary: "Flex-based 24-column grid with gutter, justify, align, offset and wrapping.",
+    events: [],
+    slots: [["default", "Grid columns / cell content"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "gutter uses a row negative margin plus column padding; verify negative margins on each platform.",
+    },
+    diff: [],
+  },
+  space: {
+    summary:
+      "Flex container controlling child spacing, with row/column direction, three sizes and alignment.",
+    events: [],
+    slots: [["default", "Space children"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Based on CSS `gap`: available on the web; App steam mode requires HBuilderX >= 5.33, otherwise spacing is 0 (use Row/Col gutter or margins).",
+    },
+    diff: [],
+  },
+  text: {
+    summary: "Text component with semantic colors, weights, size scale and single-line ellipsis.",
+    events: [],
+    slots: [["default", "Text content (takes precedence over the text prop)"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Only single-line ellipsis in phase 1; multiple lines wrap as-is; italic needs device verification.",
+    },
+    diff: [],
+    faq: [
+      [
+        "Does `kt-text` support multi-line line-clamp?",
+        "No. Phase 1 only supports single-line `ellipsis`; multi-line text wraps as-is (Vant TextEllipsis has no direct Kite equivalent).",
+      ],
+    ],
+  },
+  divider: {
+    summary: "Divider with content, content position, dashed and vertical variants.",
+    events: [],
+    slots: [["default", "Divider text (takes precedence over the content prop)"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "dashed uses border-style: dashed and vertical uses a 1px width; verify on each platform.",
+    },
+    diff: [],
+  },
+  tag: {
+    summary:
+      "Tags for marking and classification; supports type, plain, round, large and closeable.",
+    events: [
+      ["click", "(event) => void", "Emitted on click when clickable is true"],
+      ["close", "(event) => void", "Emitted when the close icon is clicked (closeable)"],
+    ],
+    slots: [["default", "Tag text (takes precedence over the text prop)"]],
+    methods: [],
+    cssVars: [],
+    compat: {},
+    diff: [],
+  },
+  badge: {
+    summary: "Badge for numbers, dots or wrapping children with a top-right corner badge.",
+    events: [],
+    slots: [["default", "Wrapped child element (the badge is positioned at the top-right corner)"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Corner badge uses position: absolute + translate(50%, -50%); verify on each platform.",
+    },
+    diff: [],
+  },
+  image: {
+    summary:
+      "Image component with fit modes, radius/circle, lazy loading and loading/error placeholders.",
+    events: [
+      ["load", "(event) => void", "Image loaded"],
+      ["error", "(event) => void", "Image failed to load"],
+      ["click", "(event) => void", "Image clicked"],
+    ],
+    slots: [["error", "Custom placeholder shown when loading fails"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "fit maps to the uni image mode (none→center, scale-down→aspectFit); @load/@error and lazy-load need device verification.",
+    },
+    diff: [],
+    faq: [
+      [
+        "Why does a local image not render in the playground?",
+        "The H5 playground only serves files under its own static directory; use a network URL or copy the asset into the demo project `static/` folder.",
+      ],
+    ],
+  },
+  empty: {
+    summary:
+      "Empty state with built-in 120×120 light/dark illustrations that follow the theme; image and bottom action slots.",
+    events: [],
+    slots: [
+      [
+        "image",
+        "Custom illustration (takes precedence over the image prop and the default illustration)",
+      ],
+      ["default", "Bottom action area (e.g. a button)"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Default illustration switches static/empty/empty-{light,dark}@3x.png with the resolved ConfigProvider theme; uni_modules static paths need device verification.",
+    },
+    diff: [],
+    faq: [
+      [
+        "Why does Empty not use Vant artwork?",
+        "Kite UI ships its own 120×120 illustrations (light/dark) for brand consistency. Pass `image` or the #image slot to replace them.",
+      ],
+    ],
+  },
+  collapse: {
+    summary:
+      "Collapse panels with accordion, multiple-open, disabled items and custom title slots.",
+    events: [
+      ["update:modelValue", "(value: string[]) => void", "kt-collapse: v-model (always an array)"],
+      ["change", "(name: string, active: boolean) => void", "kt-collapse: expand state changed"],
+      ["open", "(name: string) => void", "kt-collapse: an item opened"],
+      ["close", "(name: string) => void", "kt-collapse: an item closed"],
+      ["clickTitle", "(name: string) => void", "kt-collapse-item: title clicked"],
+    ],
+    slots: [
+      ["default", "kt-collapse-item: collapse content"],
+      ["title", "kt-collapse-item: title slot"],
+      ["value", "kt-collapse-item: value slot on the right"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Arrow rotate(180deg) and a 0.2s content fade; verify on each platform (no height animation).",
+    },
+    diff: [],
+  },
+  toast: {
+    summary:
+      "Lightweight toast with text, loading, success, fail and top/center/bottom positions; functional API.",
+    events: [],
+    slots: [],
+    methods: [
+      ["showToast(options)", "Show a text toast (auto closes after 2000ms by default)"],
+      ["showLoadingToast(options)", "Show a loading toast (does not auto close, blocks clicks)"],
+      ["showSuccessToast(options) / showFailToast(options)", "Show a success / fail toast"],
+      ["closeToast()", "Close the current toast"],
+      [
+        "<kt-toast> instance show(options) / close()",
+        "Component methods equivalent to the functional API",
+      ],
+    ],
+    cssVars: [],
+    compat: {
+      all: "Functional API needs <kt-toast></kt-toast> mounted on the current page (there is no global view layer); setTimeout timing in background pages needs device verification.",
+    },
+    diff: [],
+    faq: [
+      [
+        "Why does `showToast` do nothing?",
+        "Mount exactly one `<kt-toast></kt-toast>` on the current page. uni-app X has no app-wide view layer, so there is no implicit global mount point.",
+      ],
+    ],
+  },
+  dialog: {
+    summary:
+      "Modal dialog with component v-model:show, functional showDialog / showConfirmDialog and async beforeClose loading.",
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show update"],
+      ["confirm", "(action: 'confirm') => void", "Confirmed"],
+      ["cancel", "(action: 'cancel') => void", "Cancelled (cancel button or overlay)"],
+      ["open / opened", "() => void", "Opening starts / finishes"],
+      ["close / closed", "() => void", "Closing starts / finishes"],
+    ],
+    slots: [
+      ["default", "Dialog body (rendered when message is empty)"],
+      ["title", "Title slot"],
+    ],
+    methods: [
+      ["confirm() / cancel()", "Component instance methods, equivalent to clicking confirm/cancel"],
+      [
+        "showDialog(options) / showConfirmDialog(options)",
+        "Functional API returning Promise<'confirm' | 'cancel'>",
+      ],
+      ["closeDialog(action?)", "Close the dialog from the functional API"],
+    ],
+    cssVars: [],
+    compat: {
+      all: "Functional API needs <kt-dialog></kt-dialog> mounted on the current page; beforeClose returning a Promise puts the confirm button into loading; layering and overlay need device verification.",
+    },
+    diff: [],
+    faq: [
+      [
+        "How do I close the dialog asynchronously?",
+        "Pass `beforeClose` to `showConfirmDialog`; return a Promise. The confirm button shows a loading state until it resolves, and `false` keeps the dialog open.",
+      ],
+    ],
+  },
+  grid: {
+    summary:
+      "Grid entries with column count, gutter, borders, pressed state, square mode and icon badges.",
+    events: [
+      [
+        "click",
+        "(event) => void",
+        "kt-grid-item: emitted when the item is clicked (grid or item clickable)",
+      ],
+    ],
+    slots: [
+      ["icon", "kt-grid-item: icon slot"],
+      ["default", "kt-grid-item: extra content"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders.",
+    },
+    diff: [],
+  },
+  sticky: {
+    summary:
+      "Sticky container based on position: sticky with top offset, z-index and background color.",
+    events: [],
+    slots: [["default", "Sticky content"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Depends on position: sticky; platforms without support degrade to normal flow (B level).",
+    },
+    diff: [
+      {
+        no: 6,
+        text: "Sticky uses `position: sticky`; unsupported platforms degrade to normal flow.",
+      },
+    ],
+    faq: [
+      [
+        "The sticky container does not stick — why?",
+        "The parent scroll container clips it or the platform lacks `position: sticky`. Kite UI falls back to normal flow; use a fixed NavBar instead.",
+      ],
+    ],
+  },
+  navbar: {
+    summary:
+      "Top navigation bar, fixed 46px height, left/right text or icons, slots, fixed placeholder and top safe area.",
+    events: [
+      ["clickLeft", "() => void", "Left area clicked"],
+      ["clickRight", "() => void", "Right area clicked"],
+    ],
+    slots: [
+      ["left", "Left slot"],
+      ["title", "Title slot"],
+      ["right", "Right slot"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "When fixed, the placeholder height is 46px + --kt-safe-area-top (when safe-area-inset-top is true); no dynamic measurement or scroll fade.",
+    },
+    diff: [
+      {
+        no: 5,
+        text: "NavBar is a fixed 46px height with no dynamic measurement or scroll gradient.",
+      },
+    ],
+  },
+  tabs: {
+    summary: "Tabs with equal-width labels, lazy rendering, disabled/dot, custom color and sticky.",
+    events: [
+      ["update:modelValue", "(name: string) => void", "v-model switch"],
+      ["change", "(name: string) => void", "Tab changed"],
+    ],
+    slots: [["default", "kt-tab instances; the default slot of kt-tab is the tab content"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Phase 1 uses equal widths, no horizontal scrolling and no sliding indicator (0.2s opacity fade), no swipeable gesture (B level); keep <= 5 tabs on one screen.",
+    },
+    diff: [
+      { no: 2, text: "`v-model` is a string name (Vant accepts number | string)." },
+      {
+        no: 3,
+        text: "Equal-width layout, no horizontal scrolling, no sliding indicator; line style only.",
+      },
+      { no: 11, text: "No swipeable / animated gesture switching in phase 1." },
+    ],
+    faq: [
+      [
+        "Can I scroll many tabs horizontally?",
+        "No. Phase 1 divides the available width equally and does not scroll; keep the tab count small or use a Grid entry.",
+      ],
+    ],
+  },
+  tabbar: {
+    summary:
+      "Custom bottom tab bar with controlled switching, fixed placement and placeholder, bottom safe area, badges and beforeChange.",
+    events: [
+      ["update:modelValue", "(name: string) => void", "v-model switch"],
+      ["change", "(name: string) => void", "Tab changed (after beforeChange passes)"],
+    ],
+    slots: [
+      ["default", "kt-tabbar: list of kt-tabbar-item"],
+      ["icon", "kt-tabbar-item: icon slot"],
+      ["default", "kt-tabbar-item: text slot"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "fixed defaults to true with a placeholder (50px + --kt-safe-area-bottom); no route mode (B level); badge positioning needs device verification.",
+    },
+    diff: [{ no: 4, text: "Tabbar is controlled by `v-model` only; there is no `route` mode." }],
+  },
+  "config-provider": {
+    summary:
+      "Global config provider: theme (light/dark/auto), locale, theme variable overrides and z-index base — the single entry for theming and i18n.",
+    events: [],
+    slots: [["default", "Page content"]],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Theme switching relies on system theme events (onAppThemeChange / onHostThemeChange); platforms without support keep explicit light/dark switching only.",
+    },
+    diff: [],
+    faq: [
+      [
+        "Where should I place ConfigProvider?",
+        "Put exactly one `<kt-config-provider>` at the app or page root and wrap all Kite UI components, so theme, locale and z-index stay in sync.",
+      ],
+    ],
+  },
+};

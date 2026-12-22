@@ -1,3 +1,8 @@
+---
+demoRoute: display
+demoGroup: text
+---
+
 # Typography Text 文本
 
 语义色与字重的文本呈现组件，支持字号档位与单行省略。
@@ -6,9 +11,55 @@
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
-## 代码演示
+## 引入 {#import}
 
-<KtDemo title="类型与样式" route="display" block="text-basic" desc="type 支持 default / primary / success / warning / danger / secondary / plain / strong / italic。">
+Kite UI 以 uni_modules 提供，组件通过 easycom 自动注册，无需手动 import。
+
+### uni_modules（推荐） {#import-uni}
+
+```text
+your-uni-app-x-project/
+  uni_modules/
+    kite-ui/
+      components/  # easycom auto-registers <kt-*>
+      theme/       # tokens.json -> vars.scss / tokens.ts
+      locale/      # 39 language packs
+      index.ts
+```
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+### easycom（pages.json） {#import-easycom}
+
+```json
+{ "easycom": { "autoscan": true } }
+```
+
+### npm（实验性） {#import-npm}
+
+```bash
+pnpm add @kite-ui/uni
+```
+
+### 使用 {#import-usage}
+
+```vue
+<kt-text type="secondary" text="次要文本" />
+<kt-text type="strong" size="xl" text="强调标题" />
+<kt-text ellipsis text="很长很长的一段单行省略文本" />
+```
+
+## 代码演示 {#demos}
+
+### 类型与样式 {#demo-text-basic}
+
+type 支持 default / primary / success / warning / danger / secondary / plain / strong / italic。
+
+<KtDemo title="类型与样式" route="display" group="text" block="text-basic">
 
 ```vue
 <kt-text type="primary" text="primary 主色文本" />
@@ -18,7 +69,11 @@
 
 </KtDemo>
 
-<KtDemo title="字号" route="display" block="text-sizes" desc="xs~display 档位或数字 px。">
+### 字号 {#demo-text-sizes}
+
+xs~display 档位或数字 px。
+
+<KtDemo title="字号" route="display" group="text" block="text-sizes">
 
 ```vue
 <kt-text size="xs" text="xs 10" />
@@ -29,7 +84,11 @@
 
 </KtDemo>
 
-<KtDemo title="单行省略" route="display" block="text-clamp" desc="ellipsis 单行省略；多行按原样换行不截断。">
+### 单行省略 {#demo-text-clamp}
+
+ellipsis 单行省略；多行按原样换行不截断。
+
+<KtDemo title="单行省略" route="display" group="text" block="text-clamp">
 
 ```vue
 <kt-text ellipsis text="这是一段很长很长很长很长很长很长的文本，用于验证单行省略号效果" />
@@ -37,7 +96,11 @@
 
 </KtDemo>
 
-<KtDemo title="禁用" route="display" block="text-disabled" desc="type=disabled 使用 --kt-text-color-4。">
+### 禁用 {#demo-text-disabled}
+
+type=disabled 使用 --kt-text-color-4。
+
+<KtDemo title="禁用" route="display" group="text" block="text-disabled">
 
 ```vue
 <kt-text type="disabled" text="disabled 禁用文本" />
@@ -45,11 +108,11 @@
 
 </KtDemo>
 
-非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供浏览器实时预览，真机截图与验收结论待五端验收后回填。
 
-## API
+## API {#api}
 
-### Props
+### Props {#props}
 
 | 参数       | 说明                                                                                                                       | 类型         | 默认值      |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
@@ -60,27 +123,41 @@
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-### Events
+### Events {#events}
 
-_无_
+_None_
 
-### Slots
+### Slots {#slots}
 
-| 名称    | 说明                         |
-| ------- | ---------------------------- |
-| default | 文本内容（优先于 text 属性） |
+| 名称      | 作用域参数                   | 说明 |
+| --------- | ---------------------------- | ---- |
+| `default` | 文本内容（优先于 text 属性） |
 
-### 方法
+### 方法 {#methods}
 
-_无_
+_None_
 
-### CSS 变量
+### 类型定义 {#types}
+
+| 类型          | 来源文件           |
+| ------------- | ------------------ |
+| `KtTextType`  | `kt-text/types.ts` |
+| `KtTextSize`  | `kt-text/types.ts` |
+| `KtTextProps` | `kt-text/types.ts` |
+
+## 主题定制 {#theming}
+
+组件级 CSS 变量（全部为 `--kt-*` token）；完整 token 表见主题定制指南。
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 
-## 五端兼容性
+完整变量表见 [主题定制](/guide/theming)。
 
-| 平台           | 状态                   | 差异 / 说明                                           |
+## 五端兼容性 {#compatibility}
+
+状态唯一来源为 `packages/components/COMPATIBILITY.md`；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+
+| 端             | 状态                   | 差异 / 说明                                           |
 | -------------- | ---------------------- | ----------------------------------------------------- |
 | Android        | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
 | iOS            | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
@@ -88,15 +165,23 @@ _无_
 | Web / H5       | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
 | 微信小程序     | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
 
-级别定义与完整验收口径见 [兼容性表格](/compatibility)；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异
+## 与 Vant 4 的 API 差异 {#vant-diff}
 
-- [`#9`](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)：仅单行 ellipsis；多行按原样换行不截断；type 为单值枚举
+首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-完整清单（含原因与后续计划）见仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」，本页只列本组件相关条目。
+| #   | 说明                                                                |
+| --- | ------------------------------------------------------------------- |
+| #9  | Typography 省略仅单行 `ellipsis`；多行按原样换行；`type` 为单值枚举 |
 
-## 相关
+## 常见问题 {#faq}
+
+### `kt-text` 支持多行 line-clamp 吗？ {#faq-1}
+
+不支持。首期仅单行 `ellipsis`，多行文本按原样换行（Vant TextEllipsis 在 Kite 中没有直接对应组件）。
+
+## 相关 {#related}
 
 - [兼容性表格](/compatibility)
 - [主题定制](/guide/theming) · [暗黑模式](/guide/dark-mode) · [国际化](/guide/i18n)

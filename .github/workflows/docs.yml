@@ -42,6 +42,11 @@ jobs:
         env:
           DOCS_BASE: /kite-ui/
 
+      - name: Docs link / anchor / html-lang / version check
+        run: pnpm check:docs:link
+        env:
+          DOCS_BASE: /kite-ui/
+
       - name: Attach H5 playground from docs-preview branch (optional)
         run: |
           if git fetch --depth 1 origin docs-preview 2>/dev/null && git cat-file -e FETCH_HEAD:playground/index.html 2>/dev/null; then

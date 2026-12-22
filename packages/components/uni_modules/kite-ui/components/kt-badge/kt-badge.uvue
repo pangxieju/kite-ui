@@ -91,8 +91,8 @@ const badgeStyle = computed((): string => {
     box-sizing: border-box;
     height: 16px;
     min-width: 16px;
-    padding-left: 4px;
-    padding-right: 4px;
+    padding-left: 3px;
+    padding-right: 3px;
     border-radius: var(--kt-radius-max);
     background-color: var(--kt-danger-color);
   }
@@ -115,6 +115,7 @@ const badgeStyle = computed((): string => {
   .kt-badge__text {
     font-size: var(--kt-font-size-sm);
     line-height: 14px;
+    font-weight: var(--kt-font-weight-bold);
     color: var(--kt-white);
     text-align: center;
   }

@@ -1,4 +1,5 @@
 import { reactive } from 'vue'
+import { ktTranslate } from '../locale'
 
 export type KtToastType = 'text' | 'loading' | 'success' | 'fail'
 export type KtToastPosition = 'center' | 'top' | 'bottom'
@@ -75,7 +76,7 @@ function scheduleToastClose(duration: number): void {
 export function showToast(options: KtToastOptions): void {
   const type: KtToastType = options.type != null ? options.type : 'text'
   const isLoader = type == 'loading'
-  ktToastState.message = options.message != null ? options.message : ''
+  ktToastState.message = options.message != null ? options.message : (isLoader ? ktTranslate('loading') : '')
   ktToastState.type = type
   ktToastState.position = options.position != null ? options.position : 'center'
   ktToastState.forbidClick = options.forbidClick != null ? options.forbidClick : isLoader

@@ -114,7 +114,7 @@ export const KITE_DEMOS = {
       d(
         "value-slot",
         "自定义右侧插槽",
-        "#value 插槽优先于 value 属性。",
+        "`#value` 插槽优先于 value 属性。",
         `<kt-cell title="右侧值插槽">
   <template v-slot:value><text>值插槽</text></template>
 </kt-cell>`,
@@ -197,7 +197,7 @@ export const KITE_DEMOS = {
       d(
         "basic",
         "基础用法",
-        "页面挂载 <kt-toast> 宿主后调用函数式 API；默认 2000ms 自动关闭。",
+        "页面挂载 `<kt-toast>` 宿主后调用函数式 API；默认 2000ms 自动关闭。",
         `import { showToast } from '@/uni_modules/kite-ui/index'
 showToast({ message: '这是一条文字提示' })
 showToast({ message: '3 秒后关闭', duration: 3000 })`,
@@ -477,7 +477,7 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       d(
         "image-slots",
         "自定义插槽",
-        "#error 插槽自定义失败占位（首期无 #loading 插槽）。",
+        "`#error` 插槽自定义失败占位（首期无 `#loading` 插槽）。",
         `<kt-image src="/static/not-exists.png" :width="100" :height="100">
   <template v-slot:error><text>加载失败</text></template>
 </kt-image>`,
@@ -575,7 +575,7 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       d(
         "default-open",
         "默认展开",
-        "v-model 初值 ['1'] 即可默认展开。",
+        "v-model 初值 `['1']` 即可默认展开。",
         `<kt-collapse v-model="activeDefault">
   <kt-collapse-item name="1" title="默认展开项" value="内容">初始即展开</kt-collapse-item>
 </kt-collapse>`,
@@ -731,6 +731,41 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
   <kt-tabbar-item name="home" icon="home" text="首页" />
   <kt-tabbar-item name="cart" icon="cart" text="购物车" />
 </kt-tabbar>`,
+      ),
+    ],
+  },
+  "config-provider": {
+    route: "config-provider",
+    demos: [
+      d(
+        "theme",
+        "主题切换",
+        "theme 支持 light / dark / auto；auto 跟随宿主系统主题，切换后整棵子树消费对应 --kt-* token。",
+        `<kt-config-provider theme="dark">
+  <view class="page">
+    <kt-cell-group><kt-cell title="Theme" value="dark" /></kt-cell-group>
+  </view>
+</kt-config-provider>`,
+      ),
+      d(
+        "locale",
+        "语言切换",
+        "locale 动态切换当前语言；语言包需先用 Locale.use(lang, messages) 注册（内置 zh-CN）。",
+        `import { Locale } from '@/uni_modules/kite-ui/index'
+import enUS from '@/uni_modules/kite-ui/locale/lang/en-US'
+Locale.use('en-US', enUS)
+
+<kt-config-provider locale="en-US">
+  <kt-empty />
+</kt-config-provider>`,
+      ),
+      d(
+        "theme-vars",
+        "主题变量覆盖",
+        "theme-vars 覆盖任意 --kt-* token（键可带或不带 --kt- 前缀），只作用于 ConfigProvider 子树。",
+        `<kt-config-provider :theme-vars="{ '--kt-primary-color': '#0f766e', '--kt-radius-lg': '12px' }">
+  <kt-button type="primary">Brand color</kt-button>
+</kt-config-provider>`,
       ),
     ],
   },

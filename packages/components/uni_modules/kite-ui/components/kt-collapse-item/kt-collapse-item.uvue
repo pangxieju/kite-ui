@@ -111,7 +111,7 @@ function onClickTitle(): void {
   .kt-collapse-item {
     display: flex;
     flex-direction: column;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-collapse-item--border {
@@ -130,7 +130,7 @@ function onClickTitle(): void {
     padding-bottom: 10px;
     padding-left: 16px;
     padding-right: 16px;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-collapse-item__title--pressed {
@@ -163,7 +163,7 @@ function onClickTitle(): void {
   .kt-collapse-item__label {
     font-size: var(--kt-font-size-sm);
     line-height: 18px;
-    color: var(--kt-text-color-3);
+    color: var(--kt-text-color-2);
   }
 
   .kt-collapse-item__value {
@@ -195,10 +195,14 @@ function onClickTitle(): void {
   }
 
   .kt-collapse-item__content {
+    padding-top: 12px;
     padding-left: 16px;
     padding-right: 16px;
     padding-bottom: 12px;
-    background-color: var(--kt-background);
+    font-size: var(--kt-font-size-md);
+    line-height: 21px;
+    color: var(--kt-text-color-2);
+    background-color: var(--kt-background-2);
     animation: kt-collapse-content-in 0.2s ease;
   }
 

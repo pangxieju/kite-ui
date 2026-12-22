@@ -11,7 +11,7 @@ export { loadKtIconFont, KT_ICON_FONT_FAMILY } from './theme/icon-font'
 export { ktGlobalConfig, setKtGlobalConfig, setKtResolvedTheme } from './composables/config'
 export type { KtGlobalConfig, KtThemeName, KtThemeSetting } from './composables/config'
 
-export { KT_LOCALES, KT_DEFAULT_LOCALE, ktTranslate, useKtLocale } from './locale'
+export { KT_LOCALES, KT_DEFAULT_LOCALE, KT_SUPPORTED_LOCALES, Locale, ktTranslate, useCurrentLang, useKtLocale, setKtLocaleWarn } from './locale'
 export type { KtLocaleMessages } from './locale'
 
 export {

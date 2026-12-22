@@ -1,0 +1,312 @@
+<script setup>
+// 组件页手机模拟器（≥1280 右侧常驻 sticky；<1280 页头入口 + 弹层/底部抽屉）。
+// 尺寸与同步契约见 docs/design/docs-site-visual-spec-v2.md §8 与架构文档 §2.2。
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { useData } from "vitepress";
+import KtPhoneFrame from "./KtPhoneFrame.vue";
+import { UI } from "../../locales.mjs";
+import {
+  buildFullUrl,
+  buildPreviewUrl,
+  closePreview,
+  openPreview,
+  previewProbed,
+  previewReady,
+  previewState,
+  probePlayground,
+  setPreviewTarget,
+} from "../composables/preview.js";
+
+const { page, isDark, lang } = useData();
+
+const isEn = computed(() => String(lang.value || "zh-CN").startsWith("en"));
+const ui = computed(() => (isEn.value ? UI.en : UI.root));
+
+const theme = computed(() => (isDark.value ? "dark" : "light"));
+const locale = computed(() => (isEn.value ? "en-US" : "zh-CN"));
+
+const route = computed(() => String(page.value.frontmatter?.demoRoute || ""));
+const group = computed(() => String(page.value.frontmatter?.demoGroup || ""));
+const componentName = computed(() => {
+  const title = page.value.title || "";
+  return title.split(" ")[0] || group.value;
+});
+
+const hasDemo = computed(() => route.value !== "");
+
+const src = computed(() =>
+  buildPreviewUrl({
+    route: route.value,
+    group: group.value,
+    block: previewState.block,
+    theme: theme.value,
+    locale: locale.value,
+  }),
+);
+
+const fullUrl = computed(() =>
+  buildFullUrl({
+    route: route.value,
+    group: group.value,
+    block: previewState.block,
+    theme: theme.value,
+    locale: locale.value,
+  }),
+);
+
+const wide = ref(true);
+const scale = ref(1);
+const loading = ref(false);
+const failed = ref(false);
+const frameKey = ref(0);
+let timer = null;
+
+function clearTimer() {
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
+}
+
+function beginLoad() {
+  if (!previewReady.value) return;
+  loading.value = true;
+  failed.value = false;
+  frameKey.value += 1;
+  clearTimer();
+  timer = setTimeout(() => {
+    if (loading.value) {
+      loading.value = false;
+      failed.value = true;
+    }
+  }, 8000);
+}
+
+function onFrameLoad() {
+  loading.value = false;
+  clearTimer();
+}
+
+function onFrameError() {
+  loading.value = false;
+  failed.value = true;
+  clearTimer();
+}
+
+function syncWidth() {
+  if (typeof window === "undefined") return;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  // Dock only at >=1440 (P0-1: 1280-1439 must not overlap the content column).
+  wide.value = w >= 1440;
+  scale.value = Math.max(0.4, Math.min(1, (w - 32) / 360, (h * 0.9 - 64) / 640));
+}
+
+function onKeydown(e) {
+  if (e.key === "Escape") closePreview();
+}
+
+onMounted(() => {
+  syncWidth();
+  if (typeof window !== "undefined") {
+    window.addEventListener("resize", syncWidth);
+    window.addEventListener("keydown", onKeydown);
+  }
+  probePlayground();
+  if (hasDemo.value) {
+    setPreviewTarget({
+      route: route.value,
+      group: group.value,
+      block: "",
+      componentId: group.value,
+      componentName: componentName.value,
+    });
+  }
+});
+
+onUnmounted(() => {
+  if (typeof window !== "undefined") {
+    window.removeEventListener("resize", syncWidth);
+    window.removeEventListener("keydown", onKeydown);
+  }
+  clearTimer();
+});
+
+// 组件页切换：重置到该组件默认 demo 并重新探测（SPA 路由复用同一实例）。
+watch(
+  () => page.value.relativePath,
+  () => {
+    closePreview();
+    setPreviewTarget({
+      route: route.value,
+      group: group.value,
+      block: "",
+      componentId: group.value,
+      componentName: componentName.value,
+    });
+  },
+);
+
+watch([src, theme, locale], () => {
+  if (hasDemo.value && previewReady.value) beginLoad();
+});
+
+watch(previewState, () => {
+  if (hasDemo.value && previewReady.value && previewProbed.value) beginLoad();
+});
+</script>
+
+<template>
+  <template v-if="hasDemo">
+    <!-- ≥1280：右侧常驻手机模拟器 -->
+    <aside v-if="wide" class="kt-dock" aria-label="Mobile preview">
+      <div class="kt-dock__head">
+        <div class="kt-dock__titles">
+          <span class="kt-dock__title">{{ ui.preview.title }}</span>
+          <span class="kt-dock__name">{{ componentName }}</span>
+        </div>
+        <div class="kt-dock__ops">
+          <button
+            class="kt-dock__op"
+            type="button"
+            :aria-label="isEn ? 'Reload preview' : '刷新预览'"
+            :title="isEn ? 'Reload preview' : '刷新预览'"
+            @click="beginLoad"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+              <path d="M20 4v7h-7" />
+            </svg>
+          </button>
+          <a
+            v-if="previewReady"
+            class="kt-dock__op"
+            :href="fullUrl"
+            target="_blank"
+            rel="noopener"
+            :aria-label="ui.preview.open"
+            :title="ui.preview.open"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="M14 4h6v6" />
+              <path d="M20 4 11 13" />
+              <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <KtPhoneFrame
+        :key="frameKey"
+        :src="src"
+        :title="componentName + ' ' + ui.preview.title"
+        :loading="loading"
+        :failed="failed"
+        :published="previewReady"
+        :coming-soon="ui.preview.comingSoon"
+        :note="
+          isEn
+            ? 'H5 demo not published yet; App / iOS / HarmonyOS / WeChat Mini Program are verified on device.'
+            : 'H5 演示尚未发布；App / iOS / HarmonyOS / 微信小程序以真机验收为准。'
+        "
+        @load="onFrameLoad"
+        @error="onFrameError"
+      />
+      <div v-if="!previewReady && previewProbed" class="kt-dock__hint">
+        {{ isEn ? "Preview coming soon" : "在线预览即将开放" }}
+      </div>
+    </aside>
+
+    <!-- <1280：页头/悬浮入口 + 弹层（768–1279）/ 底部抽屉（<768） -->
+    <template v-else>
+      <button class="kt-preview-entry" type="button" @click="openPreview">
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+          <path d="M10.5 18.5h3" />
+        </svg>
+        <span>{{ ui.preview.title }}</span>
+      </button>
+
+      <div v-if="previewState.open" class="kt-preview-modal" @click.self="closePreview">
+        <div class="kt-preview-modal__panel">
+          <div class="kt-preview-modal__head">
+            <span class="kt-dock__title">{{ ui.preview.title }}</span>
+            <span class="kt-dock__name">{{ componentName }}</span>
+            <button
+              class="kt-dock__op"
+              type="button"
+              :aria-label="isEn ? 'Close preview' : '关闭预览'"
+              @click="closePreview"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+          <div
+            class="kt-preview-modal__scale"
+            :style="{ width: 395 * scale + 'px', height: 832 * scale + 'px' }"
+          >
+            <KtPhoneFrame
+              :key="frameKey"
+              :src="src"
+              :title="componentName + ' ' + ui.preview.title"
+              :loading="loading"
+              :failed="failed"
+              :published="previewReady"
+              :coming-soon="ui.preview.comingSoon"
+              :scale="scale"
+              :note="
+                isEn
+                  ? 'H5 demo not published yet; App / iOS / HarmonyOS / WeChat Mini Program are verified on device.'
+                  : 'H5 演示尚未发布；App / iOS / HarmonyOS / 微信小程序以真机验收为准。'
+              "
+              @load="onFrameLoad"
+              @error="onFrameError"
+            />
+          </div>
+          <a
+            v-if="previewReady"
+            class="kt-preview-modal__link"
+            :href="fullUrl"
+            target="_blank"
+            rel="noopener"
+          >
+            {{ ui.preview.open }} ↗
+          </a>
+        </div>
+      </div>
+    </template>
+  </template>
+</template>

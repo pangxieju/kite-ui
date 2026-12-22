@@ -46,16 +46,16 @@ const hasTitle = computed((): boolean => props.title != '' || slots.title != nul
   }
 
   .kt-cell-group__title-text {
-    font-size: var(--kt-font-size-sm);
-    line-height: 18px;
-    color: var(--kt-text-color-3);
+    font-size: var(--kt-font-size-md);
+    line-height: 16px;
+    color: var(--kt-text-color-2);
   }
 
   .kt-cell-group__content {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-cell-group__content--inset {

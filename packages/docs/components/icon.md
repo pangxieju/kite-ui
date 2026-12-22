@@ -1,3 +1,8 @@
+---
+demoRoute: icon
+demoGroup: icon
+---
+
 # Icon 图标
 
 基于内置图标字体（30 个首期图标），可任意着色，支持加载圆环与图片回退。
@@ -6,9 +11,55 @@
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
-## 代码演示
+## 引入 {#import}
 
-<KtDemo title="全部图标" route="icon" block="basic" desc="首期 30 个语义图标，默认 16px，颜色 --kt-text-color-3。">
+Kite UI 以 uni_modules 提供，组件通过 easycom 自动注册，无需手动 import。
+
+### uni_modules（推荐） {#import-uni}
+
+```text
+your-uni-app-x-project/
+  uni_modules/
+    kite-ui/
+      components/  # easycom auto-registers <kt-*>
+      theme/       # tokens.json -> vars.scss / tokens.ts
+      locale/      # 39 language packs
+      index.ts
+```
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+### easycom（pages.json） {#import-easycom}
+
+```json
+{ "easycom": { "autoscan": true } }
+```
+
+### npm（实验性） {#import-npm}
+
+```bash
+pnpm add @kite-ui/uni
+```
+
+### 使用 {#import-usage}
+
+```vue
+<kt-icon name="star-filled" :size="22" color="var(--kt-warning-color)" />
+<kt-icon name="loading" :size="22" />
+<kt-icon name="image" src="/static/fallback.png" />
+```
+
+## 代码演示 {#demos}
+
+### 全部图标 {#demo-basic}
+
+首期 30 个语义图标，默认 16px，颜色 --kt-text-color-3。
+
+<KtDemo title="全部图标" route="icon" group="icon" block="basic">
 
 ```vue
 <kt-icon name="star-filled" :size="22" color="var(--kt-warning-color)" />
@@ -18,7 +69,11 @@
 
 </KtDemo>
 
-<KtDemo title="尺寸档位" route="icon" block="sizes" desc="12 / 16 / 22 / 28 / 32。">
+### 尺寸档位 {#demo-sizes}
+
+12 / 16 / 22 / 28 / 32。
+
+<KtDemo title="尺寸档位" route="icon" group="icon" block="sizes">
 
 ```vue
 <kt-icon name="star-filled" :size="12" />
@@ -30,7 +85,11 @@
 
 </KtDemo>
 
-<KtDemo title="着色与角标" route="icon" block="color-badge" desc="color 任意 CSS 颜色；dot 显示 8px 红点。">
+### 着色与角标 {#demo-color-badge}
+
+color 任意 CSS 颜色；dot 显示 8px 红点。
+
+<KtDemo title="着色与角标" route="icon" group="icon" block="color-badge">
 
 ```vue
 <kt-icon name="fail" :size="22" color="var(--kt-danger-color)" />
@@ -39,7 +98,11 @@
 
 </KtDemo>
 
-<KtDemo title="图片回退" route="icon" block="src" desc="未知图标名或字体不可用时，用 src 渲染图片。">
+### 图片回退 {#demo-src}
+
+未知图标名或字体不可用时，用 src 渲染图片。
+
+<KtDemo title="图片回退" route="icon" group="icon" block="src">
 
 ```vue
 <kt-icon name="custom" src="/static/demo-image.png" :size="28" />
@@ -47,11 +110,11 @@
 
 </KtDemo>
 
-非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供浏览器实时预览，真机截图与验收结论待五端验收后回填。
 
-## API
+## API {#api}
 
-### Props
+### Props {#props}
 
 | 参数    | 说明                                                            | 类型               | 默认值                     |
 | ------- | --------------------------------------------------------------- | ------------------ | -------------------------- |
@@ -63,25 +126,38 @@
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-### Events
+### Events {#events}
 
-_无_
+_None_
 
-### Slots
+### Slots {#slots}
 
-_无_
+_None_
 
-### 方法
+### 方法 {#methods}
 
-_无_
+_None_
 
-### CSS 变量
+### 类型定义 {#types}
+
+| 类型          | 来源文件           |
+| ------------- | ------------------ |
+| `KtIconName`  | `kt-icon/types.ts` |
+| `KtIconProps` | `kt-icon/types.ts` |
+
+## 主题定制 {#theming}
+
+组件级 CSS 变量（全部为 `--kt-*` token）；完整 token 表见主题定制指南。
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 
-## 五端兼容性
+完整变量表见 [主题定制](/guide/theming)。
 
-| 平台           | 状态                   | 差异 / 说明                                                                     |
+## 五端兼容性 {#compatibility}
+
+状态唯一来源为 `packages/components/COMPATIBILITY.md`；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+
+| 端             | 状态                   | 差异 / 说明                                                                     |
 | -------------- | ---------------------- | ------------------------------------------------------------------------------- |
 | Android        | 代码已实现，待真机验收 | —                                                                               |
 | iOS            | 代码已实现，待真机验收 | —                                                                               |
@@ -89,15 +165,21 @@ _无_
 | Web / H5       | 代码已实现，待真机验收 | —                                                                               |
 | 微信小程序     | 代码已实现，待真机验收 | 图标字体经 uni.loadFontFace(base64 ttf) 加载，需真机验证；失败时用 src 图片回退 |
 
-级别定义与完整验收口径见 [兼容性表格](/compatibility)；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异
+## 与 Vant 4 的 API 差异 {#vant-diff}
 
-本组件与 Vant 4 的 API 无首期差异。
+首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-完整清单（含原因与后续计划）见仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」，本页只列本组件相关条目。
+本组件与 Vant 4 的差异均在首期通用差异清单内，详见 [与 Vant 4 的 API 差异](/guide/api-differences)。
 
-## 相关
+## 常见问题 {#faq}
+
+### 图标显示为空白方块怎么办？ {#faq-1}
+
+该端图标字体可能未加载。请尽早调用 `loadKtIconFont()`（ConfigProvider 会调用），或传入 `src` 用图片回退。
+
+## 相关 {#related}
 
 - [兼容性表格](/compatibility)
 - [主题定制](/guide/theming) · [暗黑模式](/guide/dark-mode) · [国际化](/guide/i18n)

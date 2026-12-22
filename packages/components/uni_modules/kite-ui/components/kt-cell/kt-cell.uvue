@@ -95,7 +95,7 @@ function onClick(event: any): void {
   .kt-cell {
     display: flex;
     flex-direction: column;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-cell__body {
@@ -108,7 +108,7 @@ function onClick(event: any): void {
     padding-bottom: 10px;
     padding-left: 16px;
     padding-right: 16px;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-cell__body--center {
@@ -152,7 +152,7 @@ function onClick(event: any): void {
   .kt-cell__label {
     font-size: var(--kt-font-size-sm);
     line-height: 18px;
-    color: var(--kt-text-color-3);
+    color: var(--kt-text-color-2);
   }
 
   .kt-cell__value {

@@ -1,0 +1,173 @@
+---
+demoRoute: media
+demoGroup: empty
+---
+
+# Empty
+
+Empty state with built-in 120×120 light/dark illustrations that follow the theme; image and bottom action slots.
+
+Tags: `<kt-empty>` · Group: Display
+
+> Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
+
+## Import {#import}
+
+Kite UI is distributed as a uni_modules package; components are registered automatically through easycom.
+
+### uni_modules (recommended) {#import-uni}
+
+```text
+your-uni-app-x-project/
+  uni_modules/
+    kite-ui/
+      components/  # easycom auto-registers <kt-*>
+      theme/       # tokens.json -> vars.scss / tokens.ts
+      locale/      # 39 language packs
+      index.ts
+```
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+### easycom (pages.json) {#import-easycom}
+
+```json
+{ "easycom": { "autoscan": true } }
+```
+
+### npm (experimental) {#import-npm}
+
+```bash
+pnpm add @kite-ui/uni
+```
+
+### Usage {#import-usage}
+
+```vue
+<kt-empty />
+<kt-empty description="没有搜索结果" :image-size="120">
+  <kt-button type="primary" size="small">刷新重试</kt-button>
+</kt-empty>
+<kt-empty image="/static/custom-empty.png" />
+```
+
+## Demos {#demos}
+
+### Default illustration {#demo-empty-basic}
+
+Default 120×120 illustration that switches light/dark assets with the resolved ConfigProvider theme.
+
+<KtDemo title="Default illustration" route="media" group="empty" block="empty-basic">
+
+```vue
+<kt-empty />
+```
+
+</KtDemo>
+
+### Custom image {#demo-empty-custom-image}
+
+The `image` prop or #image slot fully replaces the default illustration.
+
+<KtDemo title="Custom image" route="media" group="empty" block="empty-custom-image">
+
+```vue
+<kt-empty image="/static/demo-image.png" description="使用 image 属性替换" />
+```
+
+</KtDemo>
+
+### Bottom action {#demo-empty-action}
+
+`description` overrides the text (default from locale); the default slot hosts action buttons.
+
+<KtDemo title="Bottom action" route="media" group="empty" block="empty-action">
+
+```vue
+<kt-empty description="没有搜索结果">
+  <kt-button type="primary" size="small">刷新重试</kt-button>
+</kt-empty>
+```
+
+</KtDemo>
+
+Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no live preview in the browser; screenshots and acceptance results are filled in after device testing.
+
+## API {#api}
+
+### Props {#props}
+
+| Prop          | Description                                                                                 | Type               | Default |
+| ------------- | ------------------------------------------------------------------------------------------- | ------------------ | ------- |
+| `description` | Description text under the illustration. Empty falls back to the localized "empty" message. | `string`           | `''`    |
+| `image`       | Custom illustration image URL; replaces the built-in light/dark illustration completely.    | `string`           | `''`    |
+| `image-size`  | Illustration box size: number (px) or CSS length. Default 120.                              | `string \| number` | `160`   |
+
+All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+
+### Events {#events}
+
+_None_
+
+### Slots {#slots}
+
+| Name      | Scope                                                                                   | Description |
+| --------- | --------------------------------------------------------------------------------------- | ----------- |
+| `image`   | Custom illustration (takes precedence over the image prop and the default illustration) |
+| `default` | Bottom action area (e.g. a button)                                                      |
+
+### Methods {#methods}
+
+_None_
+
+### Type definitions {#types}
+
+| Type           | Source file         |
+| -------------- | ------------------- |
+| `KtEmptyProps` | `kt-empty/types.ts` |
+
+## Theming {#theming}
+
+Component-level CSS variables (all `--kt-*` tokens). The full token list lives on the theming guide.
+
+This component only consumes semantic tokens (`--kt-*`, see [Theming](/en/guide/theming)); it defines no component-level CSS variables.
+
+See [Theming](/en/guide/theming) for the complete token table.
+
+## Five-platform compatibility {#compatibility}
+
+The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".
+
+| Platform            | Status                                 | Differences / Notes                                                                                                                                             |
+| ------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android             | Implemented, pending device acceptance | Default illustration switches static/empty/empty-{light,dark}@3x.png with the resolved ConfigProvider theme; uni_modules static paths need device verification. |
+| iOS                 | Implemented, pending device acceptance | Default illustration switches static/empty/empty-{light,dark}@3x.png with the resolved ConfigProvider theme; uni_modules static paths need device verification. |
+| HarmonyOS next      | Implemented, pending device acceptance | Default illustration switches static/empty/empty-{light,dark}@3x.png with the resolved ConfigProvider theme; uni_modules static paths need device verification. |
+| Web / H5            | Implemented, pending device acceptance | Default illustration switches static/empty/empty-{light,dark}@3x.png with the resolved ConfigProvider theme; uni_modules static paths need device verification. |
+| WeChat Mini Program | Implemented, pending device acceptance | Default illustration switches static/empty/empty-{light,dark}@3x.png with the resolved ConfigProvider theme; uni_modules static paths need device verification. |
+
+Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
+
+## API differences from Vant 4 {#vant-diff}
+
+Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+
+| #   | Description |
+| --- | ----------- |
+| #10 |             |
+
+## FAQ {#faq}
+
+### Why does Empty not use Vant artwork? {#faq-1}
+
+Kite UI ships its own 120×120 illustrations (light/dark) for brand consistency. Pass `image` or the #image slot to replace them.
+
+## Related {#related}
+
+- [Compatibility](/en/compatibility)
+- [Theming](/en/guide/theming) · [Dark mode](/en/guide/dark-mode) · [I18n](/en/guide/i18n)
+- Bugs and requests: [GitHub Issues](https://github.com/pangxieju/kite-ui/issues)
