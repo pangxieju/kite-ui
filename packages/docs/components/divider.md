@@ -4,7 +4,7 @@
 
 标签：`<kt-divider>` · 分组：展示组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -48,12 +48,12 @@
 
 ### Props
 
-| 参数               | 说明                                                                                     | 类型                       | 默认值     |
-| ------------------ | ---------------------------------------------------------------------------------------- | -------------------------- | ---------- |
-| `vertical`         | Vertical divider (1px wide, 1em tall, 8px side margins). Default false.                  | `boolean`                  | `false`    |
-| `dashed`           | Dashed line. If a platform does not render dashed borders it falls back to a solid line. | `boolean`                  | `false`    |
-| `content-position` | Content position when the default slot or `content` is provided. Default "center".       | `KtDividerContentPosition` | `'center'` |
-| `content`          | Text content alternative to the default slot.                                            | `string`                   | `''`       |
+| 参数               | 说明                                                    | 类型                       | 默认值     |
+| ------------------ | ------------------------------------------------------- | -------------------------- | ---------- |
+| `vertical`         | 竖向分割线（1px 宽、1em 高、左右 8px 间距），默认 false | `boolean`                  | `false`    |
+| `dashed`           | 虚线分割线；若某端不渲染虚线边框则回退为实线            | `boolean`                  | `false`    |
+| `content-position` | 带文字时的内容位置：left / center / right，默认 center  | `KtDividerContentPosition` | `'center'` |
+| `content`          | 分割线文字内容（默认插槽的替代写法）                    | `string`                   | `''`       |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

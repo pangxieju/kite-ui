@@ -4,7 +4,7 @@
 
 标签：`<kt-button>` · 分组：基础组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -88,20 +88,20 @@
 
 ### Props
 
-| 参数           | 说明                                                                       | 类型           | 默认值      |
-| -------------- | -------------------------------------------------------------------------- | -------------- | ----------- |
-| `type`         | Button style type. Default "default".                                      | `KtButtonType` | `'default'` |
-| `size`         | Height/typography bucket: mini 24px, small 32px, default 44px, large 56px. | `KtButtonSize` | `'default'` |
-| `plain`        | Outline style: transparent background with a colored 1px border.           | `boolean`      | `false`     |
-| `round`        | Pill radius (--kt-radius-max).                                             | `boolean`      | `false`     |
-| `square`       | No radius.                                                                 | `boolean`      | `false`     |
-| `block`        | Full width.                                                                | `boolean`      | `false`     |
-| `icon-only`    | Icon-only square button (no text, no default slot).                        | `boolean`      | `false`     |
-| `icon`         | Leading icon name from the Kite UI icon set.                               | `string`       | `''`        |
-| `text`         | Text content; the default slot takes precedence when provided.             | `string`       | `''`        |
-| `loading`      | Show a loading indicator and ignore clicks.                                | `boolean`      | `false`     |
-| `loading-text` | Text shown while loading (defaults to `text`).                             | `string`       | `''`        |
-| `disabled`     | Disabled state: opacity 0.5, no click event.                               | `boolean`      | `false`     |
+| 参数           | 说明                                                                          | 类型           | 默认值      |
+| -------------- | ----------------------------------------------------------------------------- | -------------- | ----------- |
+| `type`         | 按钮类型：default / primary / success / warning / danger / text，默认 default | `KtButtonType` | `'default'` |
+| `size`         | 尺寸档位：mini 24px / small 32px / default 44px / large 56px，默认 default    | `KtButtonSize` | `'default'` |
+| `plain`        | 朴素按钮：透明底 + 当前类型色边框与文字                                       | `boolean`      | `false`     |
+| `round`        | 胶囊圆角（--kt-radius-max）                                                   | `boolean`      | `false`     |
+| `square`       | 直角（无圆角）                                                                | `boolean`      | `false`     |
+| `block`        | 通栏宽度 100%                                                                 | `boolean`      | `false`     |
+| `icon-only`    | 仅图标方形按钮（不渲染文字与默认插槽）                                        | `boolean`      | `false`     |
+| `icon`         | 前置图标名称（内置图标集）                                                    | `string`       | `''`        |
+| `text`         | 按钮文案；提供默认插槽时以插槽为准                                            | `string`       | `''`        |
+| `loading`      | 加载中：显示加载指示并忽略点击                                                | `boolean`      | `false`     |
+| `loading-text` | 加载中显示的文案（默认沿用 text）                                             | `string`       | `''`        |
+| `disabled`     | 禁用态：不透明度 0.5，不派发 click                                            | `boolean`      | `false`     |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

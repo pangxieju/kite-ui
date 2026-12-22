@@ -4,7 +4,7 @@
 
 标签：`<kt-tag>` · 分组：展示组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -49,15 +49,15 @@
 
 ### Props
 
-| 参数        | 说明                                                                        | 类型        | 默认值      |
-| ----------- | --------------------------------------------------------------------------- | ----------- | ----------- |
-| `type`      | Color type. Default "default".                                              | `KtTagType` | `'default'` |
-| `size`      | Size: default height 20px, large height 32px. Default "default".            | `KtTagSize` | `'default'` |
-| `plain`     | Outline style: transparent background, 1px colored border and colored text. | `boolean`   | `false`     |
-| `round`     | Pill radius.                                                                | `boolean`   | `false`     |
-| `closeable` | Show a 12px close icon; emits "close" on tap.                               | `boolean`   | `false`     |
-| `clickable` | Press feedback (opacity) and click event. Default false.                    | `boolean`   | `false`     |
-| `text`      | Text content alternative to the default slot.                               | `string`    | `''`        |
+| 参数        | 说明                                                                   | 类型        | 默认值      |
+| ----------- | ---------------------------------------------------------------------- | ----------- | ----------- |
+| `type`      | 颜色类型：default / primary / success / warning / danger，默认 default | `KtTagType` | `'default'` |
+| `size`      | 尺寸：default 高 20px / large 高 32px，默认 default                    | `KtTagSize` | `'default'` |
+| `plain`     | 镂空样式：透明底 + 1px 类型色边框与文字                                | `boolean`   | `false`     |
+| `round`     | 胶囊圆角                                                               | `boolean`   | `false`     |
+| `closeable` | 显示 12px 关闭图标，点击触发 close 事件                                | `boolean`   | `false`     |
+| `clickable` | 可按压（透明度反馈）并派发 click 事件，默认 false                      | `boolean`   | `false`     |
+| `text`      | 标签文字（默认插槽的替代写法）                                         | `string`    | `''`        |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

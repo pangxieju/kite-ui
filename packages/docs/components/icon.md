@@ -4,7 +4,7 @@
 
 标签：`<kt-icon>` · 分组：基础组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -53,13 +53,13 @@
 
 ### Props
 
-| 参数    | 说明                                                                           | 类型               | 默认值                     |
-| ------- | ------------------------------------------------------------------------------ | ------------------ | -------------------------- |
-| `name`  | One of the 30 first-stage icon names, e.g. "arrow-right".                      | `KtIconName`       | `'arrow-right'`            |
-| `color` | Any CSS color; defaults to var(--kt-text-color-3).                             | `string`           | `'var(--kt-text-color-3)'` |
-| `size`  | Number (px) or CSS length; default 16. Design buckets: 12 / 16 / 22 / 28 / 32. | `string \| number` | `16`                       |
-| `dot`   | Show a red dot on the top-right corner.                                        | `boolean`          | `false`                    |
-| `src`   | Image fallback used when the icon font is unavailable or the name is unknown.  | `string`           | `''`                       |
+| 参数    | 说明                                                            | 类型               | 默认值                     |
+| ------- | --------------------------------------------------------------- | ------------------ | -------------------------- |
+| `name`  | 图标名称（30 个首期图标之一，如 arrow-right）                   | `KtIconName`       | `'arrow-right'`            |
+| `color` | 任意 CSS 颜色，默认 var(--kt-text-color-3)                      | `string`           | `'var(--kt-text-color-3)'` |
+| `size`  | 数字（px）或 CSS 长度，默认 16；设计档位 12 / 16 / 22 / 28 / 32 | `string \| number` | `16`                       |
+| `dot`   | 右上角显示红点                                                  | `boolean`          | `false`                    |
+| `src`   | 图片回退：图标字体不可用或图标名未知时渲染该图片                | `string`           | `''`                       |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

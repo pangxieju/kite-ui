@@ -4,7 +4,7 @@
 
 标签：`<kt-dialog>` · 分组：反馈组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -48,20 +48,20 @@ new Promise((resolve) => setTimeout(() => resolve(true), 1000)), })
 
 ### Props
 
-| 参数                     | 说明                                                                      | 类型                                                               | 默认值      |
-| ------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------- |
-| `show`                   | Visibility, supports v-model:show.                                        | `boolean`                                                          | `false`     |
-| `title`                  |                                                                           | `string`                                                           | `''`        |
-| `message`                |                                                                           | `string`                                                           | `''`        |
-| `message-align`          | Message text alignment: left \| center \| right. Default center.          | `'left' \| 'center' \| 'right'`                                    | `'center'`  |
-| `show-cancel-button`     |                                                                           | `boolean`                                                          | `false`     |
-| `show-confirm-button`    |                                                                           | `boolean`                                                          | `true`      |
-| `confirm-button-text`    |                                                                           | `string`                                                           | `''`        |
-| `cancel-button-text`     |                                                                           | `string`                                                           | `''`        |
-| `confirm-button-color`   |                                                                           | `string`                                                           | `''`        |
-| `cancel-button-color`    |                                                                           | `string`                                                           | `''`        |
-| `close-on-click-overlay` | Close when the overlay is clicked. Default false.                         | `boolean`                                                          | `false`     |
-| `before-close`           | Intercept close: return false (or resolve false) to keep the dialog open. | `(action: KtDialogAction) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
+| 参数                     | 说明                                                                                | 类型                                                               | 默认值      |
+| ------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------- |
+| `show`                   | 是否显示，支持 v-model:show                                                         | `boolean`                                                          | `false`     |
+| `title`                  | 标题文字；为空时不显示标题区                                                        | `string`                                                           | `''`        |
+| `message`                | 正文内容；为空时渲染默认插槽                                                        | `string`                                                           | `''`        |
+| `message-align`          | 正文对齐：left / center / right，默认 center                                        | `'left' \| 'center' \| 'right'`                                    | `'center'`  |
+| `show-cancel-button`     | 显示取消按钮，默认 false（showConfirmDialog 下默认 true）                           | `boolean`                                                          | `false`     |
+| `show-confirm-button`    | 显示确认按钮，默认 true                                                             | `boolean`                                                          | `true`      |
+| `confirm-button-text`    | 确认按钮文案，默认取语言包 confirm                                                  | `string`                                                           | `''`        |
+| `cancel-button-text`     | 取消按钮文案，默认取语言包 cancel                                                   | `string`                                                           | `''`        |
+| `confirm-button-color`   | 确认按钮文字颜色，默认 --kt-primary-color                                           | `string`                                                           | `''`        |
+| `cancel-button-color`    | 取消按钮文字颜色，默认 --kt-text-color-2                                            | `string`                                                           | `''`        |
+| `close-on-click-overlay` | 点击遮罩是否可关闭，默认 false                                                      | `boolean`                                                          | `false`     |
+| `before-close`           | 关闭前拦截：返回 false（或 resolve false）保持打开，支持返回 Promise 进入确认加载态 | `(action: KtDialogAction) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

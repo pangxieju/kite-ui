@@ -4,7 +4,7 @@
 
 标签：`<kt-empty>` · 分组：展示组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -40,11 +40,11 @@
 
 ### Props
 
-| 参数          | 说明                                                                                        | 类型               | 默认值 |
-| ------------- | ------------------------------------------------------------------------------------------- | ------------------ | ------ |
-| `description` | Description text under the illustration. Empty falls back to the localized "empty" message. | `string`           | `''`   |
-| `image`       | Custom illustration image URL; replaces the built-in light/dark illustration completely.    | `string`           | `''`   |
-| `image-size`  | Illustration box size: number (px) or CSS length. Default 120.                              | `string \| number` | `120`  |
+| 参数          | 说明                                                             | 类型               | 默认值 |
+| ------------- | ---------------------------------------------------------------- | ------------------ | ------ |
+| `description` | 插画下方描述文字；为空时使用国际化默认文案（暂无数据 / No data） | `string`           | `''`   |
+| `image`       | 自定义插画地址，完全替换内置亮/暗插画                            | `string`           | `''`   |
+| `image-size`  | 插画尺寸：数字（px）或 CSS 长度，默认 120                        | `string \| number` | `120`  |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

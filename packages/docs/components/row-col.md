@@ -4,7 +4,7 @@
 
 标签：`<kt-row>` · `<kt-col>` · 分组：基础组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -59,14 +59,14 @@
 
 ### Props
 
-| 参数      | 说明                                                           | 类型           | 默认值    |
-| --------- | -------------------------------------------------------------- | -------------- | --------- |
-| `gutter`  | Column gutter in px (space between columns). Default 0.        | `number`       | `0`       |
-| `justify` | Horizontal distribution of columns. Default "start".           | `KtRowJustify` | `'start'` |
-| `align`   | Vertical alignment of columns. Default "top".                  | `KtRowAlign`   | `'top'`   |
-| `wrap`    | Allow columns to wrap to multiple lines. Default true.         | `boolean`      | `true`    |
-| `span`    | Columns out of 24 (0..24). 0 means flex auto width. Default 0. | `number`       | `0`       |
-| `offset`  | Left offset in columns (0..24). Default 0.                     | `number`       | `0`       |
+| 参数      | 说明                                                                          | 类型           | 默认值    |
+| --------- | ----------------------------------------------------------------------------- | -------------- | --------- |
+| `gutter`  | 列间距（px），默认 0                                                          | `number`       | `0`       |
+| `justify` | 列的水平分布：start / center / end / space-around / space-between，默认 start | `KtRowJustify` | `'start'` |
+| `align`   | 列的垂直对齐：top / center / bottom，默认 top                                 | `KtRowAlign`   | `'top'`   |
+| `wrap`    | 列是否换行，默认 true                                                         | `boolean`      | `true`    |
+| `span`    | 占 24 栅格中的列数（0..24），0 为自适应宽度，默认 0                           | `number`       | `0`       |
+| `offset`  | 左侧偏移列数（0..24），默认 0                                                 | `number`       | `0`       |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

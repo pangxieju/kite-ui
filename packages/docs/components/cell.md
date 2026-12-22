@@ -4,7 +4,7 @@
 
 标签：`<kt-cell>` · `<kt-cell-group>` · 分组：基础组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -64,24 +64,19 @@
 
 ### Props
 
-| 参数        | 说明                                                                        | 类型                  | 默认值     |
-| ----------- | --------------------------------------------------------------------------- | --------------------- | ---------- |
-| `title`     | Left title text.                                                            | `string`              | `''`       |
-| `label`     | Secondary description below the title.                                      | `string`              | `''`       |
-| `value`     | Right value text; the default slot takes precedence when provided.          | `string`              | `''`       |
-| `icon`      | Left icon name from the Kite UI icon set.                                   | `string`              | `''`       |
-| `is-link`   | Show the right arrow. Implied by `clickable`.                               | `boolean`             | `false`    |
-| `clickable` | Make the cell pressable (press feedback + right arrow + click event).       | `boolean`             | `false`    |
-| `border`    | Bottom divider line. Default true.                                          | `boolean`             | `true`     |
-| `center`    | Vertically center the content. Default false (top aligned, title may wrap). | `boolean`             | `false`    |
-| `size`      | Size bucket: normal (min height 44) \| large (taller padding).              | `'normal' \| 'large'` | `'normal'` |
-| `disabled`  | Disable interaction: opacity 0.5, no click event.                           | `boolean`             | `false`    |
-| `title`     | Group title above the cells.                                                | `string`              | `''`       |
-| `inset`     | Inset card style: 16px side margin, 8px radius, clipped content.            | `boolean`             | `—`        |
-| `border`    | Divider on the last cell of the group. Default true.                        | `boolean`             | `true`     |
-| `title`     | Group title above the cells.                                                | `string`              | `''`       |
-| `inset`     | Inset card style: 16px side margin, 8px radius, clipped content.            | `boolean`             | `false`    |
-| `border`    | Divider on the last cell of the group. Default true.                        | `boolean`             | `true`     |
+| 参数        | 说明                                                            | 类型                  | 默认值     |
+| ----------- | --------------------------------------------------------------- | --------------------- | ---------- |
+| `title`     | 左侧标题文字                                                    | `string`              | `''`       |
+| `label`     | 标题下方的描述文字                                              | `string`              | `''`       |
+| `value`     | 右侧内容文字；提供默认插槽时以插槽为准                          | `string`              | `''`       |
+| `icon`      | 左侧图标名称（内置图标集）                                      | `string`              | `''`       |
+| `is-link`   | 显示右侧箭头（clickable 时自动显示）                            | `boolean`             | `false`    |
+| `clickable` | 可点击：带按压反馈、右侧箭头并派发 click                        | `boolean`             | `false`    |
+| `border`    | 底部分割线，默认 true                                           | `boolean`             | `true`     |
+| `center`    | 内容垂直居中，默认 false（顶部对齐，标题可换行）                | `boolean`             | `false`    |
+| `size`      | 尺寸档位：normal（最小高 44）/ large（更大内边距），默认 normal | `'normal' \| 'large'` | `'normal'` |
+| `disabled`  | 禁用交互：不透明度 0.5，不派发 click                            | `boolean`             | `false`    |
+| `inset`     | inset 卡片样式：左右 16px 边距、圆角 8、裁剪内容                | `boolean`             | `—`        |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

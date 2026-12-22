@@ -106,7 +106,7 @@ onMounted(() => {
           </view>
         </view>
         <text v-if="note !== ''" class="demo-compat__note">差异 / 说明：{{ note }}</text>
-        <text class="demo-compat__hint">状态口径与实测清单见 packages/components/COMPATIBILITY.md；真机验收前不写“已通过”。</text>
+        <text class="demo-compat__hint">五端兼容性以真机验收为准；真机验收前不写“已通过”。</text>
       </view>
     </view>
   </kt-config-provider>

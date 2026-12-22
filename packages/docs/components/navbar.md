@@ -4,7 +4,7 @@
 
 标签：`<kt-navbar>` · 分组：导航组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -52,20 +52,20 @@
 
 ### Props
 
-| 参数                  | 说明                                                                      | 类型      | 默认值         |
-| --------------------- | ------------------------------------------------------------------------- | --------- | -------------- |
-| `title`               | Centered title text.                                                      | `string`  | `''`           |
-| `left-text`           | Left text next to the back arrow.                                         | `string`  | `''`           |
-| `left-arrow`          | Show the left arrow. Default true.                                        | `boolean` | `true`         |
-| `left-icon`           | Left icon name (defaults to arrow-left).                                  | `string`  | `'arrow-left'` |
-| `right-text`          | Right text.                                                               | `string`  | `''`           |
-| `right-icon`          | Right icon name.                                                          | `string`  | `''`           |
-| `fixed`               | Fix the bar to the top of the page. Default false.                        | `boolean` | `false`        |
-| `placeholder`         | When fixed, render a placeholder to keep the layout height. Default true. | `boolean` | `true`         |
-| `border`              | Bottom 1px border. Default true.                                          | `boolean` | `true`         |
-| `safe-area-inset-top` | Add the top safe-area inset as padding. Default false.                    | `boolean` | `false`        |
-| `background`          | Background color; defaults to --kt-background.                            | `string`  | `''`           |
-| `z-index`             | z-index while fixed. Default 100.                                         | `number`  | `100`          |
+| 参数                  | 说明                                        | 类型      | 默认值         |
+| --------------------- | ------------------------------------------- | --------- | -------------- |
+| `title`               | 居中标题文字                                | `string`  | `''`           |
+| `left-text`           | 左侧返回箭头旁的文字                        | `string`  | `''`           |
+| `left-arrow`          | 显示左侧箭头，默认 true                     | `boolean` | `true`         |
+| `left-icon`           | 左侧图标名称（默认 arrow-left）             | `string`  | `'arrow-left'` |
+| `right-text`          | 右侧文字                                    | `string`  | `''`           |
+| `right-icon`          | 右侧图标名称                                | `string`  | `''`           |
+| `fixed`               | 固定到页面顶部，默认 false                  | `boolean` | `false`        |
+| `placeholder`         | fixed 时渲染等高清占位，默认 true           | `boolean` | `true`         |
+| `border`              | 底部 1px 边框，默认 true                    | `boolean` | `true`         |
+| `safe-area-inset-top` | 顶部安全区内边距（padding-top），默认 false | `boolean` | `false`        |
+| `background`          | 背景色，默认 --kt-background                | `string`  | `''`           |
+| `z-index`             | fixed 时层级，默认 100                      | `number`  | `100`          |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

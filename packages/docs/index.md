@@ -2,8 +2,8 @@
 layout: home
 hero:
   name: Kite UI
-  text: uni-app X 移动端组件库
-  tagline: Vant 4 设计语言 · 五端兼容（Android / iOS / 鸿蒙 next / Web H5 / 微信小程序）· issues 驱动
+  text: uni-app X 组件库
+  tagline: Vant 4 设计语言 · 五端兼容 · UTS 强类型
   actions:
     - theme: brand
       text: 快速开始

@@ -12,6 +12,7 @@ import {
   KITE_STATUS,
 } from "../.vitepress/component-data.mjs";
 import { KITE_DEMOS } from "../.vitepress/demo-data.mjs";
+import { PROP_ZH } from "../.vitepress/i18n-api.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(__dirname, "..");
@@ -105,10 +106,31 @@ function buildPage(comp) {
     const base = path.basename(dir);
     const uvueFile = path.join(dir, base + ".uvue");
     const defaults = fs.existsSync(uvueFile) ? extractDefaults(uvueFile) : {};
+    let prefix = base.replace(/^kt-/, "");
+    if (prefix === "row" || prefix === "col") prefix = "row-col";
     for (const p of extractProps(typesFile)) {
-      props.push({ ...p, default: defaults[p.name] != null ? defaults[p.name] : "—" });
+      const zh =
+        PROP_ZH[prefix + "." + p.name] != null
+          ? PROP_ZH[prefix + "." + p.name]
+          : PROP_ZH[comp.id + "." + p.name];
+      props.push({
+        ...p,
+        desc: zh != null ? zh : p.desc || "—",
+        default: defaults[p.name] != null ? defaults[p.name] : "—",
+      });
     }
   }
+
+  // De-duplicate props (some types.ts files declare both the container and item props):
+  // keep the entry whose description was localized (CJK) when both exist.
+  const propMap = new Map();
+  for (const item of props) {
+    const prev = propMap.get(item.name);
+    const hasCjk = /[\u4e00-\u9fff]/.test(item.desc);
+    if (prev == null || (hasCjk && !/[\u4e00-\u9fff]/.test(prev.desc)))
+      propMap.set(item.name, item);
+  }
+  const propsDeduped = Array.from(propMap.values());
 
   const lines = [];
   lines.push(`# ${comp.name} ${comp.zh}`);
@@ -119,9 +141,7 @@ function buildPage(comp) {
     `标签：${comp.tags.map((t) => "`" + t + "`").join(" · ")} · 分组：${category ? category.title : comp.category}`,
   );
   lines.push("");
-  lines.push(
-    `> 五端：${KITE_STATUS}。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。`,
-  );
+  lines.push(`> 五端：${KITE_STATUS}。[查看验收口径](/compatibility)`);
   lines.push("");
   lines.push("## 代码演示");
   lines.push("");
@@ -155,7 +175,7 @@ function buildPage(comp) {
   lines.push(
     table(
       ["参数", "说明", "类型", "默认值"],
-      props.map((p) => [`\`${p.name}\``, p.desc, `\`${p.type}\``, `\`${p.default}\``]),
+      propsDeduped.map((p) => [`\`${p.name}\``, p.desc, `\`${p.type}\``, `\`${p.default}\``]),
     ),
   );
   lines.push("");

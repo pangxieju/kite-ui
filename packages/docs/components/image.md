@@ -4,7 +4,7 @@
 
 标签：`<kt-image>` · 分组：展示组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -52,18 +52,18 @@
 
 ### Props
 
-| 参数           | 说明                                                                                                               | 类型               | 默认值    |
-| -------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------ | --------- |
-| `src`          | Image URL.                                                                                                         | `string`           | `''`      |
-| `width`        | Width: number (px) or CSS length. Default 100%.                                                                    | `string \| number` | `'100%'`  |
-| `height`       | Height: number (px) or CSS length. Default 160px.                                                                  | `string \| number` | `'160px'` |
-| `fit`          | Object-fit equivalent. Default "fill". Note: none / scale-down are mapped to uni image modes (center / aspectFit). | `KtImageFit`       | `'fill'`  |
-| `radius`       | Corner radius: number (px) or CSS length, or "max" for a pill. Default 0.                                          | `string \| number` | `0`       |
-| `round`        | Circular image (50% radius).                                                                                       | `boolean`          | `false`   |
-| `lazy-load`    | Lazy load (only effective inside page / scroll-view on supported platforms).                                       | `boolean`          | `false`   |
-| `show-loading` | Show a loading indicator while the image loads. Default true.                                                      | `boolean`          | `true`    |
-| `show-error`   | Show the error state when loading fails. Default true.                                                             | `boolean`          | `true`    |
-| `alt`          | Accessibility text (used as alt where supported).                                                                  | `string`           | `''`      |
+| 参数           | 说明                                                                                                          | 类型               | 默认值    |
+| -------------- | ------------------------------------------------------------------------------------------------------------- | ------------------ | --------- |
+| `src`          | 图片地址                                                                                                      | `string`           | `''`      |
+| `width`        | 宽度：数字（px）或 CSS 长度，默认 100%                                                                        | `string \| number` | `'100%'`  |
+| `height`       | 高度：数字（px）或 CSS 长度，默认 160px                                                                       | `string \| number` | `'160px'` |
+| `fit`          | 裁剪模式：fill / contain / cover / none / scale-down，默认 fill（none→center、scale-down→aspectFit 近似映射） | `KtImageFit`       | `'fill'`  |
+| `radius`       | 圆角：数字（px）或 CSS 长度，或 max 表示胶囊，默认 0                                                          | `string \| number` | `0`       |
+| `round`        | 圆形图片（50% 圆角）                                                                                          | `boolean`          | `false`   |
+| `lazy-load`    | 懒加载（仅在支持平台的 page / scroll-view 内生效）                                                            | `boolean`          | `false`   |
+| `show-loading` | 加载中显示占位指示，默认 true                                                                                 | `boolean`          | `true`    |
+| `show-error`   | 加载失败显示错误占位，默认 true                                                                               | `boolean`          | `true`    |
+| `alt`          | 无障碍文本（支持的平台用作 alt）                                                                              | `string`           | `''`      |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

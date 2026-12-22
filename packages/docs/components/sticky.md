@@ -4,7 +4,7 @@
 
 标签：`<kt-sticky>` · 分组：导航组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -34,11 +34,11 @@
 
 ### Props
 
-| 参数         | 说明                                                                         | 类型     | 默认值 |
-| ------------ | ---------------------------------------------------------------------------- | -------- | ------ |
-| `offset-top` | Stick offset from the top in px. Default 0.                                  | `number` | `0`    |
-| `z-index`    | Stacking order while stuck. Default 99.                                      | `number` | `99`   |
-| `background` | Optional opaque background color applied while the sticky container scrolls. | `string` | `''`   |
+| 参数         | 说明                                 | 类型     | 默认值 |
+| ------------ | ------------------------------------ | -------- | ------ |
+| `offset-top` | 吸顶时距离顶部偏移（px），默认 0     | `number` | `0`    |
+| `z-index`    | 吸顶层级，默认 99                    | `number` | `99`   |
+| `background` | 吸顶滚动时使用的不透明背景色（可选） | `string` | `''`   |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

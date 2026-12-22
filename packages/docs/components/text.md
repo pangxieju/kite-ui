@@ -4,7 +4,7 @@
 
 标签：`<kt-text>` · 分组：展示组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -51,12 +51,12 @@
 
 ### Props
 
-| 参数       | 说明                                                                                                                     | 类型         | 默认值      |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------ | ------------ | ----------- |
-| `type`     | Semantic color/weight: default primary success warning danger secondary plain disabled strong italic. Default "default". | `KtTextType` | `'default'` |
-| `size`     | Size token bucket (xs..display) or a number in px. Default "md" (14px).                                                  | `KtTextSize` | `'md'`      |
-| `ellipsis` | Single-line ellipsis. Multi-line line-clamp is not supported in v1.                                                      | `boolean`    | `false`     |
-| `text`     | Text content (alternative to the default slot).                                                                          | `string`     | `''`        |
+| 参数       | 说明                                                                                                                       | 类型         | 默认值      |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
+| `type`     | 语义色/字重：default / primary / success / warning / danger / secondary / plain / disabled / strong / italic，默认 default | `KtTextType` | `'default'` |
+| `size`     | 字号档位（xs~display）或数字 px，默认 md（14px）                                                                           | `KtTextSize` | `'md'`      |
+| `ellipsis` | 单行省略（首期不支持多行 line-clamp）                                                                                      | `boolean`    | `false`     |
+| `text`     | 文本内容（默认插槽的替代写法）                                                                                             | `string`     | `''`        |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

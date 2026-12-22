@@ -4,7 +4,7 @@
 
 标签：`<kt-badge>` · 分组：展示组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -58,14 +58,14 @@
 
 ### Props
 
-| 参数        | 说明                                                              | 类型      | 默认值  |
-| ----------- | ----------------------------------------------------------------- | --------- | ------- |
-| `content`   | Badge text/number. Empty hides the badge (unless `dot` is true).  | `string`  | `''`    |
-| `max`       | Max numeric value; larger values render as `${max}+`. Default 99. | `number`  | `99`    |
-| `dot`       | Render an 8px red dot instead of content.                         | `boolean` | `false` |
-| `color`     | Custom background color (CSS color). Default --kt-danger-color.   | `string`  | `''`    |
-| `show-zero` | Show the badge when content is 0. Default true.                   | `boolean` | `true`  |
-| `visible`   | Visibility switch. Default true.                                  | `boolean` | `true`  |
+| 参数        | 说明                                                      | 类型      | 默认值  |
+| ----------- | --------------------------------------------------------- | --------- | ------- |
+| `content`   | 徽标内容（文字/数字）；为空时隐藏徽标（dot 为 true 除外） | `string`  | `''`    |
+| `max`       | 数字上限，超出显示为 max+，默认 99                        | `number`  | `99`    |
+| `dot`       | 显示 8px 红点而非内容                                     | `boolean` | `false` |
+| `color`     | 自定义背景色（CSS 颜色），默认 --kt-danger-color          | `string`  | `''`    |
+| `show-zero` | content 为 0 时是否显示，默认 true                        | `boolean` | `true`  |
+| `visible`   | 显隐开关，默认 true                                       | `boolean` | `true`  |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

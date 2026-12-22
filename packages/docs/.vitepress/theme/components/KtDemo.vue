@@ -123,6 +123,8 @@ function syncWidth() {
 }
 
 const frameHeight = computed(() => {
+  // Before the H5 playground is published show a compact placeholder instead of many tall empty boxes.
+  if (!ready.value) return 160;
   if (props.height && props.height > 0) return props.height;
   return narrow.value ? 420 : 480;
 });
@@ -155,10 +157,16 @@ const frameTitle = computed(() => (props.title ? props.title + " 在线预览" :
         <div class="kite-demo__title">{{ title }}</div>
         <div v-if="desc" class="kite-demo__desc">{{ desc }}</div>
       </div>
-      <a class="kite-demo__open" :href="fullPageUrl" target="_blank" rel="noopener">新窗口打开 ↗</a>
+      <a v-if="ready" class="kite-demo__open" :href="fullPageUrl" target="_blank" rel="noopener"
+        >新窗口打开 ↗</a
+      >
     </div>
 
-    <div class="kite-demo__preview" :style="{ height: frameHeight + 'px' }">
+    <div
+      class="kite-demo__preview"
+      :class="[!ready ? 'kite-demo__preview--compact' : '']"
+      :style="{ height: frameHeight + 'px' }"
+    >
       <template v-if="ready && !failed">
         <div v-if="loading" class="kite-demo__state">预览加载中…</div>
         <iframe

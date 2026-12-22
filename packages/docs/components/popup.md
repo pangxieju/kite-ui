@@ -4,7 +4,7 @@
 
 标签：`<kt-popup>` · 分组：基础组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -57,15 +57,15 @@
 
 ### Props
 
-| 参数                     | 说明                                                               | 类型              | 默认值     |
-| ------------------------ | ------------------------------------------------------------------ | ----------------- | ---------- |
-| `show`                   | Visibility, supports v-model:show.                                 | `boolean`         | `false`    |
-| `position`               | Where the popup panel is anchored. Default "center".               | `KtPopupPosition` | `'center'` |
-| `round`                  | Rounded panel corners. Default true.                               | `boolean`         | `true`     |
-| `overlay`                | Render the overlay behind the panel. Default true.                 | `boolean`         | `true`     |
-| `close-on-click-overlay` | Close when the overlay is clicked. Default true.                   | `boolean`         | `true`     |
-| `duration`               | Transition duration in seconds. 0 disables animation. Default 0.3. | `number`          | `0.3`      |
-| `overlay-style`          | Overlay color; defaults to --kt-overlay-color.                     | `string`          | `''`       |
+| 参数                     | 说明                                                        | 类型              | 默认值     |
+| ------------------------ | ----------------------------------------------------------- | ----------------- | ---------- |
+| `show`                   | 是否显示，支持 v-model:show                                 | `boolean`         | `false`    |
+| `position`               | 弹层位置：center / bottom / top / left / right，默认 center | `KtPopupPosition` | `'center'` |
+| `round`                  | 面板圆角，默认 true                                         | `boolean`         | `true`     |
+| `overlay`                | 是否渲染遮罩，默认 true                                     | `boolean`         | `true`     |
+| `close-on-click-overlay` | 点击遮罩是否关闭，默认 true                                 | `boolean`         | `true`     |
+| `duration`               | 动效时长（秒），0 为立即显隐，默认 0.3                      | `number`          | `0.3`      |
+| `overlay-style`          | 遮罩自定义样式（如背景色），默认使用 --kt-overlay-color     | `string`          | `''`       |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

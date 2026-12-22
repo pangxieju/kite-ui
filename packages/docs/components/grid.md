@@ -4,7 +4,7 @@
 
 标签：`<kt-grid>` · `<kt-grid-item>` · 分组：导航组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -70,18 +70,17 @@
 
 ### Props
 
-| 参数         | 说明                                                                                          | 类型      | 默认值  |
-| ------------ | --------------------------------------------------------------------------------------------- | --------- | ------- |
-| `column-num` | Number of columns. Default 4.                                                                 | `number`  | `4`     |
-| `gutter`     | Horizontal gutter between items in px (applied as item side padding). Default 0.              | `number`  | `0`     |
-| `border`     | Draw 1px grid lines (outer + inner). Default true.                                            | `boolean` | `true`  |
-| `clickable`  | Make all items pressable by default. Default false.                                           | `boolean` | `false` |
-| `square`     | Square items (height equals width). Uses percentage padding; verify on device. Default false. | `boolean` | `false` |
-| `icon`       | Icon name from the Kite UI icon set.                                                          | `string`  | `''`    |
-| `text`       | Text under the icon.                                                                          | `string`  | `''`    |
-| `dot`        | Red dot at the icon's top right.                                                              | `boolean` | `false` |
-| `badge`      | Badge content at the icon's top right.                                                        | `string`  | `''`    |
-| `clickable`  | Override the grid's clickable flag.                                                           | `boolean` | `false` |
+| 参数         | 说明                                                                 | 类型      | 默认值  |
+| ------------ | -------------------------------------------------------------------- | --------- | ------- |
+| `column-num` | 列数，默认 4                                                         | `number`  | `4`     |
+| `gutter`     | 间距（px，作为宫格项左右 padding），默认 0                           | `number`  | `0`     |
+| `border`     | 绘制 1px 宫格线（外框 + 内线），默认 true                            | `boolean` | `true`  |
+| `clickable`  | 默认让全部宫格项可点击，默认 false                                   | `boolean` | `false` |
+| `square`     | 方形宫格（高度等于宽度，依赖百分比 padding，需真机验证），默认 false | `boolean` | `false` |
+| `icon`       | 图标名称（内置图标集）                                               | `string`  | `''`    |
+| `text`       | 图标下方文字                                                         | `string`  | `''`    |
+| `dot`        | 图标右上角红点                                                       | `boolean` | `false` |
+| `badge`      | 图标右上角角标内容                                                   | `string`  | `''`    |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

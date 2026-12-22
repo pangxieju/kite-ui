@@ -4,7 +4,7 @@
 
 标签：`<kt-tabbar>` · `<kt-tabbar-item>` · 分组：导航组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -50,27 +50,22 @@
 
 ### Props
 
-| 参数                     | 说明                                                                       | 类型                                                     | 默认值      |
-| ------------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------- | ----------- |
-| `model-value`            | Active item name, supports v-model. Names are strings.                     | `string`                                                 | `''`        |
-| `border`                 | Top 1px border. Default true.                                              | `boolean`                                                | `true`      |
-| `fixed`                  | Fix the bar to the bottom of the screen. Default true.                     | `boolean`                                                | `true`      |
-| `placeholder`            | When fixed, render a placeholder to keep layout height. Default true.      | `boolean`                                                | `true`      |
-| `safe-area-inset-bottom` | Add bottom safe-area inset padding. Default true.                          | `boolean`                                                | `true`      |
-| `z-index`                | z-index while fixed. Default 200.                                          | `number`                                                 | `200`       |
-| `active-color`           | Active icon/text color; defaults to --kt-primary-color.                    | `string`                                                 | `''`        |
-| `inactive-color`         | Inactive icon/text color; defaults to --kt-text-color-3.                   | `string`                                                 | `''`        |
-| `before-change`          | Intercept switching: return false (or resolve false) to cancel the change. | `(name: string) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
-| `name`                   | Unique item name (required).                                               | `string`                                                 | `—`         |
-| `icon`                   | Icon name from the Kite UI icon set.                                       | `string`                                                 | `—`         |
-| `text`                   | Label text.                                                                | `string`                                                 | `—`         |
-| `dot`                    | Red dot on the icon.                                                       | `boolean`                                                | `—`         |
-| `badge`                  | Badge content on the icon.                                                 | `string`                                                 | `—`         |
-| `name`                   | Unique item name (required).                                               | `string`                                                 | `''`        |
-| `icon`                   | Icon name from the Kite UI icon set.                                       | `string`                                                 | `''`        |
-| `text`                   | Label text.                                                                | `string`                                                 | `''`        |
-| `dot`                    | Red dot on the icon.                                                       | `boolean`                                                | `false`     |
-| `badge`                  | Badge content on the icon.                                                 | `string`                                                 | `''`        |
+| 参数                     | 说明                                               | 类型                                                     | 默认值      |
+| ------------------------ | -------------------------------------------------- | -------------------------------------------------------- | ----------- |
+| `model-value`            | 当前项 name，支持 v-model（名称为字符串）          | `string`                                                 | `''`        |
+| `border`                 | 顶部 1px 边框，默认 true                           | `boolean`                                                | `true`      |
+| `fixed`                  | 固定到底部，默认 true                              | `boolean`                                                | `true`      |
+| `placeholder`            | fixed 时渲染等高清占位，默认 true                  | `boolean`                                                | `true`      |
+| `safe-area-inset-bottom` | 底部安全区内边距（padding-bottom），默认 true      | `boolean`                                                | `true`      |
+| `z-index`                | fixed 时层级，默认 200                             | `number`                                                 | `200`       |
+| `active-color`           | 选中图标/文字颜色，默认 --kt-primary-color         | `string`                                                 | `''`        |
+| `inactive-color`         | 未选中图标/文字颜色，默认 --kt-text-color-3        | `string`                                                 | `''`        |
+| `before-change`          | 切换前拦截：返回 false（或 resolve false）取消切换 | `(name: string) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
+| `name`                   | 项唯一名称（必填）                                 | `string`                                                 | `''`        |
+| `icon`                   | 图标名称（内置图标集）                             | `string`                                                 | `''`        |
+| `text`                   | 文字标签                                           | `string`                                                 | `''`        |
+| `dot`                    | 图标上红点                                         | `boolean`                                                | `false`     |
+| `badge`                  | 图标上角标内容                                     | `string`                                                 | `''`        |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

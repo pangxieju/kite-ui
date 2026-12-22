@@ -4,7 +4,7 @@
 
 标签：`<kt-space>` · 分组：基础组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -36,12 +36,12 @@
 
 ### Props
 
-| 参数        | 说明                                                                                    | 类型               | 默认值      |
-| ----------- | --------------------------------------------------------------------------------------- | ------------------ | ----------- |
-| `direction` | Layout direction. Default "row".                                                        | `KtSpaceDirection` | `'row'`     |
-| `size`      | Gap between children: small 4px, default 8px, large 12px, or a number in px. Default 8. | `KtSpaceSize`      | `'default'` |
-| `align`     | Cross-axis alignment. Default "center".                                                 | `KtSpaceAlign`     | `'center'`  |
-| `wrap`      | Allow wrapping (row direction). Default false.                                          | `boolean`          | `false`     |
+| 参数        | 说明                                                          | 类型               | 默认值      |
+| ----------- | ------------------------------------------------------------- | ------------------ | ----------- |
+| `direction` | 排列方向：row / column，默认 row                              | `KtSpaceDirection` | `'row'`     |
+| `size`      | 子元素间距：small 4 / default 8 / large 12，或数字 px，默认 8 | `KtSpaceSize`      | `'default'` |
+| `align`     | 交叉轴对齐：start / center / end / baseline，默认 center      | `KtSpaceAlign`     | `'center'`  |
+| `wrap`      | 是否自动换行（row 方向），默认 false                          | `boolean`          | `false`     |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

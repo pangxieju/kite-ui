@@ -4,7 +4,7 @@
 
 标签：`<kt-tabs>` · `<kt-tab>` · 分组：导航组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -59,23 +59,19 @@
 
 ### Props
 
-| 参数          | 说明                                                                   | 类型      | 默认值  |
-| ------------- | ---------------------------------------------------------------------- | --------- | ------- |
-| `model-value` | Active tab name, supports v-model. Names are strings.                  | `string`  | `''`    |
-| `border`      | Bottom border under the nav bar. Default true.                         | `boolean` | `true`  |
-| `sticky`      | Stick the nav bar to the top while scrolling. Default false.           | `boolean` | `false` |
-| `offset-top`  | Sticky offset from top in px (only with sticky). Default 0.            | `number`  | `0`     |
-| `lazy-render` | Only render a tab's content after it was activated once. Default true. | `boolean` | `true`  |
-| `color`       | Active color; defaults to --kt-primary-color.                          | `string`  | `''`    |
-| `background`  | Nav background color; defaults to --kt-background.                     | `string`  | `''`    |
-| `name`        | Unique tab name (required, must match the v-model value).              | `string`  | `—`     |
-| `title`       | Nav label text.                                                        | `string`  | `—`     |
-| `disabled`    | Disable tapping this tab.                                              | `boolean` | `—`     |
-| `dot`         | Red dot on the nav label.                                              | `boolean` | `—`     |
-| `name`        | Unique tab name (required, must match the v-model value).              | `string`  | `''`    |
-| `title`       | Nav label text.                                                        | `string`  | `''`    |
-| `disabled`    | Disable tapping this tab.                                              | `boolean` | `false` |
-| `dot`         | Red dot on the nav label.                                              | `boolean` | `false` |
+| 参数          | 说明                                        | 类型      | 默认值  |
+| ------------- | ------------------------------------------- | --------- | ------- |
+| `model-value` | 当前标签 name，支持 v-model（名称为字符串） | `string`  | `''`    |
+| `border`      | 标题栏底部边框，默认 true                   | `boolean` | `true`  |
+| `sticky`      | 标题栏滚动吸顶，默认 false                  | `boolean` | `false` |
+| `offset-top`  | 吸顶偏移（px，仅 sticky 时生效），默认 0    | `number`  | `0`     |
+| `lazy-render` | 内容首次激活后才渲染，默认 true             | `boolean` | `true`  |
+| `color`       | 选中主色，默认 --kt-primary-color           | `string`  | `''`    |
+| `background`  | 标题栏背景色，默认 --kt-background          | `string`  | `''`    |
+| `name`        | 标签唯一名称（必填，需与 v-model 值一致）   | `string`  | `''`    |
+| `title`       | 标题栏文字                                  | `string`  | `''`    |
+| `disabled`    | 禁用点击该标签                              | `boolean` | `false` |
+| `dot`         | 标题右侧显示红点                            | `boolean` | `false` |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

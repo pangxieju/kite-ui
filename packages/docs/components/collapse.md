@@ -4,7 +4,7 @@
 
 标签：`<kt-collapse>` · `<kt-collapse-item>` · 分组：展示组件
 
-> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。状态定义、能力实测单（C1–C19）与待测项见仓库 packages/components/COMPATIBILITY.md。
+> 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
 ## 代码演示
 
@@ -65,18 +65,18 @@
 
 ### Props
 
-| 参数          | 说明                                                                                           | 类型       | 默认值                    |
-| ------------- | ---------------------------------------------------------------------------------------------- | ---------- | ------------------------- |
-| `model-value` | Active item names, supports v-model. Always an array; in accordion mode only one name is kept. | `string[]` | `() =&gt; [] as string[]` |
-| `accordion`   | Accordion mode: only one item open at a time. Default false.                                   | `boolean`  | `false`                   |
-| `border`      | Draw separators (top border on the container, bottom border on each item). Default true.       | `boolean`  | `true`                    |
-| `name`        | Unique name of this item (required).                                                           | `string`   | `''`                      |
-| `title`       | Title text.                                                                                    | `string`   | `''`                      |
-| `label`       | Secondary label under the title.                                                               | `string`   | `''`                      |
-| `value`       | Right-side value text.                                                                         | `string`   | `''`                      |
-| `icon`        | Left icon name.                                                                                | `string`   | `''`                      |
-| `is-link`     | Show the expand arrow. Default true.                                                           | `boolean`  | `true`                    |
-| `disabled`    | Disable toggling: opacity 0.5, no events.                                                      | `boolean`  | `false`                   |
+| 参数          | 说明                                                              | 类型       | 默认值                    |
+| ------------- | ----------------------------------------------------------------- | ---------- | ------------------------- |
+| `model-value` | 展开项名称数组（v-model）；始终为数组，accordion 模式下只保留一项 | `string[]` | `() =&gt; [] as string[]` |
+| `accordion`   | 手风琴模式：同时只展开一项，默认 false                            | `boolean`  | `false`                   |
+| `border`      | 绘制分隔线（容器顶边 + 每项底边），默认 true                      | `boolean`  | `true`                    |
+| `name`        | 该项唯一名称（必填）                                              | `string`   | `''`                      |
+| `title`       | 标题文字                                                          | `string`   | `''`                      |
+| `label`       | 标题下方描述文字                                                  | `string`   | `''`                      |
+| `value`       | 右侧内容文字                                                      | `string`   | `''`                      |
+| `icon`        | 左侧图标名称                                                      | `string`   | `''`                      |
+| `is-link`     | 显示展开箭头，默认 true                                           | `boolean`  | `true`                    |
+| `disabled`    | 禁用切换：不透明度 0.5，不触发事件                                | `boolean`  | `false`                   |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
