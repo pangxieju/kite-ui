@@ -17,7 +17,7 @@ Minimal uni-app x HBuilderX project that exercises the stage A components on all
 - `pages/tabbar/index.uvue` — Tabbar/TabbarItem
 - `uni_modules/kite-ui` — Windows directory junction to `packages/components/uni_modules/kite-ui` (git-ignored; run `scripts/sync-demo-uni-modules.*` from the repo root or recreate with `mklink /J`)
 
-## Run (HBuilderX 5.x, 蒸汽模式)
+## Run (HBuilderX >= 5.33, 蒸汽模式)
 
 1. Open this folder in HBuilderX.
 2. Run → Web (H5) first for a fast smoke check.

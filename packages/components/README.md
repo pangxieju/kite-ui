@@ -83,7 +83,7 @@ uni-app x has no app-wide view layer, so there is no implicit global mount point
 
 ## Web / H5 vs native build notes
 
-- Scripts use the uni-app x TS SFC style (`<script setup lang="ts">`, `defineOptions`, `withDefaults(defineProps<T>())`), matching HBuilderX 5.26 蒸汽模式 defaults (see `packages/demo`).
+- Scripts use the uni-app x TS SFC style (`<script setup lang="ts">`, `defineOptions`, `withDefaults(defineProps<T>())`), matching HBuilderX >= 5.33 蒸汽模式 defaults (see `packages/demo`).
 - App CSS is a ucss subset: only class selectors, no pseudo-elements, no descendant combinators in component styles; `var()` with fallback is used (`var(--kt-safe-area-bottom, 0px)`).
 - Safe-area tokens: `--kt-safe-area-top` / `--kt-safe-area-bottom` default to `var(--uni-safe-area-inset-*, env(safe-area-inset-*, 0px))`. A page shell can override them with a fixed px value when `env()` is unavailable.
 

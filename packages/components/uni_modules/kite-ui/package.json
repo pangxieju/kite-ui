@@ -15,7 +15,7 @@
   "main": "index.ts",
   "types": "index.ts",
   "engines": {
-    "HBuilderX": "^5.26.0"
+    "HBuilderX": ">=5.33.0"
   },
   "dcloudext": {
     "type": "component-vue",
