@@ -11,7 +11,7 @@ defineOptions({
 const props = withDefaults(defineProps<KtEmptyProps>(), {
   description: '',
   image: '',
-  imageSize: 120,
+  imageSize: 160,
   customClass: '',
   customStyle: ''
 })
@@ -23,7 +23,7 @@ const hasImageSlot = computed((): boolean => slots.image != null)
 function toLength(value: string | number): string {
   if (typeof value == 'number') return value + 'px'
   const str = String(value)
-  if (str.length == 0) return '120px'
+  if (str.length == 0) return '160px'
   const numeric = str.split('').every((c: string): boolean => (c >= '0' && c <= '9') || c == '.')
   return numeric ? str + 'px' : str
 }
@@ -35,7 +35,7 @@ const imageStyle = computed((): string => {
 
 /**
  * Built-in illustration: light/dark assets switch with the resolved ConfigProvider theme
- * (no CSS filter). The @3x asset is shown at 120px. A custom `image` prop or `#image` slot
+ * (no CSS filter). The @3x asset is shown at 160px. A custom `image` prop or `#image` slot
  * replaces it completely.
  */
 const illustrationSrc = computed((): string => {
