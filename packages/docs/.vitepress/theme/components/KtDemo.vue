@@ -84,9 +84,23 @@ function beginLoad() {
   }, 8000);
 }
 
-function onFrameLoad() {
+function onFrameLoad(event) {
   loading.value = false;
   clearTimer();
+  // Same-origin playground: hide the uni-app page head inside the iframe so the preview
+  // does not show a duplicate navigation bar above the component demo.
+  try {
+    const doc = event && event.target && event.target.contentDocument;
+    if (doc) {
+      const heads = doc.querySelectorAll("uni-page-head, .uni-page-head");
+      for (let i = 0; i < heads.length; i++) {
+        const el = heads[i];
+        if (el.style) el.style.display = "none";
+      }
+    }
+  } catch (e) {
+    /* cross-origin or blocked: ignore */
+  }
 }
 
 function onFrameError() {
