@@ -17,7 +17,7 @@
   },
   "mp-weixin": {
     "darkmode": true,
-    "appid": "",
+    "appid": "touristappid",
     "setting": {
       "urlCheck": false
     },
