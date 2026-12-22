@@ -138,9 +138,9 @@ function onClick(event: any): void {
   }
 
   .kt-grid-item__body--square {
-    padding-top: 100%;
-    min-height: 88px;
-    position: relative;
+    height: auto;
+    min-height: 0px;
+    aspect-ratio: 1 / 1;
   }
 
   .kt-grid-item__text {

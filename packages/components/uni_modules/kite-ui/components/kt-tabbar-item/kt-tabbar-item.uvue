@@ -28,7 +28,7 @@ interface KtTabbarContext {
 const fallback: KtTabbarContext = {
   activeName: computed((): string => ''),
   activeColor: computed((): string => 'var(--kt-primary-color)'),
-  inactiveColor: computed((): string => 'var(--kt-text-color-3)'),
+  inactiveColor: computed((): string => 'var(--kt-text-color)'),
   select: async (_name: string): Promise<void> => {}
 }
 

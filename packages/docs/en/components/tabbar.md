@@ -119,7 +119,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `safe-area-inset-bottom` | Add bottom safe-area inset padding. Default true.                          | `boolean`                                                | `true`      |
 | `z-index`                | z-index while fixed. Default 200.                                          | `number`                                                 | `200`       |
 | `active-color`           | Active icon/text color; defaults to --kt-primary-color.                    | `string`                                                 | `''`        |
-| `inactive-color`         | Inactive icon/text color; defaults to --kt-text-color-3.                   | `string`                                                 | `''`        |
+| `inactive-color`         | Inactive icon/text color; defaults to --kt-text-color.                     | `string`                                                 | `''`        |
 | `before-change`          | Intercept switching: return false (or resolve false) to cancel the change. | `(name: string) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
 | `name`                   | Unique item name (required).                                               | `string`                                                 | `''`        |
 | `icon`                   | Icon name from the Kite UI icon set.                                       | `string`                                                 | `''`        |

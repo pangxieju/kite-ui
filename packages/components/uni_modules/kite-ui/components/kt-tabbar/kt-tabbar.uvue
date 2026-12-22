@@ -54,7 +54,7 @@ async function select(name: string): Promise<void> {
 provide('kt-tabbar-context', {
   activeName: computed((): string => props.modelValue),
   activeColor: computed((): string => props.activeColor != '' ? props.activeColor : 'var(--kt-primary-color)'),
-  inactiveColor: computed((): string => props.inactiveColor != '' ? props.inactiveColor : 'var(--kt-text-color-3)'),
+  inactiveColor: computed((): string => props.inactiveColor != '' ? props.inactiveColor : 'var(--kt-text-color)'),
   select
 })
 

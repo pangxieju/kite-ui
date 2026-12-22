@@ -170,7 +170,7 @@ export const PROP_ZH = {
   "tabbar.safe-area-inset-bottom": "底部安全区内边距（padding-bottom），默认 true",
   "tabbar.z-index": "fixed 时层级，默认 200",
   "tabbar.active-color": "选中图标/文字颜色，默认 --kt-primary-color",
-  "tabbar.inactive-color": "未选中图标/文字颜色，默认 --kt-text-color-3",
+  "tabbar.inactive-color": "未选中图标/文字颜色，默认 --kt-text-color",
   "tabbar.before-change": "切换前拦截：返回 false（或 resolve false）取消切换",
   "tabbar-item.name": "项唯一名称（必填）",
   "tabbar-item.icon": "图标名称（内置图标集）",

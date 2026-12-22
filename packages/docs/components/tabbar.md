@@ -119,7 +119,7 @@ fixed=false 随文档流排布（适合嵌入页面/弹层）。
 | `safe-area-inset-bottom` | 底部安全区内边距（padding-bottom），默认 true      | `boolean`                                                | `true`      |
 | `z-index`                | fixed 时层级，默认 200                             | `number`                                                 | `200`       |
 | `active-color`           | 选中图标/文字颜色，默认 --kt-primary-color         | `string`                                                 | `''`        |
-| `inactive-color`         | 未选中图标/文字颜色，默认 --kt-text-color-3        | `string`                                                 | `''`        |
+| `inactive-color`         | 未选中图标/文字颜色，默认 --kt-text-color          | `string`                                                 | `''`        |
 | `before-change`          | 切换前拦截：返回 false（或 resolve false）取消切换 | `(name: string) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
 | `name`                   | 项唯一名称（必填）                                 | `string`                                                 | `''`        |
 | `icon`                   | 图标名称（内置图标集）                             | `string`                                                 | `''`        |

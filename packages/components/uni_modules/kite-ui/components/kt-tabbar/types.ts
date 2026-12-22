@@ -13,7 +13,7 @@ export interface KtTabbarProps {
   zIndex?: number
   /** Active icon/text color; defaults to --kt-primary-color. */
   activeColor?: string
-  /** Inactive icon/text color; defaults to --kt-text-color-3. */
+  /** Inactive icon/text color; defaults to --kt-text-color. */
   inactiveColor?: string
   /** Intercept switching: return false (or resolve false) to cancel the change. */
   beforeChange?: (name: string) => boolean | Promise<boolean>
