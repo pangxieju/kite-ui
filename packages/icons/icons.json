@@ -4,7 +4,7 @@
   "$comment": "Kite UI first-stage icon list (30 semantic icons). 'unicode' is the glyph code point in the bundled kt-icon.ttf (converted from @vant/icons v3, MIT). 'source' records the upstream glyph so the font can be regenerated. loading is rendered as a CSS ring by kt-icon and has no glyph.",
   "font": {
     "family": "kt-icon",
-    "file": "dist/kt-icon.ttf",
+    "file": "src/kt-icon.ttf",
     "sourcePackage": "@vant/icons@3.0.2",
     "sourceLicense": "MIT"
   },
