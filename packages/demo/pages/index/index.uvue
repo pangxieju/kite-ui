@@ -1,46 +1,47 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 function openPage(path: string): void {
   uni.navigateTo({ url: path });
 }
 </script>
 
 <template>
-  <demo-page title="Kite UI" desc="uni-app X 移动端 UI 组件库 · Vant 4 设计语言 · 五端兼容" :compat="false">
-    <kt-cell-group title="基础组件">
-      <kt-cell title="Button 按钮" label="类型、尺寸、朴素、加载、禁用" is-link @click="openPage('/pages/button/index')" />
-      <kt-cell title="Cell 单元格" label="CellGroup、箭头、插槽、分割线" is-link @click="openPage('/pages/cell/index')" />
-      <kt-cell title="ConfigProvider 全局配置" label="主题、语言、主题变量覆盖" is-link @click="openPage('/pages/config-provider/index')" />
-      <kt-cell title="Icon 图标" label="30 个首期图标、尺寸、着色" is-link @click="openPage('/pages/icon/index')" />
-      <kt-cell title="Image 图片" label="填充模式、圆角、加载占位" is-link @click="openPage('/pages/media/index')" />
-      <kt-cell title="Layout 栅格（Row / Col）" label="24 栅格、gutter、对齐偏移" is-link @click="openPage('/pages/layout/index')" />
-      <kt-cell title="Popup 弹出层" label="方向、遮罩、圆角、动效" is-link @click="openPage('/pages/popup/index')" />
-      <kt-cell title="Space 间距" label="行/列方向、三档尺寸、对齐" is-link @click="openPage('/pages/layout/index')" />
-      <kt-cell title="Toast 轻提示" label="文字、加载、成功、失败" is-link @click="openPage('/pages/toast/index')" />
+  <demo-page title="Kite UI" :desc="t('ui.088')" :compat="false">
+    <kt-cell-group :title="t('ui.089')">
+      <kt-cell :title="t('ui.090')" :label="t('ui.091')" is-link @click="openPage('/pages/button/index')" />
+      <kt-cell :title="t('ui.092')" :label="t('ui.093')" is-link @click="openPage('/pages/cell/index')" />
+      <kt-cell :title="t('ui.048')" :label="t('ui.094')" is-link @click="openPage('/pages/config-provider/index')" />
+      <kt-cell :title="t('ui.095')" :label="t('ui.096')" is-link @click="openPage('/pages/icon/index')" />
+      <kt-cell :title="t('ui.097')" :label="t('ui.098')" is-link @click="openPage('/pages/media/index')" />
+      <kt-cell :title="t('ui.099')" :label="t('ui.100')" is-link @click="openPage('/pages/layout/index')" />
+      <kt-cell :title="t('ui.101')" :label="t('ui.102')" is-link @click="openPage('/pages/popup/index')" />
+      <kt-cell :title="t('ui.103')" :label="t('ui.104')" is-link @click="openPage('/pages/layout/index')" />
+      <kt-cell :title="t('ui.105')" :label="t('ui.106')" is-link @click="openPage('/pages/toast/index')" />
     </kt-cell-group>
 
-    <kt-cell-group title="反馈组件">
-      <kt-cell title="Dialog 弹出框" label="函数式与组件式、beforeClose" is-link @click="openPage('/pages/dialog/index')" />
+    <kt-cell-group :title="t('ui.107')">
+      <kt-cell :title="t('ui.108')" :label="t('ui.109')" is-link @click="openPage('/pages/dialog/index')" />
     </kt-cell-group>
 
-    <kt-cell-group title="展示组件">
-      <kt-cell title="Badge 徽标" label="数字、红点、角标定位" is-link @click="openPage('/pages/display/index')" />
-      <kt-cell title="Collapse 折叠面板" label="手风琴、禁用、箭头旋转" is-link @click="openPage('/pages/collapse/index')" />
-      <kt-cell title="Divider 分割线" label="带文字、虚线、竖线" is-link @click="openPage('/pages/display/index')" />
-      <kt-cell title="Empty 空状态" label="默认插画、自定义图片、底部操作" is-link @click="openPage('/pages/media/index')" />
-      <kt-cell title="Sticky 吸顶" label="顶部偏移、层级、背景" is-link @click="openPage('/pages/nav/index')" />
-      <kt-cell title="Tag 标签" label="类型、尺寸、圆角、可关闭" is-link @click="openPage('/pages/display/index')" />
-      <kt-cell title="Typography 文本" label="类型、字号、单行省略" is-link @click="openPage('/pages/display/index')" />
+    <kt-cell-group :title="t('ui.110')">
+      <kt-cell :title="t('ui.067')" :label="t('ui.111')" is-link @click="openPage('/pages/display/index')" />
+      <kt-cell :title="t('ui.112')" :label="t('ui.113')" is-link @click="openPage('/pages/collapse/index')" />
+      <kt-cell :title="t('ui.063')" :label="t('ui.114')" is-link @click="openPage('/pages/display/index')" />
+      <kt-cell :title="t('ui.115')" :label="t('ui.116')" is-link @click="openPage('/pages/media/index')" />
+      <kt-cell :title="t('ui.117')" :label="t('ui.118')" is-link @click="openPage('/pages/nav/index')" />
+      <kt-cell :title="t('ui.065')" :label="t('ui.119')" is-link @click="openPage('/pages/display/index')" />
+      <kt-cell :title="t('ui.120')" :label="t('ui.121')" is-link @click="openPage('/pages/display/index')" />
     </kt-cell-group>
 
-    <kt-cell-group title="导航组件">
-      <kt-cell title="Grid 宫格" label="列数、边框、角标、方形" is-link @click="openPage('/pages/grid/index')" />
-      <kt-cell title="NavBar 导航栏" label="固定占位、安全区、左右插槽" is-link @click="openPage('/pages/nav/index')" />
-      <kt-cell title="Tabs 标签页" label="等宽标签、懒加载、红点" is-link @click="openPage('/pages/tabs/index')" />
-      <kt-cell title="Tabbar 标签栏" label="fixed 贴底、安全区、角标" is-link @click="openPage('/pages/tabbar/index')" />
+    <kt-cell-group :title="t('ui.122')">
+      <kt-cell :title="t('ui.123')" :label="t('ui.124')" is-link @click="openPage('/pages/grid/index')" />
+      <kt-cell :title="t('ui.125')" :label="t('ui.126')" is-link @click="openPage('/pages/nav/index')" />
+      <kt-cell :title="t('ui.127')" :label="t('ui.128')" is-link @click="openPage('/pages/tabs/index')" />
+      <kt-cell :title="t('ui.129')" :label="t('ui.130')" is-link @click="openPage('/pages/tabbar/index')" />
     </kt-cell-group>
 
     <view class="home-tip">
-      <text class="demo-note">主题与语言在页头统一切换，进入子页后保持；五端验收状态见各页底部「五端兼容性」。</text>
+      <text class="demo-note">{{ t('ui.087') }}</text>
     </view>
   </demo-page>
 </template>

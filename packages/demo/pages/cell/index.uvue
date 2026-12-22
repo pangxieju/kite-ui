@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 import { ref } from "vue";
 
 const clicked = ref("");
@@ -9,51 +10,51 @@ function onCellClick(name: string): void {
 </script>
 
 <template>
-  <demo-page title="Cell 单元格" desc="列表项与分组容器，支持标题、描述、右侧值、图标、箭头与点击态。" note="五端一致性待真机验收。">
-    <demo-block block-id="basic" title="基础用法">
-      <kt-cell-group title="基础用法">
-        <kt-cell title="单元格" value="内容" />
-        <kt-cell title="单元格" value="内容" label="描述信息" />
-        <kt-cell title="单元格" value="内容" icon="setting" is-link @click="onCellClick('icon')" />
+  <demo-page title-key="page.cell.title" desc-key="page.cell.desc" note-key="page.cell.note">
+    <demo-block title-key="block.cell.basic.title" block-id="basic">
+      <kt-cell-group :title="t('ui.013')">
+        <kt-cell :title="t('ui.014')" :value="t('ui.015')" />
+        <kt-cell :title="t('ui.014')" :value="t('ui.015')" :label="t('ui.016')" />
+        <kt-cell :title="t('ui.014')" :value="t('ui.015')" icon="setting" is-link @click="onCellClick('icon')" />
       </kt-cell-group>
     </demo-block>
 
-    <demo-block block-id="clickable" title="可点击与箭头" desc="clickable / isLink 自动追加右箭头">
+    <demo-block title-key="block.cell.clickable.title" desc-key="block.cell.clickable.desc" block-id="clickable">
       <kt-cell-group :border="false">
-        <kt-cell title="可点击单元格" label="点击整行触发 click" clickable @click="onCellClick('clickable')" />
-        <kt-cell title="垂直居中" value="center" icon="user" center clickable @click="onCellClick('center')" />
+        <kt-cell :title="t('ui.017')" :label="t('ui.018')" clickable @click="onCellClick('clickable')" />
+        <kt-cell :title="t('ui.019')" value="center" icon="user" center clickable @click="onCellClick('center')" />
       </kt-cell-group>
     </demo-block>
 
-    <demo-block block-id="disabled" title="禁用" desc="disabled：不透明度 0.5，不触发 click">
+    <demo-block title-key="block.cell.disabled.title" desc-key="block.cell.disabled.desc" block-id="disabled">
       <kt-cell-group :border="false">
-        <kt-cell title="禁用单元格" value="disabled" clickable disabled @click="onCellClick('disabled')" />
+        <kt-cell :title="t('ui.020')" value="disabled" clickable disabled @click="onCellClick('disabled')" />
       </kt-cell-group>
     </demo-block>
 
-    <demo-block block-id="inset" title="分组与插槽" desc="inset 分组、size=large、#title 插槽、默认插槽">
-      <kt-cell-group inset title="分组标题">
-        <kt-cell title="大尺寸单元格" value="large" size="large" />
-        <kt-cell title="标题插槽" value="插槽">
+    <demo-block title-key="block.cell.inset.title" desc-key="block.cell.inset.desc" block-id="inset">
+      <kt-cell-group inset :title="t('ui.021')">
+        <kt-cell :title="t('ui.022')" value="large" size="large" />
+        <kt-cell :title="t('ui.008')" :value="t('ui.023')">
           <template v-slot:title>
-            <text class="cell-slot-title">标题插槽</text>
+            <text class="cell-slot-title">{{ t('ui.008') }}</text>
           </template>
         </kt-cell>
-        <kt-cell title="右侧默认插槽">
-          <kt-button type="primary" size="mini">操作</kt-button>
+        <kt-cell :title="t('ui.024')">
+          <kt-button type="primary" size="mini">{{ t('ui.009') }}</kt-button>
         </kt-cell>
       </kt-cell-group>
     </demo-block>
 
-    <demo-block block-id="value-slot" title="自定义右侧插槽" desc="#value 插槽（优先于 value 属性）">
+    <demo-block title-key="block.cell.value-slot.title" desc-key="block.cell.value-slot.desc" block-id="value-slot">
       <kt-cell-group :border="false">
-        <kt-cell title="右侧值插槽">
+        <kt-cell :title="t('ui.025')">
           <template v-slot:value>
-            <text class="cell-value-slot">值插槽</text>
+            <text class="cell-value-slot">{{ t('ui.010') }}</text>
           </template>
         </kt-cell>
       </kt-cell-group>
-      <text class="demo-note">最近点击：{{ clicked === "" ? "无" : clicked }}</text>
+      <text class="demo-note">{{ t('ui.011') }}{{ clicked === "" ? t('ui.012') : clicked }}</text>
     </demo-block>
   </demo-page>
 </template>

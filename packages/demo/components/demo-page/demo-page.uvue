@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, provide, reactive } from "vue";
+import { computed, onMounted, provide, reactive, watch } from "vue";
 import {
   DEMO_PLATFORMS,
   cycleDemoTheme,
@@ -7,6 +7,7 @@ import {
   demoLocaleLabel,
   demoState,
   demoThemeLabel,
+  demoT,
   toggleDemoLocale,
 } from "../../common/demo-settings";
 
@@ -14,22 +15,35 @@ defineOptions({
   name: "demo-page",
 });
 
+const t = (key: string): string => demoT(key);
+
 const props = withDefaults(
   defineProps<{
-    title: string;
+    title?: string;
     desc?: string;
     note?: string;
+    titleKey?: string;
+    descKey?: string;
+    noteKey?: string;
     compat?: boolean;
   }>(),
   {
+    title: "",
     desc: "",
     note: "",
+    titleKey: "",
+    descKey: "",
+    noteKey: "",
     compat: true,
   }
 );
 
-const themeText = computed((): string => "切换主题：" + demoThemeLabel());
-const localeText = computed((): string => "语言：" + demoLocaleLabel());
+const titleText = computed((): string => (props.titleKey !== "" ? demoT(props.titleKey) : props.title));
+const descText = computed((): string => (props.descKey !== "" ? demoT(props.descKey) : props.desc));
+const noteText = computed((): string => (props.noteKey !== "" ? demoT(props.noteKey) : props.note));
+
+const themeText = computed((): string => demoT("header.themePrefix") + demoThemeLabel());
+const localeText = computed((): string => demoT("header.localePrefix") + demoLocaleLabel());
 
 const isEmbed = computed((): boolean => demoEmbed.embed);
 
@@ -69,20 +83,39 @@ function hideNavigationInEmbed(): void {
   // #endif
 }
 
+function syncNavigationTitle(): void {
+  const title = titleText.value;
+  if (title === "") return;
+  try {
+    uni.setNavigationBarTitle({ title });
+  } catch (_e) {
+    // not supported on this platform / layout
+  }
+}
+
 onMounted(() => {
   hideNavigationInEmbed();
+  if (!isEmbed.value) syncNavigationTitle();
 });
+
+// Keep the native navigation title in sync with the demo locale.
+watch(
+  () => [demoState.locale, titleText.value],
+  () => {
+    if (!isEmbed.value) syncNavigationTitle();
+  },
+);
 </script>
 
 <template>
   <kt-config-provider :theme="demoState.theme" :locale="demoState.locale">
     <view class="demo-root" :class="[isEmbed ? 'demo-root--embed' : '']">
       <view v-if="!isEmbed" class="demo-header">
-        <text class="demo-header__title">{{ title }}</text>
-        <text v-if="desc !== ''" class="demo-header__desc">{{ desc }}</text>
+        <text class="demo-header__title">{{ titleText }}</text>
+        <text v-if="descText !== ''" class="demo-header__desc">{{ descText }}</text>
         <view class="demo-header__meta">
           <view class="demo-header__status">
-            <text class="demo-header__status-text">代码已实现，待真机验收</text>
+            <text class="demo-header__status-text">{{ t("compat.status") }}</text>
           </view>
         </view>
         <view class="demo-header__actions">
@@ -98,15 +131,15 @@ onMounted(() => {
       <slot></slot>
 
       <view v-if="compat && !isEmbed" class="demo-compat">
-        <text class="demo-compat__title">五端兼容性</text>
+        <text class="demo-compat__title">{{ t("compat.title") }}</text>
         <view v-for="platform in DEMO_PLATFORMS" :key="platform" class="demo-compat__row">
           <text class="demo-compat__platform">{{ platform }}</text>
           <view class="demo-compat__chip">
-            <text class="demo-compat__chip-text">代码已实现，待真机验收</text>
+            <text class="demo-compat__chip-text">{{ t("compat.status") }}</text>
           </view>
         </view>
-        <text v-if="note !== ''" class="demo-compat__note">差异 / 说明：{{ note }}</text>
-        <text class="demo-compat__hint">五端兼容性以真机验收为准；真机验收前不写“已通过”。</text>
+        <text v-if="noteText !== ''" class="demo-compat__note">{{ t("compat.diff") }}{{ noteText }}</text>
+        <text class="demo-compat__hint">{{ t("compat.hint") }}</text>
       </view>
     </view>
   </kt-config-provider>

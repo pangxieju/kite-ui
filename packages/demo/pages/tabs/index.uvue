@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 import { ref } from "vue";
 
 const active = ref("1");
@@ -12,51 +13,51 @@ function onChange(name: string): void {
 </script>
 
 <template>
-  <demo-page title="Tabs 标签页" desc="等宽标签、静态指示条（0.2s 淡入）、懒渲染、禁用/红点、自定义主色与吸顶。" note="首期等宽均分、无横向滚动、无指示条位移动画、无 swipeable 手势（B 级）；单屏建议不超过 5 个标签；sticky 依赖 position: sticky。">
-    <demo-block block-id="basic" title="基础用法" desc="内容懒渲染（首次激活才渲染）">
+  <demo-page title-key="page.tabs.title" desc-key="page.tabs.desc" note-key="page.tabs.note">
+    <demo-block title-key="block.tabs.basic.title" desc-key="block.tabs.basic.desc" block-id="basic">
       <kt-tabs v-model="active" @change="onChange">
-        <kt-tab name="1" title="选项卡 1">
-          <view class="tab-body"><text class="tab-text">内容 1</text></view>
+        <kt-tab name="1" :title="t('ui.186')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.177') }}</text></view>
         </kt-tab>
-        <kt-tab name="2" title="选项卡 2">
-          <view class="tab-body"><text class="tab-text">内容 2（首次激活才渲染）</text></view>
+        <kt-tab name="2" :title="t('ui.187')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.178') }}</text></view>
         </kt-tab>
       </kt-tabs>
-      <text class="demo-note">最近 change：{{ lastChange === "" ? "无" : lastChange }}</text>
+      <text class="demo-note">{{ t('ui.175') }}{{ lastChange === "" ? t('ui.012') : lastChange }}</text>
     </demo-block>
 
-    <demo-block block-id="disabled" title="禁用与红点" desc="disabled 标签不可点；dot 显示红点">
+    <demo-block title-key="block.tabs.disabled.title" desc-key="block.tabs.disabled.desc" block-id="disabled">
       <kt-tabs v-model="activeDisabled" @change="onChange">
-        <kt-tab name="x1" title="可用">
-          <view class="tab-body"><text class="tab-text">可用标签内容</text></view>
+        <kt-tab name="x1" :title="t('ui.188')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.179') }}</text></view>
         </kt-tab>
-        <kt-tab name="x2" title="红点标签" dot>
-          <view class="tab-body"><text class="tab-text">红点标签内容</text></view>
+        <kt-tab name="x2" :title="t('ui.189')" dot>
+          <view class="tab-body"><text class="tab-text">{{ t('ui.180') }}</text></view>
         </kt-tab>
-        <kt-tab name="x3" title="禁用" disabled>
-          <view class="tab-body"><text class="tab-text">不会显示</text></view>
+        <kt-tab name="x3" :title="t('ui.190')" disabled>
+          <view class="tab-body"><text class="tab-text">{{ t('ui.181') }}</text></view>
         </kt-tab>
       </kt-tabs>
     </demo-block>
 
-    <demo-block block-id="border" title="无边框" desc="border=false 去掉标题栏底部分隔线">
+    <demo-block title-key="block.tabs.border.title" desc-key="block.tabs.border.desc" block-id="border">
       <kt-tabs v-model="active2" :border="false">
-        <kt-tab name="a" title="标签 A">
-          <view class="tab-body"><text class="tab-text">标签 A 内容</text></view>
+        <kt-tab name="a" :title="t('ui.191')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.182') }}</text></view>
         </kt-tab>
-        <kt-tab name="b" title="标签 B">
-          <view class="tab-body"><text class="tab-text">标签 B 内容</text></view>
+        <kt-tab name="b" :title="t('ui.192')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.183') }}</text></view>
         </kt-tab>
       </kt-tabs>
     </demo-block>
 
-    <demo-block block-id="custom" title="自定义主色与吸顶" desc="color 覆盖主色；sticky + offset-top 吸顶">
+    <demo-block title-key="block.tabs.custom.title" desc-key="block.tabs.custom.desc" block-id="custom">
       <kt-tabs v-model="active2" sticky :offset-top="0" color="var(--kt-success-color)" @change="onChange">
-        <kt-tab name="a" title="绿色主色">
-          <view class="tab-body"><text class="tab-text">自定义 color 生效</text></view>
+        <kt-tab name="a" :title="t('ui.193')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.184') }}</text></view>
         </kt-tab>
-        <kt-tab name="b" title="标签 B">
-          <view class="tab-body"><text class="tab-text">吸顶标签栏内容</text></view>
+        <kt-tab name="b" :title="t('ui.192')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.185') }}</text></view>
         </kt-tab>
       </kt-tabs>
     </demo-block>

@@ -12,8 +12,8 @@ const sizes: number[] = [12, 16, 22, 28, 32];
 </script>
 
 <template>
-  <demo-page title="Icon 图标" desc="基于内置图标字体（30 个首期图标），可任意着色，支持加载圆环与图片回退。">
-    <demo-block block-id="basic" title="30 个首期图标" desc="默认 16px，颜色 --kt-text-color-3">
+  <demo-page title-key="page.icon.title" desc-key="page.icon.desc">
+    <demo-block title-key="block.icon.basic.title" desc-key="block.icon.basic.desc" block-id="basic">
       <view class="demo-icon-grid">
         <view v-for="name in names" :key="name" class="demo-icon-cell">
           <kt-icon :name="name" :size="22" />
@@ -22,7 +22,7 @@ const sizes: number[] = [12, 16, 22, 28, 32];
       </view>
     </demo-block>
 
-    <demo-block block-id="sizes" title="尺寸档位" desc="12 / 16 / 22 / 28 / 32">
+    <demo-block title-key="block.icon.sizes.title" desc-key="block.icon.sizes.desc" block-id="sizes">
       <view class="demo-row">
         <view v-for="s in sizes" :key="s" class="demo-item">
           <kt-icon name="star-filled" :size="s" color="var(--kt-warning-color)" />
@@ -31,7 +31,7 @@ const sizes: number[] = [12, 16, 22, 28, 32];
       </view>
     </demo-block>
 
-    <demo-block block-id="color-badge" title="着色与角标">
+    <demo-block title-key="block.icon.color-badge.title" block-id="color-badge">
       <view class="demo-row">
         <view class="demo-item"><kt-icon name="success" :size="22" color="var(--kt-success-color)" /></view>
         <view class="demo-item"><kt-icon name="fail" :size="22" color="var(--kt-danger-color)" /></view>
@@ -42,7 +42,7 @@ const sizes: number[] = [12, 16, 22, 28, 32];
       </view>
     </demo-block>
 
-    <demo-block block-id="src" title="图片回退" desc="未知图标名 + src 时渲染图片；loading 为 CSS 圆环">
+    <demo-block title-key="block.icon.src.title" desc-key="block.icon.src.desc" block-id="src">
       <view class="demo-row">
         <view class="demo-item"><kt-icon name="custom" :src="'/static/demo-image.png'" :size="28" /></view>
         <view class="demo-item"><kt-icon name="loading" :size="32" color="var(--kt-text-color-2)" /></view>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 import { ref } from "vue";
 import { showDialog, showConfirmDialog } from "../../uni_modules/kite-ui/index";
 
@@ -12,21 +13,21 @@ function openComponent(): void {
 }
 
 function basicDialog(): void {
-  showDialog({ title: "标题", message: "这是一段弹窗内容" }).then((action) => {
+  showDialog({ title: t('ui.055'), message: t('ui.056') }).then((action) => {
     functionalResult.value = "showDialog -> " + action;
   });
 }
 
 function confirmDialog(): void {
-  showConfirmDialog({ title: "确认操作", message: "确定要执行该操作吗？" }).then((action) => {
+  showConfirmDialog({ title: t('ui.057'), message: t('ui.058') }).then((action) => {
     functionalResult.value = "showConfirmDialog -> " + action;
   });
 }
 
 function beforeCloseDialog(): void {
   showConfirmDialog({
-    title: "异步拦截",
-    message: "点击确认后 1 秒才关闭（beforeClose 返回 Promise，确认按钮进入加载态）",
+    title: t('ui.059'),
+    message: t('ui.060'),
     beforeClose: (action) => {
       if (action === "confirm") {
         return new Promise<boolean>((resolve) => {
@@ -44,32 +45,32 @@ function beforeCloseDialog(): void {
 </script>
 
 <template>
-  <demo-page title="Dialog 弹出框" desc="模态对话框，支持组件式 v-model:show 与函数式 showDialog / showConfirmDialog、异步 beforeClose 加载态。" note="函数式 API 需当前页面挂载 <kt-dialog> 宿主；beforeClose 返回 Promise 时确认按钮进入加载态。">
-    <demo-block block-id="functional" title="函数式调用" desc="showDialog 提示框 / showConfirmDialog 确认框">
+  <demo-page title-key="page.dialog.title" desc-key="page.dialog.desc" note-key="page.dialog.note">
+    <demo-block title-key="block.dialog.functional.title" desc-key="block.dialog.functional.desc" block-id="functional">
       <view class="demo-row">
-        <view class="demo-item"><kt-button type="primary" @click="basicDialog">基础弹窗</kt-button></view>
-        <view class="demo-item"><kt-button type="primary" @click="confirmDialog">确认弹窗</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="basicDialog">{{ t('ui.050') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="confirmDialog">{{ t('ui.051') }}</kt-button></view>
       </view>
-      <text class="demo-note">结果：{{ functionalResult === "" ? "无" : functionalResult }}</text>
+      <text class="demo-note">{{ t('ui.052') }}{{ functionalResult === "" ? t('ui.012') : functionalResult }}</text>
     </demo-block>
 
-    <demo-block block-id="before-close" title="异步关闭 beforeClose" desc="返回 Promise 时确认按钮 loading 且禁止重复点击">
+    <demo-block title-key="block.dialog.before-close.title" desc-key="block.dialog.before-close.desc" block-id="before-close">
       <view class="demo-row">
-        <view class="demo-item"><kt-button type="primary" @click="beforeCloseDialog">异步 beforeClose</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="beforeCloseDialog">{{ t('ui.053') }}</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block block-id="component" title="组件式调用" desc="v-model:show + props / 事件">
+    <demo-block title-key="block.dialog.component.title" desc-key="block.dialog.component.desc" block-id="component">
       <view class="demo-row">
-        <view class="demo-item"><kt-button @click="openComponent">组件式 Dialog</kt-button></view>
+        <view class="demo-item"><kt-button @click="openComponent">{{ t('ui.054') }}</kt-button></view>
       </view>
-      <text class="demo-note">结果：{{ componentResult === "" ? "无" : componentResult }}</text>
+      <text class="demo-note">{{ t('ui.052') }}{{ componentResult === "" ? t('ui.012') : componentResult }}</text>
     </demo-block>
 
     <kt-dialog
       v-model:show="componentShow"
-      title="组件式 Dialog"
-      message="通过 props 与事件控制"
+      :title="t('ui.054')"
+      :message="t('ui.208')"
       show-cancel-button
       @confirm="componentResult = 'component -> confirm'"
       @cancel="componentResult = 'component -> cancel'"
