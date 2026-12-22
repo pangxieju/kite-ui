@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 import { ref } from "vue";
 import type { KtPopupPosition } from "../../uni_modules/kite-ui/index";
 
@@ -26,61 +27,61 @@ function logEvent(name: string): void {
 </script>
 
 <template>
-  <demo-page title="Popup 弹出层" desc="遮罩与弹出面板，支持五个方向、圆角、遮罩点击关闭与进出场动效。" note="fixed 全屏层级、transform 位移动效、遮罩点击与安全区逐端真机验证。">
-    <demo-block block-id="position" title="弹出位置">
+  <demo-page title-key="page.popup.title" desc-key="page.popup.desc" note-key="page.popup.note">
+    <demo-block title-key="block.popup.position.title" block-id="position">
       <view class="demo-row">
-        <view class="demo-item"><kt-button type="primary" @click="open('center')">居中 Center</kt-button></view>
-        <view class="demo-item"><kt-button type="primary" @click="open('bottom')">底部 Bottom</kt-button></view>
-        <view class="demo-item"><kt-button type="primary" @click="open('top')">顶部 Top</kt-button></view>
-        <view class="demo-item"><kt-button type="primary" @click="open('left')">左侧 Left</kt-button></view>
-        <view class="demo-item"><kt-button type="primary" @click="open('right')">右侧 Right</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="open('center')">{{ t('ui.155') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="open('bottom')">{{ t('ui.156') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="open('top')">{{ t('ui.157') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="open('left')">{{ t('ui.158') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="open('right')">{{ t('ui.159') }}</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block block-id="round" title="圆角与无圆角" desc="round 默认 false（直角）；开启后为圆角面板">
+    <demo-block title-key="block.popup.round.title" desc-key="block.popup.round.desc" block-id="round">
       <view class="demo-row">
-        <view class="demo-item"><kt-button @click="plainShow = true">圆角居中弹层</kt-button></view>
+        <view class="demo-item"><kt-button @click="plainShow = true">{{ t('ui.160') }}</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block block-id="overlay" title="遮罩点击关闭" desc="close-on-click-overlay=false 时必须点按钮关闭">
+    <demo-block title-key="block.popup.overlay.title" desc-key="block.popup.overlay.desc" block-id="overlay">
       <view class="demo-row">
-        <view class="demo-item"><kt-button @click="lockedShow = true">遮罩不可关闭</kt-button></view>
+        <view class="demo-item"><kt-button @click="lockedShow = true">{{ t('ui.161') }}</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block block-id="options" title="动效时长与事件" desc="duration=0 立即显隐；open / closed 事件反馈">
+    <demo-block title-key="block.popup.options.title" desc-key="block.popup.options.desc" block-id="options">
       <view class="demo-row">
-        <view class="demo-item"><kt-button @click="immediateShow = true">duration=0 立即打开</kt-button></view>
+        <view class="demo-item"><kt-button @click="immediateShow = true">{{ t('ui.162') }}</kt-button></view>
       </view>
-      <text class="demo-note">最近事件：{{ events === "" ? "无" : events }}</text>
+      <text class="demo-note">{{ t('ui.035') }}{{ events === "" ? t('ui.012') : events }}</text>
     </demo-block>
 
     <kt-popup v-model:show="centerShow" position="center" @open="logEvent('center open')" @closed="logEvent('center closed')">
       <view class="popup-panel">
-        <text class="popup-panel-title">居中弹层</text>
-        <text class="demo-note">点击遮罩关闭（close-on-click-overlay 默认 true）。</text>
+        <text class="popup-panel-title">{{ t('ui.163') }}</text>
+        <text class="demo-note">{{ t('ui.164') }}</text>
         <view class="popup-panel-actions">
-          <kt-button type="primary" size="small" @click="centerShow = false">关闭</kt-button>
+          <kt-button type="primary" size="small" @click="centerShow = false">{{ t('ui.165') }}</kt-button>
         </view>
       </view>
     </kt-popup>
 
     <kt-popup v-model:show="plainShow" position="center" :round="true">
       <view class="popup-panel">
-        <text class="popup-panel-title">圆角弹层</text>
+        <text class="popup-panel-title">{{ t('ui.166') }}</text>
         <view class="popup-panel-actions">
-          <kt-button type="primary" size="small" @click="plainShow = false">关闭</kt-button>
+          <kt-button type="primary" size="small" @click="plainShow = false">{{ t('ui.165') }}</kt-button>
         </view>
       </view>
     </kt-popup>
 
     <kt-popup v-model:show="lockedShow" position="bottom" :close-on-click-overlay="false" @closed="logEvent('locked closed')">
       <view class="popup-panel">
-        <text class="popup-panel-title">遮罩不可关闭</text>
-        <text class="demo-note">必须点击下方按钮关闭。</text>
+        <text class="popup-panel-title">{{ t('ui.161') }}</text>
+        <text class="demo-note">{{ t('ui.167') }}</text>
         <view class="popup-panel-actions">
-          <kt-button type="primary" size="small" @click="lockedShow = false">关闭</kt-button>
+          <kt-button type="primary" size="small" @click="lockedShow = false">{{ t('ui.165') }}</kt-button>
         </view>
       </view>
     </kt-popup>
@@ -89,7 +90,7 @@ function logEvent(name: string): void {
       <view class="popup-panel">
         <text class="popup-panel-title">duration=0</text>
         <view class="popup-panel-actions">
-          <kt-button type="primary" size="small" @click="immediateShow = false">关闭</kt-button>
+          <kt-button type="primary" size="small" @click="immediateShow = false">{{ t('ui.165') }}</kt-button>
         </view>
       </view>
     </kt-popup>
@@ -97,31 +98,31 @@ function logEvent(name: string): void {
     <kt-popup v-model:show="bottomShow" position="bottom" @closed="logEvent('bottom closed')">
       <view class="popup-sheet">
         <view class="popup-sheet-head">
-          <text class="popup-panel-title">底部弹层</text>
-          <text class="demo-note">上圆角 16px，自动加底部安全区。</text>
+          <text class="popup-panel-title">{{ t('ui.168') }}</text>
+          <text class="demo-note">{{ t('ui.169') }}</text>
         </view>
         <kt-cell-group :border="false">
-          <kt-cell title="选项一" clickable @click="bottomShow = false" />
-          <kt-cell title="选项二" clickable @click="bottomShow = false" :border="false" />
+          <kt-cell :title="t('ui.173')" clickable @click="bottomShow = false" />
+          <kt-cell :title="t('ui.174')" clickable @click="bottomShow = false" :border="false" />
         </kt-cell-group>
       </view>
     </kt-popup>
 
     <kt-popup v-model:show="topShow" position="top">
       <view class="popup-sheet-head">
-        <text class="popup-panel-title">顶部弹层</text>
+        <text class="popup-panel-title">{{ t('ui.170') }}</text>
       </view>
     </kt-popup>
 
     <kt-popup v-model:show="leftShow" position="left">
       <view class="popup-panel popup-panel--side">
-        <text class="popup-panel-title">左侧弹层</text>
+        <text class="popup-panel-title">{{ t('ui.171') }}</text>
       </view>
     </kt-popup>
 
     <kt-popup v-model:show="rightShow" position="right">
       <view class="popup-panel popup-panel--side">
-        <text class="popup-panel-title">右侧弹层</text>
+        <text class="popup-panel-title">{{ t('ui.172') }}</text>
       </view>
     </kt-popup>
   </demo-page>

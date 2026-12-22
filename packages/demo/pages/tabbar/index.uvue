@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 import { ref } from "vue";
 
 const active = ref("home");
@@ -12,37 +13,37 @@ function onChange(name: string): void {
 </script>
 
 <template>
-  <demo-page title="Tabbar 标签栏" desc="自定义底部标签栏，受控切换、fixed 贴底与占位、底部安全区、角标与 beforeChange。" note="fixed 默认 true + placeholder 占位（50px + --kt-safe-area-bottom）；无 route 路由模式（B 级）；角标定位逐端真机验证。">
-    <demo-block block-id="basic" title="基础用法（fixed）" desc="当前选中：{{ active }}；fixed + placeholder + 底部安全区">
+  <demo-page title-key="page.tabbar.title" desc-key="page.tabbar.desc" note-key="page.tabbar.note">
+    <demo-block title-key="block.tabbar.basic.title" desc-key="block.tabbar.basic.desc" block-id="basic">
       <kt-cell-group :border="false">
-        <kt-cell title="首页" value="home" />
-        <kt-cell title="购物车" value="cart" />
-        <kt-cell title="消息" value="message" />
-        <kt-cell title="我的" value="user" />
+        <kt-cell :title="t('ui.086')" value="home" />
+        <kt-cell :title="t('ui.082')" value="cart" />
+        <kt-cell :title="t('ui.176')" value="message" />
+        <kt-cell :title="t('ui.083')" value="user" />
       </kt-cell-group>
     </demo-block>
 
-    <demo-block block-id="badge" title="角标与红点" desc="badge 与 dot 角标（非固定演示）">
+    <demo-block title-key="block.tabbar.badge.title" desc-key="block.tabbar.badge.desc" block-id="badge">
       <kt-tabbar v-model="active2" :fixed="false" :safe-area-inset-bottom="false" @change="onChange">
-        <kt-tabbar-item name="home" icon="home" text="首页" badge="2" />
-        <kt-tabbar-item name="cart" icon="cart" text="购物车" />
-        <kt-tabbar-item name="user" icon="user" text="我的" dot />
+        <kt-tabbar-item name="home" icon="home" :text="t('ui.086')" badge="2" />
+        <kt-tabbar-item name="cart" icon="cart" :text="t('ui.082')" />
+        <kt-tabbar-item name="user" icon="user" :text="t('ui.083')" dot />
       </kt-tabbar>
     </demo-block>
 
-    <demo-block block-id="non-fixed" title="非固定" desc="fixed=false 随文档流排布">
+    <demo-block title-key="block.tabbar.non-fixed.title" desc-key="block.tabbar.non-fixed.desc" block-id="non-fixed">
       <kt-tabbar v-model="active3" :fixed="false" :safe-area-inset-bottom="false" :border="false" @change="onChange">
-        <kt-tabbar-item name="home" icon="home" text="首页" />
-        <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+        <kt-tabbar-item name="home" icon="home" :text="t('ui.086')" />
+        <kt-tabbar-item name="cart" icon="cart" :text="t('ui.082')" />
       </kt-tabbar>
-      <text class="demo-note">最近 change：{{ lastChange === "" ? "无" : lastChange }}</text>
+      <text class="demo-note">{{ t('ui.175') }}{{ lastChange === "" ? t('ui.012') : lastChange }}</text>
     </demo-block>
 
     <kt-tabbar v-model="active" @change="onChange">
-      <kt-tabbar-item name="home" icon="home" text="首页" />
-      <kt-tabbar-item name="cart" icon="cart" text="购物车" badge="3" />
-      <kt-tabbar-item name="message" icon="like" text="消息" dot />
-      <kt-tabbar-item name="user" icon="user" text="我的" />
+      <kt-tabbar-item name="home" icon="home" :text="t('ui.086')" />
+      <kt-tabbar-item name="cart" icon="cart" :text="t('ui.082')" badge="3" />
+      <kt-tabbar-item name="message" icon="like" :text="t('ui.176')" dot />
+      <kt-tabbar-item name="user" icon="user" :text="t('ui.083')" />
     </kt-tabbar>
   </demo-page>
 </template>

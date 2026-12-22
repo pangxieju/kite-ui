@@ -1,15 +1,16 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 const spans: number[] = [24, 12, 8, 6];
 </script>
 
 <template>
-  <demo-page title="Layout 布局 / Space 间距" desc="24 栅格 flex 布局与子元素间距容器。" note="Space 在 App 端需 HBuilderX >= 5.33 基线（低版本间距为 0，可用 Row/Col gutter 或自加 margin 替代）；其余端差异待真机验收。">
+  <demo-page title-key="page.layout.title" desc-key="page.layout.desc" note-key="page.layout.note">
     <view class="demo-group">
-      <text class="demo-group-title">Row / Col 布局</text>
-      <text class="demo-group-desc">24 栅格、gutter 间距、justify / align / offset</text>
+      <text class="demo-group-title">{{ t('ui.131') }}</text>
+      <text class="demo-group-desc">{{ t('ui.132') }}</text>
     </view>
 
-    <demo-block block-id="basic" title="基础栅格 24 列" group="row-col">
+    <demo-block title-key="block.layout.basic.title" block-id="basic" group="row-col">
       <kt-row>
         <kt-col :span="24"><view class="grid-a"><text class="grid-text">span 24</text></view></kt-col>
       </kt-row>
@@ -27,7 +28,7 @@ const spans: number[] = [24, 12, 8, 6];
       </kt-row>
     </demo-block>
 
-    <demo-block block-id="gutter" title="间距 gutter = 16" desc="行负边距 + 列左右 padding" group="row-col">
+    <demo-block title-key="block.layout.gutter.title" desc-key="block.layout.gutter.desc" block-id="gutter" group="row-col">
       <kt-row :gutter="16">
         <kt-col :span="8"><view class="grid-a"><text class="grid-text">8</text></view></kt-col>
         <kt-col :span="8"><view class="grid-b"><text class="grid-text">8</text></view></kt-col>
@@ -35,7 +36,7 @@ const spans: number[] = [24, 12, 8, 6];
       </kt-row>
     </demo-block>
 
-    <demo-block block-id="justify-offset" title="对齐与偏移" desc="justify=center / space-between，offset=8" group="row-col">
+    <demo-block title-key="block.layout.justify-offset.title" desc-key="block.layout.justify-offset.desc" block-id="justify-offset" group="row-col">
       <kt-row justify="center">
         <kt-col :span="8"><view class="grid-a"><text class="grid-text">center</text></view></kt-col>
       </kt-row>
@@ -49,11 +50,11 @@ const spans: number[] = [24, 12, 8, 6];
     </demo-block>
 
     <view class="demo-group">
-      <text class="demo-group-title">Space 间距</text>
-      <text class="demo-group-desc">方向、三档尺寸（small 4 / default 8 / large 12）、对齐与换行</text>
+      <text class="demo-group-title">{{ t('ui.103') }}</text>
+      <text class="demo-group-desc">{{ t('ui.133') }}</text>
     </view>
 
-    <demo-block block-id="sizes" title="方向与档位" group="space">
+    <demo-block title-key="block.layout.sizes.title" block-id="sizes" group="space">
       <kt-space size="small">
         <kt-button size="small" type="primary">small 4</kt-button>
         <kt-button size="small" type="primary">small 4</kt-button>
@@ -70,19 +71,19 @@ const spans: number[] = [24, 12, 8, 6];
       </kt-space>
       <view class="demo-gap"></view>
       <kt-space direction="column" align="start">
-        <kt-tag type="primary">纵向 A</kt-tag>
-        <kt-tag type="success">纵向 B</kt-tag>
+        <kt-tag type="primary">{{ t('ui.134') }}</kt-tag>
+        <kt-tag type="success">{{ t('ui.135') }}</kt-tag>
       </kt-space>
     </demo-block>
 
-    <demo-block block-id="direction" title="换行与对齐" desc="wrap + align=start" group="space">
+    <demo-block title-key="block.layout.direction.title" desc-key="block.layout.direction.desc" block-id="direction" group="space">
       <kt-space :size="8" wrap align="center">
-        <kt-tag type="primary">标签一</kt-tag>
-        <kt-tag type="success">标签二</kt-tag>
-        <kt-tag type="warning">标签三</kt-tag>
-        <kt-tag type="danger">标签四</kt-tag>
-        <kt-tag type="primary">标签五</kt-tag>
-        <kt-tag type="success">标签六</kt-tag>
+        <kt-tag type="primary">{{ t('ui.136') }}</kt-tag>
+        <kt-tag type="success">{{ t('ui.137') }}</kt-tag>
+        <kt-tag type="warning">{{ t('ui.138') }}</kt-tag>
+        <kt-tag type="danger">{{ t('ui.139') }}</kt-tag>
+        <kt-tag type="primary">{{ t('ui.140') }}</kt-tag>
+        <kt-tag type="success">{{ t('ui.141') }}</kt-tag>
       </kt-space>
     </demo-block>
   </demo-page>

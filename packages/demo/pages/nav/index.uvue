@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 import { ref } from "vue";
 
 const lastEvent = ref("");
@@ -14,58 +15,58 @@ function toggleFixed(): void {
 </script>
 
 <template>
-  <demo-page title="NavBar 导航栏 / Sticky 吸顶" desc="顶部导航栏与 position: sticky 吸顶容器。" note="NavBar fixed 时 placeholder 高度 = 46px + --kt-safe-area-top，不做动态测高；Sticky 依赖 position: sticky，不支持端降级普通流式（B 级）。">
+  <demo-page title-key="page.nav.title" desc-key="page.nav.desc" note-key="page.nav.note">
     <view class="demo-group">
-      <text class="demo-group-title">NavBar 导航栏</text>
-      <text class="demo-group-desc">左右文案与图标、插槽、fixed 占位与安全区</text>
+      <text class="demo-group-title">{{ t('ui.125') }}</text>
+      <text class="demo-group-desc">{{ t('ui.148') }}</text>
     </view>
 
-    <demo-block block-id="navbar-basic" title="基础用法" desc="left-text / right-text + click-left / click-right" group="navbar">
-      <kt-navbar title="Kite UI" left-text="返回" right-text="菜单" @click-left="logEvent('click-left')" @click-right="logEvent('click-right')" />
+    <demo-block title-key="block.nav.navbar-basic.title" desc-key="block.nav.navbar-basic.desc" block-id="navbar-basic" group="navbar">
+      <kt-navbar title="Kite UI" :left-text="t('ui.218')" :right-text="t('ui.219')" @click-left="logEvent('click-left')" @click-right="logEvent('click-right')" />
     </demo-block>
 
-    <demo-block block-id="navbar-slots" title="左右图标" desc="left-arrow / right-icon" group="navbar">
-      <kt-navbar title="搜索" :left-arrow="true" right-icon="search" @click-right="logEvent('click-right-icon')" />
+    <demo-block title-key="block.nav.navbar-slots.title" desc-key="block.nav.navbar-slots.desc" block-id="navbar-slots" group="navbar">
+      <kt-navbar :title="t('ui.002')" :left-arrow="true" right-icon="search" @click-right="logEvent('click-right-icon')" />
     </demo-block>
 
-    <demo-block block-id="navbar-border" title="无边框" desc="border=false" group="navbar">
-      <kt-navbar title="无边框导航栏" :border="false" left-text="返回" right-text="菜单" />
+    <demo-block title-key="block.nav.navbar-border.title" desc-key="block.nav.navbar-border.desc" block-id="navbar-border" group="navbar">
+      <kt-navbar :title="t('ui.153')" :border="false" :left-text="t('ui.218')" :right-text="t('ui.219')" />
     </demo-block>
 
-    <demo-block block-id="navbar-fixed" title="固定顶部" desc="fixed + placeholder + safe-area-inset-top" group="navbar">
-      <kt-button type="primary" size="small" @click="toggleFixed">{{ showFixed ? "关闭固定 NavBar" : "显示固定 NavBar" }}</kt-button>
+    <demo-block title-key="block.nav.navbar-fixed.title" desc-key="block.nav.navbar-fixed.desc" block-id="navbar-fixed" group="navbar">
+      <kt-button type="primary" size="small" @click="toggleFixed">{{ showFixed ? t('ui.151') : t('ui.152') }}</kt-button>
     </demo-block>
 
     <view v-if="showFixed">
-      <kt-navbar title="固定导航栏" fixed :placeholder="true" :safe-area-inset-top="true" @click-left="toggleFixed" />
+      <kt-navbar :title="t('ui.154')" fixed :placeholder="true" :safe-area-inset-top="true" @click-left="toggleFixed" />
     </view>
 
     <view class="demo-group">
-      <text class="demo-group-title">Sticky 吸顶</text>
-      <text class="demo-group-desc">滚动页面观察顶部吸顶栏（position: sticky）</text>
+      <text class="demo-group-title">{{ t('ui.117') }}</text>
+      <text class="demo-group-desc">{{ t('ui.149') }}</text>
     </view>
 
-    <demo-block block-id="sticky-basic" title="吸顶" desc="offset-top=0，z-index=99，background 不透明底" group="sticky">
+    <demo-block title-key="block.nav.sticky-basic.title" desc-key="block.nav.sticky-basic.desc" block-id="sticky-basic" group="sticky">
       <kt-sticky :offset-top="0" :z-index="99" background="var(--kt-background)">
         <view class="sticky-head">
-          <text class="sticky-text">我是吸顶栏（position: sticky）</text>
+          <text class="sticky-text">{{ t('ui.150') }}</text>
         </view>
       </kt-sticky>
       <kt-cell-group :border="false">
-        <kt-cell v-for="i in 8" :key="i" :title="'滚动内容 ' + i" :value="i % 2 === 0 ? '偶数' : '奇数'" />
+        <kt-cell v-for="i in 8" :key="i" :title="t('ui.220') + i" :value="i % 2 === 0 ? t('ui.221') : t('ui.222')" />
       </kt-cell-group>
     </demo-block>
 
-    <demo-block block-id="sticky-offset" title="顶部偏移" desc="offset-top=8（相对页面顶部吸顶距离）" group="sticky">
+    <demo-block title-key="block.nav.sticky-offset.title" desc-key="block.nav.sticky-offset.desc" block-id="sticky-offset" group="sticky">
       <kt-sticky :offset-top="8" background="var(--kt-background)">
         <view class="sticky-head sticky-head--alt">
           <text class="sticky-text">offset-top = 8</text>
         </view>
       </kt-sticky>
       <kt-cell-group :border="false">
-        <kt-cell v-for="i in 4" :key="i" :title="'偏移演示 ' + i" />
+        <kt-cell v-for="i in 4" :key="i" :title="t('ui.223') + i" />
       </kt-cell-group>
-      <text class="demo-note">最近事件：{{ lastEvent === "" ? "无" : lastEvent }}</text>
+      <text class="demo-note">{{ t('ui.035') }}{{ lastEvent === "" ? t('ui.012') : lastEvent }}</text>
     </demo-block>
   </demo-page>
 </template>

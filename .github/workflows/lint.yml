@@ -50,6 +50,9 @@ jobs:
       - name: Locale packs (39 files, key parity, exports)
         run: pnpm check:locales
 
+      - name: Demo app i18n (dictionary parity / no hardcoded demo copy)
+        run: pnpm check:demo:i18n
+
       - name: Docs i18n (page pairing, anchors, no English leftovers)
         run: pnpm check:docs:i18n
 
