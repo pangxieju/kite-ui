@@ -193,7 +193,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 4px;
   padding: 12px;
   text-align: center;
 }
@@ -201,19 +201,19 @@
 .kite-demo__fallback-title {
   margin: 0;
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 20px;
   font-weight: 500;
   color: var(--kt-text-color-3);
 }
 
-.kite-demo__fallback-desc {
+.kite-demo .kite-demo__fallback-desc {
   margin: 0;
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 18px;
   color: var(--kt-text-color-3);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   overflow: hidden;
 }
 
