@@ -49,7 +49,7 @@ const rootClass = computed((): string[] => {
     flex-direction: row;
     flex-wrap: wrap;
     box-sizing: border-box;
-    background-color: var(--kt-background);
+    background-color: var(--kt-background-2);
   }
 
   .kt-grid--border {

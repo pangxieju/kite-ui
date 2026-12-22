@@ -99,6 +99,8 @@ const afterLineClass = computed((): string[] => {
   .kt-divider--vertical {
     margin-top: 0px;
     margin-bottom: 0px;
+    margin-left: 8px;
+    margin-right: 8px;
     height: 1em;
     align-self: center;
   }

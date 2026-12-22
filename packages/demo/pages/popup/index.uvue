@@ -67,7 +67,7 @@ function logEvent(name: string): void {
       </view>
     </kt-popup>
 
-    <kt-popup v-model:show="plainShow" position="center" :round="false">
+    <kt-popup v-model:show="plainShow" position="center" :round="true">
       <view class="popup-panel">
         <text class="popup-panel-title">{{ t('ui.166') }}</text>
         <view class="popup-panel-actions">

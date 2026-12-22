@@ -171,9 +171,9 @@ export const KITE_DEMOS = {
       d(
         "round",
         "圆角与直角",
-        "round 默认 true；round=false 为直角面板。",
-        `<kt-popup v-model:show="show" position="center" :round="false">
-  <view>无圆角弹层</view>
+        "round 默认 false（直角）；round=true 为圆角面板。",
+        `<kt-popup v-model:show="show" position="center" :round="true">
+  <view>圆角弹层</view>
 </kt-popup>`,
       ),
       d(

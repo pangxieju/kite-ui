@@ -181,7 +181,7 @@ function onTabClick(item: KtTabItemMeta): void {
 
   .kt-tabs__text--active {
     color: var(--kt-text-color);
-    font-weight: var(--kt-font-weight-medium);
+    font-weight: var(--kt-font-weight-bold);
   }
 
   .kt-tabs__dot {

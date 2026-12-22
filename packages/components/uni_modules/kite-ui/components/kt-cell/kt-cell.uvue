@@ -95,6 +95,7 @@ function onClick(event: any): void {
   .kt-cell {
     display: flex;
     flex-direction: column;
+    position: relative;
     background-color: var(--kt-background-2);
   }
 
@@ -116,8 +117,8 @@ function onClick(event: any): void {
   }
 
   .kt-cell__body--large {
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
   .kt-cell__body--pressed {
@@ -165,8 +166,8 @@ function onClick(event: any): void {
   }
 
   .kt-cell__value-text {
-    font-size: var(--kt-font-size-sm);
-    line-height: 18px;
+    font-size: var(--kt-font-size-md);
+    line-height: 24px;
     color: var(--kt-text-color-2);
     text-align: right;
     overflow: hidden;
@@ -184,8 +185,12 @@ function onClick(event: any): void {
   }
 
   .kt-cell__border {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0px;
     height: 1px;
-    margin-left: 16px;
     background-color: var(--kt-border-color);
+    transform: scaleY(0.5);
   }
 </style>

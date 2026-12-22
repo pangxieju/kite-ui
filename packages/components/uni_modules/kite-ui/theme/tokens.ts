@@ -51,7 +51,6 @@ export const KT_TOKENS_LIGHT: KtTokenMap = {
   '--kt-size-mini': '24px',
   '--kt-size-small': '32px',
   '--kt-size-default': '44px',
-  '--kt-size-large': '56px',
   '--kt-touch-target': '44px',
   '--kt-duration-base': '0.3s',
   '--kt-duration-fast': '0.2s',
@@ -73,7 +72,8 @@ export const KT_TOKENS_LIGHT: KtTokenMap = {
   '--kt-line-height-md': '20px',
   '--kt-line-height-lg': '22px',
   '--kt-gray-4': '#dcdee0',
-  '--kt-radius-xl': '16px'
+  '--kt-radius-xl': '16px',
+  '--kt-button-plain-background': '#ffffff'
 }
 
 export const KT_TOKENS_DARK: KtTokenMap = {
@@ -126,7 +126,6 @@ export const KT_TOKENS_DARK: KtTokenMap = {
   '--kt-size-mini': '24px',
   '--kt-size-small': '32px',
   '--kt-size-default': '44px',
-  '--kt-size-large': '56px',
   '--kt-touch-target': '44px',
   '--kt-duration-base': '0.3s',
   '--kt-duration-fast': '0.2s',
@@ -148,7 +147,8 @@ export const KT_TOKENS_DARK: KtTokenMap = {
   '--kt-line-height-md': '20px',
   '--kt-line-height-lg': '22px',
   '--kt-gray-4': '#dcdee0',
-  '--kt-radius-xl': '16px'
+  '--kt-radius-xl': '16px',
+  '--kt-button-plain-background': 'transparent'
 }
 
 /** Build an inline style string declaring every --kt-* variable for a theme, then applying overrides. */

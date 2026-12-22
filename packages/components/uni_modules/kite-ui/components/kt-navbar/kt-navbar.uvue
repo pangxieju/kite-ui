@@ -132,7 +132,7 @@ function onRight(): void {
   .kt-navbar__title-text {
     font-size: var(--kt-font-size-lg);
     line-height: 22px;
-    font-weight: var(--kt-font-weight-medium);
+    font-weight: var(--kt-font-weight-bold);
     color: var(--kt-text-color);
     text-align: center;
     overflow: hidden;
@@ -152,7 +152,7 @@ function onRight(): void {
 
   .kt-navbar__side-text {
     font-size: var(--kt-font-size-md);
-    line-height: 18px;
-    color: var(--kt-text-color);
+    line-height: 22px;
+    color: var(--kt-primary-color);
   }
 </style>

@@ -81,7 +81,6 @@
 | `--kt-size-mini` | `24px` | 迷你控件（Button mini） |
 | `--kt-size-small` | `32px` | 小控件 / 小按钮 |
 | `--kt-size-default` | `44px` | 默认触控高度（Button、Cell 最小行高、列表项） |
-| `--kt-size-large` | `56px` | 大按钮 / 大输入 |
 | `--kt-touch-target` | `44px` | 可点区域最小热区（视觉 32px 的控件需补足热区） |
 
 ### 2.4 动效 / 层级 / 安全区

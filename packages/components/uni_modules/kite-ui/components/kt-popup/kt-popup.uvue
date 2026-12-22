@@ -9,7 +9,7 @@ defineOptions({
 const props = withDefaults(defineProps<KtPopupProps>(), {
   show: false,
   position: 'center',
-  round: true,
+  round: false,
   overlay: true,
   closeOnClickOverlay: true,
   duration: 0.3,

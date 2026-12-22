@@ -71,13 +71,13 @@ center / bottom / top / left / right; radius and safe area are handled automatic
 
 ### Round and square {#demo-round}
 
-`round` defaults to true; `round=false` renders square corners.
+`round` defaults to false (square); `round=true` renders rounded corners.
 
 <KtDemo title="Round and square" route="popup" group="popup" block="round">
 
 ```vue
-<kt-popup v-model:show="show" position="center" :round="false">
-  <view>无圆角弹层</view>
+<kt-popup v-model:show="show" position="center" :round="true">
+  <view>圆角弹层</view>
 </kt-popup>
 ```
 
@@ -124,7 +124,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | ------------------------ | ------------------------------------------------------------------ | ----------------- | ---------- |
 | `show`                   | Visibility, supports v-model:show.                                 | `boolean`         | `false`    |
 | `position`               | Where the popup panel is anchored. Default "center".               | `KtPopupPosition` | `'center'` |
-| `round`                  | Rounded panel corners. Default true.                               | `boolean`         | `true`     |
+| `round`                  | Rounded panel corners. Default false.                              | `boolean`         | `false`    |
 | `overlay`                | Render the overlay behind the panel. Default true.                 | `boolean`         | `true`     |
 | `close-on-click-overlay` | Close when the overlay is clicked. Default true.                   | `boolean`         | `true`     |
 | `duration`               | Transition duration in seconds. 0 disables animation. Default 0.3. | `number`          | `0.3`      |

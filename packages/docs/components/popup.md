@@ -71,13 +71,13 @@ center / bottom / top / left / right，圆角与安全区自动处理。
 
 ### 圆角与直角 {#demo-round}
 
-round 默认 true；round=false 为直角面板。
+round 默认 false（直角）；round=true 为圆角面板。
 
 <KtDemo title="圆角与直角" route="popup" group="popup" block="round">
 
 ```vue
-<kt-popup v-model:show="show" position="center" :round="false">
-  <view>无圆角弹层</view>
+<kt-popup v-model:show="show" position="center" :round="true">
+  <view>圆角弹层</view>
 </kt-popup>
 ```
 
@@ -124,7 +124,7 @@ duration 单位秒，0 为立即显隐。
 | ------------------------ | ----------------------------------------------------------- | ----------------- | ---------- |
 | `show`                   | 是否显示，支持 v-model:show                                 | `boolean`         | `false`    |
 | `position`               | 弹层位置：center / bottom / top / left / right，默认 center | `KtPopupPosition` | `'center'` |
-| `round`                  | 面板圆角，默认 true                                         | `boolean`         | `true`     |
+| `round`                  | 面板圆角，默认 false                                        | `boolean`         | `false`    |
 | `overlay`                | 是否渲染遮罩，默认 true                                     | `boolean`         | `true`     |
 | `close-on-click-overlay` | 点击遮罩是否关闭，默认 true                                 | `boolean`         | `true`     |
 | `duration`               | 动效时长（秒），0 为立即显隐，默认 0.3                      | `number`          | `0.3`      |
