@@ -339,6 +339,8 @@
 - 每组件页固定结构：标题 + 一句话简介 + 多端演示（同源 demo 实机截图或可运行 demo，标注端）→ 代码示例（亮/暗切换）→ Props → Events → Slots → 方法 → CSS 变量 → 五端兼容性表格 → 「与 Vant 4 的 API 差异」链接到 `packages/components/README.md` 对应条目（不另维护副本）→ 常见问题（可选）。
 - 文档站视觉：主色 `#1989fa`、正文 `#323233`/`#646566`、页面底 `#ffffff`（文档站可用 `#f7f8fa` 区块交替）、侧栏宽 260、内容最大宽 1080、代码字号 13/14、圆角 8、阴影 `--kt-shadow-sm`；文档站为 Web 独立实现，不受 uvue 限制，但 token 值与组件库保持一致。
 - 演示区五端标记：每示例右上角五个圆点/标签（Android / iOS / 鸿蒙 / Web / 微信），支持=实心主色、差异=虚线、需说明=灰点 + 悬浮/点击说明；页面底部兼容性表格列 5 端 + 说明列；B 级差异条目引用 README 差异表编号，不在组件页重写差异详情。
+- 品牌标识：Kite UI Logo（风筝图标 + 横向锁排，亮/暗）见 `docs/design/logo/README.md`；文档站导航/favicon 资源已在 `packages/docs/public/`。
+- 组件在线预览与 Vant 式组件页模板见 `docs/design/docs-online-preview-spec.md`（每示例卡片 = 预览 iframe（H5 demo）+ 代码；API 表 + 五端兼容表）。
 
 ## 8. 交付清单
 
