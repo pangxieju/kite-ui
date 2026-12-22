@@ -97,6 +97,26 @@ function onFrameLoad(event) {
         const el = heads[i];
         if (el.style) el.style.display = "none";
       }
+      // The page element lives outside the demo ConfigProvider wrapper, so its token
+      // resolution stays on the light defaults. Push the preview theme's page background
+      // and base text color onto the iframe document root.
+      const rootEl = doc.documentElement;
+      const body = doc.body;
+      const dark = themeParam.value === "dark";
+      if (rootEl && rootEl.style) {
+        rootEl.style.setProperty("--kt-background-2", dark ? "#000000" : "#f7f8fa");
+        rootEl.style.setProperty("--kt-background", dark ? "#1c1c1e" : "#ffffff");
+        rootEl.style.setProperty("--kt-text-color", dark ? "#f5f5f5" : "#323233");
+        rootEl.style.backgroundColor = dark ? "#000000" : "#f7f8fa";
+      }
+      if (body && body.style) {
+        body.style.backgroundColor = dark ? "#000000" : "#f7f8fa";
+        body.style.color = dark ? "#f5f5f5" : "#323233";
+      }
+      const pageBody = doc.querySelector("uni-page-body");
+      if (pageBody && pageBody.style) {
+        pageBody.style.backgroundColor = dark ? "#000000" : "#f7f8fa";
+      }
     }
   } catch (e) {
     /* cross-origin or blocked: ignore */
