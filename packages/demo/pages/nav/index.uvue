@@ -20,19 +20,19 @@ function toggleFixed(): void {
       <text class="demo-group-desc">左右文案与图标、插槽、fixed 占位与安全区</text>
     </view>
 
-    <demo-block block-id="navbar-basic" title="基础用法" desc="left-text / right-text + click-left / click-right">
+    <demo-block block-id="navbar-basic" title="基础用法" desc="left-text / right-text + click-left / click-right" group="navbar">
       <kt-navbar title="Kite UI" left-text="返回" right-text="菜单" @click-left="logEvent('click-left')" @click-right="logEvent('click-right')" />
     </demo-block>
 
-    <demo-block block-id="navbar-slots" title="左右图标" desc="left-arrow / right-icon">
+    <demo-block block-id="navbar-slots" title="左右图标" desc="left-arrow / right-icon" group="navbar">
       <kt-navbar title="搜索" :left-arrow="true" right-icon="search" @click-right="logEvent('click-right-icon')" />
     </demo-block>
 
-    <demo-block block-id="navbar-border" title="无边框" desc="border=false">
+    <demo-block block-id="navbar-border" title="无边框" desc="border=false" group="navbar">
       <kt-navbar title="无边框导航栏" :border="false" left-text="返回" right-text="菜单" />
     </demo-block>
 
-    <demo-block block-id="navbar-fixed" title="固定顶部" desc="fixed + placeholder + safe-area-inset-top">
+    <demo-block block-id="navbar-fixed" title="固定顶部" desc="fixed + placeholder + safe-area-inset-top" group="navbar">
       <kt-button type="primary" size="small" @click="toggleFixed">{{ showFixed ? "关闭固定 NavBar" : "显示固定 NavBar" }}</kt-button>
     </demo-block>
 
@@ -45,7 +45,7 @@ function toggleFixed(): void {
       <text class="demo-group-desc">滚动页面观察顶部吸顶栏（position: sticky）</text>
     </view>
 
-    <demo-block block-id="sticky-basic" title="吸顶" desc="offset-top=0，z-index=99，background 不透明底">
+    <demo-block block-id="sticky-basic" title="吸顶" desc="offset-top=0，z-index=99，background 不透明底" group="sticky">
       <kt-sticky :offset-top="0" :z-index="99" background="var(--kt-background)">
         <view class="sticky-head">
           <text class="sticky-text">我是吸顶栏（position: sticky）</text>
@@ -56,7 +56,7 @@ function toggleFixed(): void {
       </kt-cell-group>
     </demo-block>
 
-    <demo-block block-id="sticky-offset" title="顶部偏移" desc="offset-top=8（相对页面顶部吸顶距离）">
+    <demo-block block-id="sticky-offset" title="顶部偏移" desc="offset-top=8（相对页面顶部吸顶距离）" group="sticky">
       <kt-sticky :offset-top="8" background="var(--kt-background)">
         <view class="sticky-head sticky-head--alt">
           <text class="sticky-text">offset-top = 8</text>

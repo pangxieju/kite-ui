@@ -25,7 +25,11 @@
     "changeset:version": "changeset version",
     "changeset:publish": "changeset publish",
     "release:if-token": "node scripts/publish-if-token.mjs",
-    "check:components": "node packages/components/scripts/check.mjs"
+    "check:components": "node packages/components/scripts/check.mjs",
+    "check:locales": "node scripts/check-locales.mjs",
+    "check:docs:i18n": "node packages/docs/scripts/check-i18n.mjs",
+    "check:docs:link": "node packages/docs/scripts/check-links.mjs",
+    "docs:gen": "node packages/docs/scripts/gen-component-pages.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.1",

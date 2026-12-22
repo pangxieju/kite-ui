@@ -1,19 +1,13 @@
-# 表单组件
+# 表单组件 {#intro}
 
-表单组件用于输入、选择与校验。首期 20 个基础组件中暂不包含表单组件，以下为后续规划。
+表单组件列入**二期**（Form / Field、Input、Checkbox、Radio、Stepper、Picker 等），不在首期范围内。
 
-## 后续规划（候补）
+请通过 GitHub issues 跟踪与投票：
 
-| 组件                | 标签                       | 规划阶段   | 说明                                 |
-| ------------------- | -------------------------- | ---------- | ------------------------------------ |
-| Form / Field        | `<kt-form>` / `<kt-field>` | 二期第一批 | 表单容器与输入项，统一校验与错误提示 |
-| Input               | `<kt-input>`               | 二期第一批 | 输入框，支持清除、字数统计与格式化   |
-| Picker / DatePicker | `<kt-picker>`              | 二期       | 选择器与日期选择                     |
+- Form / Field —— 见 GitHub issues
+- Input —— 见 GitHub issues
 
-> 本页为占位页。表单组件将在首期 20 个组件验收通过后按 issues 需求排期。
-
-## 相关
+## 相关 {#related}
 
 - [组件总览](/components/)
-- [业务组件](/components/business)
 - [兼容性表格](/compatibility)

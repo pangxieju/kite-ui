@@ -2,7 +2,7 @@
 
 Kite UI 的设计变量统一使用 `--kt-*` 前缀，视觉体系对齐 Vant 4：主色 `#1989fa`、成功 `#07c160`、危险 `#ee0a24`、警告 `#ff976a`，以及圆角 2/4/8/999px、字号 10/12/14/16/18/20/24/28、间距 4/8/12/16/20/24/32。完整取值与设计规范见仓库 `docs/design/kite-ui-design-spec.md`。
 
-## 变量真源与产物
+## 变量真源与产物 {#tokens}
 
 主题变量只有一个真源：
 
@@ -41,9 +41,9 @@ packages/components/uni_modules/kite-ui/theme/tokens.json
 import "./kt-tokens.css";
 ```
 
-## 覆盖主题变量
+## 覆盖主题变量 {#override}
 
-### 组件侧（uni-app X）
+### 组件侧（uni-app X） {#override-app}
 
 在页面或容器上覆盖 `--kt-*` 变量即可，无需修改组件源码：
 
@@ -64,11 +64,11 @@ import "./kt-tokens.css";
 
 也可以通过 `<kt-config-provider :theme-vars="{ 'primary-color': '#07c160' }">` 在运行时覆盖（键可带或不带 `--kt-` 前缀）；`theme="auto"` 跟随宿主系统主题，`light` / `dark` 强制指定。
 
-### 文档站 / Web
+### 文档站 / Web {#override-web}
 
 在 VitePress 自定义主题样式中覆盖 `:root` 变量，或为根元素添加 `data-theme="dark"` / `.dark` 切换暗色组。
 
-## 常用设计 token
+## 常用设计 token {#token-table}
 
 | 类别 | 示例变量                                    | 设计规范值            |
 | ---- | ------------------------------------------- | --------------------- |
@@ -83,7 +83,7 @@ import "./kt-tokens.css";
 
 > 完整变量清单以 `tokens.json` 与各组件页的 CSS 变量表格为准。样式扩展请优先使用 uni-app X 样式隔离 2.0 的 `externalClass`，避免直接依赖浏览器专属 CSS 能力。
 
-## 相关
+## 相关 {#related}
 
 - [暗黑模式](/guide/dark-mode)
 - [快速开始](/guide/getting-started)

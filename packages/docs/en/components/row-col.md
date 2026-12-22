@@ -1,0 +1,188 @@
+---
+demoRoute: layout
+demoGroup: row-col
+---
+
+# Layout Row / Col
+
+Flex-based 24-column grid with gutter, justify, align, offset and wrapping.
+
+Tags: `<kt-row>` · `<kt-col>` · Group: Basic
+
+> Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
+
+## Import {#import}
+
+Kite UI is distributed as a uni_modules package; components are registered automatically through easycom.
+
+### uni_modules (recommended) {#import-uni}
+
+```text
+your-uni-app-x-project/
+  uni_modules/
+    kite-ui/
+      components/  # easycom auto-registers <kt-*>
+      theme/       # tokens.json -> vars.scss / tokens.ts
+      locale/      # 39 language packs
+      index.ts
+```
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+### easycom (pages.json) {#import-easycom}
+
+```json
+{ "easycom": { "autoscan": true } }
+```
+
+### npm (experimental) {#import-npm}
+
+```bash
+pnpm add @kite-ui/uni
+```
+
+### Usage {#import-usage}
+
+```vue
+<kt-row :gutter="16">
+  <kt-col :span="12"><view>span 12</view></kt-col>
+  <kt-col :span="12"><view>span 12</view></kt-col>
+</kt-row>
+```
+
+## Demos {#demos}
+
+### Basic grid {#demo-basic}
+
+24-column grid; set the column width with `span`.
+
+<KtDemo title="Basic grid" route="layout" group="row-col" block="basic">
+
+```vue
+<kt-row>
+  <kt-col :span="12"><view>A</view></kt-col>
+  <kt-col :span="12"><view>B</view></kt-col>
+</kt-row>
+<kt-row>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+</kt-row>
+```
+
+</KtDemo>
+
+### Column gutter {#demo-gutter}
+
+`gutter` adds a row negative margin and column padding.
+
+<KtDemo title="Column gutter" route="layout" group="row-col" block="gutter">
+
+```vue
+<kt-row :gutter="16">
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+  <kt-col :span="8"><view>8</view></kt-col>
+</kt-row>
+```
+
+</KtDemo>
+
+### Justify and offset {#demo-justify-offset}
+
+`justify` / `align` control alignment; `offset` shifts by columns.
+
+<KtDemo title="Justify and offset" route="layout" group="row-col" block="justify-offset">
+
+```vue
+<kt-row justify="center">
+  <kt-col :span="8"><view>center</view></kt-col>
+</kt-row>
+<kt-row justify="space-between">
+  <kt-col :span="8"><view>A</view></kt-col>
+  <kt-col :span="8"><view>B</view></kt-col>
+</kt-row>
+<kt-row>
+  <kt-col :span="8" :offset="8"><view>offset 8</view></kt-col>
+</kt-row>
+```
+
+</KtDemo>
+
+Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no live preview in the browser; screenshots and acceptance results are filled in after device testing.
+
+## API {#api}
+
+### Props {#props}
+
+| Prop      | Description                                                    | Type           | Default   |
+| --------- | -------------------------------------------------------------- | -------------- | --------- |
+| `gutter`  | Column gutter in px (space between columns). Default 0.        | `number`       | `0`       |
+| `justify` | Horizontal distribution of columns. Default "start".           | `KtRowJustify` | `'start'` |
+| `align`   | Vertical alignment of columns. Default "top".                  | `KtRowAlign`   | `'top'`   |
+| `wrap`    | Allow columns to wrap to multiple lines. Default true.         | `boolean`      | `true`    |
+| `span`    | Columns out of 24 (0..24). 0 means flex auto width. Default 0. | `number`       | `0`       |
+| `offset`  | Left offset in columns (0..24). Default 0.                     | `number`       | `0`       |
+
+All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+
+### Events {#events}
+
+_None_
+
+### Slots {#slots}
+
+| Name      | Scope                       | Description |
+| --------- | --------------------------- | ----------- |
+| `default` | Grid columns / cell content |
+
+### Methods {#methods}
+
+_None_
+
+### Type definitions {#types}
+
+| Type           | Source file       |
+| -------------- | ----------------- |
+| `KtRowJustify` | `kt-row/types.ts` |
+| `KtRowAlign`   | `kt-row/types.ts` |
+| `KtRowProps`   | `kt-row/types.ts` |
+| `KtColProps`   | `kt-col/types.ts` |
+
+## Theming {#theming}
+
+Component-level CSS variables (all `--kt-*` tokens). The full token list lives on the theming guide.
+
+This component only consumes semantic tokens (`--kt-*`, see [Theming](/en/guide/theming)); it defines no component-level CSS variables.
+
+See [Theming](/en/guide/theming) for the complete token table.
+
+## Five-platform compatibility {#compatibility}
+
+The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".
+
+| Platform            | Status                                 | Differences / Notes                                                                              |
+| ------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Android             | Implemented, pending device acceptance | gutter uses a row negative margin plus column padding; verify negative margins on each platform. |
+| iOS                 | Implemented, pending device acceptance | gutter uses a row negative margin plus column padding; verify negative margins on each platform. |
+| HarmonyOS next      | Implemented, pending device acceptance | gutter uses a row negative margin plus column padding; verify negative margins on each platform. |
+| Web / H5            | Implemented, pending device acceptance | gutter uses a row negative margin plus column padding; verify negative margins on each platform. |
+| WeChat Mini Program | Implemented, pending device acceptance | gutter uses a row negative margin plus column padding; verify negative margins on each platform. |
+
+Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
+
+## API differences from Vant 4 {#vant-diff}
+
+Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+
+This component has no component-specific differences beyond the shared phase-1 list; see [API differences vs Vant 4](/en/guide/api-differences).
+
+## Related {#related}
+
+- [Compatibility](/en/compatibility)
+- [Theming](/en/guide/theming) · [Dark mode](/en/guide/dark-mode) · [I18n](/en/guide/i18n)
+- Bugs and requests: [GitHub Issues](https://github.com/pangxieju/kite-ui/issues)

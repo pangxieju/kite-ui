@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, ref, type ComputedRef } from "vue";
+import { demoEmbed } from "../../common/demo-settings";
 
 defineOptions({
   name: "demo-block",
@@ -11,11 +12,14 @@ const props = withDefaults(
     desc?: string;
     /** Stable id used by docs online preview (`?block=<id>`). */
     blockId?: string;
+    /** Component group inside a merged demo page (`?group=<id>`); empty on single-component pages. */
+    group?: string;
   }>(),
   {
     title: "",
     desc: "",
     blockId: "",
+    group: "",
   }
 );
 
@@ -28,6 +32,8 @@ const activeBlock = inject<ComputedRef<string>>(
 );
 
 const visible = computed((): boolean => {
+  // Merged pages tag each block with a group; the `group` query param filters them.
+  if (props.group !== "" && demoEmbed.group !== "" && demoEmbed.group !== props.group) return false;
   if (activeBlock.value === "") return true;
   return props.blockId === activeBlock.value;
 });

@@ -1,0 +1,161 @@
+---
+demoRoute: layout
+demoGroup: space
+---
+
+# Space
+
+Flex container controlling child spacing, with row/column direction, three sizes and alignment.
+
+Tags: `<kt-space>` · Group: Basic
+
+> Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
+
+## Import {#import}
+
+Kite UI is distributed as a uni_modules package; components are registered automatically through easycom.
+
+### uni_modules (recommended) {#import-uni}
+
+```text
+your-uni-app-x-project/
+  uni_modules/
+    kite-ui/
+      components/  # easycom auto-registers <kt-*>
+      theme/       # tokens.json -> vars.scss / tokens.ts
+      locale/      # 39 language packs
+      index.ts
+```
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+### easycom (pages.json) {#import-easycom}
+
+```json
+{ "easycom": { "autoscan": true } }
+```
+
+### npm (experimental) {#import-npm}
+
+```bash
+pnpm add @kite-ui/uni
+```
+
+### Usage {#import-usage}
+
+```vue
+<kt-space size="large">
+  <kt-button size="small">一</kt-button>
+  <kt-button size="small">二</kt-button>
+</kt-space>
+```
+
+## Demos {#demos}
+
+### Size scale {#demo-sizes}
+
+small 4 / default 8 / large 12.
+
+<KtDemo title="Size scale" route="layout" group="space" block="sizes">
+
+```vue
+<kt-space size="small"><view>A</view><view>B</view></kt-space>
+<kt-space><view>A</view><view>B</view></kt-space>
+<kt-space size="large"><view>A</view><view>B</view></kt-space>
+```
+
+</KtDemo>
+
+### Direction and alignment {#demo-direction}
+
+`direction=column` stacks vertically, `align` controls cross-axis alignment, `wrap` allows wrapping.
+
+<KtDemo title="Direction and alignment" route="layout" group="space" block="direction">
+
+```vue
+<kt-space direction="column" align="start">
+  <kt-tag type="primary">纵向 A</kt-tag>
+  <kt-tag type="success">纵向 B</kt-tag>
+</kt-space>
+<kt-space :size="8" wrap align="center">...</kt-space>
+```
+
+</KtDemo>
+
+Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no live preview in the browser; screenshots and acceptance results are filled in after device testing.
+
+## API {#api}
+
+### Props {#props}
+
+| Prop        | Description                                                                             | Type               | Default     |
+| ----------- | --------------------------------------------------------------------------------------- | ------------------ | ----------- |
+| `direction` | Layout direction. Default "row".                                                        | `KtSpaceDirection` | `'row'`     |
+| `size`      | Gap between children: small 4px, default 8px, large 12px, or a number in px. Default 8. | `KtSpaceSize`      | `'default'` |
+| `align`     | Cross-axis alignment. Default "center".                                                 | `KtSpaceAlign`     | `'center'`  |
+| `wrap`      | Allow wrapping (row direction). Default false.                                          | `boolean`          | `false`     |
+
+All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+
+### Events {#events}
+
+_None_
+
+### Slots {#slots}
+
+| Name      | Scope          | Description |
+| --------- | -------------- | ----------- |
+| `default` | Space children |
+
+### Methods {#methods}
+
+_None_
+
+### Type definitions {#types}
+
+| Type               | Source file         |
+| ------------------ | ------------------- |
+| `KtSpaceDirection` | `kt-space/types.ts` |
+| `KtSpaceSize`      | `kt-space/types.ts` |
+| `KtSpaceAlign`     | `kt-space/types.ts` |
+| `KtSpaceProps`     | `kt-space/types.ts` |
+
+## Theming {#theming}
+
+Component-level CSS variables (all `--kt-*` tokens). The full token list lives on the theming guide.
+
+This component only consumes semantic tokens (`--kt-*`, see [Theming](/en/guide/theming)); it defines no component-level CSS variables.
+
+See [Theming](/en/guide/theming) for the complete token table.
+
+## Five-platform compatibility {#compatibility}
+
+The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".
+
+| Platform            | Status                                 | Differences / Notes                                                                                                                             |
+| ------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android             | Implemented, pending device acceptance | Based on CSS `gap`: available on the web; App steam mode requires HBuilderX &gt;= 5.33, otherwise spacing is 0 (use Row/Col gutter or margins). |
+| iOS                 | Implemented, pending device acceptance | Based on CSS `gap`: available on the web; App steam mode requires HBuilderX &gt;= 5.33, otherwise spacing is 0 (use Row/Col gutter or margins). |
+| HarmonyOS next      | Implemented, pending device acceptance | Based on CSS `gap`: available on the web; App steam mode requires HBuilderX &gt;= 5.33, otherwise spacing is 0 (use Row/Col gutter or margins). |
+| Web / H5            | Implemented, pending device acceptance | Based on CSS `gap`: available on the web; App steam mode requires HBuilderX &gt;= 5.33, otherwise spacing is 0 (use Row/Col gutter or margins). |
+| WeChat Mini Program | Implemented, pending device acceptance | Based on CSS `gap`: available on the web; App steam mode requires HBuilderX &gt;= 5.33, otherwise spacing is 0 (use Row/Col gutter or margins). |
+
+Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
+
+## API differences from Vant 4 {#vant-diff}
+
+Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+
+| #   | Description |
+| --- | ----------- |
+| #8  |             |
+
+## Related {#related}
+
+- [Compatibility](/en/compatibility)
+- [Theming](/en/guide/theming) · [Dark mode](/en/guide/dark-mode) · [I18n](/en/guide/i18n)
+- Bugs and requests: [GitHub Issues](https://github.com/pangxieju/kite-ui/issues)

@@ -1,3 +1,8 @@
+---
+demoRoute: media
+demoGroup: empty
+---
+
 # Empty 空状态
 
 空状态占位，内置 120×120 亮/暗双套插画，可按主题切换，支持替换图片与底部操作插槽。
@@ -6,9 +11,57 @@
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
-## 代码演示
+## 引入 {#import}
 
-<KtDemo title="默认插画" route="media" block="empty-basic" desc="默认 120×120 自绘插画，按 ConfigProvider 解析后的主题切换 light/dark 资源。">
+Kite UI 以 uni_modules 提供，组件通过 easycom 自动注册，无需手动 import。
+
+### uni_modules（推荐） {#import-uni}
+
+```text
+your-uni-app-x-project/
+  uni_modules/
+    kite-ui/
+      components/  # easycom auto-registers <kt-*>
+      theme/       # tokens.json -> vars.scss / tokens.ts
+      locale/      # 39 language packs
+      index.ts
+```
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+### easycom（pages.json） {#import-easycom}
+
+```json
+{ "easycom": { "autoscan": true } }
+```
+
+### npm（实验性） {#import-npm}
+
+```bash
+pnpm add @kite-ui/uni
+```
+
+### 使用 {#import-usage}
+
+```vue
+<kt-empty />
+<kt-empty description="没有搜索结果" :image-size="120">
+  <kt-button type="primary" size="small">刷新重试</kt-button>
+</kt-empty>
+<kt-empty image="/static/custom-empty.png" />
+```
+
+## 代码演示 {#demos}
+
+### 默认插画 {#demo-empty-basic}
+
+默认 120×120 自绘插画，按 ConfigProvider 解析后的主题切换 light/dark 资源。
+
+<KtDemo title="默认插画" route="media" group="empty" block="empty-basic">
 
 ```vue
 <kt-empty />
@@ -16,7 +69,11 @@
 
 </KtDemo>
 
-<KtDemo title="自定义图片" route="media" block="empty-custom-image" desc="image 属性或 #image 插槽完全替换默认插画。">
+### 自定义图片 {#demo-empty-custom-image}
+
+image 属性或 #image 插槽完全替换默认插画。
+
+<KtDemo title="自定义图片" route="media" group="empty" block="empty-custom-image">
 
 ```vue
 <kt-empty image="/static/demo-image.png" description="使用 image 属性替换" />
@@ -24,7 +81,11 @@
 
 </KtDemo>
 
-<KtDemo title="底部操作" route="media" block="empty-action" desc="description 覆盖描述（默认走 i18n）；底部默认插槽放操作按钮。">
+### 底部操作 {#demo-empty-action}
+
+description 覆盖描述（默认走 i18n）；底部默认插槽放操作按钮。
+
+<KtDemo title="底部操作" route="media" group="empty" block="empty-action">
 
 ```vue
 <kt-empty description="没有搜索结果">
@@ -34,11 +95,11 @@
 
 </KtDemo>
 
-非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。
+非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供浏览器实时预览，真机截图与验收结论待五端验收后回填。
 
-## API
+## API {#api}
 
-### Props
+### Props {#props}
 
 | 参数          | 说明                                                             | 类型               | 默认值 |
 | ------------- | ---------------------------------------------------------------- | ------------------ | ------ |
@@ -48,28 +109,40 @@
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
-### Events
+### Events {#events}
 
-_无_
+_None_
 
-### Slots
+### Slots {#slots}
 
-| 名称    | 说明                                      |
-| ------- | ----------------------------------------- |
-| image   | 自定义插画（优先于 image 属性与默认插画） |
-| default | 底部操作区（如按钮）                      |
+| 名称      | 作用域参数                                | 说明 |
+| --------- | ----------------------------------------- | ---- |
+| `image`   | 自定义插画（优先于 image 属性与默认插画） |
+| `default` | 底部操作区（如按钮）                      |
 
-### 方法
+### 方法 {#methods}
 
-_无_
+_None_
 
-### CSS 变量
+### 类型定义 {#types}
+
+| 类型           | 来源文件            |
+| -------------- | ------------------- |
+| `KtEmptyProps` | `kt-empty/types.ts` |
+
+## 主题定制 {#theming}
+
+组件级 CSS 变量（全部为 `--kt-*` token）；完整 token 表见主题定制指南。
 
 本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。
 
-## 五端兼容性
+完整变量表见 [主题定制](/guide/theming)。
 
-| 平台           | 状态                   | 差异 / 说明                                                                                                                 |
+## 五端兼容性 {#compatibility}
+
+状态唯一来源为 `packages/components/COMPATIBILITY.md`；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+
+| 端             | 状态                   | 差异 / 说明                                                                                                                 |
 | -------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Android        | 代码已实现，待真机验收 | 默认插画按 ConfigProvider 解析后的亮/暗主题切换 static/empty/empty-{light,dark}@3x.png，uni_modules static 路径逐端真机验证 |
 | iOS            | 代码已实现，待真机验收 | 默认插画按 ConfigProvider 解析后的亮/暗主题切换 static/empty/empty-{light,dark}@3x.png，uni_modules static 路径逐端真机验证 |
@@ -77,13 +150,23 @@ _无_
 | Web / H5       | 代码已实现，待真机验收 | 默认插画按 ConfigProvider 解析后的亮/暗主题切换 static/empty/empty-{light,dark}@3x.png，uni_modules static 路径逐端真机验证 |
 | 微信小程序     | 代码已实现，待真机验收 | 默认插画按 ConfigProvider 解析后的亮/暗主题切换 static/empty/empty-{light,dark}@3x.png，uni_modules static 路径逐端真机验证 |
 
-级别定义与完整验收口径见 [兼容性表格](/compatibility)；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异
+## 与 Vant 4 的 API 差异 {#vant-diff}
 
-首期对 Vant 4 的有意识取舍（类型收敛、Tabs 布局、Tabbar 无 route、Text 单行省略、Space gap 基线等）统一维护在仓库 `packages/components/README.md` 的「与 Vant 4 的 API 差异（首期）」一节，组件页不重复维护细节。
+首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-## 相关
+| #   | 说明                                                                       |
+| --- | -------------------------------------------------------------------------- |
+| #10 | Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter） |
+
+## 常见问题 {#faq}
+
+### 为什么空状态不使用 Vant 的图片？ {#faq-1}
+
+Kite UI 自带 120×120 亮/暗插画以保持品牌一致；传入 `image` 或使用 `#image` 插槽可完全替换。
+
+## 相关 {#related}
 
 - [兼容性表格](/compatibility)
 - [主题定制](/guide/theming) · [暗黑模式](/guide/dark-mode) · [国际化](/guide/i18n)

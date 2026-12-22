@@ -1,0 +1,65 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import { Locale } from "../../uni_modules/kite-ui/index";
+import enUS from "../../uni_modules/kite-ui/locale/lang/en-US";
+
+// Ensure the English pack is registered for the locale demo.
+Locale.use("en-US", enUS);
+
+const langs = ref("en-US");
+</script>
+
+<template>
+  <demo-page
+    title="ConfigProvider 全局配置"
+    desc="统一主题（亮/暗/跟随系统）、语言、主题变量覆盖与层级基准，是主题与多语言的唯一入口。"
+  >
+    <demo-block block-id="theme" title="主题" desc="theme 支持 light / dark / auto；auto 跟随宿主系统主题。">
+      <view class="demo-group">
+        <text class="demo-note">外层由 demo-page 用当前主题包裹；下面演示强制暗色的子树。</text>
+        <kt-config-provider theme="dark">
+          <view class="cp-surface">
+            <kt-cell-group>
+              <kt-cell title="Theme" value="dark" />
+            </kt-cell-group>
+          </view>
+        </kt-config-provider>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="locale" title="语言" desc="locale 动态切换当前语言；语言包需先用 Locale.use 注册。">
+      <view class="demo-group">
+        <kt-config-provider :locale="langs">
+          <kt-empty />
+        </kt-config-provider>
+        <view class="demo-row">
+          <view class="demo-item">
+            <kt-button size="small" type="primary" @click="langs = 'zh-CN'">中文</kt-button>
+          </view>
+          <view class="demo-item">
+            <kt-button size="small" type="primary" plain @click="langs = 'en-US'">English</kt-button>
+          </view>
+        </view>
+      </view>
+    </demo-block>
+
+    <demo-block block-id="theme-vars" title="主题变量覆盖" desc="theme-vars 覆盖任意 --kt-* token，只作用于 ConfigProvider 子树。">
+      <kt-config-provider :theme-vars="{ '--kt-primary-color': '#0f766e', '--kt-radius-lg': '12px' }">
+        <view class="demo-row">
+          <view class="demo-item">
+            <kt-button type="primary">Brand color</kt-button>
+          </view>
+          <view class="demo-item">
+            <kt-tag type="primary" text="brand tag" />
+          </view>
+        </view>
+      </kt-config-provider>
+    </demo-block>
+  </demo-page>
+</template>
+
+<style>
+  .cp-surface {
+    margin-top: 8px;
+  }
+</style>

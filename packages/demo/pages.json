@@ -10,6 +10,12 @@
       }
     },
     {
+      "path": "pages/config-provider/index",
+      "style": {
+        "navigationBarTitleText": "ConfigProvider 全局配置"
+      }
+    },
+    {
       "path": "pages/button/index",
       "style": {
         "navigationBarTitleText": "Button 按钮"

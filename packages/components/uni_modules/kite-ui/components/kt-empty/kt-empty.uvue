@@ -48,7 +48,7 @@ const illustrationSrc = computed((): string => {
 
 const description = computed((): string => {
   if (props.description != '') return props.description
-  return ktTranslate('empty')
+  return ktTranslate('ktEmpty')
 })
 </script>
 

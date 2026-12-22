@@ -4,6 +4,8 @@
 
 **唯一清单（细节、原因与后续计划以它为准）**：[`packages/components/README.md` → 与 Vant 4 的 API 差异（首期）](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)。本页只做索引，不重复维护细节；组件页、兼容性表按条目编号引用。
 
+## 差异一览 {#diff-table}
+
 | #   | 差异项                                | 一句话摘要                                                                                    |
 | --- | ------------------------------------- | --------------------------------------------------------------------------------------------- |
 | 1   | Collapse `v-model`                    | 固定为 `string[]`（accordion 也只保留一项，仍传数组）                                         |
@@ -20,7 +22,7 @@
 
 > 对某条差异有异议或希望二期支持：欢迎在 [GitHub Issues](https://github.com/pangxieju/kite-ui/issues) 提出（首期差异的二期跟进项见 issue #17–#22）。
 
-## 相关
+## 相关 {#related}
 
 - [组件总览](/components/)
 - [兼容性表格](/compatibility)

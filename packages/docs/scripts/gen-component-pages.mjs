@@ -1,24 +1,43 @@
 #!/usr/bin/env node
-// Generates the 20 component documentation pages under packages/docs/components/<id>.md
+// Generates the 21 component documentation pages (zh + en) under
+// packages/docs/components/<id>.md and packages/docs/en/components/<id>.md
 // from packages/docs/.vitepress/component-data.mjs + the component source types (props tables).
-// Run: node packages/docs/scripts/gen-component-pages.mjs (or pnpm --filter @kite-ui/docs gen:components)
+// Run: pnpm docs:gen
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import * as prettier from "prettier";
 import {
   KITE_COMPONENTS,
   KITE_CATEGORIES,
   KITE_PLATFORMS,
+  KITE_PLATFORMS_EN,
   KITE_STATUS,
+  KITE_STATUS_EN,
 } from "../.vitepress/component-data.mjs";
 import { KITE_DEMOS } from "../.vitepress/demo-data.mjs";
-import { PROP_ZH } from "../.vitepress/i18n-api.mjs";
+import {
+  PROP_ZH,
+  TEMPLATE_ZH,
+  FAQ_ZH,
+  VANT_DIFF_ZH,
+  VANT_DIFF_BY_COMPONENT,
+} from "../.vitepress/i18n-api.mjs";
+import { TEMPLATE_EN, DEMO_EN, COMPONENT_EN } from "../.vitepress/i18n-en.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(docsRoot, "..", "..");
 const compRoot = path.join(repoRoot, "packages/components/uni_modules/kite-ui/components");
-const outDir = path.join(docsRoot, "components");
+const outDirs = {
+  zh: path.join(docsRoot, "components"),
+  en: path.join(docsRoot, "en", "components"),
+};
+
+const PLATFORM_STATUS = {
+  zh: "代码已实现，待真机验收",
+  en: "Implemented, pending device acceptance",
+};
 
 /** Parse every `export interface Kt*Props { ... }` in a types file. */
 function extractProps(typeFile) {
@@ -64,6 +83,13 @@ function kebab(name) {
   return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 }
 
+function pascal(name) {
+  return name
+    .split("-")
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : part))
+    .join("");
+}
+
 /** Extract default values from `withDefaults(defineProps<...>(), { ... })` in a component uvue file. */
 function extractDefaults(uvueFile) {
   const src = fs.readFileSync(uvueFile, "utf8");
@@ -81,6 +107,16 @@ function extractDefaults(uvueFile) {
   return defaults;
 }
 
+/** Exported type/interface names from a types file (for the "Type definitions" table). */
+function extractTypeNames(typeFile) {
+  const src = fs.readFileSync(typeFile, "utf8");
+  const names = [];
+  const re = /^export (?:type|interface) (\w+)/gm;
+  let m;
+  while ((m = re.exec(src)) !== null) names.push(m[1]);
+  return names;
+}
+
 function escapeCell(text) {
   return String(text)
     .replace(/\|/g, "\\|")
@@ -90,16 +126,51 @@ function escapeCell(text) {
 }
 
 function table(headers, rows) {
-  if (!rows || rows.length === 0) return "_无_";
+  if (!rows || rows.length === 0) return "_None_";
   const head = `| ${headers.join(" | ")} |`;
   const sep = `| ${headers.map(() => "---").join(" | ")} |`;
   const body = rows.map((r) => `| ${r.map(escapeCell).join(" | ")} |`).join("\n");
   return `${head}\n${sep}\n${body}`;
 }
 
-function buildPage(comp) {
+function apiRows(comp, rows, lang, kind) {
+  const en = COMPONENT_EN[comp.id] || {};
+  if (kind === "events") {
+    const enRows = en.events || [];
+    return (rows || []).map((r, i) => {
+      const desc = lang === "zh" ? r[2] : enRows[i] != null ? enRows[i][2] : r[2];
+      return [`\`${r[0]}\``, `\`${r[1]}\``, desc];
+    });
+  }
+  if (kind === "slots") {
+    const enRows = en.slots || [];
+    return (rows || []).map((r, i) => [
+      `\`${r[0]}\``,
+      lang === "zh" ? r[1] : enRows[i] != null ? enRows[i][1] : r[1],
+    ]);
+  }
+  if (kind === "methods") {
+    const enRows = en.methods || [];
+    return (rows || []).map((r, i) => [
+      `\`${r[0]}\``,
+      lang === "zh" ? r[1] : enRows[i] != null ? enRows[i][1] : r[1],
+    ]);
+  }
+  const enRows = en.cssVars || [];
+  return (rows || []).map((r, i) => [
+    `\`${r[0]}\``,
+    `\`${r[1]}\``,
+    lang === "zh" ? r[2] : enRows[i] != null ? enRows[i][2] : r[2],
+  ]);
+}
+
+function buildPage(comp, lang) {
   const category = KITE_CATEGORIES.find((c) => c.key === comp.category);
+  const T = lang === "zh" ? TEMPLATE_ZH : TEMPLATE_EN;
+  const status = lang === "zh" ? KITE_STATUS : KITE_STATUS_EN;
+  const en = COMPONENT_EN[comp.id] || {};
   const props = [];
+  const typeFiles = [];
   for (const rel of comp.apiTypes) {
     const typesFile = path.join(compRoot, rel);
     const dir = path.dirname(typesFile);
@@ -116,9 +187,11 @@ function buildPage(comp) {
       props.push({
         ...p,
         desc: zh != null ? zh : p.desc || "—",
+        descEn: p.desc || "—",
         default: defaults[p.name] != null ? defaults[p.name] : "—",
       });
     }
+    typeFiles.push({ rel, names: extractTypeNames(typesFile), base: pascal(base) });
   }
 
   // De-duplicate props (some types.ts files declare both the container and item props):
@@ -133,28 +206,107 @@ function buildPage(comp) {
   const propsDeduped = Array.from(propMap.values());
 
   const lines = [];
-  lines.push(`# ${comp.name} ${comp.zh}`);
+  lines.push("---");
+  lines.push(`demoRoute: ${comp.route}`);
+  lines.push(`demoGroup: ${comp.group}`);
+  lines.push("---");
   lines.push("");
-  lines.push(comp.summary);
+  lines.push(lang === "zh" ? `# ${comp.name} ${comp.zh}` : `# ${comp.name}`);
   lines.push("");
-  lines.push(
-    `标签：${comp.tags.map((t) => "`" + t + "`").join(" · ")} · 分组：${category ? category.title : comp.category}`,
-  );
+  lines.push(lang === "zh" ? comp.summary : en.summary || comp.summary);
   lines.push("");
-  lines.push(`> 五端：${KITE_STATUS}。[查看验收口径](/compatibility)`);
+  if (lang === "zh") {
+    lines.push(
+      `标签：${comp.tags.map((t) => "`" + t + "`").join(" · ")} · 分组：${category ? category.title : comp.category}`,
+    );
+  } else {
+    lines.push(
+      `${T.tagsLabel}: ${comp.tags.map((t) => "`" + t + "`").join(" · ")} · ${T.groupLabel}: ${category ? category.titleEn : comp.category}`,
+    );
+  }
   lines.push("");
-  lines.push("## 代码演示");
+  lines.push(`> ${T.statusCallout(status)}`);
+  lines.push("");
+
+  // Import section
+  lines.push(`## ${T.importTitle}`);
+  lines.push("");
+  lines.push(T.importIntro);
+  lines.push("");
+  lines.push(`### ${T.importUni} {#import-uni}`);
+  lines.push("");
+  lines.push("```text");
+  lines.push("your-uni-app-x-project/");
+  lines.push("  uni_modules/");
+  lines.push("    kite-ui/");
+  lines.push("      components/  # easycom auto-registers <kt-*>");
+  lines.push("      theme/       # tokens.json -> vars.scss / tokens.ts");
+  lines.push("      locale/      # 39 language packs");
+  lines.push("      index.ts");
+  lines.push("```");
+  lines.push("");
+  lines.push("```vue");
+  lines.push("<style>");
+  lines.push('@import "./uni_modules/kite-ui/theme/vars.scss";');
+  lines.push("</style>");
+  lines.push("```");
+  lines.push("");
+  lines.push(`### ${T.importEasycom} {#import-easycom}`);
+  lines.push("");
+  lines.push("```json");
+  lines.push('{ "easycom": { "autoscan": true } }');
+  lines.push("```");
+  lines.push("");
+  lines.push(`### ${T.importNpm} {#import-npm}`);
+  lines.push("");
+  lines.push("```bash");
+  lines.push("pnpm add @kite-ui/uni");
+  lines.push("```");
+  lines.push("");
+  lines.push(`### ${lang === "zh" ? "使用" : "Usage"} {#import-usage}`);
+  lines.push("");
+  lines.push("```vue");
+  lines.push(comp.example);
+  lines.push("```");
+  lines.push("");
+
+  // Demos
+  lines.push(`## ${T.demosTitle}`);
   lines.push("");
   const demoSet = KITE_DEMOS[comp.id];
   const demos =
     demoSet && demoSet.demos && demoSet.demos.length > 0
       ? demoSet.demos.map((item) => ({ ...item, route: demoSet.route }))
-      : [{ title: "基础用法", desc: "", block: "", route: "", code: comp.example }];
+      : [
+          {
+            title: lang === "zh" ? "基础用法" : "Basic usage",
+            desc: "",
+            block: "basic",
+            route: comp.route,
+            code: comp.example,
+          },
+        ];
   for (const demo of demos) {
-    const attrs = [`title="${escapeCell(demo.title).replace(/"/g, "&quot;")}"`];
+    const key = `${demo.route}.${demo.block}`;
+    const enDemo =
+      DEMO_EN[key] != null
+        ? DEMO_EN[key]
+        : DEMO_EN[`${comp.id}.${demo.block}`] != null
+          ? DEMO_EN[`${comp.id}.${demo.block}`]
+          : DEMO_EN[demo.block];
+    const title = lang === "zh" ? demo.title : enDemo != null ? enDemo.title : demo.title;
+    const desc = lang === "zh" ? demo.desc : enDemo != null ? enDemo.desc : demo.desc;
+    const anchor = `demo-${demo.block}`;
+    lines.push(`### ${title} {#${anchor}}`);
+    lines.push("");
+    if (desc) {
+      lines.push(desc.replace(/^#/, "\\#"));
+      lines.push("");
+    }
+    const attrs = [`title="${escapeCell(title).replace(/"/g, "&quot;")}"`];
     if (demo.route) attrs.push(`route="${demo.route}"`);
+    if (comp.group) attrs.push(`group="${comp.group}"`);
     if (demo.block) attrs.push(`block="${demo.block}"`);
-    if (demo.desc) attrs.push(`desc="${escapeCell(demo.desc).replace(/"/g, "&quot;")}"`);
     lines.push(`<KtDemo ${attrs.join(" ")}>`);
     lines.push("");
     lines.push("```vue");
@@ -164,82 +316,145 @@ function buildPage(comp) {
     lines.push("</KtDemo>");
     lines.push("");
   }
-  lines.push(
-    "非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供实时预览，真机截图与验收结论待五端验收后回填。",
-  );
+  lines.push(T.nonH5Note);
   lines.push("");
-  lines.push("## API");
+
+  // API
+  lines.push(`## ${T.apiTitle}`);
   lines.push("");
-  lines.push("### Props");
+  lines.push(`### ${T.propsTitle}`);
   lines.push("");
   lines.push(
     table(
-      ["参数", "说明", "类型", "默认值"],
-      propsDeduped.map((p) => [`\`${p.name}\``, p.desc, `\`${p.type}\``, `\`${p.default}\``]),
+      [T.param, T.description, T.type, T.default],
+      propsDeduped.map((p) => [
+        `\`${p.name}\``,
+        lang === "zh" ? p.desc : p.descEn,
+        `\`${p.type}\``,
+        `\`${p.default}\``,
+      ]),
     ),
   );
   lines.push("");
+  lines.push(T.customClassNote);
+  lines.push("");
+  lines.push(`### ${T.eventsTitle}`);
+  lines.push("");
   lines.push(
-    "所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。",
+    table([T.event, T.callback, T.description], apiRows(comp, comp.events, lang, "events")),
   );
   lines.push("");
-  lines.push("### Events");
+  lines.push(`### ${T.slotsTitle}`);
   lines.push("");
-  lines.push(table(["事件", "回调参数", "说明"], comp.events || []));
+  lines.push(table([T.slotName, T.scope, T.description], apiRows(comp, comp.slots, lang, "slots")));
   lines.push("");
-  lines.push("### Slots");
+  lines.push(`### ${T.methodsTitle}`);
   lines.push("");
-  lines.push(table(["名称", "说明"], comp.slots || []));
+  lines.push(
+    table([T.method, T.type, T.description], apiRows(comp, comp.methods, lang, "methods")),
+  );
   lines.push("");
-  lines.push("### 方法");
+  lines.push(`### ${T.typesTitle}`);
   lines.push("");
-  lines.push(table(["方法", "说明"], comp.methods || []));
+  lines.push(
+    table(
+      [lang === "zh" ? "类型" : "Type", lang === "zh" ? "来源文件" : "Source file"],
+      typeFiles.flatMap((t) => t.names.map((n) => [`\`${n}\``, `\`${t.rel}\``])),
+    ),
+  );
   lines.push("");
-  lines.push("### CSS 变量");
+
+  // Theming
+  lines.push(`## ${T.themingTitle}`);
+  lines.push("");
+  lines.push(T.themingIntro);
   lines.push("");
   lines.push(
     comp.cssVars && comp.cssVars.length > 0
-      ? table(["变量", "默认值", "说明"], comp.cssVars)
-      : "本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。",
+      ? table(
+          [lang === "zh" ? "名称" : "Name", T.default, T.description],
+          apiRows(comp, comp.cssVars, lang, "cssVars"),
+        )
+      : T.noCssVars,
   );
   lines.push("");
-  lines.push("## 五端兼容性");
+  lines.push(T.themingLink);
   lines.push("");
-  const notes = comp.compatNotes || {};
-  const allNote = notes["全部"] || "";
-  const rows = KITE_PLATFORMS.map((platform) => {
-    const note = notes[platform] || allNote;
-    return [platform, "代码已实现，待真机验收", note || "—"];
+
+  // Compatibility
+  lines.push(`## ${T.compatTitle}`);
+  lines.push("");
+  lines.push(T.compatIntro);
+  lines.push("");
+  const notes = lang === "zh" ? comp.compatNotes || {} : (COMPONENT_EN[comp.id] || {}).compat || {};
+  const platforms = lang === "zh" ? KITE_PLATFORMS : KITE_PLATFORMS_EN;
+  const allNote = notes["全部"] || notes.all || "";
+  lines.push(
+    table(
+      [T.platform, T.status, T.notes],
+      platforms.map((platform) => [
+        platform,
+        PLATFORM_STATUS[lang],
+        notes[platform] || allNote || "—",
+      ]),
+    ),
+  );
+  lines.push("");
+  lines.push(T.compatLink);
+  lines.push("");
+
+  // Vant diff
+  lines.push(`## ${T.diffTitle}`);
+  lines.push("");
+  lines.push(T.diffIntro);
+  lines.push("");
+  const diffNos = VANT_DIFF_BY_COMPONENT[comp.id] || [];
+  const diffRows = diffNos.map((no) => {
+    const enDiff = (en.diff || []).find((d) => d.no === no);
+    const text = lang === "zh" ? VANT_DIFF_ZH[no] : enDiff != null ? enDiff.text : "";
+    return [`#${no}`, text];
   });
-  lines.push(table(["平台", "状态", "差异 / 说明"], rows));
+  if (diffRows.length > 0) {
+    lines.push(table(["#", T.description], diffRows));
+  } else {
+    lines.push(
+      lang === "zh"
+        ? "本组件与 Vant 4 的差异均在首期通用差异清单内，详见 [与 Vant 4 的 API 差异](/guide/api-differences)。"
+        : "This component has no component-specific differences beyond the shared phase-1 list; see [API differences vs Vant 4](/en/guide/api-differences).",
+    );
+  }
   lines.push("");
-  lines.push(
-    "级别定义与完整验收口径见 [兼容性表格](/compatibility)；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。",
-  );
+
+  // FAQ
+  const faq = lang === "zh" ? FAQ_ZH[comp.id] : en.faq;
+  if (faq && faq.length > 0) {
+    lines.push(`## ${T.faqTitle}`);
+    lines.push("");
+    faq.forEach(([q, a], i) => {
+      lines.push(`### ${q} {#faq-${i + 1}}`);
+      lines.push("");
+      lines.push(a);
+      lines.push("");
+    });
+  }
+
+  lines.push(`## ${T.relatedTitle}`);
   lines.push("");
-  lines.push("## 与 Vant 4 的 API 差异");
-  lines.push("");
-  lines.push(
-    "首期对 Vant 4 的有意识取舍（类型收敛、Tabs 布局、Tabbar 无 route、Text 单行省略、Space gap 基线等）统一维护在仓库 `packages/components/README.md` 的「与 Vant 4 的 API 差异（首期）」一节，组件页不重复维护细节。",
-  );
-  lines.push("");
-  lines.push("## 相关");
-  lines.push("");
-  lines.push(`- [兼容性表格](/compatibility)`);
-  lines.push(`- [主题定制](/guide/theming) · [暗黑模式](/guide/dark-mode) · [国际化](/guide/i18n)`);
-  lines.push(`- 缺陷与需求：[GitHub Issues](https://github.com/pangxieju/kite-ui/issues)`);
+  for (const link of T.relatedLinks) lines.push(`- ${link}`);
   lines.push("");
   return lines.join("\n");
 }
 
-fs.mkdirSync(outDir, { recursive: true });
-let count = 0;
-for (const comp of KITE_COMPONENTS) {
-  const file = path.join(outDir, `${comp.id}.md`);
-  const content = buildPage(comp);
-  fs.writeFileSync(file, content, "utf8");
-  count += 1;
+for (const lang of ["zh", "en"]) {
+  fs.mkdirSync(outDirs[lang], { recursive: true });
+  let count = 0;
+  for (const comp of KITE_COMPONENTS) {
+    const file = path.join(outDirs[lang], `${comp.id}.md`);
+    const raw = buildPage(comp, lang);
+    const cfg = (await prettier.resolveConfig(file)) || {};
+    const formatted = await prettier.format(raw, { ...cfg, parser: "markdown" });
+    fs.writeFileSync(file, formatted, "utf8");
+    count += 1;
+  }
+  console.log(`[docs:components] generated ${count} ${lang} pages`);
 }
-console.log(
-  `[docs:components] generated ${count} component pages in ${path.relative(repoRoot, outDir)}`,
-);

@@ -27,6 +27,12 @@
   ],
   "main": "uni_modules/kite-ui/index.ts",
   "types": "uni_modules/kite-ui/index.ts",
+  "exports": {
+    ".": "./uni_modules/kite-ui/index.ts",
+    "./locale": "./uni_modules/kite-ui/locale/index.ts",
+    "./locale/lang/*": "./uni_modules/kite-ui/locale/lang/*.ts",
+    "./theme/*": "./uni_modules/kite-ui/theme/*"
+  },
   "scripts": {
     "check": "node scripts/check.mjs"
   }

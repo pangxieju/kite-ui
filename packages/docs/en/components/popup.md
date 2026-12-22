@@ -1,0 +1,200 @@
+---
+demoRoute: popup
+demoGroup: popup
+---
+
+# Popup
+
+Overlay and popup panel with center / bottom / top / left / right positions and enter/leave transitions.
+
+Tags: `<kt-popup>` · Group: Basic
+
+> Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
+
+## Import {#import}
+
+Kite UI is distributed as a uni_modules package; components are registered automatically through easycom.
+
+### uni_modules (recommended) {#import-uni}
+
+```text
+your-uni-app-x-project/
+  uni_modules/
+    kite-ui/
+      components/  # easycom auto-registers <kt-*>
+      theme/       # tokens.json -> vars.scss / tokens.ts
+      locale/      # 39 language packs
+      index.ts
+```
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+### easycom (pages.json) {#import-easycom}
+
+```json
+{ "easycom": { "autoscan": true } }
+```
+
+### npm (experimental) {#import-npm}
+
+```bash
+pnpm add @kite-ui/uni
+```
+
+### Usage {#import-usage}
+
+```vue
+<kt-popup v-model:show="show" position="bottom">
+  <view>弹层内容</view>
+</kt-popup>
+```
+
+## Demos {#demos}
+
+### Position {#demo-position}
+
+center / bottom / top / left / right; radius and safe area are handled automatically.
+
+<KtDemo title="Position" route="popup" group="popup" block="position">
+
+```vue
+<kt-popup v-model:show="centerShow" position="center">居中内容</kt-popup>
+<kt-popup v-model:show="bottomShow" position="bottom">底部内容</kt-popup>
+<kt-popup v-model:show="topShow" position="top">顶部内容</kt-popup>
+```
+
+</KtDemo>
+
+### Round and square {#demo-round}
+
+`round` defaults to true; `round=false` renders square corners.
+
+<KtDemo title="Round and square" route="popup" group="popup" block="round">
+
+```vue
+<kt-popup v-model:show="show" position="center" :round="false">
+  <view>无圆角弹层</view>
+</kt-popup>
+```
+
+</KtDemo>
+
+### Overlay and close events {#demo-overlay}
+
+With `close-on-click-overlay=false` only the button closes it; open / closed / clickOverlay events.
+
+<KtDemo title="Overlay and close events" route="popup" group="popup" block="overlay">
+
+```vue
+<kt-popup
+  v-model:show="show"
+  position="bottom"
+  :close-on-click-overlay="false"
+  @open="onOpen"
+  @closed="onClosed"
+  @click-overlay="onClickOverlay"
+>...</kt-popup>
+```
+
+</KtDemo>
+
+### Transition duration {#demo-options}
+
+`duration` is in seconds; 0 shows/hides immediately.
+
+<KtDemo title="Transition duration" route="popup" group="popup" block="options">
+
+```vue
+<kt-popup v-model:show="show" :duration="0">立即显示</kt-popup>
+```
+
+</KtDemo>
+
+Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no live preview in the browser; screenshots and acceptance results are filled in after device testing.
+
+## API {#api}
+
+### Props {#props}
+
+| Prop                     | Description                                                        | Type              | Default    |
+| ------------------------ | ------------------------------------------------------------------ | ----------------- | ---------- |
+| `show`                   | Visibility, supports v-model:show.                                 | `boolean`         | `false`    |
+| `position`               | Where the popup panel is anchored. Default "center".               | `KtPopupPosition` | `'center'` |
+| `round`                  | Rounded panel corners. Default true.                               | `boolean`         | `true`     |
+| `overlay`                | Render the overlay behind the panel. Default true.                 | `boolean`         | `true`     |
+| `close-on-click-overlay` | Close when the overlay is clicked. Default true.                   | `boolean`         | `true`     |
+| `duration`               | Transition duration in seconds. 0 disables animation. Default 0.3. | `number`          | `0.3`      |
+| `overlay-style`          | Overlay color; defaults to --kt-overlay-color.                     | `string`          | `''`       |
+
+All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+
+### Events {#events}
+
+| Event          | Callback params               | Description                                         |
+| -------------- | ----------------------------- | --------------------------------------------------- |
+| `update:show`  | `(value: boolean) =&gt; void` | v-model:show update                                 |
+| `open`         | `() =&gt; void`               | Opening starts                                      |
+| `opened`       | `() =&gt; void`               | Opening animation finished                          |
+| `close`        | `() =&gt; void`               | Closing starts                                      |
+| `closed`       | `() =&gt; void`               | Closing animation finished                          |
+| `clickOverlay` | `() =&gt; void`               | Overlay click (when close-on-click-overlay is true) |
+
+### Slots {#slots}
+
+| Name      | Scope         | Description |
+| --------- | ------------- | ----------- |
+| `default` | Popup content |
+
+### Methods {#methods}
+
+| Method    | Type                                        | Description |
+| --------- | ------------------------------------------- | ----------- |
+| `open()`  | Open the popup without changing props.show  |
+| `close()` | Close the popup without changing props.show |
+
+### Type definitions {#types}
+
+| Type              | Source file         |
+| ----------------- | ------------------- |
+| `KtPopupPosition` | `kt-popup/types.ts` |
+| `KtPopupProps`    | `kt-popup/types.ts` |
+
+## Theming {#theming}
+
+Component-level CSS variables (all `--kt-*` tokens). The full token list lives on the theming guide.
+
+| Name                | Default | Description                                   |
+| ------------------- | ------- | --------------------------------------------- |
+| `--kt-popup-radius` | `16px`  | Radius for bottom / top / left / right popups |
+
+See [Theming](/en/guide/theming) for the complete token table.
+
+## Five-platform compatibility {#compatibility}
+
+The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".
+
+| Platform            | Status                                 | Differences / Notes                                                                                      |
+| ------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Android             | Implemented, pending device acceptance | Full-screen fixed layering, transform transitions, overlay click and safe area need device verification. |
+| iOS                 | Implemented, pending device acceptance | Full-screen fixed layering, transform transitions, overlay click and safe area need device verification. |
+| HarmonyOS next      | Implemented, pending device acceptance | Full-screen fixed layering, transform transitions, overlay click and safe area need device verification. |
+| Web / H5            | Implemented, pending device acceptance | Full-screen fixed layering, transform transitions, overlay click and safe area need device verification. |
+| WeChat Mini Program | Implemented, pending device acceptance | Full-screen fixed layering, transform transitions, overlay click and safe area need device verification. |
+
+Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
+
+## API differences from Vant 4 {#vant-diff}
+
+Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+
+This component has no component-specific differences beyond the shared phase-1 list; see [API differences vs Vant 4](/en/guide/api-differences).
+
+## Related {#related}
+
+- [Compatibility](/en/compatibility)
+- [Theming](/en/guide/theming) · [Dark mode](/en/guide/dark-mode) · [I18n](/en/guide/i18n)
+- Bugs and requests: [GitHub Issues](https://github.com/pangxieju/kite-ui/issues)

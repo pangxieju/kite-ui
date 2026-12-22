@@ -13,14 +13,61 @@
 //   compatNotes   per-platform known differences/risks (B-level candidates)
 
 export const KITE_STATUS = "代码已实现，待真机验收（文档核实 · 真机待测）";
+export const KITE_STATUS_EN =
+  "Implemented, pending device acceptance (documentation verified · device testing pending)";
 
 export const KITE_PLATFORMS = ["Android", "iOS", "HarmonyOS next", "Web / H5", "微信小程序"];
+export const KITE_PLATFORMS_EN = [
+  "Android",
+  "iOS",
+  "HarmonyOS next",
+  "Web / H5",
+  "WeChat Mini Program",
+];
 
 export const KITE_CATEGORIES = [
-  { key: "basic", title: "基础组件", desc: "最常用的交互与布局能力，是其它组件的基础。" },
-  { key: "feedback", title: "反馈组件", desc: "操作结果提示与轻量交互确认。" },
-  { key: "display", title: "展示组件", desc: "信息呈现、标记与内容折叠。" },
-  { key: "navigation", title: "导航组件", desc: "页面级导航、标签切换与宫格入口。" },
+  {
+    key: "basic",
+    title: "基础组件",
+    titleEn: "Basic",
+    desc: "最常用的交互与布局能力，是其它组件的基础。",
+    descEn: "The most common interaction and layout building blocks.",
+  },
+  {
+    key: "form",
+    title: "表单组件",
+    titleEn: "Form",
+    desc: "二期规划（Form / Field、Input 等，见 GitHub issues）。",
+    descEn: "Planned for phase 2 (Form / Field, Input, see GitHub issues).",
+  },
+  {
+    key: "feedback",
+    title: "反馈组件",
+    titleEn: "Feedback",
+    desc: "操作结果提示与轻量交互确认。",
+    descEn: "Operation feedback and lightweight confirmation.",
+  },
+  {
+    key: "display",
+    title: "展示组件",
+    titleEn: "Display",
+    desc: "信息呈现、标记与内容折叠。",
+    descEn: "Information presentation, marking and content collapsing.",
+  },
+  {
+    key: "navigation",
+    title: "导航组件",
+    titleEn: "Navigation",
+    desc: "页面级导航、标签切换与宫格入口。",
+    descEn: "Page navigation, tab switching and grid entries.",
+  },
+  {
+    key: "business",
+    title: "业务组件",
+    titleEn: "Business",
+    desc: "二期规划（AddressEdit、ContactCard、Coupon 等）。",
+    descEn: "Planned for phase 2 (AddressEdit, ContactCard, Coupon, etc.).",
+  },
 ];
 
 export const KITE_COMPONENTS = [
@@ -235,7 +282,7 @@ export const KITE_COMPONENTS = [
     name: "Image",
     zh: "图片",
     tags: ["<kt-image>"],
-    category: "display",
+    category: "basic",
     summary: "图片组件，支持填充模式、圆角/圆形、懒加载与加载中/失败占位。",
     apiTypes: ["kt-image/types.ts"],
     example: `<kt-image src="/static/demo-image.png" :width="120" :height="80" radius="8" />
@@ -314,7 +361,7 @@ export const KITE_COMPONENTS = [
     name: "Toast",
     zh: "轻提示",
     tags: ["<kt-toast>"],
-    category: "feedback",
+    category: "basic",
     summary: "轻提示，支持文字、加载中、成功、失败与顶部/居中/底部位置，提供函数式 API。",
     apiTypes: [],
     example: `// 页面挂载宿主：<kt-toast></kt-toast>
@@ -406,7 +453,7 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
     name: "Sticky",
     zh: "吸顶",
     tags: ["<kt-sticky>"],
-    category: "navigation",
+    category: "display",
     summary: "吸顶容器，基于 position: sticky 提供顶部偏移、层级与背景色。",
     apiTypes: ["kt-sticky/types.ts"],
     example: `<kt-sticky :offset-top="0" background="var(--kt-background)">
@@ -498,5 +545,87 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
     },
   },
 ];
+
+// Demo route / group mapping (single source for KtDemo + KtPreviewDock + generated pages).
+// group is the component id used by the playground `group` query param; merged demo pages
+// (layout / display / media / nav) use one group per component.
+const DEMO_MAP = {
+  button: ["button", "button"],
+  cell: ["cell", "cell"],
+  icon: ["icon", "icon"],
+  popup: ["popup", "popup"],
+  "row-col": ["layout", "row-col"],
+  space: ["layout", "space"],
+  text: ["display", "text"],
+  divider: ["display", "divider"],
+  tag: ["display", "tag"],
+  badge: ["display", "badge"],
+  image: ["media", "image"],
+  empty: ["media", "empty"],
+  collapse: ["collapse", "collapse"],
+  toast: ["toast", "toast"],
+  dialog: ["dialog", "dialog"],
+  grid: ["grid", "grid"],
+  sticky: ["nav", "sticky"],
+  navbar: ["nav", "navbar"],
+  tabs: ["tabs", "tabs"],
+  tabbar: ["tabbar", "tabbar"],
+  "config-provider": ["config-provider", "config-provider"],
+};
+for (const comp of KITE_COMPONENTS) {
+  const m = DEMO_MAP[comp.id];
+  if (m != null) {
+    comp.route = m[0];
+    comp.group = m[1];
+  }
+}
+
+KITE_COMPONENTS.push({
+  id: "config-provider",
+  name: "ConfigProvider",
+  zh: "全局配置",
+  tags: ["<kt-config-provider>"],
+  category: "basic",
+  summary:
+    "全局配置组件：统一提供主题（亮/暗/跟随系统）、语言、主题变量覆盖与层级基准，是主题与多语言的唯一入口。",
+  apiTypes: ["kt-config-provider/types.ts"],
+  example: `<kt-config-provider theme="dark" locale="en-US" :theme-vars="{ '--kt-primary-color': '#0f766e' }">
+  <view class="page"><kt-cell-group><kt-cell title="Theme" value="dark" /></kt-cell-group></view>
+</kt-config-provider>`,
+  events: [],
+  slots: [["default", "页面内容"]],
+  methods: [],
+  cssVars: [],
+  demoPage: "/pages/config-provider/index",
+  compatNotes: {
+    全部: "主题切换依赖系统主题事件（onAppThemeChange / onHostThemeChange），不支持端只保持 light/dark 显式切换",
+  },
+});
+
+// Vant 4 sidebar order (basic / form / feedback / display / navigation / business).
+const KITE_ORDER = [
+  "button",
+  "cell",
+  "config-provider",
+  "icon",
+  "image",
+  "row-col",
+  "popup",
+  "space",
+  "toast",
+  "dialog",
+  "badge",
+  "collapse",
+  "divider",
+  "empty",
+  "sticky",
+  "tag",
+  "text",
+  "grid",
+  "navbar",
+  "tabs",
+  "tabbar",
+];
+KITE_COMPONENTS.sort((a, b) => KITE_ORDER.indexOf(a.id) - KITE_ORDER.indexOf(b.id));
 
 export const KITE_COMPONENT_MAP = Object.fromEntries(KITE_COMPONENTS.map((c) => [c.id, c]));

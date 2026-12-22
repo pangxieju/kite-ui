@@ -47,6 +47,12 @@ jobs:
       - name: Component static checks (SFC / TS / tokens)
         run: pnpm check:components
 
+      - name: Locale packs (39 files, key parity, exports)
+        run: pnpm check:locales
+
+      - name: Docs i18n (page pairing, anchors, no English leftovers)
+        run: pnpm check:docs:i18n
+
       - name: Prettier check
         run: pnpm format:check
 
@@ -61,8 +67,16 @@ jobs:
             packages/components/uni_modules/kite-ui/theme/tokens.ts \
             packages/docs/.vitepress/theme/kt-tokens.css
 
+      - name: Verify generated component pages are up to date
+        run: |
+          pnpm docs:gen
+          git diff --exit-code -- packages/docs/components packages/docs/en/components
+
       - name: Validate npm package (npm pack --dry-run)
         run: pnpm build:npm
 
       - name: Build docs
         run: pnpm docs:build
+
+      - name: Docs link / anchor / html-lang / version check
+        run: pnpm check:docs:link
