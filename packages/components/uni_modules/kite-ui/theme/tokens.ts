@@ -143,7 +143,7 @@ export const KT_TOKENS_DARK: KtTokenMap = {
   '--kt-shadow-sm': 'none',
   '--kt-shadow-md': 'none',
   '--kt-gray-7': '#646566',
-  '--kt-gray-6': '#707070',
+  '--kt-gray-6': '#969799',
   '--kt-line-height-xs': '14px',
   '--kt-line-height-sm': '18px',
   '--kt-line-height-md': '20px',
