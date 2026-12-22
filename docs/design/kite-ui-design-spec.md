@@ -145,7 +145,7 @@
 ## 4. 全局交互规则（20 组件共用）
 
 1. **触控热区**：可点击元素热区 ≥ 44×44px；视觉尺寸可小于 44（如 mini Button 24px、Badge 可点场景 16px），不足时补热区。
-2. **按压反馈**：点击类统一在按下一刻给出反馈，松开消失；规则 = 背景变为 `--kt-active-color` 或整体 `opacity: var(--kt-active-opacity)`；不得用 :hover（触屏双端无 hover）。
+2. **按压反馈**：点击类统一在按下一刻给出反馈，松开消失；规则 = 背景变为 `--kt-active-color` 或整体 `opacity: var(--kt-active-opacity)`；不得用 :hover（触屏双端无 hover）。实心彩色按钮：primary 底色用 `--kt-primary-color-active`；success / warning / danger 用 `opacity: var(--kt-active-opacity)`、不换底色（2026-12-22 定稿，不新增 token）。
 3. **禁用**：`--kt-disabled-opacity: 0.5` + 不派发 click 事件 + 不可聚焦；禁用不改变尺寸避免布局跳动。
 4. **加载**：保持原尺寸、内容替换为 loading 指示器或前置转圈，按钮加载中禁止重复点击；Toast 加载态与成功/失败态互斥。
 5. **动效**：进入 `--kt-duration-base`（0.3s）、退出/微交互 `--kt-duration-fast`（0.2s）；**只做 opacity + translate**，不做 scale/rotate 以外的复杂变换；系统减少动态效果平台（若可读取）退化为无动画。
@@ -170,7 +170,7 @@
 - **首期图标清单（30 个，kebab-case，语义命名）**：
   - 箭头/导航：`arrow-left`、`arrow-right`、`arrow-up`、`arrow-down`（Cell 箭头用 `arrow-right`；Collapse 展开用 `arrow-up` 旋转 180°）
   - 基础操作：`close`、`check`、`plus`、`minus`、`more`、`search`、`delete`、`edit`、`refresh`、`setting`
-  - 状态反馈：`success`（实心圆勾）、`fail`（实心圆叉）、`warn`（实心圆叹号）、`info`（实心圆 i）、`loading`（环形弧线）、`clock`
+  - 状态反馈：`success`（实心圆勾）、`fail`（实心圆叉）、`warn`（实心圆叹号）、`info`（实心圆 i）、`loading`（特例：无字形，由 CSS 圆环渲染，尺寸/颜色随 Icon 属性，动画 0.8s linear 旋转；不支持旋转的端降级为静态圆环 + 透明度脉冲）、`clock`
   - 内容/表达：`star`、`star-filled`、`like`、`like-filled`、`eye`、`eye-close`、`image`（Image 失败占位）
   - 入口（文档 demo / Tabbar 示例）：`home`、`cart`、`user`
   - 使用约束：装饰性图标不响应点击、不加热区；可点场景（如关闭、返回）由使用方/组件包一层热区 ≥ 44px。图标清单的增补走 issue（标签 `component:icon`），首期不删不改名。
@@ -181,7 +181,8 @@
 - 尺寸：small 高 32（字号 12，左右 8，如带图标 6）；default 高 44（字号 16，左右 16，圆角 8）；large 高 56（字号 16，左右 24）。mini 高 24（字号 10，左右 4，圆角 2）。
 - 类型：default（白底 + `border-color` 边框 + 主文字色）、primary、success、warning、danger、plain（透明底 + 当前类型色边框与文字）、text（无底无框，主色文字）。
 - 形状：`round` 圆角 `--kt-radius-max`；`square` 无圆角；`block` 宽度 100%；`icon` 仅图标（方形，圆角按 shape）。
-- 状态：按压 = 亮度降 10%（主色用 `-active` 变量）或 default 型底色 `--kt-active-color`；禁用 opacity 0.5；加载中：前置 loading 图标（旋转 0.8s linear，若有 CSS 动画限制则用静态/透明度脉冲），文案保留、不触发 click；选中无。
+- 状态：按压 = primary 底色变 `--kt-primary-color-active`（亮色叠 10% 黑），success/warning/danger 实心用 `opacity: var(--kt-active-opacity)`，default/plain 底色用 `--kt-active-color`；禁用 opacity 0.5；加载中：前置 loading（CSS 圆环，旋转 0.8s linear，若动画受限则用静态/透明度脉冲），文案保留、不触发 click；选中无。
+- 对比度备注：白字在 `#1989fa` 上对比度约 3.2:1（未达 WCAG AA 4.5）；品牌主色由产品规格锁定，不改字号/字重，文档无障碍/FAQ 处注明可覆盖 `--kt-primary-color` 做高对比主题。
 - 组合：`icon` 插槽/属性 + 文字；图标与文字间距 4；`ButtonGroup` 非首期，按钮组由使用方用 `Row/Space` 拼装。
 - 多端注意：不要用 inset 阴影做边框；loading 图标用内置图标 + transform rotate 动画（小程序/鸿蒙验证 transform 动画，若限制则降级为透明度脉冲）。
 
@@ -290,16 +291,22 @@
 1. **token 真源/产物**：`packages/components/uni_modules/kite-ui/theme/tokens.json`（`light`/`dark`，key 带 `--kt-`）→ `vars.scss` + 文档站 `kt-tokens.css`（详见第 1 节）。
 2. **主题机制**：ConfigProvider `theme="light|dark|auto"` 根节点 class 整组替换，不用 `:root` 押注；内联 style 作退化；`@media (prefers-color-scheme: dark)` 仅 Web 兜底。
 3. **冻结**：第 2 节基础 token / 亮暗两套取值 v1.0 冻结；阶段 B/C 组件级变量随组件启动补齐；基础 token 只增不改名。
-4. **图标**：30 个图标清单与尺寸档位见第 5 节图标规范；字体 vs SVG 资源形态由高级开发实测后定稿（倾向 iconfont + 失败端 SVG 回退），两方案共用清单与尺寸。
-5. **视觉验收**：第 4 节全局交互规则 + 第 5 节 20 组件规范已于 P0 一次性给齐，可直接作为各阶段验收单。
+4. **图标**：30 个图标清单与尺寸档位见第 5 节图标规范；形态定为 **A（iconfont：ttf base64 + `uni.loadFontFace`，`color` 任意、可 rotate）**，B（`src` 图片回退，仅 8 个预设色版）保留为字体加载失败兜底；30 个图标已产出（`packages/icons/icons.json`）；`loading` 为 CSS 圆环特例（无字形）。
+5. **视觉验收**：第 4 节全局交互规则 + 第 5 节 20 组件规范已于 P0 一次性给齐，可直接作为各阶段验收单；阶段 A 已按规范实现。
 
-待高级开发实测回填（B/C 级差异由我写入组件文档）：
-- `var(--kt-*)`、`page`/根 class/内联 style 变量在 Android / iOS / HarmonyOS next / Web / 微信小程序的可用性；
-- `env(safe-area-inset-*)` 五端取值；
-- 动效：transition、transform rotate（loading/Collapse 箭头）、高度展开动画；
-- 视觉效果：阴影是否渲染（降级用 1px 边框）、`position: sticky`、负边距（Row gutter）、`line-clamp`；
-- 图标：@font-face/自定义字体在小程序/鸿蒙的加载可靠性（决定字体或资源形态）；
-- 函数式 Toast/Dialog 的全局挂载方案（App/H5 全局实例 vs 页面挂载）；
+高级开发回填（2026-12-22，级别：**官方文档/兼容表已核实，真机未测** —— 首轮真机验收时复测，不符则改 B 级标注或走已留降级方案）：
+- **CSS 变量**：官方 CSS 方法页确认 App 平台 4.71+ 支持自定义 CSS 变量（蒸汽模式 5.25+ `useComputedStyle`），hello 官方示例在用；组件全部 `var(--kt-*)`，安全区带 0px 兜底。真机待测。
+- **选择器/主题**：官方选择器页确认 `page` 全平台支持（蒸汽模式 App 支持 `page`），App 仅支持类选择器；未用 `:root`。因 2.0 样式隔离下组件不能引用全局 class，ConfigProvider 额外输出全量 `--kt-*` 内联 style（双保险）。真机待测。
+- **安全区**：官方提供全平台 `--uni-safe-area-inset-*`（4.52+）；`--kt-safe-area-top/bottom` 默认写为 `var(--uni-safe-area-inset-*, env(safe-area-inset-*, 0px))`，允许壳层用固定 px 覆盖 `--kt-safe-area-*`。真机待测。
+- **动效**：官方兼容表列 transition 支持（Web 4.0 / Android 3.9 / iOS 4.11 / 鸿蒙 4.61；蒸汽 5.21/5.11/5.0），transform rotate/translate、box-shadow、opacity 均支持；Popup 用 opacity + translateX/Y，Dialog/Toast 用 opacity，Loading 用 CSS ring + rotate keyframes；若 rotate 受限则静态图标。真机待测。
+- **Toast/Dialog 挂载**：uni-app x 无全局视图层（App/H5 也无全局实例挂载点），定为「页面挂载 host + 模块级 reactive state」：各页放 `<kt-toast/>` / `<kt-dialog/>`，函数式写共享状态；Dialog 同时支持组件式 `v-model:show`（`props.show` 优先）；文档须写明函数式需挂 host。
+- **字体图标**：不等 `@font-face`（App 平台伪元素不可用，字体图标需 unicode 直显），改用 `uni.loadFontFace`（Web/微信小程序/Android/iOS/鸿蒙兼容表支持；Android 不支持 woff/woff2 → 用 ttf；base64 4.33+）；失败回退 `src` 图片。真机待测。
+- **口径确认（2026-12-22，已写入第 4/5 节）**：Button 实心按压主色用 `-active`、success/warning/danger 用 opacity 0.6 不换底；Button 字号维持 mini 10 / small 12 / default+large 16（600）；`loading` 图标为 CSS 圆环；对比度约 3.2:1 的事实写进文档备注。
+
+仍待阶段 B/C 或真机回填：
+- 真机复测上述 CSS 变量 / 选择器与内联 style / 安全区 / transition+rotate / loadFontFace 在 Android、iOS、HarmonyOS next、Web/H5、微信小程序的实际情况；
+- `position: sticky`（Sticky）、负边距（Row gutter）、`line-clamp` 多行省略、Tab 指示条位移、Collapse 高度展开动画；
+- 系统「减少动态效果」读取能力；
 - 组件 API 因 uni-app x 限制需偏离 Vant 的项（如 `custom-class` → `externalClass`），以开发定稿写入文档。
 
 ## 7. 文档站视觉与信息架构
@@ -320,5 +327,7 @@
 - [x] 与架构师对齐 token 落地方式与暗色机制、交付顺序
 - [x] 首期图标清单（30 个）与尺寸档位
 - [x] 规范入仓 `docs/design/kite-ui-design-spec.md`
-- [ ] 高级开发实测回填逐端验证项（字体 vs 资源形态、变量可用性、安全区、动效等）
-- [ ] 按开发实测结论更新图标形态与组件差异标注
+- [x] 高级开发回填（文档级）：变量/选择器/安全区/动效/字体图标/Toast·Dialog 挂载/口径偏差（第 6 节）
+- [x] 按回填更新图标形态（iconfont 优先 + src 回退）与 Button/loading 差异
+- [ ] 真机验收复测五端上述项并回填，不符处改 B 级标注
+- [ ] 阶段 B/C 实测项（sticky、负边距、line-clamp、Tab 指示条、Collapse 高度动画）回填
