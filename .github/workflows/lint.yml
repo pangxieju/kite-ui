@@ -41,6 +41,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Sync demo uni_modules mirror
+        run: pnpm sync:demo
+
+      - name: Component static checks (SFC / TS / tokens)
+        run: pnpm check:components
+
       - name: Prettier check
         run: pnpm format:check
 
