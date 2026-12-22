@@ -33,7 +33,7 @@ features:
 
 Kite UI 是面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端 UI 组件库。它希望为使用 uni-app X 的团队与个人开发者提供一套 **Vant 4 风格**、**类型友好**、**五端兼容性可查** 的组件与设计 token。
 
-> 当前状态：首期 **20 个组件**（阶段 A 6 + 阶段 B 8 + 阶段 C 6）与 P0 基座（token / ConfigProvider / 图标 / 国际化）代码已全部实现，通过 `pnpm check:components` 静态检查（81 源文件 0 错），demo 微信小程序编译已通过；**五端真机验收进行中**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。组件独立文档页已上线，真机截图与验收结果在验收后回填。
+> 当前状态：首期 **20 个组件**（阶段 A 6 + 阶段 B 8 + 阶段 C 6）与 P0 基座（token / ConfigProvider / 图标 / 国际化）代码已全部实现，通过 `pnpm check:components` 静态检查（0 错），demo 微信小程序编译已通过；**五端真机验收进行中**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。组件独立文档页已上线，真机截图与验收结果在验收后回填。
 
 ## 快速链接
 

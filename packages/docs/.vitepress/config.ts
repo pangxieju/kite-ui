@@ -45,16 +45,6 @@ const zhSidebar = [
   },
 ];
 
-const enSidebar = [
-  {
-    text: "Guide",
-    items: [
-      { text: "Getting Started", link: "/en/guide/getting-started" },
-      { text: "概览（简体中文）", link: "/" },
-    ],
-  },
-];
-
 export default defineConfig({
   lang: "zh-CN",
   title: "Kite UI",
@@ -82,18 +72,6 @@ export default defineConfig({
           { text: "FAQ", link: "/faq" },
         ],
         sidebar: zhSidebar,
-      },
-    },
-    en: {
-      label: "English (partial)",
-      lang: "en-US",
-      link: "/en/",
-      themeConfig: {
-        nav: [
-          { text: "Guide", link: "/en/guide/getting-started" },
-          { text: "Components (中文)", link: "/components/" },
-        ],
-        sidebar: enSidebar,
       },
     },
   },

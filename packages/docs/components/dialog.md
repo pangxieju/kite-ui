@@ -10,19 +10,22 @@
 
 <KtDemo title="函数式调用" route="dialog" block="functional" desc="showDialog 提示框（仅确认）、showConfirmDialog 确认框（取消 + 确认），返回 Promise&lt;'confirm' \| 'cancel'&gt;。">
 
-```vue
-import { showDialog, showConfirmDialog } from '@/uni_modules/kite-ui/index' showDialog({ title:
-'标题', message: '这是一段弹窗内容' }) showConfirmDialog({ title: '确认操作', message:
-'确定要执行该操作吗？' }).then((action) => {})
+```ts
+import { showDialog, showConfirmDialog } from "@/uni_modules/kite-ui/index";
+showDialog({ title: "标题", message: "这是一段弹窗内容" });
+showConfirmDialog({ title: "确认操作", message: "确定要执行该操作吗？" }).then((action) => {});
 ```
 
 </KtDemo>
 
 <KtDemo title="异步关闭 beforeClose" route="dialog" block="before-close" desc="返回 Promise 时确认按钮进入加载态并禁止重复点击。">
 
-```vue
-showConfirmDialog({ title: '异步拦截', message: '点击确认后 1 秒才关闭', beforeClose: (action) =>
-new Promise((resolve) => setTimeout(() => resolve(true), 1000)), })
+```ts
+showConfirmDialog({
+  title: "异步拦截",
+  message: "点击确认后 1 秒才关闭",
+  beforeClose: (action) => new Promise((resolve) => setTimeout(() => resolve(true), 1000)),
+});
 ```
 
 </KtDemo>
@@ -108,7 +111,9 @@ new Promise((resolve) => setTimeout(() => resolve(true), 1000)), })
 
 ## 与 Vant 4 的 API 差异
 
-首期对 Vant 4 的有意识取舍（类型收敛、Tabs 布局、Tabbar 无 route、Text 单行省略、Space gap 基线等）统一维护在仓库 `packages/components/README.md` 的「与 Vant 4 的 API 差异（首期）」一节，组件页不重复维护细节。
+本组件与 Vant 4 的 API 无首期差异。
+
+完整清单（含原因与后续计划）见仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」，本页只列本组件相关条目。
 
 ## 相关
 

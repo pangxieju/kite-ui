@@ -1,5 +1,12 @@
 # Kite UI
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/design/logo/logo-lockup-dark.svg" />
+    <img src="docs/design/logo/logo-lockup-light.svg" alt="Kite UI" width="220" />
+  </picture>
+</p>
+
 **面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端 UI 组件库**：Vant 4 设计语言、强类型 UTS/TS、五端兼容性声明、文档与真机 demo 同源。
 
 [English](./README.en-US.md) · [文档站](https://pangxieju.com/kite-ui/) · [贡献指南](./CONTRIBUTING.md) · [MIT 许可](./LICENSE)
@@ -14,7 +21,7 @@
 [![WeChat Mini Program](https://img.shields.io/badge/微信小程序-07c160?logo=wechat&logoColor=white)](#五端支持)
 [![npm](https://img.shields.io/badge/npm-@kite--ui%2Funi-cb3837?logo=npm&logoColor=white)](https://www.npmjs.com/package/@kite-ui/uni)
 
-> **状态说明**：P0 基座（设计 token、ConfigProvider、图标字体、zh-CN/en-US 国际化）与**阶段 A 6 个组件**（Button、Cell/CellGroup、Icon、Popup、Toast、Dialog）已落地在 `packages/components/uni_modules/kite-ui`，仅完成静态检查；**尚未进行五端真机验证**，兼容性表统一标记为「待真机验证（代码已实现）」（需本地 HBuilderX，见 `docs/compatibility/acceptance.md`）。阶段 B/C 共 14 个组件仍在规划中；文档站、协作模板、CI 与同步/token 脚本已就绪。
+> **状态说明**：**首期 20 个组件**（阶段 A 6 + 阶段 B 8 + 阶段 C 6）与 P0 基座（设计 token、ConfigProvider、图标字体、zh-CN/en-US 国际化）已全部实现于 `packages/components/uni_modules/kite-ui`，通过静态检查（`pnpm check:components` 0 错）；**五端真机验收进行中**，兼容性表统一标记为「代码已实现，待真机验收（文档核实 · 真机待测）」（本地 HBuilderX 见 `docs/compatibility/acceptance.md`）。文档站（Vant 4 结构、20 个组件页、在线预览）、协作模板、CI 与 token/同步脚本均已就绪。
 
 ## 定位
 

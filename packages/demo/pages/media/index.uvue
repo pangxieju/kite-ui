@@ -9,7 +9,7 @@ function onImageError(): void {
 </script>
 
 <template>
-  <demo-page title="Image 图片 / Empty 空状态" desc="图片裁剪与占位，空状态插画与操作。" note="Image fit 映射 uni image mode（none→center、scale-down→aspectFit），@load/@error、lazy-load 逐端真机验证；Empty 默认插画按主题切换 static/empty/empty-{light,dark}@3x.png，uni_modules static 路径待真机验证。">
+  <demo-page title="Image 图片 / Empty 空状态" desc="图片裁剪与占位，空状态插画与操作。" note="Image 的 fit/lazy-load 与 Empty 默认插画的静态资源加载在部分端可能存在差异，待真机验收。">
     <view class="demo-group">
       <text class="demo-group-title">Image 图片</text>
       <text class="demo-group-desc">圆角、圆形、填充模式、加载占位与失败占位</text>

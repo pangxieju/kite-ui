@@ -3,7 +3,7 @@ const spans: number[] = [24, 12, 8, 6];
 </script>
 
 <template>
-  <demo-page title="Layout 布局 / Space 间距" desc="24 栅格 flex 布局与子元素间距容器。" note="Row gutter 使用行负边距 + 列左右 padding；Space 使用 CSS gap，App 蒸汽模式需 HBuilderX >= 5.33 基线（低版本间距为 0，可改用 Row/Col gutter 或自加 margin）。">
+  <demo-page title="Layout 布局 / Space 间距" desc="24 栅格 flex 布局与子元素间距容器。" note="Space 在 App 端需 HBuilderX >= 5.33 基线（低版本间距为 0，可用 Row/Col gutter 或自加 margin 替代）；其余端差异待真机验收。">
     <view class="demo-group">
       <text class="demo-group-title">Row / Col 布局</text>
       <text class="demo-group-desc">24 栅格、gutter 间距、justify / align / offset</text>

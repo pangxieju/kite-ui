@@ -13,7 +13,7 @@ function onChange(name: string, active: boolean): void {
 </script>
 
 <template>
-  <demo-page title="Collapse 折叠面板" desc="折叠面板，支持手风琴、多开、默认展开、禁用与自定义标题插槽。" note="箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；首期无高度展开动画（B 级）。">
+  <demo-page title="Collapse 折叠面板" desc="折叠面板，支持手风琴、多开、默认展开、禁用与自定义标题插槽。" note="首期无高度展开动画，采用内容渐显（B 级差异）；其余端差异待真机验收。">
     <demo-block block-id="basic" title="基础用法" desc="v-model 为 string[]，点击标题切换">
       <kt-collapse v-model="active0" @change="onChange">
         <kt-collapse-item name="1" title="标题一" value="内容">

@@ -10,35 +10,38 @@
 
 <KtDemo title="基础用法" route="toast" block="basic" desc="页面挂载 &lt;kt-toast&gt; 宿主后调用函数式 API；默认 2000ms 自动关闭。">
 
-```vue
-import { showToast } from '@/uni_modules/kite-ui/index' showToast({ message: '这是一条文字提示' })
-showToast({ message: '3 秒后关闭', duration: 3000 })
+```ts
+import { showToast } from "@/uni_modules/kite-ui/index";
+showToast({ message: "这是一条文字提示" });
+showToast({ message: "3 秒后关闭", duration: 3000 });
 ```
 
 </KtDemo>
 
 <KtDemo title="位置" route="toast" block="position" desc="position 支持 center（默认）/ top / bottom（各距边 10% 屏高）。">
 
-```vue
-showToast({ message: '顶部提示', position: 'top' }) showToast({ message: '底部提示', position:
-'bottom' })
+```ts
+showToast({ message: "顶部提示", position: "top" });
+showToast({ message: "底部提示", position: "bottom" });
 ```
 
 </KtDemo>
 
 <KtDemo title="状态" route="toast" block="status" desc="loading / success / fail；加载态默认不自动关闭且拦截点击。">
 
-```vue
-showLoadingToast({ message: '加载中...', forbidClick: true, duration: 0 }) showSuccessToast({
-message: '成功' }) showFailToast({ message: '失败' }) closeToast()
+```ts
+showLoadingToast({ message: "加载中...", forbidClick: true, duration: 0 });
+showSuccessToast({ message: "成功" });
+showFailToast({ message: "失败" });
+closeToast();
 ```
 
 </KtDemo>
 
 <KtDemo title="禁止点击与时长" route="toast" block="options" desc="forbidClick 期间拦截底层点击；新提示替换旧提示并重置计时。">
 
-```vue
-showToast({ message: '期间拦截点击', forbidClick: true, duration: 1500 })
+```ts
+showToast({ message: "期间拦截点击", forbidClick: true, duration: 1500 });
 ```
 
 </KtDemo>
@@ -89,7 +92,9 @@ _无_
 
 ## 与 Vant 4 的 API 差异
 
-首期对 Vant 4 的有意识取舍（类型收敛、Tabs 布局、Tabbar 无 route、Text 单行省略、Space gap 基线等）统一维护在仓库 `packages/components/README.md` 的「与 Vant 4 的 API 差异（首期）」一节，组件页不重复维护细节。
+本组件与 Vant 4 的 API 无首期差异。
+
+完整清单（含原因与后续计划）见仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」，本页只列本组件相关条目。
 
 ## 相关
 

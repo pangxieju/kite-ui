@@ -110,7 +110,11 @@ _无_
 
 ## 与 Vant 4 的 API 差异
 
-首期对 Vant 4 的有意识取舍（类型收敛、Tabs 布局、Tabbar 无 route、Text 单行省略、Space gap 基线等）统一维护在仓库 `packages/components/README.md` 的「与 Vant 4 的 API 差异（首期）」一节，组件页不重复维护细节。
+- [`#2`](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)：v-model 名称固定为 string
+- [`#3`](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)：等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入）、仅 line 风格
+- [`#11`](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)：首期不做 swipeable 手势与 animated 切换
+
+完整清单（含原因与后续计划）见仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」，本页只列本组件相关条目。
 
 ## 相关
 

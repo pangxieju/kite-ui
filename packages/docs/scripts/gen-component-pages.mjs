@@ -10,6 +10,7 @@ import {
   KITE_CATEGORIES,
   KITE_PLATFORMS,
   KITE_STATUS,
+  KITE_DIFFS,
 } from "../.vitepress/component-data.mjs";
 import { KITE_DEMOS } from "../.vitepress/demo-data.mjs";
 import { PROP_ZH } from "../.vitepress/i18n-api.mjs";
@@ -157,7 +158,11 @@ function buildPage(comp) {
     if (demo.desc) attrs.push(`desc="${escapeCell(demo.desc).replace(/"/g, "&quot;")}"`);
     lines.push(`<KtDemo ${attrs.join(" ")}>`);
     lines.push("");
-    lines.push("```vue");
+    const fenceLang =
+      comp.id === "toast" || (comp.id === "dialog" && demo.block !== "component")
+        ? "ts"
+        : demo.lang || "vue";
+    lines.push("```" + fenceLang);
     lines.push(demo.code);
     lines.push("```");
     lines.push("");
@@ -219,8 +224,19 @@ function buildPage(comp) {
   lines.push("");
   lines.push("## 与 Vant 4 的 API 差异");
   lines.push("");
+  const diffItems = KITE_DIFFS[comp.id];
+  if (diffItems && diffItems.length > 0) {
+    for (const item of diffItems) {
+      lines.push(
+        `- [\`#${item.no}\`](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)：${item.text}`,
+      );
+    }
+  } else {
+    lines.push("本组件与 Vant 4 的 API 无首期差异。");
+  }
+  lines.push("");
   lines.push(
-    "首期对 Vant 4 的有意识取舍（类型收敛、Tabs 布局、Tabbar 无 route、Text 单行省略、Space gap 基线等）统一维护在仓库 `packages/components/README.md` 的「与 Vant 4 的 API 差异（首期）」一节，组件页不重复维护细节。",
+    "完整清单（含原因与后续计划）见仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」，本页只列本组件相关条目。",
   );
   lines.push("");
   lines.push("## 相关");
