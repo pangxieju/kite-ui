@@ -1,0 +1,43 @@
+{
+  "name": "kite-ui-icons",
+  "version": "0.1.0",
+  "$comment": "Kite UI first-stage icon list (30 semantic icons). 'unicode' is the glyph code point in the bundled kt-icon.ttf (converted from @vant/icons v3, MIT). 'source' records the upstream glyph so the font can be regenerated. loading is rendered as a CSS ring by kt-icon and has no glyph.",
+  "font": {
+    "family": "kt-icon",
+    "file": "dist/kt-icon.ttf",
+    "sourcePackage": "@vant/icons@3.0.2",
+    "sourceLicense": "MIT"
+  },
+  "icons": [
+    { "name": "arrow-left", "unicode": "e668", "source": "arrow-left", "group": "arrow" },
+    { "name": "arrow-right", "unicode": "e660", "source": "arrow", "group": "arrow" },
+    { "name": "arrow-up", "unicode": "e65f", "source": "arrow-up", "group": "arrow" },
+    { "name": "arrow-down", "unicode": "e65e", "source": "arrow-down", "group": "arrow" },
+    { "name": "close", "unicode": "e6a7", "source": "cross", "group": "action" },
+    { "name": "check", "unicode": "e68d", "source": "checked", "group": "action" },
+    { "name": "plus", "unicode": "e6fa", "source": "plus", "group": "action" },
+    { "name": "minus", "unicode": "e6ee", "source": "minus", "group": "action" },
+    { "name": "more", "unicode": "e6e1", "source": "more", "group": "action" },
+    { "name": "search", "unicode": "e710", "source": "search", "group": "action" },
+    { "name": "delete", "unicode": "e6a4", "source": "delete", "group": "action" },
+    { "name": "edit", "unicode": "e6a8", "source": "edit", "group": "action" },
+    { "name": "refresh", "unicode": "e70d", "source": "replay", "group": "action" },
+    { "name": "setting", "unicode": "e717", "source": "setting", "group": "action" },
+    { "name": "success", "unicode": "e728", "source": "success", "group": "status" },
+    { "name": "fail", "unicode": "e6b7", "source": "fail", "group": "status" },
+    { "name": "warn", "unicode": "e740", "source": "warning", "group": "status" },
+    { "name": "info", "unicode": "e6cf", "source": "info", "group": "status" },
+    { "name": "loading", "unicode": "", "source": "", "group": "status" },
+    { "name": "clock", "unicode": "e68e", "source": "clock", "group": "status" },
+    { "name": "star", "unicode": "e722", "source": "star-o", "group": "content" },
+    { "name": "star-filled", "unicode": "e727", "source": "star", "group": "content" },
+    { "name": "like", "unicode": "e6d7", "source": "like-o", "group": "content" },
+    { "name": "like-filled", "unicode": "e6d4", "source": "like", "group": "content" },
+    { "name": "eye", "unicode": "e6b0", "source": "eye", "group": "content" },
+    { "name": "eye-close", "unicode": "e691", "source": "closed-eye", "group": "content" },
+    { "name": "image", "unicode": "e708", "source": "photo", "group": "content" },
+    { "name": "home", "unicode": "e73a", "source": "wap-home", "group": "entry" },
+    { "name": "cart", "unicode": "e684", "source": "cart", "group": "entry" },
+    { "name": "user", "unicode": "e642", "source": "user", "group": "entry" }
+  ]
+}

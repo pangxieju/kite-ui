@@ -1,0 +1,191 @@
+<script setup lang="ts">
+import { computed, ref, useSlots } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import type { KtCellProps } from './types'
+
+defineOptions({
+  name: 'kt-cell'
+})
+
+const props = withDefaults(defineProps<KtCellProps>(), {
+  title: '',
+  label: '',
+  value: '',
+  icon: '',
+  isLink: false,
+  clickable: false,
+  border: true,
+  center: false,
+  size: 'normal',
+  disabled: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  click: [event: any]
+}>()
+
+const slots = useSlots()
+const pressed = ref(false)
+
+const interactive = computed((): boolean => (props.clickable || props.isLink) && !props.disabled)
+
+const showLink = computed((): boolean => (props.isLink || props.clickable) && !props.disabled)
+
+const hasTitle = computed((): boolean => props.title != '' || slots.title != null)
+
+const hasValue = computed((): boolean => props.value != '' || slots.default != null)
+
+const bodyClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.size == 'large') list.push('kt-cell__body--large')
+  if (props.center) list.push('kt-cell__body--center')
+  if (pressed.value && interactive.value) list.push('kt-cell__body--pressed')
+  if (props.disabled) list.push('kt-cell__body--disabled')
+  return list
+})
+
+function onPressStart(): void {
+  if (!interactive.value) return
+  pressed.value = true
+}
+
+function onPressEnd(): void {
+  pressed.value = false
+}
+
+function onClick(event: any): void {
+  if (props.disabled) return
+  if (!interactive.value) return
+  emit('click', event)
+}
+</script>
+
+<template>
+  <view class="kt-cell" :class="[customClass]" :style="customStyle">
+    <view
+      class="kt-cell__body"
+      :class="bodyClass"
+      @touchstart="onPressStart"
+      @touchend="onPressEnd"
+      @touchcancel="onPressEnd"
+      @touchmove="onPressEnd"
+      @click="onClick"
+    >
+      <view v-if="icon != ''" class="kt-cell__left-icon">
+        <kt-icon :name="icon" :size="16" color="var(--kt-text-color-3)" />
+      </view>
+      <view class="kt-cell__title">
+        <text v-if="hasTitle" class="kt-cell__title-text"><slot name="title">{{ title }}</slot></text>
+        <text v-if="label != ''" class="kt-cell__label">{{ label }}</text>
+      </view>
+      <view v-if="hasValue" class="kt-cell__value">
+        <text class="kt-cell__value-text"><slot>{{ value }}</slot></text>
+      </view>
+      <view v-if="showLink" class="kt-cell__right-icon">
+        <kt-icon name="arrow-right" :size="16" color="var(--kt-text-color-3)" />
+      </view>
+    </view>
+    <view v-if="border" class="kt-cell__border"></view>
+  </view>
+</template>
+
+<style>
+  .kt-cell {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--kt-background);
+  }
+
+  .kt-cell__body {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: var(--kt-background);
+  }
+
+  .kt-cell__body--center {
+    align-items: center;
+  }
+
+  .kt-cell__body--large {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .kt-cell__body--pressed {
+    background-color: var(--kt-active-color);
+  }
+
+  .kt-cell__body--disabled {
+    opacity: var(--kt-disabled-opacity);
+  }
+
+  .kt-cell__left-icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    height: 24px;
+  }
+
+  .kt-cell__title {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kt-cell__title-text {
+    font-size: var(--kt-font-size-md);
+    line-height: 24px;
+    color: var(--kt-text-color);
+  }
+
+  .kt-cell__label {
+    font-size: var(--kt-font-size-sm);
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .kt-cell__value {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    max-width: 50%;
+    height: 24px;
+  }
+
+  .kt-cell__value-text {
+    font-size: var(--kt-font-size-sm);
+    line-height: 18px;
+    color: var(--kt-text-color-2);
+    text-align: right;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .kt-cell__right-icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    height: 24px;
+  }
+
+  .kt-cell__border {
+    height: 1px;
+    margin-left: 16px;
+    background-color: var(--kt-border-color);
+  }
+</style>

@@ -1,0 +1,111 @@
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { loadKtIconFont } from '../../theme/icon-font'
+import { ktThemeStyle } from '../../theme/tokens'
+import { ktGlobalConfig } from '../../composables/config'
+import type { KtConfigProviderProps, KtConfigTheme } from './types'
+
+defineOptions({
+  name: 'kt-config-provider'
+})
+
+const props = withDefaults(defineProps<KtConfigProviderProps>(), {
+  theme: 'auto',
+  locale: 'zh-CN',
+  themeVars: () => ({} as Record<string, string>),
+  zIndexBase: 0,
+  customClass: '',
+  customStyle: ''
+})
+
+const systemDark = ref(false)
+
+function detectSystemDark(): boolean {
+  try {
+    const info = uni.getAppBaseInfo()
+    if (info.appTheme == 'dark') return true
+    if (info.appTheme == 'light') return false
+    if (info.hostTheme == 'dark') return true
+  } catch (_e) {
+    // getAppBaseInfo not available: keep light
+  }
+  return false
+}
+
+let listening = false
+
+function startThemeListeners(): void {
+  if (listening) return
+  listening = true
+  try {
+    uni.onAppThemeChange((_res: any) => {
+      systemDark.value = detectSystemDark()
+    })
+  } catch (_e) {}
+  try {
+    uni.onHostThemeChange((_res: any) => {
+      systemDark.value = detectSystemDark()
+    })
+  } catch (_e) {}
+}
+
+function stopThemeListeners(): void {
+  if (!listening) return
+  listening = false
+  try {
+    uni.offAppThemeChange()
+  } catch (_e) {}
+  try {
+    uni.offHostThemeChange()
+  } catch (_e) {}
+}
+
+const resolvedTheme = computed((): string => {
+  const setting: KtConfigTheme = props.theme
+  if (setting == 'dark') return 'dark'
+  if (setting == 'light') return 'light'
+  return systemDark.value ? 'dark' : 'light'
+})
+
+const themeClass = computed((): string => resolvedTheme.value == 'dark' ? 'kt-theme-dark' : 'kt-theme-light')
+
+const rootStyle = computed((): string => {
+  let style = ktThemeStyle(resolvedTheme.value, props.themeVars)
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+
+function syncGlobalConfig(): void {
+  ktGlobalConfig.theme = props.theme
+  ktGlobalConfig.locale = props.locale
+  ktGlobalConfig.zIndexBase = props.zIndexBase
+}
+
+watch(() => props.theme, () => syncGlobalConfig())
+watch(() => props.locale, () => syncGlobalConfig())
+watch(() => props.zIndexBase, () => syncGlobalConfig())
+
+onMounted(() => {
+  loadKtIconFont()
+  systemDark.value = detectSystemDark()
+  startThemeListeners()
+  syncGlobalConfig()
+})
+
+onUnmounted(() => {
+  stopThemeListeners()
+})
+</script>
+
+<template>
+  <view class="kt-config-provider" :class="[themeClass, customClass]" :style="rootStyle">
+    <slot></slot>
+  </view>
+</template>
+
+<style>
+  .kt-config-provider {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

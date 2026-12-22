@@ -1,0 +1,135 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import {
+  showDialog,
+  showConfirmDialog
+} from '../../uni_modules/kite-ui/index'
+
+const componentShow = ref(false)
+const componentResult = ref('')
+const functionalResult = ref('')
+
+function openComponent(): void {
+  componentResult.value = ''
+  componentShow.value = true
+}
+
+function openComponentWithBeforeClose(): void {
+  componentShow.value = true
+}
+
+function basicDialog(): void {
+  showDialog({
+    title: '标题',
+    message: '这是一段弹窗内容'
+  }).then((action) => {
+    functionalResult.value = 'showDialog -> ' + action
+  })
+}
+
+function confirmDialog(): void {
+  showConfirmDialog({
+    title: '确认操作',
+    message: '确定要执行该操作吗？'
+  }).then((action) => {
+    functionalResult.value = 'showConfirmDialog -> ' + action
+  })
+}
+
+function beforeCloseDialog(): void {
+  showConfirmDialog({
+    title: '异步拦截',
+    message: '点击确认后 1 秒才关闭（beforeClose 返回 Promise）',
+    beforeClose: (action) => {
+      if (action == 'confirm') {
+        return new Promise<boolean>((resolve) => {
+          setTimeout(() => {
+            resolve(true)
+          }, 1000)
+        })
+      }
+      return true
+    }
+  }).then((action) => {
+    functionalResult.value = 'beforeClose -> ' + action
+  })
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">函数式调用</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button type="primary" @click="basicDialog">基础弹窗</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" @click="confirmDialog">确认弹窗</kt-button></view>
+          <view class="demo-item"><kt-button type="primary" @click="beforeCloseDialog">异步 beforeClose</kt-button></view>
+        </view>
+        <text class="demo-note">结果：{{ functionalResult == '' ? '无' : functionalResult }}</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">组件式调用（v-model:show）</text>
+        <view class="demo-row">
+          <view class="demo-item"><kt-button @click="openComponent">组件式 Dialog</kt-button></view>
+        </view>
+        <text class="demo-note">结果：{{ componentResult == '' ? '无' : componentResult }}</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">函数式调用依赖当前页面挂载 &lt;kt-dialog&gt;&lt;/kt-dialog&gt;；组件式用法同一组件通过 props.show 控制。beforeClose 返回 Promise 时确认按钮进入 loading（禁用态）。</text>
+      </view>
+
+      <kt-dialog
+        v-model:show="componentShow"
+        title="组件式 Dialog"
+        message="通过 props 与事件控制"
+        show-cancel-button
+        @confirm="componentResult = 'component -> confirm'"
+        @cancel="componentResult = 'component -> cancel'"
+      ></kt-dialog>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .demo-item {
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+</style>

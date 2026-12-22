@@ -1,0 +1,17 @@
+<script setup lang="ts">
+import { loadKtIconFont } from './uni_modules/kite-ui/index'
+
+onLaunch(() => {
+  // Preload the icon font as early as possible; ConfigProvider also calls this lazily.
+  loadKtIconFont()
+})
+</script>
+
+<style>
+@import './uni_modules/kite-ui/theme/vars.scss';
+
+page {
+  background-color: var(--kt-background-2);
+  color: var(--kt-text-color);
+}
+</style>

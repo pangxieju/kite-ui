@@ -1,0 +1,105 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import type { KtThemeSetting } from '../../uni_modules/kite-ui/index'
+
+const theme = ref<KtThemeSetting>('auto')
+const locale = ref('zh-CN')
+
+const themeLabel = computed((): string => {
+  if (theme.value == 'dark') return 'Dark'
+  if (theme.value == 'light') return 'Light'
+  return 'Auto'
+})
+
+function toggleTheme(): void {
+  if (theme.value == 'auto') theme.value = 'light'
+  else if (theme.value == 'light') theme.value = 'dark'
+  else theme.value = 'auto'
+}
+
+function toggleLocale(): void {
+  locale.value = locale.value == 'zh-CN' ? 'en-US' : 'zh-CN'
+}
+
+function openPage(path: string): void {
+  uni.navigateTo({ url: path })
+}
+</script>
+
+<template>
+  <kt-config-provider :theme="theme" :locale="locale">
+    <view class="demo-page">
+      <view class="demo-header">
+        <text class="demo-title">Kite UI</text>
+        <text class="demo-subtitle">uni-app x UI kit · Vant 4 design language</text>
+        <view class="demo-header-actions">
+          <view class="demo-action"><kt-button size="small" plain type="primary" @click="toggleTheme">Theme: {{ themeLabel }}</kt-button></view>
+          <view class="demo-action"><kt-button size="small" plain type="primary" @click="toggleLocale">Locale: {{ locale }}</kt-button></view>
+        </view>
+      </view>
+
+      <kt-cell-group title="Components / 阶段 A">
+        <kt-cell title="Button 按钮" label="点击、类型、尺寸、加载、禁用" is-link @click="openPage('/pages/button/index')" />
+        <kt-cell title="Cell 单元格" label="CellGroup、箭头、插槽、分割线" is-link @click="openPage('/pages/cell/index')" />
+        <kt-cell title="Icon 图标" label="30 个首期图标、尺寸档位、着色" is-link @click="openPage('/pages/icon/index')" />
+        <kt-cell title="Popup 弹出层" label="方向、遮罩、圆角、动效" is-link @click="openPage('/pages/popup/index')" />
+        <kt-cell title="Toast 轻提示" label="文字、加载、成功、失败" is-link @click="openPage('/pages/toast/index')" />
+        <kt-cell title="Dialog 弹出框" label="组件式与函数式、beforeClose" is-link @click="openPage('/pages/dialog/index')" />
+      </kt-cell-group>
+
+      <view class="demo-section">
+        <text class="demo-note">全端目标：Android / iOS / HarmonyOS next / Web(H5) / 微信小程序。每个组件页底部有兼容性说明，兼容性表格见文档站。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-header {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 16px;
+  }
+
+  .demo-title {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+  }
+
+  .demo-subtitle {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--kt-text-color-3);
+  }
+
+  .demo-header-actions {
+    display: flex;
+    flex-direction: row;
+    margin-top: 12px;
+  }
+
+  .demo-action {
+    margin-right: 8px;
+  }
+
+  .demo-section {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-top: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+</style>

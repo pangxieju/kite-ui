@@ -1,0 +1,82 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const clicked = ref('')
+
+function onCellClick(name: string): void {
+  clicked.value = name
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <kt-cell-group title="基础用法">
+        <kt-cell title="单元格" value="内容" />
+        <kt-cell title="单元格" value="内容" label="描述信息" />
+        <kt-cell title="单元格" value="内容" icon="setting" is-link @click="onCellClick('icon')" />
+      </kt-cell-group>
+
+      <kt-cell-group title="可点击 + 箭头（自动）" :border="false">
+        <kt-cell title="可点击单元格" label="点击整行触发 click" clickable @click="onCellClick('clickable')" />
+        <kt-cell title="禁用单元格" value="disabled" clickable disabled @click="onCellClick('disabled')" />
+        <kt-cell title="垂直居中" value="center" icon="user" center clickable @click="onCellClick('center')" />
+      </kt-cell-group>
+
+      <kt-cell-group title="大尺寸 CellGroup" inset>
+        <kt-cell title="大尺寸单元格" value="large" size="large" />
+        <kt-cell title="自定义标题插槽" value="插槽">
+          <template #title>
+            <text class="demo-slot-title">标题插槽</text>
+          </template>
+        </kt-cell>
+        <kt-cell title="自定义右侧插槽">
+          <kt-button type="primary" size="mini">操作</kt-button>
+        </kt-cell>
+      </kt-cell-group>
+
+      <view class="demo-block">
+        <text class="demo-note">最近点击：{{ clicked == '' ? '无' : clicked }}</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">五端目标：Android / iOS / HarmonyOS next / Web / 微信小程序。分割线用独立 view 实现（不依赖兄弟选择器与伪类），由各组件的 border 属性控制。inset 圆角裁剪使用 overflow: hidden（真机实测待回填）。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .demo-slot-title {
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--kt-primary-color);
+  }
+</style>

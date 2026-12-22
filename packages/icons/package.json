@@ -1,0 +1,15 @@
+{
+  "name": "@kite-ui/icons",
+  "version": "0.1.0",
+  "description": "Kite UI first-stage icon set (30 icons) and build script",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "files": [
+    "icons.json",
+    "dist",
+    "README.md"
+  ]
+}

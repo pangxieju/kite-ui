@@ -1,0 +1,305 @@
+<script setup lang="ts">
+import { computed, onUnmounted, ref, watch } from 'vue'
+import type { KtPopupProps } from './types'
+
+defineOptions({
+  name: 'kt-popup'
+})
+
+const props = withDefaults(defineProps<KtPopupProps>(), {
+  show: false,
+  position: 'center',
+  round: true,
+  overlay: true,
+  closeOnClickOverlay: true,
+  duration: 0.3,
+  overlayStyle: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:show': [value: boolean]
+  open: []
+  opened: []
+  close: []
+  closed: []
+  clickOverlay: []
+}>()
+
+const rendered = ref(false)
+const visible = ref(false)
+let closing = false
+let enterTimer: ReturnType<typeof setTimeout> | undefined = undefined
+let exitTimer: ReturnType<typeof setTimeout> | undefined = undefined
+let openedTimer: ReturnType<typeof setTimeout> | undefined = undefined
+
+const durationSec = computed((): number => {
+  const d = props.duration
+  return d != null && d > 0 ? d : 0
+})
+
+const durationMs = computed((): number => durationSec.value * 1000)
+
+function clearTimers(): void {
+  if (enterTimer != null) {
+    clearTimeout(enterTimer)
+    enterTimer = undefined
+  }
+  if (exitTimer != null) {
+    clearTimeout(exitTimer)
+    exitTimer = undefined
+  }
+  if (openedTimer != null) {
+    clearTimeout(openedTimer)
+    openedTimer = undefined
+  }
+}
+
+function open(): void {
+  if (rendered.value && visible.value) return
+  clearTimers()
+  closing = false
+  rendered.value = true
+  emit('open')
+  if (durationMs.value <= 0) {
+    visible.value = true
+    emit('opened')
+    return
+  }
+  // Let the hidden state render first so the transition class change animates.
+  enterTimer = setTimeout(() => {
+    enterTimer = undefined
+    visible.value = true
+    openedTimer = setTimeout(() => {
+      openedTimer = undefined
+      emit('opened')
+    }, durationMs.value)
+  }, 20)
+}
+
+function close(): void {
+  if (!rendered.value || closing) return
+  closing = true
+  clearTimers()
+  emit('close')
+  visible.value = false
+  if (durationMs.value <= 0) {
+    rendered.value = false
+    closing = false
+    emit('closed')
+    return
+  }
+  exitTimer = setTimeout(() => {
+    exitTimer = undefined
+    rendered.value = false
+    closing = false
+    emit('closed')
+  }, durationMs.value)
+}
+
+function onOverlayClick(): void {
+  if (!props.closeOnClickOverlay) return
+  emit('clickOverlay')
+  emit('update:show', false)
+  close()
+}
+
+watch(
+  () => props.show,
+  (value: boolean) => {
+    if (value) {
+      open()
+    } else {
+      close()
+    }
+  },
+  { immediate: true }
+)
+
+onUnmounted(() => {
+  clearTimers()
+})
+
+defineExpose({
+  open,
+  close
+})
+
+const rootClass = computed((): string[] => ['kt-popup-root--' + props.position])
+
+const contentClass = computed((): string[] => {
+  const list: string[] = [
+    'kt-popup__content--' + props.position,
+    props.customClass
+  ]
+  if (props.round) list.push('kt-popup__content--round')
+  if (visible.value) list.push('kt-popup__content--show')
+  return list
+})
+
+const contentStyle = computed((): string => {
+  let style = 'transition-duration:' + durationSec.value + 's;'
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+
+const overlayBindStyle = computed((): string => {
+  let style = 'transition-duration:' + durationSec.value + 's;'
+  if (props.overlayStyle != '') style += props.overlayStyle
+  return style
+})
+</script>
+
+<template>
+  <view v-if="rendered" class="kt-popup-root" :class="rootClass">
+    <view
+      v-if="overlay"
+      class="kt-popup__overlay"
+      :class="[visible ? 'kt-popup__overlay--show' : '']"
+      :style="overlayBindStyle"
+      @click="onOverlayClick"
+    ></view>
+    <view class="kt-popup__content" :class="contentClass" :style="contentStyle">
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-popup-root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 1001;
+    --kt-popup-radius: 16px;
+  }
+
+  .kt-popup-root--center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kt-popup-root--top {
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .kt-popup-root--bottom {
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+
+  .kt-popup-root--left {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .kt-popup-root--right {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+
+  .kt-popup__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--kt-overlay-color);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+  }
+
+  .kt-popup__overlay--show {
+    opacity: 1;
+  }
+
+  .kt-popup__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--kt-background);
+    overflow: hidden;
+    transition-property: opacity, transform;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+  }
+
+  /* Positions */
+  .kt-popup__content--center {
+    max-width: 90%;
+    max-height: 90%;
+    opacity: 0;
+  }
+
+  .kt-popup__content--center.kt-popup__content--show {
+    opacity: 1;
+  }
+
+  .kt-popup__content--top {
+    width: 100%;
+    transform: translateY(-100%);
+  }
+
+  .kt-popup__content--bottom {
+    width: 100%;
+    padding-bottom: var(--kt-safe-area-bottom, 0px);
+    transform: translateY(100%);
+  }
+
+  .kt-popup__content--left {
+    width: 80%;
+    height: 100%;
+    transform: translateX(-100%);
+  }
+
+  .kt-popup__content--right {
+    width: 80%;
+    height: 100%;
+    transform: translateX(100%);
+  }
+
+  .kt-popup__content--top.kt-popup__content--show,
+  .kt-popup__content--bottom.kt-popup__content--show {
+    transform: translateY(0);
+  }
+
+  .kt-popup__content--left.kt-popup__content--show,
+  .kt-popup__content--right.kt-popup__content--show {
+    transform: translateX(0);
+  }
+
+  /* Radius */
+  .kt-popup__content--center.kt-popup__content--round {
+    border-radius: var(--kt-radius-lg);
+  }
+
+  .kt-popup__content--bottom.kt-popup__content--round {
+    border-top-left-radius: var(--kt-popup-radius);
+    border-top-right-radius: var(--kt-popup-radius);
+  }
+
+  .kt-popup__content--top.kt-popup__content--round {
+    border-bottom-left-radius: var(--kt-popup-radius);
+    border-bottom-right-radius: var(--kt-popup-radius);
+  }
+
+  .kt-popup__content--left.kt-popup__content--round {
+    border-top-right-radius: var(--kt-popup-radius);
+    border-bottom-right-radius: var(--kt-popup-radius);
+  }
+
+  .kt-popup__content--right.kt-popup__content--round {
+    border-top-left-radius: var(--kt-popup-radius);
+    border-bottom-left-radius: var(--kt-popup-radius);
+  }
+</style>
