@@ -10,12 +10,12 @@
   --kt-warning-color: #ff976a;
   --kt-warning-color-light: #fff7ed;
   --kt-text-color: #323233;
-  --kt-text-color-2: #646566;
-  --kt-text-color-3: #969799;
+  --kt-text-color-2: #969799;
+  --kt-text-color-3: #c8c9cc;
   --kt-text-color-4: #c8c9cc;
-  --kt-background: #ffffff;
-  --kt-background-2: #f7f8fa;
-  --kt-background-3: #f2f3f5;
+  --kt-background: #f7f8fa;
+  --kt-background-2: #ffffff;
+  --kt-background-3: #ffffff;
   --kt-border-color: #ebedf0;
   --kt-active-color: #f2f3f5;
   --kt-active-opacity: 0.6;
@@ -44,8 +44,8 @@
   --kt-padding-xs: 8px;
   --kt-padding-sm: 12px;
   --kt-padding-md: 16px;
-  --kt-padding-lg: 20px;
-  --kt-padding-xl: 24px;
+  --kt-padding-lg: 24px;
+  --kt-padding-xl: 32px;
   --kt-padding-xxl: 32px;
   --kt-size-mini: 24px;
   --kt-size-small: 32px;
@@ -66,6 +66,11 @@
   --kt-safe-area-bottom: var(--uni-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --kt-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --kt-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --kt-gray-7: #646566;
+  --kt-line-height-xs: 14px;
+  --kt-line-height-sm: 18px;
+  --kt-line-height-md: 20px;
+  --kt-line-height-lg: 22px;
 }
 
 .dark,
@@ -79,14 +84,14 @@
   --kt-warning-color: #ffa57d;
   --kt-warning-color-light: #35251b;
   --kt-text-color: #f5f5f5;
-  --kt-text-color-2: #a6a6ab;
-  --kt-text-color-3: #6c6c70;
+  --kt-text-color-2: #707070;
+  --kt-text-color-3: #4d4d4d;
   --kt-text-color-4: #48484a;
-  --kt-background: #1c1c1e;
-  --kt-background-2: #000000;
-  --kt-background-3: #2c2c2e;
-  --kt-border-color: #38383a;
-  --kt-active-color: #2c2c2e;
+  --kt-background: #000000;
+  --kt-background-2: #1c1c1e;
+  --kt-background-3: #37363b;
+  --kt-border-color: #3a3a3c;
+  --kt-active-color: #3a3a3c;
   --kt-active-opacity: 0.6;
   --kt-disabled-opacity: 0.5;
   --kt-overlay-color: rgba(0, 0, 0, 0.8);
@@ -113,8 +118,8 @@
   --kt-padding-xs: 8px;
   --kt-padding-sm: 12px;
   --kt-padding-md: 16px;
-  --kt-padding-lg: 20px;
-  --kt-padding-xl: 24px;
+  --kt-padding-lg: 24px;
+  --kt-padding-xl: 32px;
   --kt-padding-xxl: 32px;
   --kt-size-mini: 24px;
   --kt-size-small: 32px;
@@ -135,4 +140,9 @@
   --kt-safe-area-bottom: var(--uni-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   --kt-shadow-sm: none;
   --kt-shadow-md: none;
+  --kt-gray-7: #646566;
+  --kt-line-height-xs: 14px;
+  --kt-line-height-sm: 18px;
+  --kt-line-height-md: 20px;
+  --kt-line-height-lg: 22px;
 }
