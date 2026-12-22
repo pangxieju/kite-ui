@@ -1,0 +1,282 @@
+# Vant 4.10.2 design reference (generated 2026-12-22)
+# Source: npm vant@4.10.2 es/style/base.css + es/<component>/index.css (unpkg)
+
+## Global tokens (light defaults; dark overrides context shows in spec)
+--van-active-color: #3a3a3c
+--van-active-color: var(--van-gray-2)
+--van-active-opacity: .6
+--van-background-2: #1c1c1e
+--van-background-2: var(--van-white)
+--van-background-3: #37363b
+--van-background-3: var(--van-white)
+--van-background: #000
+--van-background: var(--van-gray-1)
+--van-base-font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Segoe UI, Arial, Roboto, "PingFang SC", "miui", "Hiragino Sans GB", "Microsoft Yahei", sans-serif
+--van-black: #000
+--van-blue: #1989fa
+--van-border-color: #3a3a3c
+--van-border-color: var(--van-gray-3)
+--van-border-width: 1px
+--van-danger-color: var(--van-red)
+--van-disabled-opacity: .5
+--van-duration-base: .3s
+--van-duration-fast: .2s
+--van-ease-in: ease-in
+--van-ease-out: ease-out
+--van-font-bold: 600
+--van-font-size-lg: 16px
+--van-font-size-md: 14px
+--van-font-size-sm: 12px
+--van-font-size-xs: 10px
+--van-gradient-orange: linear-gradient(to right, #ffd01e, #ff8917)
+--van-gradient-red: linear-gradient(to right, #ff6034, #ee0a24)
+--van-gray-1: #f7f8fa
+--van-gray-2: #f2f3f5
+--van-gray-3: #ebedf0
+--van-gray-4: #dcdee0
+--van-gray-5: #c8c9cc
+--van-gray-6: #969799
+--van-gray-7: #646566
+--van-gray-8: #323233
+--van-green: #07c160
+--van-line-height-lg: 22px
+--van-line-height-md: 20px
+--van-line-height-sm: 18px
+--van-line-height-xs: 14px
+--van-orange-dark: #ed6a0c
+--van-orange-light: #fffbe8
+--van-orange: #ff976a
+--van-padding-base: 4px
+--van-padding-lg: 24px
+--van-padding-md: 16px
+--van-padding-sm: 12px
+--van-padding-xl: 32px
+--van-padding-xs: 8px
+--van-price-font: avenir-heavy, "PingFang SC", helvetica neue, arial, sans-serif
+--van-primary-color: var(--van-blue)
+--van-radius-lg: 8px
+--van-radius-max: 999px
+--van-radius-md: 4px
+--van-radius-sm: 2px
+--van-red: #ee0a24
+--van-success-color: var(--van-green)
+--van-text-color-2: #707070
+--van-text-color-2: var(--van-gray-6)
+--van-text-color-3: #4d4d4d
+--van-text-color-3: var(--van-gray-5)
+--van-text-color: #f5f5f5
+--van-text-color: var(--van-gray-8)
+--van-warning-color: var(--van-orange)
+--van-white: #fff
+
+## badge
+--van-badge-background: var(--van-danger-color)
+--van-badge-border-width: var(--van-border-width)
+--van-badge-color: var(--van-white)
+--van-badge-dot-color: var(--van-danger-color)
+--van-badge-dot-size: 8px
+--van-badge-font-size: var(--van-font-size-sm)
+--van-badge-font-weight: var(--van-font-bold)
+--van-badge-font: -apple-system-font, helvetica neue, arial, sans-serif
+--van-badge-padding: 0 3px
+--van-badge-size: 16px
+## button
+--van-button-border-width: var(--van-border-width)
+--van-button-danger-background: var(--van-danger-color)
+--van-button-danger-border-color: var(--van-danger-color)
+--van-button-danger-color: var(--van-white)
+--van-button-default-background: var(--van-background-2)
+--van-button-default-border-color: var(--van-gray-4)
+--van-button-default-color: var(--van-text-color)
+--van-button-default-font-size: var(--van-font-size-lg)
+--van-button-default-height: 44px
+--van-button-default-line-height: 1.2
+--van-button-disabled-opacity: var(--van-disabled-opacity)
+--van-button-icon-size: 1.2em
+--van-button-large-height: 50px
+--van-button-loading-icon-size: 20px
+--van-button-mini-font-size: var(--van-font-size-xs)
+--van-button-mini-height: 24px
+--van-button-mini-padding: 0 var(--van-padding-base)
+--van-button-normal-font-size: var(--van-font-size-md)
+--van-button-normal-padding: 0 15px
+--van-button-plain-background: transparent
+--van-button-plain-background: var(--van-white)
+--van-button-primary-background: var(--van-primary-color)
+--van-button-primary-border-color: var(--van-primary-color)
+--van-button-primary-color: var(--van-white)
+--van-button-radius: var(--van-radius-md)
+--van-button-round-radius: var(--van-radius-max)
+--van-button-small-font-size: var(--van-font-size-sm)
+--van-button-small-height: 32px
+--van-button-small-padding: 0 var(--van-padding-xs)
+--van-button-success-background: var(--van-success-color)
+--van-button-success-border-color: var(--van-success-color)
+--van-button-success-color: var(--van-white)
+--van-button-warning-background: var(--van-warning-color)
+--van-button-warning-border-color: var(--van-warning-color)
+--van-button-warning-color: var(--van-white)
+## cell-group
+--van-cell-group-background: var(--van-background-2)
+--van-cell-group-inset-padding: 0 var(--van-padding-md)
+--van-cell-group-inset-radius: var(--van-radius-lg)
+--van-cell-group-inset-title-padding: var(--van-padding-md) var(--van-padding-md)
+--van-cell-group-title-color: var(--van-text-color-2)
+--van-cell-group-title-font-size: var(--van-font-size-md)
+--van-cell-group-title-line-height: 16px
+--van-cell-group-title-padding: var(--van-padding-md) var(--van-padding-md)
+## cell
+--van-cell-active-color: var(--van-active-color)
+--van-cell-background: var(--van-background-2)
+--van-cell-border-color: var(--van-border-color)
+--van-cell-font-size: var(--van-font-size-md)
+--van-cell-horizontal-padding: var(--van-padding-md)
+--van-cell-icon-size: 16px
+--van-cell-label-color: var(--van-text-color-2)
+--van-cell-label-font-size: var(--van-font-size-sm)
+--van-cell-label-line-height: var(--van-line-height-sm)
+--van-cell-label-margin-top: var(--van-padding-base)
+--van-cell-large-label-font-size: var(--van-font-size-md)
+--van-cell-large-title-font-size: var(--van-font-size-lg)
+--van-cell-large-value-font-size: inherit
+--van-cell-large-vertical-padding: var(--van-padding-sm)
+--van-cell-line-height: 24px
+--van-cell-required-color: var(--van-danger-color)
+--van-cell-right-icon-color: var(--van-gray-6)
+--van-cell-text-color: var(--van-text-color)
+--van-cell-value-color: var(--van-text-color-2)
+--van-cell-value-font-size: inherit
+--van-cell-vertical-padding: 10px
+## collapse-item
+--van-collapse-item-content-background: var(--van-background-2)
+--van-collapse-item-content-font-size: var(--van-font-size-md)
+--van-collapse-item-content-line-height: 1.5
+--van-collapse-item-content-padding: var(--van-padding-sm) var(--van-padding-md)
+--van-collapse-item-content-text-color: var(--van-text-color-2)
+--van-collapse-item-duration: var(--van-duration-base)
+--van-collapse-item-title-disabled-color: var(--van-text-color-3)
+## dialog
+--van-dialog-background: var(--van-background-2)
+--van-dialog-button-height: 48px
+--van-dialog-confirm-button-text-color: var(--van-primary-color)
+--van-dialog-font-size: var(--van-font-size-lg)
+--van-dialog-has-title-message-padding-top: var(--van-padding-xs)
+--van-dialog-has-title-message-text-color: var(--van-gray-7)
+--van-dialog-header-font-weight: var(--van-font-bold)
+--van-dialog-header-isolated-padding: var(--van-padding-lg) 0
+--van-dialog-header-line-height: 24px
+--van-dialog-header-padding-top: 26px
+--van-dialog-message-font-size: var(--van-font-size-md)
+--van-dialog-message-line-height: var(--van-line-height-md)
+--van-dialog-message-max-height: 60vh
+--van-dialog-message-padding: var(--van-padding-lg)
+--van-dialog-radius: 16px
+--van-dialog-round-button-height: 36px
+--van-dialog-small-screen-width: 90%
+--van-dialog-transition: var(--van-duration-base)
+--van-dialog-width: 320px
+## divider
+--van-divider-border-color: var(--van-border-color)
+--van-divider-content-left-width: 10%
+--van-divider-content-padding: var(--van-padding-md)
+--van-divider-content-right-width: 10%
+--van-divider-font-size: var(--van-font-size-md)
+--van-divider-line-height: 24px
+--van-divider-margin: var(--van-padding-md) 0
+--van-divider-text-color: var(--van-text-color-2)
+--van-divider-vertical-margin: 0 var(--van-padding-xs)
+## empty
+--van-empty-bottom-margin-top: 24px
+--van-empty-description-color: var(--van-text-color-2)
+--van-empty-description-font-size: var(--van-font-size-md)
+--van-empty-description-line-height: var(--van-line-height-md)
+--van-empty-description-margin-top: var(--van-padding-md)
+--van-empty-description-padding: 0 60px
+--van-empty-image-size: 160px
+--van-empty-padding: var(--van-padding-xl) 0
+## grid-item
+--van-grid-item-content-active-color: var(--van-active-color)
+--van-grid-item-content-background: var(--van-background-2)
+--van-grid-item-content-padding: var(--van-padding-md) var(--van-padding-xs)
+--van-grid-item-icon-size: 28px
+--van-grid-item-text-color: var(--van-text-color)
+--van-grid-item-text-font-size: var(--van-font-size-sm)
+## image
+--van-image-error-icon-color: var(--van-gray-4)
+--van-image-error-icon-size: 32px
+--van-image-loading-icon-color: var(--van-gray-4)
+--van-image-loading-icon-size: 32px
+--van-image-placeholder-background: var(--van-background)
+--van-image-placeholder-font-size: var(--van-font-size-md)
+--van-image-placeholder-text-color: var(--van-text-color-2)
+## overlay
+--van-overlay-background: rgba(0, 0, 0, .7)
+--van-overlay-z-index: 1
+## popup
+--van-popup-background: var(--van-background-2)
+--van-popup-close-icon-color: var(--van-gray-5)
+--van-popup-close-icon-margin: 16px
+--van-popup-close-icon-size: 22px
+--van-popup-close-icon-z-index: 1
+--van-popup-round-radius: 16px
+--van-popup-transition: transform var(--van-duration-base)
+## sticky
+--van-sticky-z-index: 99
+## tabbar-item
+--van-tabbar-item-active-background: var(--van-background-2)
+--van-tabbar-item-active-color: var(--van-primary-color)
+--van-tabbar-item-font-size: var(--van-font-size-sm)
+--van-tabbar-item-icon-margin-bottom: var(--van-padding-base)
+--van-tabbar-item-icon-size: 22px
+--van-tabbar-item-line-height: 1
+--van-tabbar-item-text-color: var(--van-text-color)
+## tabbar
+--van-tabbar-background: var(--van-background-2)
+--van-tabbar-height: 50px
+--van-tabbar-z-index: 1
+## tabs
+--van-tab-active-text-color: var(--van-text-color)
+--van-tab-disabled-text-color: var(--van-text-color-3)
+--van-tab-font-size: var(--van-font-size-md)
+--van-tab-line-height: var(--van-line-height-md)
+--van-tab-text-color: var(--van-gray-7)
+--van-tabs-bottom-bar-color: var(--van-primary-color)
+--van-tabs-bottom-bar-height: 3px
+--van-tabs-bottom-bar-width: 40px
+--van-tabs-card-height: 30px
+--van-tabs-default-color: var(--van-primary-color)
+--van-tabs-line-height: 44px
+--van-tabs-nav-background: var(--van-background-2)
+## tag
+--van-tag-danger-color: var(--van-danger-color)
+--van-tag-default-color: var(--van-gray-6)
+--van-tag-font-size: var(--van-font-size-sm)
+--van-tag-large-font-size: var(--van-font-size-md)
+--van-tag-large-padding: var(--van-padding-base) var(--van-padding-xs)
+--van-tag-large-radius: var(--van-radius-md)
+--van-tag-line-height: 16px
+--van-tag-medium-padding: 2px 6px
+--van-tag-padding: 0 var(--van-padding-base)
+--van-tag-plain-background: var(--van-background-2)
+--van-tag-primary-color: var(--van-primary-color)
+--van-tag-radius: 2px
+--van-tag-round-radius: var(--van-radius-max)
+--van-tag-success-color: var(--van-success-color)
+--van-tag-text-color: var(--van-white)
+--van-tag-warning-color: var(--van-warning-color)
+## toast
+--van-toast-background: rgba(0, 0, 0, .7)
+--van-toast-default-min-height: 88px
+--van-toast-default-padding: var(--van-padding-md)
+--van-toast-default-width: 88px
+--van-toast-font-size: var(--van-font-size-md)
+--van-toast-icon-size: 36px
+--van-toast-line-height: var(--van-line-height-md)
+--van-toast-loading-icon-color: var(--van-white)
+--van-toast-max-width: 70%
+--van-toast-position-bottom-distance: 20%
+--van-toast-position-top-distance: 20%
+--van-toast-radius: var(--van-radius-lg)
+--van-toast-text-color: var(--van-white)
+--van-toast-text-min-width: 96px
+--van-toast-text-padding: var(--van-padding-xs) var(--van-padding-sm)
