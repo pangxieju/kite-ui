@@ -78,8 +78,26 @@ const report = (label, file, msg) => {
   console.log(`${label} ${file}: ${msg}`);
 };
 
+// Relative imports must resolve to a real file: HBuilderX fails the uni-app x build
+// with "Failed to resolve import source" otherwise (e.g. a component importing ./types
+// that lives in another folder).
+const IMPORT_RE = /(?:from|import)\s*\(?\s*["'](\.[^"']+)["']/g;
+function checkRelativeImports(file, source) {
+  IMPORT_RE.lastIndex = 0;
+  let m;
+  while ((m = IMPORT_RE.exec(source)) !== null) {
+    const spec = m[1];
+    const base = resolve(dirname(file), spec);
+    const candidates = [base, base + ".ts", base + ".uvue", join(base, "index.ts")];
+    if (!candidates.some((c) => existsSync(c))) {
+      report("IMPORT", file, `cannot resolve "${spec}"`);
+    }
+  }
+}
+
 for (const file of files) {
   const src = readFileSync(file, "utf8");
+  checkRelativeImports(file, src);
   if (file.endsWith(".ts")) {
     try {
       esbuild.transformSync(src, { loader: "ts", sourcefile: file });
