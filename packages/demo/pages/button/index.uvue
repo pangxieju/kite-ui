@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 import { ref } from "vue";
 
 const clicks = ref(0);
@@ -14,8 +15,8 @@ function toggleLoading(): void {
 </script>
 
 <template>
-  <demo-page title="Button 按钮" desc="按钮用于触发操作，支持类型、尺寸、朴素、圆角、加载与禁用。">
-    <demo-block block-id="types" title="按钮类型" desc="default / primary / success / warning / danger / text">
+  <demo-page title-key="page.button.title" desc-key="page.button.desc">
+    <demo-block title-key="block.button.types.title" desc-key="block.button.types.desc" block-id="types">
       <view class="demo-row">
         <view class="demo-item"><kt-button type="default" @click="onClick">Default</kt-button></view>
         <view class="demo-item"><kt-button type="primary" @click="onClick">Primary</kt-button></view>
@@ -26,10 +27,10 @@ function toggleLoading(): void {
         <view class="demo-item"><kt-button type="danger" @click="onClick">Danger</kt-button></view>
         <view class="demo-item"><kt-button type="text" @click="onClick">Text</kt-button></view>
       </view>
-      <text class="demo-note">点击次数：{{ clicks }}</text>
+      <text class="demo-note">{{ t('ui.001') }}{{ clicks }}</text>
     </demo-block>
 
-    <demo-block block-id="plain" title="朴素按钮 Plain">
+    <demo-block title-key="block.button.plain.title" block-id="plain">
       <view class="demo-row">
         <view class="demo-item"><kt-button plain type="primary">Primary</kt-button></view>
         <view class="demo-item"><kt-button plain type="success">Success</kt-button></view>
@@ -37,7 +38,7 @@ function toggleLoading(): void {
       </view>
     </demo-block>
 
-    <demo-block block-id="sizes" title="尺寸" desc="large 56 / default 44 / small 32 / mini 24">
+    <demo-block title-key="block.button.sizes.title" desc-key="block.button.sizes.desc" block-id="sizes">
       <view class="demo-row">
         <view class="demo-item"><kt-button type="primary" size="large">Large</kt-button></view>
         <view class="demo-item"><kt-button type="primary" size="default">Default</kt-button></view>
@@ -48,7 +49,7 @@ function toggleLoading(): void {
       </view>
     </demo-block>
 
-    <demo-block block-id="shape" title="形状">
+    <demo-block title-key="block.button.shape.title" block-id="shape">
       <view class="demo-row">
         <view class="demo-item"><kt-button type="primary" round>Round</kt-button></view>
         <view class="demo-item"><kt-button type="primary" square>Square</kt-button></view>
@@ -57,26 +58,26 @@ function toggleLoading(): void {
       </view>
     </demo-block>
 
-    <demo-block block-id="icon-loading" title="图标与加载">
+    <demo-block title-key="block.button.icon-loading.title" block-id="icon-loading">
       <view class="demo-row">
-        <view class="demo-item"><kt-button type="primary" icon="search">搜索</kt-button></view>
-        <view class="demo-item"><kt-button type="primary" :loading="loading" loading-text="提交中">提交</kt-button></view>
-        <view class="demo-item"><kt-button type="default" @click="toggleLoading">{{ loading ? "关闭加载" : "切换加载" }}</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" icon="search">{{ t('ui.002') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" :loading="loading" :loading-text="t('ui.207')">{{ t('ui.003') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="default" @click="toggleLoading">{{ loading ? t('ui.006') : t('ui.007') }}</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block block-id="disabled-block" title="禁用与通栏">
+    <demo-block title-key="block.button.disabled-block.title" block-id="disabled-block">
       <view class="demo-row">
         <view class="demo-item"><kt-button type="primary" disabled>Disabled</kt-button></view>
         <view class="demo-item"><kt-button type="primary" plain disabled>Plain Disabled</kt-button></view>
       </view>
-      <kt-button type="primary" block>通栏按钮 Block</kt-button>
+      <kt-button type="primary" block>{{ t('ui.004') }}</kt-button>
     </demo-block>
 
-    <demo-block block-id="color" title="自定义样式" desc="首期无 color prop，可用 custom-style 覆盖 token">
+    <demo-block title-key="block.button.color.title" desc-key="block.button.color.desc" block-id="color">
       <view class="demo-row">
         <view class="demo-item">
-          <kt-button type="primary" custom-style="background-color: var(--kt-warning-color);">Warning 背景</kt-button>
+          <kt-button type="primary" custom-style="background-color: var(--kt-warning-color);">{{ t('ui.005') }}</kt-button>
         </view>
       </view>
     </demo-block>

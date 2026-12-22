@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
 import {
   showToast,
   showLoadingToast,
@@ -8,64 +9,64 @@ import {
 } from "../../uni_modules/kite-ui/index";
 
 function text(): void {
-  showToast({ message: "这是一条文字提示" });
+  showToast({ message: t('ui.201') });
 }
 
 function top(): void {
-  showToast({ message: "顶部提示", position: "top" });
+  showToast({ message: t('ui.202'), position: "top" });
 }
 
 function bottom(): void {
-  showToast({ message: "底部提示", position: "bottom" });
+  showToast({ message: t('ui.203'), position: "bottom" });
 }
 
 function loading(): void {
-  showLoadingToast({ message: "加载中...", forbidClick: true, duration: 0 });
+  showLoadingToast({ message: t('ui.204'), forbidClick: true, duration: 0 });
 }
 
 function success(): void {
-  showSuccessToast({ message: "成功" });
+  showSuccessToast({ message: t('ui.198') });
 }
 
 function fail(): void {
-  showFailToast({ message: "失败" });
+  showFailToast({ message: t('ui.199') });
 }
 
 function longDuration(): void {
-  showToast({ message: "3 秒后关闭", duration: 3000 });
+  showToast({ message: t('ui.205'), duration: 3000 });
 }
 
 function forbidClick(): void {
-  showToast({ message: "期间拦截点击", forbidClick: true, duration: 1500 });
+  showToast({ message: t('ui.206'), forbidClick: true, duration: 1500 });
 }
 </script>
 
 <template>
-  <demo-page title="Toast 轻提示" desc="轻提示，支持文字、加载中、成功、失败与顶部/居中/底部位置，提供函数式 API。" note="函数式 API 需当前页面挂载 <kt-toast> 宿主；setTimeout 计时在后台页面的行为待真机验证。">
-    <demo-block block-id="basic" title="基础用法">
+  <demo-page title-key="page.toast.title" desc-key="page.toast.desc" note-key="page.toast.note">
+    <demo-block title-key="block.toast.basic.title" block-id="basic">
       <view class="demo-row">
-        <view class="demo-item"><kt-button type="primary" @click="text">文字提示</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="text">{{ t('ui.194') }}</kt-button></view>
         <view class="demo-item"><kt-button type="primary" @click="longDuration">duration=3000</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block block-id="position" title="位置">
+    <demo-block title-key="block.toast.position.title" block-id="position">
       <view class="demo-row">
-        <view class="demo-item"><kt-button @click="top">顶部位置</kt-button></view>
-        <view class="demo-item"><kt-button @click="bottom">底部位置</kt-button></view>
+        <view class="demo-item"><kt-button @click="top">{{ t('ui.195') }}</kt-button></view>
+        <view class="demo-item"><kt-button @click="bottom">{{ t('ui.196') }}</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block block-id="status" title="状态">
+    <demo-block title-key="block.toast.status.title" block-id="status">
       <view class="demo-row">
-        <view class="demo-item"><kt-button type="primary" @click="loading">加载中</kt-button></view>
-        <view class="demo-item"><kt-button type="success" @click="success">成功</kt-button></view>
-        <view class="demo-item"><kt-button type="danger" @click="fail">失败</kt-button></view>
-        <view class="demo-item"><kt-button @click="closeToast">手动关闭</kt-button></view>
+        <view class="demo-item"><kt-button type="primary" @click="loading">{{ t('ui.197') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="success" @click="success">{{ t('ui.198') }}</kt-button></view>
+        <view class="demo-item"><kt-button type="danger" @click="fail">{{ t('ui.199') }}</kt-button></view>
+        <view class="demo-item"><kt-button @click="closeToast">{{ t('ui.200') }}</kt-button></view>
       </view>
     </demo-block>
 
-    <demo-block block-id="options" title="交互控制" desc="forbidClick 期间拦截底层点击；新提示替换旧提示并重置计时">
+    <demo-block title-key="block.toast.options.title" desc-key="block.toast.options.desc" block-id="options">
       <view class="demo-row">
         <view class="demo-item"><kt-button @click="forbidClick">forbidClick 1.5s</kt-button></view>
       </view>

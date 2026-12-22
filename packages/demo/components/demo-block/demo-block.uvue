@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, inject, ref, type ComputedRef } from "vue";
-import { demoEmbed } from "../../common/demo-settings";
+import { demoEmbed, demoT } from "../../common/demo-settings";
 
 defineOptions({
   name: "demo-block",
@@ -10,6 +10,8 @@ const props = withDefaults(
   defineProps<{
     title?: string;
     desc?: string;
+    titleKey?: string;
+    descKey?: string;
     /** Stable id used by docs online preview (`?block=<id>`). */
     blockId?: string;
     /** Component group inside a merged demo page (`?group=<id>`); empty on single-component pages. */
@@ -18,10 +20,17 @@ const props = withDefaults(
   {
     title: "",
     desc: "",
+    titleKey: "",
+    descKey: "",
     blockId: "",
     group: "",
   }
 );
+
+const t = (key: string): string => demoT(key);
+
+const titleText = computed((): string => (props.titleKey !== "" ? t(props.titleKey) : props.title));
+const descText = computed((): string => (props.descKey !== "" ? t(props.descKey) : props.desc));
 
 const registry = inject<string[]>("demo-block-registry", []);
 if (props.blockId !== "") registry.push(props.blockId);
@@ -41,8 +50,8 @@ const visible = computed((): boolean => {
 
 <template>
   <view v-if="visible" class="demo-block">
-    <text v-if="title !== ''" class="demo-block__title">{{ title }}</text>
-    <text v-if="desc !== ''" class="demo-block__desc">{{ desc }}</text>
+    <text v-if="titleText !== ''" class="demo-block__title">{{ titleText }}</text>
+    <text v-if="descText !== ''" class="demo-block__desc">{{ descText }}</text>
     <view class="demo-block__body">
       <slot></slot>
     </view>
