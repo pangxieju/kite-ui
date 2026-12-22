@@ -88,7 +88,15 @@ export const KT_TOKENS_LIGHT: KtTokenMap = {
   '--kt-skeleton-avatar-size': '32px',
   '--kt-skeleton-avatar-background': 'var(--kt-active-color)',
   '--kt-skeleton-image-size': '96px',
-  '--kt-skeleton-image-radius': '24px'
+  '--kt-skeleton-image-radius': '24px',
+  '--kt-notify-text-color': 'var(--kt-white)',
+  '--kt-notify-padding': 'var(--kt-padding-xs) var(--kt-padding-md)',
+  '--kt-notify-font-size': 'var(--kt-font-size-md)',
+  '--kt-notify-line-height': 'var(--kt-line-height-md)',
+  '--kt-notify-primary-background': 'var(--kt-primary-color)',
+  '--kt-notify-success-background': 'var(--kt-success-color)',
+  '--kt-notify-danger-background': 'var(--kt-danger-color)',
+  '--kt-notify-warning-background': 'var(--kt-warning-color)'
 }
 
 export const KT_TOKENS_DARK: KtTokenMap = {
@@ -178,7 +186,15 @@ export const KT_TOKENS_DARK: KtTokenMap = {
   '--kt-skeleton-avatar-size': '32px',
   '--kt-skeleton-avatar-background': 'var(--kt-active-color)',
   '--kt-skeleton-image-size': '96px',
-  '--kt-skeleton-image-radius': '24px'
+  '--kt-skeleton-image-radius': '24px',
+  '--kt-notify-text-color': 'var(--kt-white)',
+  '--kt-notify-padding': 'var(--kt-padding-xs) var(--kt-padding-md)',
+  '--kt-notify-font-size': 'var(--kt-font-size-md)',
+  '--kt-notify-line-height': 'var(--kt-line-height-md)',
+  '--kt-notify-primary-background': 'var(--kt-primary-color)',
+  '--kt-notify-success-background': 'var(--kt-success-color)',
+  '--kt-notify-danger-background': 'var(--kt-danger-color)',
+  '--kt-notify-warning-background': 'var(--kt-warning-color)'
 }
 
 /** Build an inline style string declaring every --kt-* variable for a theme, then applying overrides. */

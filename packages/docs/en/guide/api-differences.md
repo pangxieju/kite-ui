@@ -21,6 +21,7 @@ Phase 1 takes uni-app X (Android / iOS / HarmonyOS next / Web / WeChat Mini Prog
 | 11  | Tabs gesture switching           | Not implemented in phase 1 (tap only)                                                                                       |
 | 12  | Loading types and implementation | Adds `dots` and `text`; `circular` reuses the kt-icon ring style (border rotation, no SVG)                                  |
 | 13  | Skeleton component shape         | Merges Title/Avatar/Paragraph/Image into one component's props and slots; `row-width` single value; opacity animation only  |
+| 14  | Notify host and extensions       | Functional API needs a page host; adds `safe-area-inset-top` and optional `overlay`; no `lock-scroll`/`teleport`/`z-index`  |
 
 > Disagree with an entry or want it in phase 2? Open a [GitHub issue](https://github.com/pangxieju/kite-ui/issues) (phase-2 follow-ups are tracked in issues #17–#22).
 

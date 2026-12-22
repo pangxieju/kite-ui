@@ -1,0 +1,114 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import { demoT as t } from "../../common/demo-settings";
+import { closeNotify, showNotify } from "../../uni_modules/kite-ui/index";
+
+const componentShow = ref(false);
+
+function primary(): void {
+  showNotify({ type: "primary", message: t("ui.247") });
+}
+
+function success(): void {
+  showNotify({ type: "success", message: t("ui.247") });
+}
+
+function danger(): void {
+  showNotify({ type: "danger", message: t("ui.247") });
+}
+
+function warning(): void {
+  showNotify({ type: "warning", message: t("ui.247") });
+}
+
+function bottom(): void {
+  showNotify({ position: "bottom", message: t("ui.247"), duration: 2000 });
+}
+
+function persistent(): void {
+  showNotify({ type: "success", message: t("ui.247"), duration: 0 });
+}
+
+function custom(): void {
+  showNotify({
+    message: t("ui.247"),
+    color: "#ad0000",
+    background: "#ffe1e1",
+    duration: 2000,
+  });
+}
+
+function openComponent(): void {
+  componentShow.value = true;
+}
+
+function closeAll(): void {
+  componentShow.value = false;
+  closeNotify();
+}
+</script>
+
+<template>
+  <demo-page title-key="page.notify.title" desc-key="page.notify.desc" note-key="page.notify.note">
+    <demo-block title-key="block.notify.type.title" desc-key="block.notify.type.desc" block-id="type">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" @click="primary">{{ t('ui.239') }}</kt-button>
+        </view>
+        <view class="demo-item">
+          <kt-button type="success" @click="success">{{ t('ui.240') }}</kt-button>
+        </view>
+        <view class="demo-item">
+          <kt-button type="danger" @click="danger">{{ t('ui.241') }}</kt-button>
+        </view>
+        <view class="demo-item">
+          <kt-button type="warning" @click="warning">{{ t('ui.242') }}</kt-button>
+        </view>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.notify.position.title" desc-key="block.notify.position.desc" block-id="position">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button @click="bottom">{{ t('ui.243') }}</kt-button>
+        </view>
+        <view class="demo-item">
+          <kt-button @click="persistent">{{ t('ui.244') }}</kt-button>
+        </view>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.notify.custom.title" desc-key="block.notify.custom.desc" block-id="custom">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button @click="custom">{{ t('ui.245') }}</kt-button>
+        </view>
+      </view>
+    </demo-block>
+
+    <demo-block
+      title-key="block.notify.component.title"
+      desc-key="block.notify.component.desc"
+      block-id="component"
+    >
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" @click="openComponent">{{ t('ui.246') }}</kt-button>
+        </view>
+        <view class="demo-item">
+          <kt-button @click="closeAll">{{ t('ui.249') }}</kt-button>
+        </view>
+      </view>
+      <text class="demo-note">{{ t('ui.248') }}</text>
+    </demo-block>
+
+    <kt-notify
+      v-model:show="componentShow"
+      type="primary"
+      :message="t('ui.247')"
+      :duration="0"
+      :safe-area-inset-top="true"
+      :overlay="true"
+    ></kt-notify>
+  </demo-page>
+</template>

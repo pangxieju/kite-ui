@@ -1,0 +1,332 @@
+<script setup lang="ts">
+import { computed, onUnmounted, ref, watch } from 'vue'
+import { closeNotify, ktNotifyState, showNotify } from '../../composables/notify'
+import type { KtNotifyOptions, KtNotifyProps } from './types'
+
+defineOptions({
+  name: 'kt-notify'
+})
+
+const props = withDefaults(defineProps<KtNotifyProps>(), {
+  show: false,
+  type: 'danger',
+  message: '',
+  background: '',
+  color: '',
+  duration: 3000,
+  position: 'top',
+  safeAreaInsetTop: false,
+  overlay: false,
+  closeOnClickOverlay: true,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:show': [value: boolean]
+  open: []
+  opened: []
+  close: []
+  closed: []
+  click: [event: any]
+  clickOverlay: []
+}>()
+
+const DURATION_MS = 200
+
+const rendered = ref(false)
+const visible = ref(false)
+let closing = false
+let enterTimer: ReturnType<typeof setTimeout> | undefined = undefined
+let exitTimer: ReturnType<typeof setTimeout> | undefined = undefined
+let openedTimer: ReturnType<typeof setTimeout> | undefined = undefined
+let autoTimer: ReturnType<typeof setTimeout> | undefined = undefined
+
+const globalMode = computed((): boolean => !props.show && ktNotifyState.show)
+
+const shown = computed((): boolean => props.show || ktNotifyState.show)
+
+const options = computed((): KtNotifyOptions => {
+  if (globalMode.value) return ktNotifyState.options
+  return {
+    type: props.type,
+    message: props.message,
+    color: props.color,
+    background: props.background,
+    duration: props.duration,
+    position: props.position,
+    safeAreaInsetTop: props.safeAreaInsetTop,
+    overlay: props.overlay,
+    closeOnClickOverlay: props.closeOnClickOverlay,
+    customClass: props.customClass,
+    customStyle: props.customStyle
+  }
+})
+
+function clearTimers(): void {
+  if (enterTimer != null) {
+    clearTimeout(enterTimer)
+    enterTimer = undefined
+  }
+  if (exitTimer != null) {
+    clearTimeout(exitTimer)
+    exitTimer = undefined
+  }
+  if (openedTimer != null) {
+    clearTimeout(openedTimer)
+    openedTimer = undefined
+  }
+  if (autoTimer != null) {
+    clearTimeout(autoTimer)
+    autoTimer = undefined
+  }
+}
+
+function invokeOpened(): void {
+  emit('opened')
+  const cb = options.value.onOpened
+  if (cb != null) cb()
+}
+
+function openVisual(): void {
+  clearTimers()
+  closing = false
+  rendered.value = true
+  emit('open')
+  enterTimer = setTimeout(() => {
+    enterTimer = undefined
+    visible.value = true
+    openedTimer = setTimeout(() => {
+      openedTimer = undefined
+      invokeOpened()
+    }, DURATION_MS)
+  }, 20)
+  if (!globalMode.value) {
+    const duration = options.value.duration != null ? options.value.duration : 3000
+    if (duration > 0) {
+      autoTimer = setTimeout(() => {
+        autoTimer = undefined
+        emit('update:show', false)
+        closeVisual()
+      }, duration)
+    }
+  }
+}
+
+function closeVisual(): void {
+  if (!rendered.value || closing) return
+  closing = true
+  clearTimers()
+  emit('close')
+  visible.value = false
+  exitTimer = setTimeout(() => {
+    exitTimer = undefined
+    rendered.value = false
+    closing = false
+    emit('closed')
+    const cb = options.value.onClose
+    if (cb != null) cb()
+  }, DURATION_MS)
+}
+
+watch(
+  shown,
+  (value: boolean) => {
+    if (value) {
+      openVisual()
+    } else {
+      closeVisual()
+    }
+  },
+  { immediate: true }
+)
+
+onUnmounted(() => {
+  clearTimers()
+})
+
+defineExpose({
+  show: (input?: string | KtNotifyOptions): void => showNotify(input),
+  close: (): void => closeNotify()
+})
+
+const positionValue = computed((): string => {
+  const p = options.value.position
+  return p != null ? p : 'top'
+})
+
+const typeValue = computed((): string => {
+  const t = options.value.type
+  return t != null ? t : 'danger'
+})
+
+const messageText = computed((): string => {
+  const m = options.value.message
+  return m != null ? m : ''
+})
+
+const showOverlay = computed((): boolean => options.value.overlay == true)
+
+const rootClass = computed((): string[] => {
+  const pos = positionValue.value
+  return [pos == 'bottom' ? 'kt-notify-root--bottom' : 'kt-notify-root--top']
+})
+
+const panelClass = computed((): string[] => {
+  const list: string[] = [
+    'kt-notify__panel',
+    'kt-notify__panel--' + positionValue.value,
+    'kt-notify__panel--' + typeValue.value
+  ]
+  if (visible.value) list.push('kt-notify__panel--visible')
+  const cc = options.value.customClass
+  if (cc != null && cc != '') list.push(cc)
+  return list
+})
+
+const panelStyle = computed((): string => {
+  const opts = options.value
+  let style = ''
+  if (opts.color != null && opts.color != '') style += 'color:' + opts.color + ';'
+  if (opts.background != null && opts.background != '') {
+    style += 'background-color:' + opts.background + ';'
+  }
+  if (opts.safeAreaInsetTop == true && positionValue.value == 'top') {
+    style += 'padding-top:var(--kt-safe-area-top, 0px);'
+  }
+  if (opts.customStyle != null && opts.customStyle != '') style += opts.customStyle
+  return style
+})
+
+function onPanelClick(event: any): void {
+  emit('click', event)
+  const cb = options.value.onClick
+  if (cb != null) cb(event)
+}
+
+function onOverlayClick(): void {
+  if (options.value.closeOnClickOverlay == false) return
+  emit('clickOverlay')
+  if (globalMode.value) {
+    closeNotify()
+  } else {
+    emit('update:show', false)
+    closeVisual()
+  }
+}
+</script>
+
+<template>
+  <view v-if="rendered" class="kt-notify-root" :class="rootClass">
+    <view
+      v-if="showOverlay"
+      class="kt-notify__overlay"
+      :class="[visible ? 'kt-notify__overlay--show' : '']"
+      @click="onOverlayClick"
+    ></view>
+    <view :class="panelClass" :style="panelStyle" @click="onPanelClick">
+      <view class="kt-notify__content">
+        <slot><text class="kt-notify__text">{{ messageText }}</text></slot>
+      </view>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-notify-root {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 2000;
+    pointer-events: none;
+  }
+
+  .kt-notify-root--top {
+    justify-content: flex-start;
+  }
+
+  .kt-notify-root--bottom {
+    justify-content: flex-end;
+  }
+
+  .kt-notify__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--kt-overlay-color);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+    pointer-events: auto;
+  }
+
+  .kt-notify__overlay--show {
+    opacity: 1;
+  }
+
+  .kt-notify__panel {
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--kt-notify-danger-background);
+    color: var(--kt-notify-text-color);
+    transition-property: transform;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+    pointer-events: auto;
+  }
+
+  .kt-notify__panel--top {
+    transform: translateY(-100%);
+  }
+
+  .kt-notify__panel--bottom {
+    transform: translateY(100%);
+  }
+
+  .kt-notify__panel--visible {
+    transform: translateY(0);
+  }
+
+  .kt-notify__panel--primary {
+    background-color: var(--kt-notify-primary-background);
+  }
+
+  .kt-notify__panel--success {
+    background-color: var(--kt-notify-success-background);
+  }
+
+  .kt-notify__panel--danger {
+    background-color: var(--kt-notify-danger-background);
+  }
+
+  .kt-notify__panel--warning {
+    background-color: var(--kt-notify-warning-background);
+  }
+
+  .kt-notify__content {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--kt-notify-padding);
+  }
+
+  .kt-notify__text {
+    font-size: var(--kt-notify-font-size);
+    line-height: var(--kt-notify-line-height);
+    color: inherit;
+    text-align: center;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+</style>

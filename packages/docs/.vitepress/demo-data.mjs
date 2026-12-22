@@ -840,4 +840,48 @@ Locale.use('en-US', enUS)
       ),
     ],
   },
+  notify: {
+    route: "notify",
+    demos: [
+      d(
+        "type",
+        "通知类型",
+        "primary / success / danger（默认）/ warning，showNotify 支持字符串或选项对象。",
+        `<kt-notify></kt-notify>
+import { showNotify } from '@/uni_modules/kite-ui/index'
+showNotify({ type: 'primary', message: '通知消息示例' })
+showNotify({ type: 'success', message: '通知消息示例' })
+showNotify({ type: 'danger', message: '通知消息示例' })
+showNotify({ type: 'warning', message: '通知消息示例' })`,
+      ),
+      d(
+        "position",
+        "位置与时长",
+        "position=bottom 从底部滑入；duration 控制自动关闭毫秒数，0 常驻需手动 closeNotify。",
+        `<kt-notify></kt-notify>
+showNotify({ position: 'bottom', message: '通知消息示例', duration: 2000 })
+showNotify({ type: 'success', message: '通知消息示例', duration: 0 })
+closeNotify()`,
+      ),
+      d(
+        "custom",
+        "自定义颜色",
+        "color 控制文字颜色，background 覆盖类型背景色。",
+        `showNotify({ message: '通知消息示例', color: '#ad0000', background: '#ffe1e1', duration: 2000 })`,
+      ),
+      d(
+        "component",
+        "组件式与安全区",
+        "v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边距，overlay 打开遮罩。",
+        `<kt-notify
+  v-model:show="show"
+  type="primary"
+  message="通知消息示例"
+  :duration="0"
+  :safe-area-inset-top="true"
+  :overlay="true"
+></kt-notify>`,
+      ),
+    ],
+  },
 };

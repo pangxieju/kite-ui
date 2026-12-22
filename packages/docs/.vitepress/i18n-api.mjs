@@ -198,6 +198,16 @@ export const PROP_ZH = {
   "skeleton.paragraph": "row > 0 时渲染段落行，默认 true",
   "skeleton.loading": "显示骨架屏；false 时渲染默认插槽内容，默认 true",
   "skeleton.animate": "透明度闪烁动画，默认 true",
+  "notify.show": "是否显示，支持 v-model:show",
+  "notify.type": "通知类型：primary / success / danger（默认）/ warning",
+  "notify.message": "通知文案；提供默认插槽时以插槽为准",
+  "notify.background": "背景色；设置后覆盖类型背景色",
+  "notify.color": "文字颜色，默认 --kt-notify-text-color",
+  "notify.duration": "自动关闭毫秒数，0 常驻需手动关闭，默认 3000",
+  "notify.position": "显示位置：top（默认）/ bottom",
+  "notify.safe-area-inset-top": "position=top 时顶部增加安全区内边距，默认 false",
+  "notify.overlay": "显示全屏遮罩，默认 false",
+  "notify.close-on-click-overlay": "点击遮罩是否关闭，默认 true",
 };
 
 // --- v2 additions: template strings, FAQ and Vant-diff rows (zh) ---
@@ -341,6 +351,16 @@ export const FAQ_ZH = {
       "首期仅支持单个宽度值（string | number），默认最后一行 60%；如需逐行不同宽度，请使用 #row 插槽自行控制。",
     ],
   ],
+  notify: [
+    [
+      "调用 showNotify 没有反应？",
+      "请确保当前页面挂载了唯一的 <kt-notify></kt-notify> 宿主。uni-app X 没有全局视图层，不存在隐式全局挂载点。",
+    ],
+    [
+      "组件式调用为什么 3 秒后自动关闭？",
+      'duration 默认 3000ms（与函数式默认一致）；组件式如需常驻请显式传 :duration="0"，或自行控制 v-model:show。',
+    ],
+  ],
 };
 
 export const VANT_DIFF_ZH = {
@@ -357,6 +377,7 @@ export const VANT_DIFF_ZH = {
   11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
   12: "Loading 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）",
   13: "Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity",
+  14: "Notify 函数式 API 需页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index`",
 };
 
 export const VANT_DIFF_EN = {
@@ -373,6 +394,7 @@ export const VANT_DIFF_EN = {
   11: "No swipeable / animated gesture switching for Tabs in phase 1",
   12: "Loading adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG)",
   13: "Skeleton merges Vant's Title/Avatar/Paragraph/Image subcomponents into one component's props and slots; `row-width` is a single value; animation is opacity only",
+  14: "Notify's functional API needs a `<kt-notify></kt-notify>` host mounted on the page; adds `safe-area-inset-top` and an optional `overlay`; no `lock-scroll` / `teleport` / `z-index`",
 };
 
 export const VANT_DIFF_BY_COMPONENT = {
@@ -387,4 +409,5 @@ export const VANT_DIFF_BY_COMPONENT = {
   empty: [10],
   loading: [12],
   skeleton: [13],
+  notify: [14],
 };

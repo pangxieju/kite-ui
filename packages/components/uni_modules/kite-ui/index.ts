@@ -42,6 +42,22 @@ export type { KtConfigProviderProps, KtConfigTheme } from './components/kt-confi
 export type { KtToastProps, KtToastExpose } from './components/kt-toast/types'
 export type { KtDialogProps } from './components/kt-dialog/types'
 
+export {
+  ktNotifyState,
+  showNotify,
+  closeNotify,
+  setNotifyDefaultOptions,
+  resetNotifyDefaultOptions
+} from './composables/notify'
+export type {
+  KtNotifyProps,
+  KtNotifyOptions,
+  KtNotifyType,
+  KtNotifyPosition,
+  KtNotifyState,
+  KtNotifyExpose
+} from './components/kt-notify/types'
+
 export type { KtRowProps, KtRowJustify, KtRowAlign } from './components/kt-row/types'
 export type { KtColProps } from './components/kt-col/types'
 export type { KtSpaceProps, KtSpaceDirection, KtSpaceSize, KtSpaceAlign } from './components/kt-space/types'

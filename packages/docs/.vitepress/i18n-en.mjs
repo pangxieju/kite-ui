@@ -388,6 +388,22 @@ export const DEMO_EN = {
     title: "Loading switch",
     desc: "loading=true shows the skeleton, loading=false renders the default slot; animate can be toggled.",
   },
+  "notify.type": {
+    title: "Notify types",
+    desc: "primary / success / danger (default) / warning; showNotify accepts a string or an options object.",
+  },
+  "notify.position": {
+    title: "Position and duration",
+    desc: "position=bottom slides in from the bottom; duration sets auto-close ms, 0 stays open until closeNotify.",
+  },
+  "notify.custom": {
+    title: "Custom color",
+    desc: "color sets the text color; background overrides the type background.",
+  },
+  "notify.component": {
+    title: "Component mode and safe area",
+    desc: "v-model:show controls visibility; safe-area-inset-top adds top safe-area padding, overlay dims the page.",
+  },
 };
 
 // English API tables + notes per component.
@@ -888,6 +904,60 @@ export const COMPONENT_EN = {
       [
         "Can row-width be an array?",
         "Phase 1 supports a single width value (string | number) and defaults the last row to 60%; use the #row slot when rows need different widths.",
+      ],
+    ],
+  },
+  notify: {
+    summary:
+      "Top/bottom notification bar with types, color, background, duration and functional API; mounted with a page host like Toast.",
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show update"],
+      ["click", "(event: any) => void", "Notify panel clicked"],
+      ["open / opened", "() => void", "Opening starts / finishes"],
+      ["close / closed", "() => void", "Closing starts / finishes"],
+      ["clickOverlay", "() => void", "Overlay clicked (overlay=true and close-on-click-overlay)"],
+    ],
+    slots: [["default", "Custom notify content (takes precedence over message)"]],
+    methods: [
+      [
+        "showNotify(options | string)",
+        "Show a notify; a string maps to { message }; auto closes after 3000ms by default",
+      ],
+      ["closeNotify()", "Close the current notify and clear the timer"],
+      ["setNotifyDefaultOptions(options)", "Modify the defaults used by showNotify"],
+      ["resetNotifyDefaultOptions()", "Reset the defaults used by showNotify"],
+      [
+        "<kt-notify> instance show(options) / close()",
+        "Component methods equivalent to the functional API",
+      ],
+    ],
+    cssVars: [
+      ["--kt-notify-text-color", "var(--kt-white)", "Notify text color"],
+      ["--kt-notify-padding", "var(--kt-padding-xs) var(--kt-padding-md)", "Notify padding"],
+      ["--kt-notify-font-size", "var(--kt-font-size-md)", "Notify font size"],
+      ["--kt-notify-line-height", "var(--kt-line-height-md)", "Notify line height"],
+      ["--kt-notify-primary-background", "var(--kt-primary-color)", "primary background"],
+      ["--kt-notify-success-background", "var(--kt-success-color)", "success background"],
+      ["--kt-notify-danger-background", "var(--kt-danger-color)", "danger background"],
+      ["--kt-notify-warning-background", "var(--kt-warning-color)", "warning background"],
+    ],
+    compat: {
+      all: "Functional API needs a <kt-notify></kt-notify> host mounted on the current page; safe area, overlay and setTimeout timing need per-platform device verification.",
+    },
+    diff: [
+      {
+        no: 14,
+        text: "Notify's functional API needs a `<kt-notify></kt-notify>` host on the page; adds `safe-area-inset-top` and an optional `overlay`; no `lock-scroll` / `teleport` / `z-index`.",
+      },
+    ],
+    faq: [
+      [
+        "Why does showNotify do nothing?",
+        "Mount exactly one `<kt-notify></kt-notify>` host on the current page. uni-app X has no app-wide view layer, so there is no implicit global mount point.",
+      ],
+      [
+        "Why does component mode auto close after 3 seconds?",
+        'duration defaults to 3000ms (same as the functional default); pass `:duration="0"` in component mode to keep it open, or control v-model:show yourself.',
       ],
     ],
   },

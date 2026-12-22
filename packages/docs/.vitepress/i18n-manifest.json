@@ -17,6 +17,7 @@
   "components/index.md": "/en/components/",
   "components/loading.md": "/en/components/loading",
   "components/navbar.md": "/en/components/navbar",
+  "components/notify.md": "/en/components/notify",
   "components/popup.md": "/en/components/popup",
   "components/row-col.md": "/en/components/row-col",
   "components/skeleton.md": "/en/components/skeleton",

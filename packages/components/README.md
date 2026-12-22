@@ -124,6 +124,7 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 11 | Tabs 手势切换（swipeable） | 支持左右滑动手势切换标签与内容 | 首期不做，仅点击切换；`animated` 过渡未实现 | 手势冲突与跨端事件差异大，首期保证点击切换稳定 | 二期 issue：swipeable + animated（配合 scroll-view 标题栏一起评估） |
 | 12 | Loading 类型与实现 | `type` 仅 `circular` / `spinner`，`circular` 用 SVG 圆环，文案仅默认插槽 | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG） | issue #1 要求 dots 与 text；uni-app X 各端 SVG 动画一致性风险高，边框圆环五端更稳 | 保持；如需 SVG 圆环可后续按端评估 |
 | 13 | Skeleton 子组件形态 | Title / Avatar / Paragraph / Image 为独立子组件，`row-width` 支持数组 | 合并为单个 `kt-skeleton` 的 props（title / avatar / image / paragraph / row-width 等）与具名插槽；`row-width` 仅单值；动画仅 opacity | uni-app X 无全局子组件注册机制，单组件接入成本低且避免数组/标量联合 props 风险；issue #2 要求 opacity 动效 | 保持；需要逐行不同宽度可用 `#row` 插槽 |
+| 14 | Notify 宿主与扩展属性 | 函数式全局挂载实例，`lock-scroll` / `teleport` / `z-index` 等属性 | 函数式 API 需当前页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay` / `close-on-click-overlay`；不提供 `lock-scroll` / `teleport` / `z-index` | uni-app X 无全局视图层，与 Toast/Dialog 统一采用页面宿主；issue #3 要求安全区适配 | 保持；安全区需真机实测后按端微调 |
 
 ## Verification status (honest)
 

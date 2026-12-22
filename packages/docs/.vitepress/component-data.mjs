@@ -613,6 +613,49 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       全部: "仅使用 opacity 动画与 view 样式，不依赖伪元素与 DOM 测量；五端渲染细节待真机验收",
     },
   },
+  {
+    id: "notify",
+    name: "Notify",
+    zh: "消息通知",
+    tags: ["<kt-notify>"],
+    category: "feedback",
+    summary:
+      "顶部/底部消息通知条，支持 primary / success / danger / warning、自定义颜色背景、时长与函数式调用，与 Toast 共用页面宿主挂载机制。",
+    apiTypes: ["kt-notify/types.ts"],
+    example: `<kt-notify></kt-notify>
+import { showNotify, closeNotify } from '@/uni_modules/kite-ui/index'
+showNotify({ type: 'success', message: '保存成功' })
+showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1' })`,
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show 更新"],
+      ["click", "(event: any) => void", "点击通知面板"],
+      ["open / opened", "() => void", "打开开始 / 结束"],
+      ["close / closed", "() => void", "关闭开始 / 结束"],
+      ["clickOverlay", "() => void", "点击遮罩（overlay=true 且 close-on-click-overlay）"],
+    ],
+    slots: [["default", "自定义通知内容（优先于 message 属性）"]],
+    methods: [
+      ["showNotify(options | string)", "显示通知；字符串等价于 { message }，默认 3000ms 自动关闭"],
+      ["closeNotify()", "关闭当前通知并清除计时"],
+      ["setNotifyDefaultOptions(options)", "修改 showNotify 的默认配置"],
+      ["resetNotifyDefaultOptions()", "重置 showNotify 默认配置"],
+      ["<kt-notify> 实例 show(options) / close()", "组件方法，等价于上述函数"],
+    ],
+    cssVars: [
+      ["--kt-notify-text-color", "var(--kt-white)", "通知文字颜色"],
+      ["--kt-notify-padding", "var(--kt-padding-xs) var(--kt-padding-md)", "通知内边距"],
+      ["--kt-notify-font-size", "var(--kt-font-size-md)", "通知字号"],
+      ["--kt-notify-line-height", "var(--kt-line-height-md)", "通知行高"],
+      ["--kt-notify-primary-background", "var(--kt-primary-color)", "primary 背景色"],
+      ["--kt-notify-success-background", "var(--kt-success-color)", "success 背景色"],
+      ["--kt-notify-danger-background", "var(--kt-danger-color)", "danger 背景色"],
+      ["--kt-notify-warning-background", "var(--kt-warning-color)", "warning 背景色"],
+    ],
+    demoPage: "/pages/notify/index",
+    compatNotes: {
+      全部: "函数式 API 需在当前页面挂载 <kt-notify></kt-notify> 宿主；安全区、遮罩与 setTimeout 计时逐端真机验证",
+    },
+  },
 ];
 
 // Demo route / group mapping (single source for KtDemo + KtPreviewDock + generated pages).
@@ -636,6 +679,7 @@ const DEMO_MAP = {
   dialog: ["dialog", "dialog"],
   loading: ["loading", "loading"],
   skeleton: ["skeleton", "skeleton"],
+  notify: ["notify", "notify"],
   grid: ["grid", "grid"],
   sticky: ["nav", "sticky"],
   navbar: ["nav", "navbar"],
@@ -686,6 +730,7 @@ const KITE_ORDER = [
   "toast",
   "dialog",
   "loading",
+  "notify",
   "badge",
   "collapse",
   "divider",
@@ -737,4 +782,5 @@ export const KITE_DIFFS = {
       text: "单组件合并 Title/Avatar/Paragraph/Image 能力；row-width 仅单值；动画仅 opacity",
     },
   ],
+  notify: [{ no: 14, text: "函数式 API 需页面挂载宿主；新增 safe-area-inset-top 与可选 overlay" }],
 };

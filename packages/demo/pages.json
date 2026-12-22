@@ -64,6 +64,12 @@
       }
     },
     {
+      "path": "pages/notify/index",
+      "style": {
+        "navigationBarTitleText": "Notify"
+      }
+    },
+    {
       "path": "pages/layout/index",
       "style": {
         "navigationBarTitleText": "Layout / Space"
