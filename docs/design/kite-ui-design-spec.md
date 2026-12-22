@@ -323,6 +323,7 @@
 - **Empty 插画接入（01ef8d0）**：默认 120×120（`image-size` 默认 120、可调），默认引用 `/uni_modules/kite-ui/static/empty/empty-{light,dark}@3x.png`（@2x 随资源备用）；`ktGlobalConfig.resolvedTheme` 由 ConfigProvider 写入解析后的 light/dark（含 auto 跟随系统结果），Empty 据此切换 light/dark 资源，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换默认插画（插槽优先）；原灰底占位与图标已删。待真机：uni_modules 下 static 路径（App / 微信小程序）解析、120 展示清晰度（像素/渲染）。
 - **Space / Tag / Text**：Space 按 owner 基线 HBuilderX ≥ 5.33 写为「支持（需 5.33+ 基线）」，旧版给 Row/Col gutter 或 margin 替代；Tag 保持两态；Text 单行 ellipsis、多行不截断、italic 待真机验证。
 - **兼容性说明统一口径**：各组件页写「代码已实现，待真机验收 / 文档核实 · 真机待测」。
+- **API 差异唯一清单**：`packages/components/README.md`「与 Vant 4 的 API 差异（首期）」（11 条，commit c21f653，架构师已接受）是 API 行为差异的唯一维护处，本规范不重复维护；组件兼容性表与组件页只引用条目编号与现象（如 #3 Tabs 标 B 级、#6 Sticky 不支持端降级 B 级、#7 Grid 百分比 padding 待实测、#8 Space 需 HBuilderX ≥ 5.33 基线、#10 Empty 默认自绘插画与 image/slot 替换），细节以该节为准。
 - **阶段 C 设计结论（2026-12-22，已按结论对齐实现）**：① Tabs 首期等宽均分标签、不横向滚动、指示条静态跟随（高 3 / 圆角 999 / 主色）并加 0.2s 透明度淡入（非硬要求，不支持 animation 的端直接静态显示）；横向滚动与位移列 v2，并标 B 级差异；单屏建议 ≤ 5 个标签，超出改用其他导航结构（README 差异表已补）；② Grid `square` 用 `padding-top: 100%` + `min-height: 88px` 兜底（百分比 padding 不生效端不塌成 0），仍列真机验证项；③ Sticky / Tabs sticky 不支持端降级为普通流（B 级、文档标注）；④ Collapse 箭头展开 rotate 180° + 内容 `v-if` 显隐 + 0.2s 透明度渐显，不做高度动画（B 级差异、文档标注）；⑤ Tabs/Tabbar/Grid 1px 边框拼接、Tabbar 角标定位（Badge 偏移）按规范；⑥ NavBar/Tabbar `fixed` 占位高度 = 46px + `--kt-safe-area-top` / 50px + `--kt-safe-area-bottom`。
 - **阶段 C 待真机实测项**（文档核实 · 真机待测）：`position: sticky`（Sticky、Tabs sticky）；NavBar/Tabbar `fixed` + 占位 + 安全区；Grid `square` 的 `padding-top: 100%`；Grid 边框线拼接；Collapse 箭头 rotate；Tabs 等宽布局（无横向滚动、无指示条位移，B 级）；Tabbar 角标定位；Collapse 高度展开动画（uvue 不支持自动高度动画时的定稿方案）。
 
@@ -335,9 +336,9 @@
 ## 7. 文档站视觉与信息架构
 
 - 结构对齐 Vant 4：首页（定位一句话 + 亮点 + 快速上手 + 20 组件索引）→ 快速开始（安装/引入/easycom/多端配置）→ 主题定制（`--kt-*` 变量表 + 本页所有变量可调试）→ 暗黑模式 → 国际化 → 组件（分「基础」「布局」「导航」对应阶段 A/B/C，与 Vant 的「基础/反馈/展示/导航/表单/业务」保持分组命名但首期只有三组）→ 更新日志 → FAQ → 贡献指南 → 兼容性。
-- 每组件页固定结构：标题 + 一句话简介 + 多端演示（同源 demo 实机截图或可运行 demo，标注端）→ 代码示例（亮/暗切换）→ Props → Events → Slots → 方法 → CSS 变量 → 五端兼容性表格 → 常见问题（可选）。
+- 每组件页固定结构：标题 + 一句话简介 + 多端演示（同源 demo 实机截图或可运行 demo，标注端）→ 代码示例（亮/暗切换）→ Props → Events → Slots → 方法 → CSS 变量 → 五端兼容性表格 → 「与 Vant 4 的 API 差异」链接到 `packages/components/README.md` 对应条目（不另维护副本）→ 常见问题（可选）。
 - 文档站视觉：主色 `#1989fa`、正文 `#323233`/`#646566`、页面底 `#ffffff`（文档站可用 `#f7f8fa` 区块交替）、侧栏宽 260、内容最大宽 1080、代码字号 13/14、圆角 8、阴影 `--kt-shadow-sm`；文档站为 Web 独立实现，不受 uvue 限制，但 token 值与组件库保持一致。
-- 演示区五端标记：每示例右上角五个圆点/标签（Android / iOS / 鸿蒙 / Web / 微信），支持=实心主色、差异=虚线、需说明=灰点 + 悬浮/点击说明；页面底部兼容性表格列 5 端 + 说明列。
+- 演示区五端标记：每示例右上角五个圆点/标签（Android / iOS / 鸿蒙 / Web / 微信），支持=实心主色、差异=虚线、需说明=灰点 + 悬浮/点击说明；页面底部兼容性表格列 5 端 + 说明列；B 级差异条目引用 README 差异表编号，不在组件页重写差异详情。
 
 ## 8. 交付清单
 
