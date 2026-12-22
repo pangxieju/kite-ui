@@ -6,6 +6,11 @@
 //   button -> button | cell -> cell | icon -> icon | popup -> popup | toast -> toast | dialog -> dialog
 //   layout -> row-col, space | display -> text, divider, tag, badge | media -> image, empty
 //   grid -> grid | collapse -> collapse | nav -> navbar, sticky | tabs -> tabs | tabbar -> tabbar
+//
+// Block id note: single-component pages use the spec section 5 ids verbatim (route button -> block types).
+// Merged pages (layout/display/media/nav) prefix the id with the component to keep ids unique in one
+// demo page: row-col basic -> row-basic? no: row-col uses plain ids (basic/gutter/justify-offset, sizes/direction),
+// display uses text-*, divider-*, tag-*, badge-*; media uses image-*, empty-*; nav uses navbar-*, sticky-*.
 const d = (block, title, desc, code) => ({ block, title, desc, code });
 
 export const KITE_DEMOS = {

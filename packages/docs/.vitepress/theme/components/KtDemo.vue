@@ -26,6 +26,8 @@ const siteBase =
 const baseWithSlash = siteBase.endsWith("/") ? siteBase : siteBase + "/";
 // Playground (H5 build of packages/demo) is deployed on the same Pages site: {base}playground/index.html
 const playgroundEntry = baseWithSlash + "playground/index.html";
+// Preview / new-window URLs use the directory form (served as index.html): {base}playground/#/pages/...
+const playgroundDir = baseWithSlash + "playground/";
 
 const ready = ref(false);
 const probed = ref(false);
@@ -47,7 +49,7 @@ const previewSrc = computed(() => {
   if (props.block) parts.push("block=" + props.block);
   parts.push("theme=" + themeParam.value);
   parts.push("locale=" + localeParam.value);
-  return playgroundEntry + "#" + pagePath.value + "?" + parts.join("&");
+  return playgroundDir + "#" + pagePath.value + "?" + parts.join("&");
 });
 
 const fullPageUrl = computed(() => {
