@@ -88,7 +88,7 @@ pnpm add @kite-ui/uni
 
 ### Button sizes {#demo-sizes}
 
-large 56 / default 44 / small 32 / mini 24.
+large 50 / default 44 / small 32 / mini 24.
 
 <KtDemo title="Button sizes" route="button" group="button" block="sizes">
 
@@ -166,7 +166,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | Prop           | Description                                                                | Type           | Default     |
 | -------------- | -------------------------------------------------------------------------- | -------------- | ----------- |
 | `type`         | Button style type. Default "default".                                      | `KtButtonType` | `'default'` |
-| `size`         | Height/typography bucket: mini 24px, small 32px, default 44px, large 56px. | `KtButtonSize` | `'default'` |
+| `size`         | Height/typography bucket: mini 24px, small 32px, default 44px, large 50px. | `KtButtonSize` | `'default'` |
 | `plain`        | Outline style: transparent background with a colored 1px border.           | `boolean`      | `false`     |
 | `round`        | Pill radius (--kt-radius-max).                                             | `boolean`      | `false`     |
 | `square`       | No radius.                                                                 | `boolean`      | `false`     |

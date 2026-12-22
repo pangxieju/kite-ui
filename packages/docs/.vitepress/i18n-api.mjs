@@ -2,7 +2,7 @@
 // Key format: "<componentId>.<propName>". Missing entries fall back to the JSDoc text.
 export const PROP_ZH = {
   "button.type": "按钮类型：default / primary / success / warning / danger / text，默认 default",
-  "button.size": "尺寸档位：mini 24px / small 32px / default 44px / large 56px，默认 default",
+  "button.size": "尺寸档位：mini 24px / small 32px / default 44px / large 50px，默认 default",
   "button.plain": "朴素按钮：透明底 + 当前类型色边框与文字",
   "button.round": "胶囊圆角（--kt-radius-max）",
   "button.square": "直角（无圆角）",
@@ -31,7 +31,7 @@ export const PROP_ZH = {
   "cell-group.border": "组内最后一项的分割线控制，默认 true",
 
   "icon.name": "图标名称（30 个首期图标之一，如 arrow-right）",
-  "icon.color": "任意 CSS 颜色，默认 var(--kt-text-color-3)",
+  "icon.color": "任意 CSS 颜色，默认继承当前文字颜色",
   "icon.size": "数字（px）或 CSS 长度，默认 16；设计档位 12 / 16 / 22 / 28 / 32",
   "icon.dot": "右上角显示红点",
   "icon.src": "图片回退：图标字体不可用或图标名未知时渲染该图片",
@@ -41,6 +41,8 @@ export const PROP_ZH = {
   "popup.round": "面板圆角，默认 false",
   "popup.overlay": "是否渲染遮罩，默认 true",
   "popup.close-on-click-overlay": "点击遮罩是否关闭，默认 true",
+  "popup.closeable": "右上角是否显示关闭图标，默认 false",
+  "popup.close-icon": "关闭图标名称（内置图标集），默认 close",
   "popup.duration": "动效时长（秒），0 为立即显隐，默认 0.3",
   "popup.overlay-style": "遮罩自定义样式（如背景色），默认使用 --kt-overlay-color",
 
@@ -270,6 +272,12 @@ export const FAQ_ZH = {
       "Kite UI 自带 120×120 亮/暗插画以保持品牌一致；传入 `image` 或使用 `#image` 插槽可完全替换。",
     ],
   ],
+  grid: [
+    [
+      "square 模式下图标文字为什么会溢出？",
+      "square 固定 1:1，窄列宽（约 70px）下 icon + text 的纵向内容可能超出方格（与 Vant 相同）。建议改用 icon-only，或精简文案。",
+    ],
+  ],
   toast: [
     [
       "调用 `showToast` 没有反应？",
@@ -309,11 +317,12 @@ export const VANT_DIFF_ZH = {
   4: "Tabbar 仅 `v-model` 受控，无 `route` 模式；`fixed` 与 `placeholder` 默认 true",
   5: "NavBar 高度固定 46px，不做动态测高与滚动渐变",
   6: "Sticky 基于 `position: sticky`，不支持端降级普通流式（B 级）",
-  7: "Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接",
+  7: "Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接；square 固定 1:1，窄列宽下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案",
   8: "Space 间距用 flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33",
   9: "Typography 省略仅单行 `ellipsis`；多行按原样换行；`type` 为单值枚举",
   10: "Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）",
   11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
+  12: "Popup 关闭图标位置固定右上角，不提供 close-icon-position（closeable / close-icon 与 Vant 一致）",
 };
 
 export const VANT_DIFF_EN = {
@@ -323,11 +332,12 @@ export const VANT_DIFF_EN = {
   4: "Tabbar is controlled by `v-model` only; no `route` mode; `fixed` and `placeholder` default to true",
   5: "NavBar has a fixed 46px height, no dynamic measurement or scroll gradient",
   6: "Sticky uses `position: sticky`; unsupported platforms degrade to normal flow (B level)",
-  7: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders",
+  7: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths (same as Vant) — prefer icon-only or a shorter label",
   8: "Space uses flex + CSS `gap`; App steam mode requires HBuilderX >= 5.33",
   9: "Typography supports single-line `ellipsis` only; multiple lines wrap as-is; `type` is a single value",
   10: "Empty ships a 120×120 illustration that switches light/dark assets with the theme (no CSS filter)",
   11: "No swipeable / animated gesture switching for Tabs in phase 1",
+  12: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon match Vant)",
 };
 
 export const VANT_DIFF_BY_COMPONENT = {
@@ -340,4 +350,5 @@ export const VANT_DIFF_BY_COMPONENT = {
   space: [8],
   text: [9],
   empty: [10],
+  popup: [12],
 };

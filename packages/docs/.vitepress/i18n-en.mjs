@@ -75,7 +75,7 @@ export const DEMO_EN = {
     title: "Plain button",
     desc: "`plain`: transparent background with type-colored border and text.",
   },
-  "button.sizes": { title: "Button sizes", desc: "large 56 / default 44 / small 32 / mini 24." },
+  "button.sizes": { title: "Button sizes", desc: "large 50 / default 44 / small 32 / mini 24." },
   "button.shape": {
     title: "Shape and icon buttons",
     desc: "`round` pill, `square` right angles, `block` full width, `icon-only` icon-only button.",
@@ -111,7 +111,7 @@ export const DEMO_EN = {
   },
   "icon.basic": {
     title: "All icons",
-    desc: "30 semantic icons in phase 1, 16px by default, color defaults to --kt-text-color-3.",
+    desc: "30 semantic icons in phase 1, 16px by default; color inherits the surrounding text color.",
   },
   "icon.sizes": { title: "Size scale", desc: "12 / 16 / 22 / 28 / 32." },
   "icon.color-badge": {
@@ -137,6 +137,10 @@ export const DEMO_EN = {
   "popup.options": {
     title: "Transition duration",
     desc: "`duration` is in seconds; 0 shows/hides immediately.",
+  },
+  "popup.closeable": {
+    title: "Closeable",
+    desc: "`closeable` shows a 22px close icon in the top-right corner; clicking it emits close and hides the popup.",
   },
   "toast.basic": {
     title: "Basic usage",
@@ -276,7 +280,7 @@ export const DEMO_EN = {
   "grid.gutter": { title: "Gutter", desc: "`gutter` is the horizontal padding of each item." },
   "grid.square": {
     title: "Square grid",
-    desc: "`square` makes height equal to width (padding-top: 100%, min-height: 88px fallback).",
+    desc: "`square` keeps a fixed 1:1 cell (padding-top: 100%, min-height: 88px fallback); at narrow widths prefer icon-only to avoid vertical text overflow.",
   },
   "collapse.basic": {
     title: "Basic usage",
@@ -436,7 +440,12 @@ export const COMPONENT_EN = {
     compat: {
       all: "Full-screen fixed layering, transform transitions, overlay click and safe area need device verification.",
     },
-    diff: [],
+    diff: [
+      {
+        no: 12,
+        text: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon match Vant).",
+      },
+    ],
   },
   "row-col": {
     summary: "Flex-based 24-column grid with gutter, justify, align, offset and wrapping.",
@@ -659,9 +668,20 @@ export const COMPONENT_EN = {
     methods: [],
     cssVars: [],
     compat: {
-      all: "square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders.",
+      all: "square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. Square cells stay 1:1; at narrow column widths (about 70px) icon + label content can overflow vertically, same as Vant — prefer icon-only or shorten the label.",
     },
-    diff: [],
+    faq: [
+      [
+        "Why can icon + text overflow in square mode?",
+        "Square cells are fixed 1:1; at narrow widths (about 70px) the vertical icon + label content can overflow the cell, same as Vant. Use icon-only items or shorten the label.",
+      ],
+    ],
+    diff: [
+      {
+        no: 7,
+        text: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths (same as Vant) — prefer icon-only or a shorter label.",
+      },
+    ],
   },
   sticky: {
     summary:

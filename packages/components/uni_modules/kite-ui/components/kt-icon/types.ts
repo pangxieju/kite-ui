@@ -33,7 +33,7 @@ export type KtIconName =
 export interface KtIconProps {
   /** One of the 30 first-stage icon names, e.g. "arrow-right". */
   name: KtIconName
-  /** Any CSS color; defaults to var(--kt-text-color-3). */
+  /** Any CSS color; defaults to inheriting the current text color. */
   color?: string
   /** Number (px) or CSS length; default 16. Design buckets: 12 / 16 / 22 / 28 / 32. */
   size?: string | number

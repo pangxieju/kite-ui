@@ -88,7 +88,7 @@ plain：透明底 + 类型色边框与文字。
 
 ### 按钮尺寸 {#demo-sizes}
 
-large 56 / default 44 / small 32 / mini 24。
+large 50 / default 44 / small 32 / mini 24。
 
 <KtDemo title="按钮尺寸" route="button" group="button" block="sizes">
 
@@ -166,7 +166,7 @@ disabled：不透明度 0.5，不派发 click。
 | 参数           | 说明                                                                          | 类型           | 默认值      |
 | -------------- | ----------------------------------------------------------------------------- | -------------- | ----------- |
 | `type`         | 按钮类型：default / primary / success / warning / danger / text，默认 default | `KtButtonType` | `'default'` |
-| `size`         | 尺寸档位：mini 24px / small 32px / default 44px / large 56px，默认 default    | `KtButtonSize` | `'default'` |
+| `size`         | 尺寸档位：mini 24px / small 32px / default 44px / large 50px，默认 default    | `KtButtonSize` | `'default'` |
 | `plain`        | 朴素按钮：透明底 + 当前类型色边框与文字                                       | `boolean`      | `false`     |
 | `round`        | 胶囊圆角（--kt-radius-max）                                                   | `boolean`      | `false`     |
 | `square`       | 直角（无圆角）                                                                | `boolean`      | `false`     |

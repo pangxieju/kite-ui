@@ -74,7 +74,7 @@ function onClick(event: any): void {
       @click="onClick"
     >
       <view v-if="icon != ''" class="kt-cell__left-icon">
-        <kt-icon :name="icon" :size="16" color="var(--kt-text-color-3)" />
+        <kt-icon :name="icon" :size="16" color="var(--kt-gray-6)" />
       </view>
       <view class="kt-cell__title">
         <text v-if="hasTitle" class="kt-cell__title-text"><slot name="title">{{ title }}</slot></text>
@@ -84,7 +84,7 @@ function onClick(event: any): void {
         <text class="kt-cell__value-text"><slot>{{ value }}</slot></text>
       </view>
       <view v-if="showLink" class="kt-cell__right-icon">
-        <kt-icon name="arrow-right" :size="16" color="var(--kt-text-color-3)" />
+        <kt-icon name="arrow-right" :size="16" color="var(--kt-gray-6)" />
       </view>
     </view>
     <view v-if="border" class="kt-cell__border"></view>
@@ -136,6 +136,8 @@ function onClick(event: any): void {
     justify-content: center;
     margin-right: 8px;
     height: 24px;
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .kt-cell__title {
@@ -182,6 +184,8 @@ function onClick(event: any): void {
     justify-content: center;
     margin-left: 4px;
     height: 24px;
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .kt-cell__border {

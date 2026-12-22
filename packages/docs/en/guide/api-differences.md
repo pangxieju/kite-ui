@@ -19,6 +19,7 @@ Phase 1 takes uni-app X (Android / iOS / HarmonyOS next / Web / WeChat Mini Prog
 | 9   | Typography ellipsis           | Single-line `ellipsis` only; multiple lines wrap as-is; `type` is a single value                                            |
 | 10  | Empty illustration            | Custom 120×120 illustration that switches light/dark assets with the theme (no CSS filter); replace with `image` / `#image` |
 | 11  | Tabs gesture switching        | Not implemented in phase 1 (tap only)                                                                                       |
+| 12  | Popup close icon position     | Supports closeable / close-icon; the close icon is fixed to the top-right corner without close-icon-position                |
 
 > Disagree with an entry or want it in phase 2? Open a [GitHub issue](https://github.com/pangxieju/kite-ui/issues) (phase-2 follow-ups are tracked in issues #17–#22).
 

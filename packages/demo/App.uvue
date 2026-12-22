@@ -28,6 +28,12 @@ page {
   margin-bottom: 8px;
 }
 
+.demo-item--full {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-right: 0px;
+}
+
 .demo-gap {
   height: 8px;
 }

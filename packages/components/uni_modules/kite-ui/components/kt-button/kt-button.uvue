@@ -60,9 +60,9 @@ const toneColor = computed((): string => {
 const iconSize = computed((): number => {
   const s: KtButtonSize = props.size
   if (s == 'mini') return 12
-  if (s == 'small') return 14
-  if (s == 'large') return 18
-  return 16
+  if (s == 'small') return 14.4
+  if (s == 'large') return 19.2
+  return 16.8
 })
 
 const rootClass = computed((): string[] => {
