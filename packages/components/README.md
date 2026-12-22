@@ -101,6 +101,10 @@ node packages/components/scripts/check.mjs
 
 It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts` with esbuild, validates JSON files and checks that `theme/vars.scss` / `theme/tokens.ts` cover every token in `theme/tokens.json`.
 
+## 兼容性验收
+
+回填口径、全局能力实测单（C1–C19）、逐组件必测项与结果回贴模板见 [COMPATIBILITY.md](./COMPATIBILITY.md)；五端矩阵与验收记录见 `packages/docs/compatibility.md`、`docs/compatibility/acceptance.md`。真机未验收前状态统一为「待真机验证（代码已实现）」。
+
 ## 与 Vant 4 的 API 差异（首期）
 
 首期以 uni-app x（Android / iOS / HarmonyOS next / Web / 微信小程序，HBuilderX >= 5.33 蒸汽模式）的可实现性为前提，对 Vant 4 的部分 API 做了有意识的取舍。文档站与兼容性表统一引用本节；后续变更一律走 GitHub issues。
