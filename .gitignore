@@ -19,6 +19,10 @@ packages/demo/uni_modules/
 *.tsbuildinfo
 coverage/
 
+# python caches/artifacts (e.g. docs/design logo generators)
+__pycache__/
+*.pyc
+
 # editor / OS
 .DS_Store
 Thumbs.db
