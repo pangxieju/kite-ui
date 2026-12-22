@@ -1,0 +1,13 @@
+# Normalize text files to LF on all platforms (Windows checkouts previously got CRLF via core.autocrlf)
+* text=auto eol=lf
+
+# Binary assets
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
