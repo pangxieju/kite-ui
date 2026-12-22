@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, provide, reactive, watch } from "vue";
 import {
-  DEMO_PLATFORMS,
+  DEMO_PLATFORM_KEYS,
   cycleDemoTheme,
   demoEmbed,
   demoLocaleLabel,
@@ -132,8 +132,12 @@ watch(
 
       <view v-if="compat && !isEmbed" class="demo-compat">
         <text class="demo-compat__title">{{ t("compat.title") }}</text>
-        <view v-for="platform in DEMO_PLATFORMS" :key="platform" class="demo-compat__row">
-          <text class="demo-compat__platform">{{ platform }}</text>
+        <view
+          v-for="platformKey in DEMO_PLATFORM_KEYS"
+          :key="platformKey"
+          class="demo-compat__row"
+        >
+          <text class="demo-compat__platform">{{ t(platformKey) }}</text>
           <view class="demo-compat__chip">
             <text class="demo-compat__chip-text">{{ t("compat.status") }}</text>
           </view>

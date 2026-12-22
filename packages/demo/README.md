@@ -17,6 +17,12 @@ Minimal uni-app X HBuilderX project that exercises the stage A components on all
 - `pages/tabbar/index.uvue` — Tabbar/TabbarItem
 - `uni_modules/kite-ui` — git-ignored **copy mirror** of `packages/components/uni_modules/kite-ui` (the source of truth lives in `packages/components/uni_modules/kite-ui`; never edit the copy). After changing any component run `pnpm sync:demo` from the repo root before running the demo in HBuilderX.
 
+## Demo copy, language and theme
+
+- All demo copy (page header/desc/note, block titles/descs, home cards, compatibility hints, inline results) lives in `common/demo-i18n.ts` (`zh-CN` / `en-US`) and must be rendered through `t(key)` so it re-renders when the language changes. Do not hardcode Chinese in pages; `pnpm check:demo:i18n` fails on CJK outside comments, on key parity gaps and on empty translations.
+- The header buttons switch `demoState.theme` (`auto` → `light` → `dark`) and `demoState.locale` (`zh-CN` ↔ `en-US`). Both are persisted (`uni.setStorageSync`, plus `localStorage` on Web) and restored on the next launch.
+- URL parameters win over storage for that page load and are not written back: the docs preview passes `theme`/`locale` inside the hash (`#/pages/button/index?theme=dark&locale=en-US`), which is the documented form. `?locale=en-US#/pages/button/index` is accepted as a fallback for hand-written links, and the hash form always wins over the query before the hash.
+
 ## Run (HBuilderX >= 5.33, 蒸汽模式)
 
 0. From the repo root run `pnpm sync:demo` first (creates/refreshes the git-ignored copy `packages/demo/uni_modules/kite-ui` from the source of truth `packages/components/uni_modules/kite-ui`; re-run it after every component change).
