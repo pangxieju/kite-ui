@@ -1,0 +1,306 @@
+<script setup lang="ts">
+import { computed, useSlots } from 'vue'
+import type { KtLoadingProps, KtLoadingType } from './types'
+
+defineOptions({
+  name: 'kt-loading'
+})
+
+const props = withDefaults(defineProps<KtLoadingProps>(), {
+  type: 'circular',
+  size: 30,
+  color: '',
+  text: '',
+  textColor: '',
+  textSize: 14,
+  vertical: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const slots = useSlots()
+const spinnerLines: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+function addUnit(value: string | number): string {
+  if (typeof value == 'number') return value + 'px'
+  const str = String(value)
+  if (str.length == 0) return ''
+  const numeric = str.split('').every((c: string): boolean => (c >= '0' && c <= '9') || c == '.')
+  return numeric ? str + 'px' : str
+}
+
+const hasIconSlot = computed((): boolean => slots.icon != null)
+
+const hasText = computed((): boolean => props.text != '' || slots.default != null)
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.vertical) list.push('kt-loading--vertical')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const spinnerClass = computed((): string[] => {
+  const type: KtLoadingType = props.type
+  return ['kt-loading__spinner--' + type]
+})
+
+const spinnerStyle = computed((): string => {
+  let style = ''
+  const rawSize = props.size
+  const isDefaultSize = rawSize == 30 || rawSize == '30' || rawSize == '30px'
+  if (!isDefaultSize) {
+    const s = addUnit(rawSize)
+    if (s != '') style += 'width:' + s + ';height:' + s + ';'
+  }
+  if (props.color != '') style += 'color:' + props.color + ';'
+  return style
+})
+
+const circularStyle = computed((): string => {
+  const raw = props.size
+  const n = typeof raw == 'number' ? raw : parseFloat(String(raw))
+  const stroke = n >= 24 ? 2 : 1.5
+  return 'border-width:' + stroke + 'px;'
+})
+
+const textClass = computed((): string[] => {
+  const list: string[] = ['kt-loading__text']
+  if (props.vertical) list.push('kt-loading__text--vertical')
+  return list
+})
+
+const textStyle = computed((): string => {
+  let style = ''
+  const rawTextSize = props.textSize
+  const isDefaultTextSize = rawTextSize == 14 || rawTextSize == '14' || rawTextSize == '14px'
+  if (!isDefaultTextSize) {
+    const fs = addUnit(rawTextSize)
+    if (fs != '') style += 'font-size:' + fs + ';'
+  }
+  if (props.textColor != '') style += 'color:' + props.textColor + ';'
+  else if (props.color != '') style += 'color:' + props.color + ';'
+  return style
+})
+</script>
+
+<template>
+  <view class="kt-loading" :class="rootClass" :style="customStyle">
+    <view class="kt-loading__spinner" :class="spinnerClass" :style="spinnerStyle">
+      <slot v-if="hasIconSlot" name="icon"></slot>
+      <view v-else-if="type == 'circular'" class="kt-loading__circular" :style="circularStyle"></view>
+      <view v-else-if="type == 'spinner'" class="kt-loading__lines">
+        <view
+          v-for="line in spinnerLines"
+          :key="line"
+          class="kt-loading__line"
+          :class="'kt-loading__line--' + line"
+        >
+          <view class="kt-loading__line-inner"></view>
+        </view>
+      </view>
+      <view v-else class="kt-loading__dots">
+        <view class="kt-loading__dot kt-loading__dot--1"></view>
+        <view class="kt-loading__dot kt-loading__dot--2"></view>
+        <view class="kt-loading__dot kt-loading__dot--3"></view>
+      </view>
+    </view>
+    <text v-if="hasText" :class="textClass" :style="textStyle"><slot>{{ text }}</slot></text>
+  </view>
+</template>
+
+<style>
+  .kt-loading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    color: var(--kt-loading-spinner-color);
+  }
+
+  .kt-loading--vertical {
+    flex-direction: column;
+  }
+
+  .kt-loading__spinner {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--kt-loading-spinner-size);
+    max-width: 100%;
+    height: var(--kt-loading-spinner-size);
+    max-height: 100%;
+  }
+
+  .kt-loading__spinner--circular {
+    animation: kt-loading-rotate 2s linear infinite;
+  }
+
+  .kt-loading__spinner--spinner {
+    animation: kt-loading-rotate var(--kt-loading-spinner-duration) steps(12) infinite;
+  }
+
+  .kt-loading__circular {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border-style: solid;
+    border-radius: 999px;
+    border-color: currentColor;
+    border-top-color: transparent;
+  }
+
+  .kt-loading__lines {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kt-loading__line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .kt-loading__line-inner {
+    display: block;
+    width: 2px;
+    height: 25%;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: currentColor;
+    border-radius: 40%;
+  }
+
+  .kt-loading__line--1 {
+    transform: rotate(30deg);
+    opacity: 1;
+  }
+
+  .kt-loading__line--2 {
+    transform: rotate(60deg);
+    opacity: 0.9375;
+  }
+
+  .kt-loading__line--3 {
+    transform: rotate(90deg);
+    opacity: 0.875;
+  }
+
+  .kt-loading__line--4 {
+    transform: rotate(120deg);
+    opacity: 0.8125;
+  }
+
+  .kt-loading__line--5 {
+    transform: rotate(150deg);
+    opacity: 0.75;
+  }
+
+  .kt-loading__line--6 {
+    transform: rotate(180deg);
+    opacity: 0.6875;
+  }
+
+  .kt-loading__line--7 {
+    transform: rotate(210deg);
+    opacity: 0.625;
+  }
+
+  .kt-loading__line--8 {
+    transform: rotate(240deg);
+    opacity: 0.5625;
+  }
+
+  .kt-loading__line--9 {
+    transform: rotate(270deg);
+    opacity: 0.5;
+  }
+
+  .kt-loading__line--10 {
+    transform: rotate(300deg);
+    opacity: 0.4375;
+  }
+
+  .kt-loading__line--11 {
+    transform: rotate(330deg);
+    opacity: 0.375;
+  }
+
+  .kt-loading__line--12 {
+    transform: rotate(360deg);
+    opacity: 0.3125;
+  }
+
+  .kt-loading__dots {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kt-loading__dot {
+    width: 6px;
+    height: 6px;
+    margin-left: 3px;
+    margin-right: 3px;
+    border-radius: 999px;
+    background-color: currentColor;
+    animation: kt-loading-dot 1.2s ease-in-out infinite;
+  }
+
+  .kt-loading__dot--1 {
+    animation-delay: 0s;
+  }
+
+  .kt-loading__dot--2 {
+    animation-delay: 0.2s;
+  }
+
+  .kt-loading__dot--3 {
+    animation-delay: 0.4s;
+  }
+
+  .kt-loading__text {
+    margin-left: var(--kt-padding-xs);
+    color: var(--kt-loading-text-color);
+    font-size: var(--kt-loading-text-font-size);
+    line-height: 20px;
+    text-align: left;
+  }
+
+  .kt-loading__text--vertical {
+    margin-left: 0px;
+    margin-top: var(--kt-padding-xs);
+    text-align: center;
+  }
+
+  @keyframes kt-loading-rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes kt-loading-dot {
+    0% {
+      opacity: 0.3;
+      transform: scale(0.7);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0.3;
+      transform: scale(0.7);
+    }
+  }
+</style>

@@ -74,6 +74,12 @@ page,
   --kt-gray-4: #dcdee0;
   --kt-radius-xl: 16px;
   --kt-button-plain-background: #ffffff;
+  --kt-gray-5: #c8c9cc;
+  --kt-loading-text-color: var(--kt-text-color-2);
+  --kt-loading-text-font-size: var(--kt-font-size-md);
+  --kt-loading-spinner-color: var(--kt-gray-5);
+  --kt-loading-spinner-size: 30px;
+  --kt-loading-spinner-duration: 0.8s;
 }
 
 .kt-theme-dark {
@@ -149,6 +155,12 @@ page,
   --kt-gray-4: #dcdee0;
   --kt-radius-xl: 16px;
   --kt-button-plain-background: transparent;
+  --kt-gray-5: #c8c9cc;
+  --kt-loading-text-color: var(--kt-text-color-2);
+  --kt-loading-text-font-size: var(--kt-font-size-md);
+  --kt-loading-spinner-color: var(--kt-gray-5);
+  --kt-loading-spinner-size: 30px;
+  --kt-loading-spinner-duration: 0.8s;
 }
 
 /* Fallback when no ConfigProvider is present: follow host system dark mode. */
@@ -226,5 +238,11 @@ page,
     --kt-gray-4: #dcdee0;
     --kt-radius-xl: 16px;
     --kt-button-plain-background: transparent;
+    --kt-gray-5: #c8c9cc;
+    --kt-loading-text-color: var(--kt-text-color-2);
+    --kt-loading-text-font-size: var(--kt-font-size-md);
+    --kt-loading-spinner-color: var(--kt-gray-5);
+    --kt-loading-spinner-size: 30px;
+    --kt-loading-spinner-duration: 0.8s;
   }
 }

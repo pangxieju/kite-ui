@@ -122,6 +122,7 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 9 | Typography 省略 | `line-clamp` 多行省略，type 支持数组（primary + strong 组合） | 仅单行 `ellipsis`（overflow + nowrap + text-overflow）；多行按原样换行不截断；`type` 为单值枚举（default/primary/success/warning/danger/secondary/plain/disabled/strong/italic） | App 端 `-webkit-line-clamp` 未验证且 ucss 对多行截断支持有限；type 数组在 uvue 模板绑定风险高 | 二期 issue：多行省略（按端实测结果决定是否提供）；`type` 保持单值，可叠加 custom-style |
 | 10 | Empty 默认插画 | 内置 Vant 空态插画 | 内置自绘默认插画 120×120（`static/empty/empty-light/dark@3x.png`），按 ConfigProvider 解析后的亮/暗主题切换，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换 | 产品/设计要求自有默认插画，不沿用 Vant 空态图；暗色需换图而非滤镜（filter 跨端不可靠） | 保持；新增插画走 issue |
 | 11 | Tabs 手势切换（swipeable） | 支持左右滑动手势切换标签与内容 | 首期不做，仅点击切换；`animated` 过渡未实现 | 手势冲突与跨端事件差异大，首期保证点击切换稳定 | 二期 issue：swipeable + animated（配合 scroll-view 标题栏一起评估） |
+| 12 | Loading 类型与实现 | `type` 仅 `circular` / `spinner`，`circular` 用 SVG 圆环，文案仅默认插槽 | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG） | issue #1 要求 dots 与 text；uni-app X 各端 SVG 动画一致性风险高，边框圆环五端更稳 | 保持；如需 SVG 圆环可后续按端评估 |
 
 ## Verification status (honest)
 

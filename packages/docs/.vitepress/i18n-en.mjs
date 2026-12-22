@@ -356,6 +356,22 @@ export const DEMO_EN = {
     title: "Theme variables",
     desc: "theme-vars overrides any --kt-* token for the subtree.",
   },
+  "loading.type": {
+    title: "Loading types",
+    desc: "circular (default, reuses the kt-icon ring style) / spinner (12 lines) / dots (Kite extension).",
+  },
+  "loading.text": {
+    title: "Text and layout",
+    desc: "Use the text prop or the default slot; vertical stacks the spinner above the text.",
+  },
+  "loading.color": {
+    title: "Size and color",
+    desc: "size sets width and height; color overrides the spinner, text-color controls the text separately.",
+  },
+  "loading.usage": {
+    title: "Inline usage",
+    desc: "Drop it inside buttons, lists or pages; dark mode follows the --kt-* tokens automatically.",
+  },
 };
 
 // English API tables + notes per component.
@@ -771,6 +787,42 @@ export const COMPONENT_EN = {
       [
         "Where should I place ConfigProvider?",
         "Put exactly one `<kt-config-provider>` at the app or page root and wrap all Kite UI components, so theme, locale and z-index stay in sync.",
+      ],
+    ],
+  },
+  loading: {
+    summary:
+      "Loading indicator with circular / spinner / dots, size and color, text and vertical layout, dark mode ready.",
+    events: [],
+    slots: [
+      ["default", "Loading text (takes precedence over the text prop)"],
+      ["icon", "Custom loading icon"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-loading-text-color", "var(--kt-text-color-2)", "Text color"],
+      ["--kt-loading-text-font-size", "var(--kt-font-size-md)", "Text font size"],
+      ["--kt-loading-spinner-color", "var(--kt-gray-5)", "Spinner color"],
+      ["--kt-loading-spinner-size", "30px", "Spinner size"],
+      ["--kt-loading-spinner-duration", "0.8s", "Spinner rotation duration"],
+    ],
+    compat: {
+      all: "CSS rotation/opacity motion and dark mode tokens need per-platform device verification; dots is a Kite extension.",
+    },
+    diff: [
+      {
+        no: 12,
+        text: "Adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG).",
+      },
+    ],
+    faq: [
+      [
+        "Why does circular not use an SVG ring?",
+        "For consistent rendering across all five platforms, circular reuses the kt-icon spinner border ring (width/height 100%, currentColor border with a transparent top edge) instead of SVG; size and stroke adapt to the size prop.",
+      ],
+      [
+        "Is dots a Vant 4 type?",
+        "No. dots is a Kite extension added for issue #1; Vant 4.10.2 only provides circular and spinner.",
       ],
     ],
   },

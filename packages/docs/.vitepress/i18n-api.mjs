@@ -177,6 +177,13 @@ export const PROP_ZH = {
   "tabbar-item.text": "文字标签",
   "tabbar-item.dot": "图标上红点",
   "tabbar-item.badge": "图标上角标内容",
+  "loading.type": "加载样式：circular（默认）/ spinner / dots",
+  "loading.size": "加载图标宽高（数字为 px），默认 30",
+  "loading.color": "加载图标颜色，默认 --kt-loading-spinner-color",
+  "loading.text": "加载文案；提供默认插槽时以插槽为准",
+  "loading.text-color": "文案颜色，默认 --kt-loading-text-color；设置 color 时沿用 color",
+  "loading.text-size": "文案字号（数字为 px），默认 14",
+  "loading.vertical": "图标与文案纵向排列，默认 false",
 };
 
 // --- v2 additions: template strings, FAQ and Vant-diff rows (zh) ---
@@ -300,6 +307,16 @@ export const FAQ_ZH = {
       "放在应用或页面根节点，并且只放一个，包裹全部 Kite UI 组件，以保证主题、语言与层级同步。",
     ],
   ],
+  loading: [
+    [
+      "circular 为什么没有使用 SVG 圆环？",
+      "为了五端一致，circular 复用 kt-icon 的 spinner 边框圆环样式（宽高 100%、边框色 currentColor、透明顶边），不依赖 SVG；大小与描边随 size 自适应。",
+    ],
+    [
+      "dots 是 Vant 4 的类型吗？",
+      "不是。dots 是按 issue #1 要求新增的 Kite 扩展类型；Vant 4.10.2 仅提供 circular / spinner。",
+    ],
+  ],
 };
 
 export const VANT_DIFF_ZH = {
@@ -314,6 +331,7 @@ export const VANT_DIFF_ZH = {
   9: "Typography 省略仅单行 `ellipsis`；多行按原样换行；`type` 为单值枚举",
   10: "Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）",
   11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
+  12: "Loading 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）",
 };
 
 export const VANT_DIFF_EN = {
@@ -328,6 +346,7 @@ export const VANT_DIFF_EN = {
   9: "Typography supports single-line `ellipsis` only; multiple lines wrap as-is; `type` is a single value",
   10: "Empty ships a 120×120 illustration that switches light/dark assets with the theme (no CSS filter)",
   11: "No swipeable / animated gesture switching for Tabs in phase 1",
+  12: "Loading adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG)",
 };
 
 export const VANT_DIFF_BY_COMPONENT = {
@@ -340,4 +359,5 @@ export const VANT_DIFF_BY_COMPONENT = {
   space: [8],
   text: [9],
   empty: [10],
+  loading: [12],
 };

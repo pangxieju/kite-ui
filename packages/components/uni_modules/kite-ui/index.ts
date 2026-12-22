@@ -1,7 +1,8 @@
 // Kite UI - public entry for @kite-ui/uni (uni-app x).
 // Components are consumed with easycom: <kt-button>, <kt-cell>, <kt-icon>, <kt-popup>, <kt-toast>, <kt-dialog>, <kt-config-provider>,
 // <kt-row>, <kt-col>, <kt-space>, <kt-text>, <kt-divider>, <kt-tag>, <kt-badge>, <kt-image>, <kt-empty>,
-// <kt-grid>, <kt-grid-item>, <kt-collapse>, <kt-collapse-item>, <kt-sticky>, <kt-navbar>, <kt-tabs>, <kt-tab>, <kt-tabbar>, <kt-tabbar-item>.
+// <kt-grid>, <kt-grid-item>, <kt-collapse>, <kt-collapse-item>, <kt-sticky>, <kt-navbar>, <kt-tabs>, <kt-tab>, <kt-tabbar>, <kt-tabbar-item>,
+// <kt-loading>, <kt-skeleton>, <kt-notify>, <kt-action-sheet>.
 
 export { ktThemeStyle, KT_TOKENS_LIGHT, KT_TOKENS_DARK } from './theme/tokens'
 export type { KtTokenMap } from './theme/tokens'
@@ -50,6 +51,7 @@ export type { KtTagProps, KtTagType, KtTagSize } from './components/kt-tag/types
 export type { KtBadgeProps } from './components/kt-badge/types'
 export type { KtImageProps, KtImageFit } from './components/kt-image/types'
 export type { KtEmptyProps } from './components/kt-empty/types'
+export type { KtLoadingProps, KtLoadingType } from './components/kt-loading/types'
 
 export type { KtGridProps } from './components/kt-grid/types'
 export type { KtGridItemProps } from './components/kt-grid-item/types'

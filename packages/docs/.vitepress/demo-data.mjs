@@ -769,4 +769,40 @@ Locale.use('en-US', enUS)
       ),
     ],
   },
+  loading: {
+    route: "loading",
+    demos: [
+      d(
+        "type",
+        "加载类型",
+        "circular（默认，复用 kt-icon 圆环样式）/ spinner（12 线条）/ dots（Kite 扩展）。",
+        `<kt-loading text="默认 circular"></kt-loading>
+<kt-loading type="spinner" text="spinner 12 线条"></kt-loading>
+<kt-loading type="dots" text="dots 三点"></kt-loading>`,
+      ),
+      d(
+        "text",
+        "文案与排列",
+        "使用 text 属性或默认插槽；vertical 让图标与文案纵向排列。",
+        `<kt-loading text="加载中..."></kt-loading>
+<kt-loading type="spinner" vertical text="垂直排列"></kt-loading>`,
+      ),
+      d(
+        "color",
+        "尺寸与颜色",
+        "size 同时设置宽高；color 覆盖图标颜色，text-color 单独控制文案颜色。",
+        `<kt-loading color="var(--kt-primary-color)" text="自定义颜色"></kt-loading>
+<kt-loading type="spinner" :size="40" color="var(--kt-success-color)"
+  text-color="var(--kt-success-color)" text="大尺寸"></kt-loading>
+<kt-loading type="dots" :size="40" color="var(--kt-warning-color)"></kt-loading>`,
+      ),
+      d(
+        "usage",
+        "按钮与页面加载",
+        "独立组件可放在按钮、列表或页面任意位置；暗黑模式自动跟随 --kt-* token。",
+        `<kt-button type="primary" :loading="true" text="按钮内加载"></kt-button>
+<kt-loading type="spinner" :size="18" text="加载中..."></kt-loading>`,
+      ),
+    ],
+  },
 };

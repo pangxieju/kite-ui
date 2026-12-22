@@ -1,0 +1,51 @@
+<script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
+</script>
+
+<template>
+  <demo-page title-key="page.loading.title" desc-key="page.loading.desc" note-key="page.loading.note">
+    <demo-block title-key="block.loading.type.title" desc-key="block.loading.type.desc" block-id="type">
+      <view class="demo-row">
+        <view class="demo-item"><kt-loading :text="t('ui.224')"></kt-loading></view>
+        <view class="demo-item"><kt-loading type="spinner" :text="t('ui.225')"></kt-loading></view>
+        <view class="demo-item"><kt-loading type="dots" :text="t('ui.226')"></kt-loading></view>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.loading.text.title" desc-key="block.loading.text.desc" block-id="text">
+      <view class="demo-row">
+        <view class="demo-item"><kt-loading :text="t('ui.204')"></kt-loading></view>
+        <view class="demo-item"><kt-loading type="spinner" vertical :text="t('ui.227')"></kt-loading></view>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.loading.color.title" desc-key="block.loading.color.desc" block-id="color">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-loading color="var(--kt-primary-color)" :text="t('ui.228')"></kt-loading>
+        </view>
+        <view class="demo-item">
+          <kt-loading
+            type="spinner"
+            :size="40"
+            color="var(--kt-success-color)"
+            text-color="var(--kt-success-color)"
+            :text="t('ui.229')"
+          ></kt-loading>
+        </view>
+        <view class="demo-item">
+          <kt-loading type="dots" :size="40" color="var(--kt-warning-color)"></kt-loading>
+        </view>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.loading.usage.title" desc-key="block.loading.usage.desc" block-id="usage">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" :loading="true" :text="t('ui.230')"></kt-button>
+        </view>
+        <view class="demo-item"><kt-loading type="spinner" :size="18" :text="t('ui.204')"></kt-loading></view>
+      </view>
+    </demo-block>
+  </demo-page>
+</template>

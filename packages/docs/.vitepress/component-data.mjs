@@ -544,6 +544,36 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       全部: "fixed 默认 true + placeholder 占位（50px + --kt-safe-area-bottom）；无 route 路由模式（B 级）；角标定位逐端真机验证",
     },
   },
+  {
+    id: "loading",
+    name: "Loading",
+    zh: "加载",
+    tags: ["<kt-loading>"],
+    category: "feedback",
+    summary:
+      "加载提示，支持 circular / spinner / dots 三种样式、尺寸颜色、文案与垂直排列，适配暗黑模式。",
+    apiTypes: ["kt-loading/types.ts"],
+    example: `<kt-loading></kt-loading>
+<kt-loading type="spinner" text="加载中..."></kt-loading>
+<kt-loading type="dots" :size="40" color="var(--kt-primary-color)"></kt-loading>`,
+    events: [],
+    slots: [
+      ["default", "加载文案（优先于 text 属性）"],
+      ["icon", "自定义加载图标"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-loading-text-color", "var(--kt-text-color-2)", "文案颜色"],
+      ["--kt-loading-text-font-size", "var(--kt-font-size-md)", "文案字号"],
+      ["--kt-loading-spinner-color", "var(--kt-gray-5)", "加载图标颜色"],
+      ["--kt-loading-spinner-size", "30px", "加载图标尺寸"],
+      ["--kt-loading-spinner-duration", "0.8s", "spinner 旋转周期"],
+    ],
+    demoPage: "/pages/loading/index",
+    compatNotes: {
+      全部: "CSS 旋转/透明度动画与暗黑模式 token 逐端真机验证；dots 为 Kite 扩展类型",
+    },
+  },
 ];
 
 // Demo route / group mapping (single source for KtDemo + KtPreviewDock + generated pages).
@@ -565,6 +595,7 @@ const DEMO_MAP = {
   collapse: ["collapse", "collapse"],
   toast: ["toast", "toast"],
   dialog: ["dialog", "dialog"],
+  loading: ["loading", "loading"],
   grid: ["grid", "grid"],
   sticky: ["nav", "sticky"],
   navbar: ["nav", "navbar"],
@@ -614,6 +645,7 @@ const KITE_ORDER = [
   "space",
   "toast",
   "dialog",
+  "loading",
   "badge",
   "collapse",
   "divider",
@@ -654,5 +686,8 @@ export const KITE_DIFFS = {
   tabbar: [
     { no: 2, text: "v-model 名称固定为 string" },
     { no: 4, text: "仅 v-model 受控，无 route 模式；fixed 与 placeholder 默认 true" },
+  ],
+  loading: [
+    { no: 12, text: "新增 dots 类型与 text 属性；circular 复用 kt-icon 圆环样式（边框旋转）" },
   ],
 };

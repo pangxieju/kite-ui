@@ -19,6 +19,7 @@
 | 9   | Typography 省略                       | 仅单行 `ellipsis`；多行按原样换行不截断；`type` 为单值枚举                                    |
 | 10  | Empty 默认插画                        | 自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）；`image` / `#image` 替换     |
 | 11  | Tabs 手势切换（swipeable / animated） | 首期不做，仅点击切换                                                                          |
+| 12  | Loading 类型与实现                    | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）        |
 
 > 对某条差异有异议或希望二期支持：欢迎在 [GitHub Issues](https://github.com/pangxieju/kite-ui/issues) 提出（首期差异的二期跟进项见 issue #17–#22）。
 

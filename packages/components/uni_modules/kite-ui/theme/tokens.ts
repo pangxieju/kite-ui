@@ -73,7 +73,13 @@ export const KT_TOKENS_LIGHT: KtTokenMap = {
   '--kt-line-height-lg': '22px',
   '--kt-gray-4': '#dcdee0',
   '--kt-radius-xl': '16px',
-  '--kt-button-plain-background': '#ffffff'
+  '--kt-button-plain-background': '#ffffff',
+  '--kt-gray-5': '#c8c9cc',
+  '--kt-loading-text-color': 'var(--kt-text-color-2)',
+  '--kt-loading-text-font-size': 'var(--kt-font-size-md)',
+  '--kt-loading-spinner-color': 'var(--kt-gray-5)',
+  '--kt-loading-spinner-size': '30px',
+  '--kt-loading-spinner-duration': '0.8s'
 }
 
 export const KT_TOKENS_DARK: KtTokenMap = {
@@ -148,7 +154,13 @@ export const KT_TOKENS_DARK: KtTokenMap = {
   '--kt-line-height-lg': '22px',
   '--kt-gray-4': '#dcdee0',
   '--kt-radius-xl': '16px',
-  '--kt-button-plain-background': 'transparent'
+  '--kt-button-plain-background': 'transparent',
+  '--kt-gray-5': '#c8c9cc',
+  '--kt-loading-text-color': 'var(--kt-text-color-2)',
+  '--kt-loading-text-font-size': 'var(--kt-font-size-md)',
+  '--kt-loading-spinner-color': 'var(--kt-gray-5)',
+  '--kt-loading-spinner-size': '30px',
+  '--kt-loading-spinner-duration': '0.8s'
 }
 
 /** Build an inline style string declaring every --kt-* variable for a theme, then applying overrides. */

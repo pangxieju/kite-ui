@@ -52,6 +52,12 @@
       }
     },
     {
+      "path": "pages/loading/index",
+      "style": {
+        "navigationBarTitleText": "Loading"
+      }
+    },
+    {
       "path": "pages/layout/index",
       "style": {
         "navigationBarTitleText": "Layout / Space"
