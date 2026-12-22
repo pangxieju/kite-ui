@@ -33,7 +33,7 @@ features:
 
 Kite UI 是面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端 UI 组件库。它希望为使用 uni-app X 的团队与个人开发者提供一套 **Vant 4 风格**、**类型友好**、**五端兼容性可查** 的组件与设计 token。
 
-> 当前仓库处于骨架阶段：文档站、协作模板、CI 与脚本已就绪，首期 20 个组件正在由组件库团队实现中。组件相关页面为规划占位，接口与兼容性以实际发布为准。
+> 当前状态：P0 基座（token / ConfigProvider / 图标 / 国际化）与阶段 A 6 个组件（Button、Cell/CellGroup、Icon、Popup、Toast、Dialog）已在 `packages/components/uni_modules/kite-ui` 实现，仅完成静态检查，**尚未真机验证**，统一标记「待真机验证（代码已实现）」，不得写“已通过”；阶段 B/C 共 14 个组件仍在规划中。组件页面与兼容性矩阵中的信息以实际验收与发布为准。
 
 ## 快速链接
 
@@ -44,13 +44,13 @@ Kite UI 是面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端
 
 ## 五端支持
 
-| 平台           | 说明                                                        |
-| -------------- | ----------------------------------------------------------- |
-| Android        | App 端原生渲染，ucss 为 CSS 子集，默认 flex 布局            |
-| iOS            | App 端原生渲染，与 Android 共用组件实现                     |
-| HarmonyOS next | 独立平台专题，部分组件/API 尚在官方对齐中，以兼容性表格为准 |
-| Web / H5       | 浏览器渲染，文档站演示与 H5 验收                            |
-| 微信小程序     | uni-app x 自 HBuilderX 4.41+ 支持，Skyline 为实验特性       |
+| 平台           | 说明                                                                  |
+| -------------- | --------------------------------------------------------------------- |
+| Android        | App 端原生渲染，ucss 为 CSS 子集，默认 flex 布局                      |
+| iOS            | App 端原生渲染，与 Android 共用组件实现                               |
+| HarmonyOS next | 独立平台专题，部分组件/API 尚在官方对齐中，以兼容性表格为准           |
+| Web / H5       | 浏览器渲染，文档站演示与 H5 验收                                      |
+| 微信小程序     | 平台自 HBuilderX 4.41+ 支持，Kite UI 基线 >= 5.33；Skyline 为实验特性 |
 
 ## 协议
 

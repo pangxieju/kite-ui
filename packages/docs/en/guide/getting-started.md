@@ -4,8 +4,8 @@
 
 ## Requirements
 
-- HBuilderX 5.x with uni-app X compiler
-- WeChat Mini Program: HBuilderX 4.41+
+- HBuilderX >= 5.33 (steam mode) with the uni-app X compiler; versions below 5.33 (including 5.26) are unsupported (`kt-space` CSS `gap` on App requires 5.33+)
+- WeChat Mini Program: platform requires HBuilderX 4.41+, but the Kite UI baseline is >= 5.33
 - Node.js >= 22 (repository tooling and docs site only)
 
 ## Access

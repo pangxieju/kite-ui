@@ -1,11 +1,11 @@
 # 快速开始
 
-本页介绍如何在 uni-app X 工程中接入 Kite UI。当前仓库骨架阶段，组件源码由组件库团队落地在 `packages/components/uni_modules/kite-ui`，本文档给出约定接入方式。
+本页介绍如何在 uni-app X 工程中接入 Kite UI。组件真源位于仓库 `packages/components/uni_modules/kite-ui`；目前 P0 基座与阶段 A 6 个组件（Button、Cell/CellGroup、Icon、Popup、Toast、Dialog）代码已实现（仅静态检查，**待真机验证（代码已实现）**），阶段 B/C 组件规划中。
 
 ## 环境要求
 
-- **HBuilderX 5.x**（推荐最新稳定版；含 uni-app x 编译器）。
-- **微信小程序端**：需要 HBuilderX **4.41+**，且仅支持微信/支付宝小程序；Skyline 渲染为实验特性。
+- **HBuilderX >= 5.33（蒸汽模式）**（含 uni-app x 编译器；最低与推荐版本均为 5.33+）。低于 5.33（含 5.26）不在支持范围，请升级；`kt-space` 的 CSS `gap` 在 App 端需 5.33+ 才生效。
+- **微信小程序端**：平台要求 HBuilderX 4.41+，但 Kite UI 整体基线为 >= 5.33；仅支持微信/支付宝小程序，Skyline 渲染为实验特性。
 - **Node.js >= 22**（仅 monorepo 工具链、文档站与脚本使用；业务工程不依赖 Node）。
 - 真机调试：Android / iOS / HarmonyOS next 对应设备与 HBuilderX 运行基座。
 
@@ -24,15 +24,31 @@ your-uni-app-x-project/
       components/
         kt-button/kt-button.uvue
         kt-cell/kt-cell.uvue
-        ...
+        kt-cell-group/kt-cell-group.uvue
+        kt-config-provider/kt-config-provider.uvue
+        kt-dialog/kt-dialog.uvue
+        kt-icon/kt-icon.uvue
+        kt-popup/kt-popup.uvue
+        kt-toast/kt-toast.uvue
       theme/
         tokens.json
+        tokens.ts
         vars.scss
+        icon-font.ts
       locale/
-      index.uts
+      composables/
+      index.ts
 ```
 
-在 `pages.json` 中开启 easycom 自动扫描：
+1. 在 `App.uvue` 引入主题变量：
+
+```vue
+<style>
+@import "./uni_modules/kite-ui/theme/vars.scss";
+</style>
+```
+
+2. 在 `pages.json` 中开启 easycom 自动扫描：
 
 ```json
 {
@@ -55,9 +71,11 @@ your-uni-app-x-project/
 }
 ```
 
-### 方式二：npm 包（实验性）
+### 方式二：npm 包（实验性，次要分发）
 
-npm 包 `@kite-ui/uni` 计划由 `pnpm build:npm` 从 uni_modules 真源生成到 `packages/components/dist-npm`，作为次要分发形态。**`.uvue` 文件在 npm 依赖中的编译行为仍在验证中，在官方确认前请优先使用 uni_modules 方式。**
+npm 包 `@kite-ui/uni` 对应 `packages/components`，其 `files` 直接打包 `uni_modules/kite-ui` 与 `README.md`（`LICENSE` 由 npm 自动包含）。`pnpm build:npm` 只做包清单校验与 `npm pack --dry-run`，不再生成镜像目录。
+
+**注意：uni-app X 中 npm 依赖内的 `.vue`/`.uvue` 编译行为尚未实测**，在确认可行前请优先使用 uni_modules 方式接入。
 
 ## 使用组件
 
@@ -65,34 +83,38 @@ npm 包 `@kite-ui/uni` 计划由 `pnpm build:npm` 从 uni_modules 真源生成�
 
 ```vue
 <template>
-  <view class="page">
-    <kt-cell-group>
-      <kt-cell title="用户名" value="Kite" />
-    </kt-cell-group>
-    <kt-button type="primary" @click="onClick">主要按钮</kt-button>
-  </view>
+  <kt-config-provider theme="auto" locale="zh-CN">
+    <view class="page">
+      <kt-cell-group>
+        <kt-cell title="用户名" value="Kite" />
+      </kt-cell-group>
+      <kt-button type="primary" @click="onClick">主要按钮</kt-button>
+    </view>
+    <kt-toast></kt-toast>
+    <kt-dialog></kt-dialog>
+  </kt-config-provider>
 </template>
 
-<script setup lang="uts">
+<script setup lang="ts">
 const onClick = () => {
   // 处理点击
 };
 </script>
 ```
 
-> 上例为接口约定示意；组件实现完成后，每个组件页会提供可运行的多端演示、Props / Events / Slots / 方法 / CSS 变量表格与五端兼容性标记。
+> 功能式调用（`showToast` / `showDialog` / `showConfirmDialog` 等）需要页面挂载 `<kt-toast>` / `<kt-dialog>` 宿主；详见 `packages/components/README.md`。组件页在五端验收后会补充可运行的多端演示与完整 API 表格。
 
 ## 仓库内开发
 
 ```bash
 pnpm install          # 安装根与文档站依赖
 pnpm docs:dev         # 本地预览文档站
-pnpm docs:build       # 构建文档站（VitePress）
+pnpm docs:build       # 构建文档站（VitePress，prebuild 先生成 token 产物）
 pnpm format:check     # Prettier 格式检查
 pnpm lint             # Prettier + ESLint
-pnpm sync:demo        # 把 uni_modules/kite-ui 同步到 packages/demo（真源缺失时跳过）
-pnpm build:npm        # 生成 npm 包产物（真源缺失时跳过）
-pnpm tokens:build     # 从 tokens.json 生成 vars.scss 与 kt-tokens.css（真源缺失时跳过）
+pnpm sync:demo        # 把 uni_modules/kite-ui 同步到 packages/demo/uni_modules/kite-ui（幂等）
+pnpm build:npm        # 校验 @kite-ui/uni 包清单并执行 npm pack --dry-run
+pnpm tokens:build     # 从 tokens.json 生成 vars.scss、tokens.ts 与文档站 kt-tokens.css
 ```
 
 CI 自动化结论与本地验收清单见仓库 `docs/architecture/ci.md`。

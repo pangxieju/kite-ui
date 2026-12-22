@@ -1,19 +1,45 @@
 # 暗黑模式
 
-Kite UI 的暗黑模式基于两套 `--kt-*` token（`tokens.json` 的 `light` / `dark` 分组），由 `pnpm tokens:build` 生成对应样式：
+Kite UI 的暗黑模式基于两套 `--kt-*` token（`tokens.json` 的 `light` / `dark` 分组；`dark` 覆盖 `light` 后生成完整暗色组），由 `pnpm tokens:build` 生成：
 
-- `vars.scss`：`page, .kt-theme-light { ... }` 与 `.kt-theme-dark { ... }`
-- `kt-tokens.css`：`:root { ... }` 与 `.dark, [data-theme="dark"] { ... }`
+- `theme/vars.scss`：`page, .kt-theme-light { ... }`、`.kt-theme-dark { ... }`，以及 `@media (prefers-color-scheme: dark)` 下 `page` 的兜底变量组。
+- `theme/tokens.ts`：`KT_TOKENS_LIGHT` / `KT_TOKENS_DARK` 与 `ktThemeStyle(theme, overrides)`，供 `kt-config-provider` 在根节点注入内联变量（当某端 class 变量生效不稳定时的退化方案）。
+- `docs/.vitepress/theme/kt-tokens.css`：`:root` 亮色 + `.dark` / `[data-theme="dark"]` 暗色。
 
 ## 组件侧使用
 
-### 显式切换
+### 通过 ConfigProvider 切换
 
-在页面或局部容器上添加 `.kt-theme-dark` 即可切换为暗色 token：
+`<kt-config-provider>` 是唯一的主题切换入口，组件自身不监听系统主题：
 
 ```vue
 <template>
-  <view :class="isDark ? 'kt-theme-dark' : 'kt-theme-light'">
+  <kt-config-provider :theme="theme" locale="zh-CN">
+    <view class="page">
+      <kt-cell-group>
+        <kt-cell title="主题" :value="theme" />
+      </kt-cell-group>
+    </view>
+  </kt-config-provider>
+</template>
+
+<script setup lang="ts">
+import { ref } from "vue";
+const theme = ref<"light" | "dark" | "auto">("auto");
+</script>
+```
+
+- `theme="auto"`（默认）跟随宿主系统深浅色。
+- `theme="light"` / `"dark"` 强制指定。
+- ConfigProvider 会在根节点挂载 `.kt-theme-light` / `.kt-theme-dark` class，使整组 `--kt-*` 变量切换。
+
+### 显式容器类
+
+在页面或局部容器上直接使用 `.kt-theme-dark` / `.kt-theme-light` 也可以切换变量：
+
+```vue
+<template>
+  <view class="kt-theme-dark">
     <kt-cell-group>
       <kt-cell title="暗黑模式" value="已开启" />
     </kt-cell-group>
@@ -21,20 +47,18 @@ Kite UI 的暗黑模式基于两套 `--kt-*` token（`tokens.json` 的 `light` /
 </template>
 ```
 
-### 跟随系统 / 宿主主题
+### 系统暗黑兜底
 
-uni-app X 支持通过项目根目录 `theme.json` 与宿主暗黑模式配置联动（详见 DCloud 官方暗黑模式专题）。组件不直接读取宿主 API，只消费 `--kt-*` 变量，因此宿主切换主题后只需保证根容器类名或变量同步切换即可。
-
-> `@media (prefers-color-scheme: dark)` 兜底当前未加入 `vars.scss`，以避免与宿主 `theme.json` 策略冲突；如业务需要可自行在页面样式中补充。
+`vars.scss` 保留了 `@media (prefers-color-scheme: dark)` 下 `page` 的变量兜底，用于 Web 或无 ConfigProvider 场景；实测不可靠的端请以 ConfigProvider 为准或删除该兜底并写明。uni-app X 宿主 `theme.json` 配置详见 DCloud 官方暗黑模式专题。
 
 ## 文档站使用
 
-VitePress 默认在 `<html>` 上切换 `.dark` 类，`kt-tokens.css` 已提供 `.dark` 与 `[data-theme="dark"]` 两套选择器，因此文档站的亮/暗切换会直接消费暗色 token。
+VitePress 默认在 `<html>` 上切换 `.dark` 类，`kt-tokens.css` 提供 `.dark` 与 `[data-theme="dark"]` 两套选择器，因此文档站的亮/暗切换会直接消费暗色 token。
 
 ## 已知注意事项
 
 - 暗黑模式下请只使用 `--kt-*` 语义变量，不要硬编码亮色值，否则会出现对比度问题。
-- Web / H5 与 App 端的原生渲染在颜色表现上可能略有差异，验收时需在五端分别确认。
+- Web / H5 与 App 端原生渲染在颜色表现上可能略有差异，验收时需在五端分别确认。
 - 鸿蒙 next 平台的暗黑模式与部分系统 API 对齐情况以 [兼容性表格](/compatibility) 为准。
 
 ## 相关

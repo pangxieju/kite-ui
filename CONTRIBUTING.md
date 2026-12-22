@@ -11,16 +11,16 @@
 
 ## 2. 环境要求
 
-| 工具           | 版本要求           | 用途                                            |
-| -------------- | ------------------ | ----------------------------------------------- |
-| Node.js        | >= 22（推荐 22.x） | 文档站、lint、同步/构建脚本                     |
-| pnpm           | 10.4.0             | monorepo 包管理与脚本（由 packageManager 固定） |
-| HBuilderX      | 5.x                | 运行/调试 uni-app X 工程与组件（必须）          |
-| HBuilderX      | 4.41+              | 微信小程序端必需                                |
-| Git            | 任意近期版本       | 分支、提交、PR                                  |
-| 微信开发者工具 | 最新稳定版         | 微信小程序端调试与真机预览                      |
+| 工具           | 版本要求            | 用途                                                      |
+| -------------- | ------------------- | --------------------------------------------------------- |
+| Node.js        | >= 22（推荐 22.x）  | 文档站、lint、同步/构建脚本                               |
+| pnpm           | 10.4.0              | monorepo 包管理与脚本（由 packageManager 固定）           |
+| HBuilderX      | >= 5.33（蒸汽模式） | 运行/调试 uni-app X 工程与组件（必须；最低/推荐均 5.33+） |
+| HBuilderX      | 4.41+               | 微信小程序平台要求（Kite UI 整体基线仍为 >= 5.33）        |
+| Git            | 任意近期版本        | 分支、提交、PR                                            |
+| 微信开发者工具 | 最新稳定版          | 微信小程序端调试与真机预览                                |
 
-组件实现（`.uvue`/`.uts`）依赖 HBuilderX 自带编译器；CI 自动化范围见 [`docs/architecture/ci.md`](./docs/architecture/ci.md)。
+组件实现（`.uvue`/`.ts`）依赖 HBuilderX 自带编译器；**HBuilderX 基线统一为 >= 5.33（蒸汽模式）**，5.26 等低于 5.33 的版本不在支持范围，请升级（`kt-space` 的 CSS `gap` 在 App 端需 5.33+ 才生效，旧版本仅作版本差异说明）。CI 自动化范围见 [`docs/architecture/ci.md`](./docs/architecture/ci.md)。
 
 ## 3. 本地启动
 
@@ -81,12 +81,19 @@ pnpm changeset
 
 ```text
 packages/components/
-  package.json                      # @kite-ui/uni 源清单（版本、描述、依赖、入口等）
+  package.json                      # @kite-ui/uni npm 清单（直接打包 uni_modules/kite-ui + README.md）
+  LICENSE / README.md
   uni_modules/kite-ui/
-    components/kt-*/kt-*.uvue       # 组件与子组件（kebab-case）
-    theme/tokens.json               # 设计 token 真源（light / dark 两组 --kt-*）
-    locale/                         # zh-CN / en-US 文案
-    index.uts                       # 入口与导出
+    components/kt-*/kt-*.uvue       # 组件与子组件（kebab-case，TS SFC 风格）
+    components/kt-*/types.ts        # 组件 Props/类型声明
+    theme/tokens.json               # 设计 token 真源（light 完整组 / dark 覆盖组，--kt-*）
+    theme/tokens.ts                 # 生成：KT_TOKENS_LIGHT / KT_TOKENS_DARK / ktThemeStyle
+    theme/vars.scss                 # 生成：page / .kt-theme-light / .kt-theme-dark + 系统暗黑兜底
+    theme/icon-font.ts              # 图标字体加载
+    locale/                         # zh-CN / en-US 文案与 ktTranslate / useKtLocale
+    composables/                    # 全局配置、Toast/Dialog 状态
+    static/fonts/                   # 内置图标字体
+    index.ts                        # 入口与类型导出
 ```
 
 约定：
@@ -96,8 +103,8 @@ packages/components/
 - API：Props 使用 kebab-case；双向绑定 `v-model` / `v-model:xxx`；事件走 `emit`；支持 slots；样式扩展使用 `custom-class` / `custom-style`，优先使用 uni-app X 样式隔离 2.0 的 `externalClass`。
 - 不依赖浏览器 DOM 或 Web 专属能力（`document`/`window` 等）；App 端 ucss 为 CSS 子集，默认 flex。
 - 微信小程序逻辑层/视图层分离，不做同步 DOM 测量；Props/Events 设计需考虑跨端差异。
-- 设计 token 真源 `theme/tokens.json` 由组件团队维护；执行 `pnpm tokens:build` 生成 `theme/vars.scss` 与文档站 `.vitepress/theme/kt-tokens.css`。
-- `packages/components/package.json` 名称必须为 `@kite-ui/uni`；`pnpm build:npm` 会据此生成 `packages/components/dist-npm`（去 private、补 `publishConfig.access=public`）。
+- 设计 token 真源 `theme/tokens.json` 由组件团队维护；执行 `pnpm tokens:build` 生成 `theme/vars.scss`、`theme/tokens.ts` 与文档站 `.vitepress/theme/kt-tokens.css`（生成形状以组件团队已提交版本为准，勿手改生成物）。
+- `packages/components/package.json` 名称必须为 `@kite-ui/uni`（`private: false`、`license: MIT`、`files: ["uni_modules/kite-ui", "README.md"]`）；npm 为**实验性次要分发**（uni-app X 中 npm 依赖内 `.vue`/`.uvue` 编译尚未实测），推荐 uni_modules 接入。`pnpm build:npm` 校验必需文件（README/LICENSE/入口/theme 产物）并执行 `npm pack --dry-run`，不再生成 `dist-npm` 镜像。
 - 演示工程在 `packages/demo`，`packages/demo/uni_modules/kite-ui` 由 `pnpm sync:demo` 生成，不要手改镜像目录。
 - 组件页需在 `packages/docs/components/` 补充演示、Props/Events/Slots/方法/CSS 变量表格与五端兼容性标记（文档站可由工程/文档贡献者协作完善，但勿改动组件真源）。
 
@@ -110,6 +117,8 @@ packages/components/
 - [ ] 未使用浏览器专属 DOM API 或未支持的 ucss 特性。
 - [ ] 结果登记到 `docs/compatibility/acceptance.md`，同步更新 `packages/docs/compatibility.md` 与组件页。
 - [ ] PR 附每端截图或录屏；按 A/B/C 口径判定，首期 20 个组件要求全部 A 或 B（C 级须阻塞发布并说明降级方案）。
+- [ ] **真机未验收前，兼容性表与 PR 中一律标记「待真机验证（代码已实现）」，不得写“已通过”或 A/B 级结果。**
+- [ ] `kt-empty` 首期使用 Kite UI 自带默认插画（当前占位，待 UI 交互设计师出资源替换），不使用 Vant 空态图。
 
 详细人工步骤与已知风险（微信小程序 4.41+、Skyline 实验特性、鸿蒙 next 未对齐项、App 端 ucss 子集与默认 flex）见 [`docs/compatibility/acceptance.md`](./docs/compatibility/acceptance.md) 与 [`docs/architecture/compatibility.md`](./docs/architecture/compatibility.md)。
 

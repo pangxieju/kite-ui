@@ -1,8 +1,8 @@
 # 组件总览
 
-Kite UI 首期精做 **20 个基础组件**（含子组件），视觉与命名对齐 Vant 4，统一使用 `kt-` 标签前缀与 `--kt-*` CSS 变量。当前组件由组件库团队在 `packages/components/uni_modules/kite-ui` 中实现，以下页面为分组占位与接入索引。
+Kite UI 首期精做 **20 个基础组件**（含子组件），视觉与命名对齐 Vant 4，统一使用 `kt-` 标签前缀与 `--kt-*` CSS 变量。当前真源位于 `packages/components/uni_modules/kite-ui`：P0 基座与阶段 A 6 个组件已实现，其余组件规划中。
 
-> 状态说明：**规划中** = 接口与实现落地中；**待验收** = 代码可编译、等待五端真机验收；**已交付** = 五端验收结果已登记到 [兼容性表格](/compatibility)。组件页会在交付时补充多端演示、Props / Events / Slots / 方法 / CSS 变量表格。
+> 状态说明：**待真机验证（代码已实现）** = 代码已落地并通过静态检查，等待五端真机验收；**规划中** = 接口与实现落地中；**已交付** = 五端验收结果已登记到 [兼容性表格](/compatibility)。组件页会在交付时补充多端演示、Props / Events / Slots / 方法 / CSS 变量表格。
 
 ## 分组导航
 
@@ -17,36 +17,36 @@ Kite UI 首期精做 **20 个基础组件**（含子组件），视觉与命名�
 
 ## 首期 20 个组件清单
 
-| 序号 | 组件                    | 标签                                   | 分组 | 阶段   | 状态   |
-| ---- | ----------------------- | -------------------------------------- | ---- | ------ | ------ |
-| 1    | Button                  | `<kt-button>`                          | 基础 | 阶段 A | 规划中 |
-| 2    | Cell / CellGroup        | `<kt-cell>` / `<kt-cell-group>`        | 基础 | 阶段 A | 规划中 |
-| 3    | Icon                    | `<kt-icon>`                            | 基础 | 阶段 A | 规划中 |
-| 4    | Popup                   | `<kt-popup>`                           | 基础 | 阶段 A | 规划中 |
-| 5    | Toast                   | `<kt-toast>`                           | 反馈 | 阶段 A | 规划中 |
-| 6    | Dialog                  | `<kt-dialog>`                          | 反馈 | 阶段 A | 规划中 |
-| 7    | Layout（Row / Col）     | `<kt-row>` / `<kt-col>`                | 基础 | 阶段 B | 规划中 |
-| 8    | Space                   | `<kt-space>`                           | 基础 | 阶段 B | 规划中 |
-| 9    | Typography（Text）      | `<kt-text>`                            | 展示 | 阶段 B | 规划中 |
-| 10   | Divider                 | `<kt-divider>`                         | 展示 | 阶段 B | 规划中 |
-| 11   | Tag                     | `<kt-tag>`                             | 展示 | 阶段 B | 规划中 |
-| 12   | Badge                   | `<kt-badge>`                           | 展示 | 阶段 B | 规划中 |
-| 13   | Image                   | `<kt-image>`                           | 展示 | 阶段 B | 规划中 |
-| 14   | Empty                   | `<kt-empty>`                           | 展示 | 阶段 B | 规划中 |
-| 15   | Grid / GridItem         | `<kt-grid>` / `<kt-grid-item>`         | 导航 | 阶段 C | 规划中 |
-| 16   | Collapse / CollapseItem | `<kt-collapse>` / `<kt-collapse-item>` | 展示 | 阶段 C | 规划中 |
-| 17   | Sticky                  | `<kt-sticky>`                          | 导航 | 阶段 C | 规划中 |
-| 18   | NavBar                  | `<kt-nav-bar>`                         | 导航 | 阶段 C | 规划中 |
-| 19   | Tabs / Tab              | `<kt-tabs>` / `<kt-tab>`               | 导航 | 阶段 C | 规划中 |
-| 20   | Tabbar / TabbarItem     | `<kt-tabbar>` / `<kt-tabbar-item>`     | 导航 | 阶段 C | 规划中 |
+| 序号 | 组件                    | 标签                                   | 分组 | 阶段   | 状态                     |
+| ---- | ----------------------- | -------------------------------------- | ---- | ------ | ------------------------ |
+| 1    | Button                  | `<kt-button>`                          | 基础 | 阶段 A | 待真机验证（代码已实现） |
+| 2    | Cell / CellGroup        | `<kt-cell>` / `<kt-cell-group>`        | 基础 | 阶段 A | 待真机验证（代码已实现） |
+| 3    | Icon                    | `<kt-icon>`                            | 基础 | 阶段 A | 待真机验证（代码已实现） |
+| 4    | Popup                   | `<kt-popup>`                           | 基础 | 阶段 A | 待真机验证（代码已实现） |
+| 5    | Toast                   | `<kt-toast>`                           | 反馈 | 阶段 A | 待真机验证（代码已实现） |
+| 6    | Dialog                  | `<kt-dialog>`                          | 反馈 | 阶段 A | 待真机验证（代码已实现） |
+| 7    | Layout（Row / Col）     | `<kt-row>` / `<kt-col>`                | 基础 | 阶段 B | 规划中                   |
+| 8    | Space                   | `<kt-space>`                           | 基础 | 阶段 B | 规划中                   |
+| 9    | Typography（Text）      | `<kt-text>`                            | 展示 | 阶段 B | 规划中                   |
+| 10   | Divider                 | `<kt-divider>`                         | 展示 | 阶段 B | 规划中                   |
+| 11   | Tag                     | `<kt-tag>`                             | 展示 | 阶段 B | 规划中                   |
+| 12   | Badge                   | `<kt-badge>`                           | 展示 | 阶段 B | 规划中                   |
+| 13   | Image                   | `<kt-image>`                           | 展示 | 阶段 B | 规划中                   |
+| 14   | Empty                   | `<kt-empty>`                           | 展示 | 阶段 B | 规划中                   |
+| 15   | Grid / GridItem         | `<kt-grid>` / `<kt-grid-item>`         | 导航 | 阶段 C | 规划中                   |
+| 16   | Collapse / CollapseItem | `<kt-collapse>` / `<kt-collapse-item>` | 展示 | 阶段 C | 规划中                   |
+| 17   | Sticky                  | `<kt-sticky>`                          | 导航 | 阶段 C | 规划中                   |
+| 18   | NavBar                  | `<kt-nav-bar>`                         | 导航 | 阶段 C | 规划中                   |
+| 19   | Tabs / Tab              | `<kt-tabs>` / `<kt-tab>`               | 导航 | 阶段 C | 规划中                   |
+| 20   | Tabbar / TabbarItem     | `<kt-tabbar>` / `<kt-tabbar-item>`     | 导航 | 阶段 C | 规划中                   |
 
 ## P0 基座能力（不计入 20 个组件）
 
-- 设计 token / 主题变量（`--kt-*`）、暗黑模式
-- ConfigProvider 全局配置
-- 图标集（`@kite-ui/icons`，由 Icon 组件消费）
-- 国际化（内置 `zh-CN` / `en-US`）
-- easycom 配置、构建与类型产物
+- 设计 token / 主题变量（`--kt-*`）、暗黑模式（`theme/tokens.json` → `vars.scss` / `tokens.ts`）
+- ConfigProvider 全局配置（`<kt-config-provider>`，`theme` / `locale` / `theme-vars` / `z-index-base`）
+- 图标集（`@kite-ui/icons` + 内置图标字体，由 `<kt-icon>` 消费）
+- 国际化（内置 `zh-CN` / `en-US`，`ktTranslate` / `useKtLocale`）
+- easycom 配置、构建与类型产物（`@kite-ui/uni`）
 
 ## API 约定
 

@@ -29,7 +29,7 @@
 
 ## 五端验收
 
-每个组件需要在 Android、iOS、HarmonyOS next、Web/H5、微信小程序五端真机验证主流程，并按 [兼容性表格](/compatibility) 中的 A/B/C 级口径填写结果。自动化部分见 `docs/architecture/ci.md`，本地验收清单见 `docs/compatibility/acceptance.md`。
+每个组件需要在 Android、iOS、HarmonyOS next、Web/H5、微信小程序五端真机验证主流程（HBuilderX 基线 **>= 5.33 蒸汽模式**；低于 5.33 含 5.26 不支持），并按 [兼容性表格](/compatibility) 中的 A/B/C 级口径填写结果。真机未验收前统一标记「待真机验证（代码已实现）」，不得写“已通过”。自动化部分见 `docs/architecture/ci.md`，本地验收清单见 `docs/compatibility/acceptance.md`。
 
 ## 相关
 

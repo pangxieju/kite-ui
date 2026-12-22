@@ -11,15 +11,15 @@ Thank you for your interest in contributing to **Kite UI**! 中文版见 [CONTRI
 
 ## 2. Requirements
 
-| Tool            | Version       | Purpose                                         |
-| --------------- | ------------- | ----------------------------------------------- |
-| Node.js         | >= 22 (22.x)  | Docs site, lint, sync/build scripts             |
-| pnpm            | 10.4.0        | Package manager and scripts (pinned)            |
-| HBuilderX       | 5.x           | Running/debugging uni-app X projects (required) |
-| HBuilderX       | 4.41+         | Required for WeChat Mini Program                |
-| WeChat DevTools | Latest stable | Mini Program debugging and device preview       |
+| Tool            | Version              | Purpose                                                                   |
+| --------------- | -------------------- | ------------------------------------------------------------------------- |
+| Node.js         | >= 22 (22.x)         | Docs site, lint, sync/build scripts                                       |
+| pnpm            | 10.4.0               | Package manager and scripts (pinned)                                      |
+| HBuilderX       | >= 5.33 (steam mode) | Running/debugging uni-app X projects (required; min and recommended)      |
+| HBuilderX       | 4.41+                | WeChat Mini Program platform requirement (Kite UI baseline still >= 5.33) |
+| WeChat DevTools | Latest stable        | Mini Program debugging and device preview                                 |
 
-`.uvue`/`.uts` compilation depends on the compiler bundled with HBuilderX. See [`docs/architecture/ci.md`](./docs/architecture/ci.md) for what CI can and cannot automate.
+`.uvue`/`.ts` compilation depends on the compiler bundled with HBuilderX. The **HBuilderX baseline is >= 5.33 (steam mode)**; versions below 5.33 (including 5.26) are out of support — please upgrade. `kt-space` CSS `gap` on App requires HBuilderX 5.33+ (older versions are only noted as version differences). See [`docs/architecture/ci.md`](./docs/architecture/ci.md) for what CI can and cannot automate.
 
 ## 3. Local Setup
 
@@ -53,13 +53,27 @@ Open `packages/demo` in HBuilderX to run on the five platforms. `packages/demo/u
 
 Component source lives under `packages/components/uni_modules/kite-ui/` (owned by the component team):
 
+```text
+packages/components/
+  package.json                      # @kite-ui/uni npm manifest (ships uni_modules/kite-ui + README.md)
+  LICENSE / README.md
+  uni_modules/kite-ui/
+    components/kt-*/kt-*.uvue       # components (kebab-case, TS SFC style)
+    components/kt-*/types.ts        # props/types
+    theme/tokens.json               # token source (light full group / dark overrides)
+    theme/tokens.ts                 # generated: KT_TOKENS_LIGHT / KT_TOKENS_DARK / ktThemeStyle
+    theme/vars.scss                 # generated: page / .kt-theme-light / .kt-theme-dark
+    theme/icon-font.ts              # icon font loader
+    locale/, composables/, static/fonts/, index.ts
+```
+
 - Component tags use the `kt-` prefix (`<kt-button>`, `<kt-cell-group>`), kebab-case, auto-imported via easycom.
 - CSS variables use the `--kt-*` prefix and follow Vant 4 design values. Never hard-code colors/sizes that belong to tokens.
 - Props are kebab-case; use `v-model` / `v-model:xxx`, `emit` for events, slots for composition, and `custom-class` / `custom-style` with `externalClass` for style extension.
 - Do not rely on browser DOM APIs (`document`, `window`, etc.). App ucss is a CSS subset with flex layout by default.
 - WeChat Mini Program separates logic and view layers: avoid synchronous DOM measurement.
-- `theme/tokens.json` is the token source of truth; run `pnpm tokens:build` to generate `theme/vars.scss` and the docs `kt-tokens.css`.
-- `packages/components/package.json` must be named `@kite-ui/uni`; `pnpm build:npm` generates `packages/components/dist-npm` from it.
+- `theme/tokens.json` is the token source of truth; run `pnpm tokens:build` to generate `theme/vars.scss`, `theme/tokens.ts` and the docs `kt-tokens.css` (keep generated shapes as committed).
+- `packages/components/package.json` must be named `@kite-ui/uni` (`private: false`, `license: MIT`, `files: ["uni_modules/kite-ui", "README.md"]`). npm is an **experimental secondary distribution** (compiling `.vue`/`.uvue` from npm dependencies under uni-app X is unverified); uni_modules is recommended. `pnpm build:npm` validates required files and runs `npm pack --dry-run`; no `dist-npm` mirror is generated.
 - Never edit `packages/demo/uni_modules/kite-ui` manually; use `pnpm sync:demo`.
 - Update component docs (demo, props/events/slots/methods/CSS variables, five-platform table) under `packages/docs/components/`.
 
@@ -72,6 +86,8 @@ Every new or changed component must be verified on real devices/runtimes before 
 - [ ] No browser-only DOM APIs or unsupported ucss features.
 - [ ] Results recorded in `docs/compatibility/acceptance.md` and synced to `packages/docs/compatibility.md` and the component page.
 - [ ] Screenshots/recordings attached to the PR. Grade A/B/C per the acceptance rules; the first 20 components must all be A or B (C blocks release).
+- [ ] **Before on-device verification, compatibility tables and PRs must mark components as “Pending on-device verification (code implemented)” — never “passed” or A/B results.**
+- [ ] `kt-empty` uses the built-in Kite UI default illustration in phase 1 (current placeholder pending UI designer assets), not the Vant empty image.
 
 Detailed manual steps and known risks (WeChat HBuilderX 4.41+, experimental Skyline, HarmonyOS next API gaps, App ucss subset/flex) are in [`docs/compatibility/acceptance.md`](./docs/compatibility/acceptance.md) and [`docs/architecture/compatibility.md`](./docs/architecture/compatibility.md).
 

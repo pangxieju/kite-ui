@@ -65,11 +65,16 @@ node -e "const l=require('./.github/labels.json');for(const x of l)console.log([
 
 ### 4.1 参与版本的包
 
-- `@kite-ui/uni`（`packages/components`，public，发布 npm）
-- `@kite-ui/icons`（`packages/icons`，public，发布 npm；规划中）
-- `@kite-ui/docs`（`private: true`，不发布）、demo 工程（不发布）不进入版本。
+| 包               | 目录                  | 版本管理 | 发布              | 说明                                                                                     |
+| ---------------- | --------------------- | -------- | ----------------- | ---------------------------------------------------------------------------------------- |
+| `@kite-ui/uni`   | `packages/components` | 是       | npm（实验性次要） | 初始 `0.1.0`；`files` 直接打包 `uni_modules/kite-ui` + `README.md`（`LICENSE` 自动包含） |
+| `@kite-ui/icons` | `packages/icons`      | 是       | npm               | 初始 `0.1.0`；`files` 含 `icons.json` / `dist` / `README.md`                             |
+| `@kite-ui/docs`  | `packages/docs`       | 否       | 不发布            | `private: true`，被 `privatePackages.version=false` 忽略                                 |
+| demo 工程        | `packages/demo`       | 否       | 不发布            | HBuilderX 工程，无 package.json                                                          |
 
-配置见 `.changeset/config.json`：`baseBranch: main`、`access: public`、`updateInternalDependencies: patch`。说明见 `.changeset/README.md`。
+配置见 `.changeset/config.json`：`baseBranch: main`、`access: public`、`updateInternalDependencies: patch`、`privatePackages: { version: false, tag: false }`。说明见 `.changeset/README.md`。
+
+说明：`@kite-ui/uni` 的 npm 分发为**实验性次要分发**（uni-app x 中 npm 内 `.vue`/`.uvue` 编译尚未实测），推荐 uni_modules 接入；包内直接包含 `uni_modules/kite-ui`，不再生成 `dist-npm` 镜像。
 
 ### 4.2 日常开发
 
@@ -81,19 +86,22 @@ node -e "const l=require('./.github/labels.json');for(const x of l)console.log([
 
 `.github/workflows/release.yml` 在推进 `main`（以及手动 `workflow_dispatch`）时运行：
 
-1. `changesets/action` 检测到未发布的 changeset → 执行 `pnpm changeset:version`，创建/更新标题为 `chore: version packages` 的 **Version PR**（包含版本号更新与 `CHANGELOG.md`）。
+0. 先执行 `pnpm tokens:build` 与 `pnpm build:npm`：确认 token 产物最新，并校验 `@kite-ui/uni` 必需文件（README/LICENSE/入口/theme 产物）与 `npm pack --dry-run` 内容。
+1. `changesets/action` 检测到未发布的 changeset → 执行 `pnpm changeset:version`，创建/更新标题为 `chore: version packages` 的 **Version PR**（更新 `packages/components/package.json` 或 `packages/icons/package.json` 版本号与 `CHANGELOG.md`）。
 2. Version PR 评审合并后，`main` 上不再有待处理 changeset → 执行 `pnpm release:if-token`：
-   - 若配置了 `NPM_TOKEN` secret：调用 `pnpm changeset:publish`，发布变更的包到 npm，并创建 GitHub Release / tag（tag 形如 `@kite-ui/uni@0.1.0`）。
+   - 若配置了 `NPM_TOKEN` secret：调用 `pnpm changeset:publish`，发布 `@kite-ui/uni`、`@kite-ui/icons` 到 npm，并创建 GitHub Release / tag（tag 形如 `@kite-ui/uni@0.1.0`）。
    - 若未配置 `NPM_TOKEN`：`scripts/publish-if-token.mjs` 打印提示并退出 0，不发布、不标红；Version PR 流程仍正常工作。
 3. `setup-node` 使用 `registry-url: https://registry.npmjs.org`，发布认证通过 `NODE_AUTH_TOKEN`（来自 `NPM_TOKEN`）注入。
+4. 注意：Changesets 只修改 workspace 包清单（`packages/components/package.json`），不会同步 `uni_modules/kite-ui/package.json` 里的展示版本；`build-npm` 对此只告警不报错，发布前可由组件团队手动同步。
 
 ### 4.4 首次发布前置条件（需仓库 owner 完成）
 
 - GitHub 上创建组织 `kite-ui` 与仓库 `kite-ui/kite-ui`，并推送 `main`。
 - npm 上注册/拥有 `@kite-ui` scope，创建具有 publish 权限的 **Granular Access Token**（或 Automation Token），写入仓库 Secret `NPM_TOKEN`。
-- 首次发布前，在 `packages/components` 与 `packages/icons` 落地后执行 `pnpm changeset` 添加首个 changeset；`@kite-ui/uni` 的 `package.json` 需配置 `publishConfig.access = public`（`build-npm.mjs` 会自动补上）。
+- 两个 workspace 包已存在（`@kite-ui/uni`、`@kite-ui/icons`，初始版本 `0.1.0`，`license: MIT`）。`@kite-ui/uni` 使用 `files` 直接打包，首次发布前请确认包含 `LICENSE` 与 `README.md`；`pnpm build:npm` 的 `npm pack --dry-run` 会校验。
+- 若采用“合并 changeset 触发 publish”的流程，需在 `main` 上合并首个 changeset（若直接以 0.1.0 发布，可先执行 `pnpm changeset` 选择 minor 并按团队版本策略决定是否改为 0.2.0）。
 - 若发布 scoped 包要求 2FA，建议使用 granular token 并配置绕过 2FA 的 CI 发布策略。
-- npm 发布前可在 `packages/components/dist-npm` 执行 `npm pack --dry-run` 检查内容。
+- 发布前可在 `packages/components` 执行 `npm pack --dry-run`（或根目录 `pnpm build:npm`）检查内容。
 
 ### 4.5 版本策略
 
@@ -106,7 +114,7 @@ node -e "const l=require('./.github/labels.json');for(const x of l)console.log([
 
 - 要求 PR 合并，禁止直接 push；禁止 force push 与删除分支。
 - 要求至少 1 位维护者 approve；新提交撤销旧 approve。
-- 要求状态检查通过：`lint.yml` 的 `Format, ESLint & Docs build` job；开启 "Require branches to be up to date"。
+- 要求状态检查通过：`lint.yml` 的 `Format, ESLint, package validation & Docs build` job；开启 "Require branches to be up to date"。
 - 要求对话全部解决（Require conversation resolution）。
 - 建议启用 linear history（配合 Squash merge）。
 - 建议对 `main` 启用 ruleset 限制只有维护者可合并；发布与版本 PR 由 `changesets/action`（`GITHUB_TOKEN`）创建，需允许 Actions 创建 PR（Settings → Actions → General → Allow GitHub Actions to create and approve pull requests）。

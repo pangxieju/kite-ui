@@ -6,15 +6,15 @@
 
 ## 为什么推荐 uni_modules 方式接入？
 
-`packages/components/uni_modules/kite-ui` 是唯一真源，组件通过 easycom 自动引入，也便于在 HBuilderX 中直接调试。npm 包 `@kite-ui/uni` 是次要分发形态，`.uvue` 文件在 npm 依赖中的编译行为仍在验证中，标注为实验性。
+`packages/components/uni_modules/kite-ui` 是唯一真源，组件通过 easycom 自动引入，也便于在 HBuilderX 中直接调试。npm 包 `@kite-ui/uni` 是实验性次要分发形态（`files` 直接包含 `uni_modules/kite-ui` 与 `README.md`，不再生成镜像目录），`.uvue`/`.vue` 文件在 npm 依赖中的编译行为尚未实测。
 
 ## 支持哪些端？微信小程序有什么限制？
 
-目标五端：Android、iOS、HarmonyOS next、Web/H5、微信小程序。微信小程序端需要 HBuilderX **4.41+**，官方 uni-app x 目前仅支持微信/支付宝小程序，Skyline 为实验特性；逻辑层/视图层分离，不能依赖同步 DOM 测量。详见 [兼容性表格](/compatibility)。
+目标五端：Android、iOS、HarmonyOS next、Web/H5、微信小程序。Kite UI 的 HBuilderX 基线统一为 **>= 5.33（蒸汽模式）**；微信小程序平台要求 4.41+，但整体基线仍为 5.33+，5.26 及低于 5.33 不在支持范围。官方 uni-app x 目前仅支持微信/支付宝小程序，Skyline 为实验特性；逻辑层/视图层分离，不能依赖同步 DOM 测量。详见 [兼容性表格](/compatibility)。
 
 ## 为什么项目里还有 HBuilderX 版本要求？CI 能编译 uni-app X 吗？
 
-uni-app X 的 `.uvue` / `.uts` 依赖 HBuilderX 5.x 自带的编译器与运行基座。仓库 CI 能自动化 lint、文档站构建、changesets 发布与产物校验；CLI/无头构建的真实可行性结论记录在仓库 `docs/architecture/ci.md`，未验证可行的链路不会接入 CI。真机验收需在本地 HBuilderX 按清单执行。
+uni-app X 的 `.uvue`/`.ts` 依赖 HBuilderX **>= 5.33（蒸汽模式）** 自带的编译器与运行基座（5.26 等旧版本不支持，`kt-space` 的 CSS `gap` 在 App 端需 5.33+ 才生效）。仓库 CI 能自动化 lint、文档站构建、changesets 发布与产物校验；CLI/无头构建的真实可行性结论记录在仓库 `docs/architecture/ci.md`，未验证可行的链路不会接入 CI。真机验收需在本地 HBuilderX 按清单执行。
 
 ## 组件为什么不能使用浏览器 DOM API？
 
@@ -23,6 +23,14 @@ App 端为原生渲染，样式仅支持 ucss 子集且默认 flex；小程序�
 ## 如何定制主题与暗黑模式？
 
 设计变量真源是 `theme/tokens.json`，执行 `pnpm tokens:build` 生成 `theme/vars.scss` 与文档站 `kt-tokens.css`；业务侧通过覆盖 `--kt-*` CSS 变量或使用 `.kt-theme-light` / `.kt-theme-dark` 容器切换主题。见 [主题定制](/guide/theming) 与 [暗黑模式](/guide/dark-mode)。
+
+## 空状态组件为什么不用 Vant 的图片？
+
+`kt-empty` 首期使用 **Kite UI 自带默认插画**（由 UI 交互设计师提供资源，当前为占位待替换），不使用 Vant 空态图，以保持品牌视觉一致并避免外部资源版权/路径问题；可通过图片属性或插槽替换为业务自定义内容。阶段 B 组件实现时补全 API 与文档。
+
+## 组件兼容性表为什么都写「待真机验证（代码已实现）」？
+
+HBuilderX 真机验收尚未执行。真机未验收前，兼容性表、组件页与 PR 一律标记「待真机验证（代码已实现）」，不得写“已通过”或 A/B 级；验收完成后才会更新为 A/B/C 并填写差异说明。
 
 ## 文档站如何本地预览？
 
