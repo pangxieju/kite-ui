@@ -39,6 +39,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify token artifacts and npm package contents
+        run: |
+          pnpm tokens:build
+          pnpm build:npm
+
       - name: Configure git for changesets
         run: |
           git config user.name "kite-ui-bot"

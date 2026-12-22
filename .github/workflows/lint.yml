@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   lint:
-    name: Format, ESLint & Docs build
+    name: Format, ESLint, package validation & Docs build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -46,6 +46,17 @@ jobs:
 
       - name: ESLint
         run: pnpm lint:eslint
+
+      - name: Verify generated token artifacts are up to date
+        run: |
+          pnpm tokens:build
+          git diff --exit-code -- \
+            packages/components/uni_modules/kite-ui/theme/vars.scss \
+            packages/components/uni_modules/kite-ui/theme/tokens.ts \
+            packages/docs/.vitepress/theme/kt-tokens.css
+
+      - name: Validate npm package (npm pack --dry-run)
+        run: pnpm build:npm
 
       - name: Build docs
         run: pnpm docs:build
