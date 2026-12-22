@@ -1,6 +1,6 @@
 {
   "name": "Kite UI Demo",
-  "appid": "__UNI__KITEUIDEMO",
+  "appid": "__UNI__0000001",
   "description": "Kite UI component playground for uni-app x (Android / iOS / HarmonyOS next / Web / WeChat MP)",
   "versionName": "0.1.0",
   "versionCode": "100",
@@ -13,7 +13,11 @@
     "vapor-default-script-lang": "ts"
   },
   "web": {
-    "darkmode": true
+    "darkmode": true,
+    "router": {
+      "mode": "hash",
+      "base": "/kite-ui/playground/"
+    }
   },
   "mp-weixin": {
     "darkmode": true,

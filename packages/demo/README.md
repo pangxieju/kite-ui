@@ -25,6 +25,13 @@ Minimal uni-app X HBuilderX project that exercises the stage A components on all
 - The header buttons switch `demoState.theme` (`auto` → `light` → `dark`) and `demoState.locale` (`zh-CN` ↔ `en-US`). Both are persisted (`uni.setStorageSync`, plus `localStorage` on Web) and restored on the next launch.
 - URL parameters win over storage for that page load and are not written back: the docs preview passes `theme`/`locale` inside the hash (`#/pages/button/index?theme=dark&locale=en-US`), which is the documented form. `?locale=en-US#/pages/button/index` is accepted as a fallback for hand-written links, and the hash form always wins over the query before the hash.
 
+## H5 / playground build
+
+- The H5 base path is kept in sync in two manifest fields: `web.router.base` (read by uni-app x 5.39 when emitting `index.html` asset URLs, producing `/kite-ui/playground/assets/...`) and `h5.router.base` (kept for compatibility). Both are `/kite-ui/playground/`.
+- `manifest.json` ships the valid-format public placeholder `appid` `__UNI__0000001`. HBuilderX validates `appid` against the logged-in DCloud account, so before building / 发行 replace it locally with your own DCloud appid (HBuilderX: open `manifest.json` → 基础配置 → 重新获取 appid). Do **not** commit your personal appid.
+- GUI: `发行 → 网站-H5`. CLI (with a running HBuilderX instance, e.g. 5.39): `cli publish web --project <absolute path to packages/demo>` writes `packages/demo/unpackage/dist/build/web` (`index.html` + `assets/`; git-ignored).
+- Publish the build to the docs site with `pnpm playground:publish` from the repo root (pushes `docs-preview`; does not need an appid).
+
 ## Run (HBuilderX >= 5.33, 蒸汽模式)
 
 0. From the repo root run `pnpm sync:demo` first (creates/refreshes the git-ignored copy `packages/demo/uni_modules/kite-ui` from the source of truth `packages/components/uni_modules/kite-ui`; re-run it after every component change).
