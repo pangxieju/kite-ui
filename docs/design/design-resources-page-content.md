@@ -9,7 +9,7 @@
 介绍（15/1.7 次级色）：Kite UI 的品牌标识、插画、设计 token 与组件设计规范。所有资源均可直接下载用于产品、宣传与二次开发，请遵循下方使用规则。
 
 ### Logo（锚点 `#logo`）
-> Kite UI 标识由「风筝」演化而来：菱形风筝 4 个双色切面 + 12° 倾角 + 短尾绳，蓝色圆角方底取自品牌主色 `#1989fa`。亮/暗/单色三套，矢量 SVG 优先，位图用于不支持 SVG 的场景。
+> Kite UI 标识参考 Vant 4 logo 风格：等距三切面渐变 + 白色负空间（风筝菱形），无底框、无描边。绿松/青/蓝三面渐变环绕白色菱形，透明底；亮/暗/单色三套，矢量 SVG 优先，位图用于不支持 SVG 的场景。
 
 三张展示卡：
 - 亮色（`--kt-background` 底）：`/logo/logo-lockup-light.svg`，下载 SVG / 512 PNG。
@@ -100,15 +100,15 @@
 Intro: Brand marks, illustrations, design tokens and component design guidelines for Kite UI. Every asset is available for direct download for product, marketing and development use — please follow the usage rules below.
 
 ### Logo (`#logo`)
-> The Kite UI mark is derived from a kite: a diamond with four two-tone facets, tilted 12°, with a short tail — on a rounded blue tile using the brand primary `#1989fa`. Three sets: light, dark and mono. Prefer SVG; PNG is provided where SVG is not supported.
+> The Kite UI mark follows the Vant 4 logo style: an isometric three-facet gradient mark with a white negative-space kite (diamond), no tile and no outline. Green-teal / cyan / blue facets surround the white diamond on a transparent background. Three sets — light, dark and mono. Prefer SVG; PNG is provided where SVG is not supported.
 
 Cards: Light (`/logo/logo-lockup-light.svg`), Dark (`/logo/logo-lockup-dark.svg`), Mono (`/logo/logo-lockup-mono.svg`, `currentColor`; black/white PNG available).
 
 Rules:
 - Minimum icon size 16px (favicon floor); docs top bar 28px (32px at ≥1440px).
 - Clear space ≥ 10% of the icon size on all sides.
-- Use the same blue tile on light and dark backgrounds; only the wordmark switches color (`#323233` light / `#f5f5f5` dark). The mono version is for single-color print, watermarks and color-restricted contexts.
-- Don't: change the kite tilt or facet colors, stretch or squash, add gradients/shadows/glows, rotate the tile or wordmark, or crop half the kite.
+- Use the same isometric mark on light and dark backgrounds (white diamond center works on both); only the wordmark switches color (`#323233` light / `#f5f5f5` dark). The mono version is for single-color print, watermarks and color-restricted contexts.
+- Don't: change facet colors or angle, stretch or squash, add outlines/shadows/glows, crop facets, or place the color version on low-contrast backgrounds.
 - The mono SVG uses `currentColor` (black when referenced via `<img>`); use `logo-mark-mono-white-*.png` or inline SVG with a `color` for white.
 
 File list table: same rows as the Chinese table (File | Format | Size | Usage).
