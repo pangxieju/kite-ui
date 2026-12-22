@@ -22,8 +22,8 @@
 
   /* Docs-site dimensions (§11) */
   --kt-doc-topbar-h: 64px;
-  --kt-doc-sidebar-w: 220px;
-  --kt-doc-sidebar-w-wide: 220px;
+  --kt-doc-sidebar-w: 280px;
+  --kt-doc-sidebar-w-wide: 300px;
   --kt-doc-content-max: 831px;
   --kt-doc-sim-w: 392px;
   --kt-doc-sim-shell-w: 360px;
