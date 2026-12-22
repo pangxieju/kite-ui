@@ -1,144 +1,187 @@
-# Kite UI 文档站：Vant 式组件页 + 组件在线预览 设计规范
+# Kite UI 文档站：Vant 式组件页 + 在线预览（手机模拟器）设计规范 v2
 
-版本：v1（2026-12-22）· 设计：UI交互设计师 · 实施：高级开发（构建/部署由架构师确认）
+版本：v2（2026-12-22）· 设计：UI交互设计师 · 实施：高级开发（构建/部署由架构师确认）
+状态：**取代 v1（内嵌 375×480/420 预览框）**。视觉细节以 `docs/design/docs-site-visual-spec-v2.md` 为准，URL/路由/产物链路以 `docs/architecture`（架构师 `kite-ui-docs-vant-parity-architecture.md` §2）为准；本文把两者在「组件页 + 在线预览」上合并成一份可执行规范。
+
+## 0. v1 → v2 变更摘要
+
+| 项 | v1（已废弃） | v2（本版） |
+| --- | --- | --- |
+| 预览形态 | 每个 demo 卡片内嵌 375 宽、桌面 480 / 移动 420 预览框 | **宽屏 ≥1280：右侧常驻 375×812 手机壳模拟器（sticky）**；<1280：页头「手机预览」按钮 → 弹层/底部抽屉 |
+| Demo 卡片 | 头部 + 内嵌 iframe + 代码 | 头部（标题/说明 +「手机预览」「新窗口打开」）+ 代码（可折叠）；**宽屏不内嵌 iframe**，避免同页多 iframe |
+| 手机壳 | 无 | 屏幕 375×812 + 10px 机身（外框 395×832，外圆角 48 / 屏圆角 38）+ 模拟状态栏 44px（时间 9:41 + 灵动岛 120×28）+ Home 条 34px；iframe 视口 375×734 |
+| 定位 | `block` | URL 增加 `group=<componentId>`（合并 demo 页按组件分组）；`block` 稳定 id；点击 demo 卡片切换模拟器 block |
+| 占位降级 | 大占位块（140–180px）+ 新窗口链接 | 仅模拟器/弹层内一张 280 宽紧凑占位卡；**不出现内部构建指令**；产物未发布隐藏所有「新窗口打开」；卡片本身不显示空白框 |
+| 右侧目录 | 保留 VPDocAside | ≥1280 组件页隐藏 VPDocAside，右侧列让给模拟器（415px）；<1280 保留本页目录 |
+| 状态口径 | — | 五端状态唯一来源 `packages/components/COMPATIBILITY.md`；未发布不暴露 HBuilderX/pnpm 指令（只留 `docs/architecture/h5-playground.md` 与 demo README） |
 
 ## 1. 目标
 
-- 文档站**按 Vant 4 文档来**：左侧逐组件导航；每个组件页 = 页头 + 示例卡片（可运行预览 + 代码） + API 表（Props / Events / Slots / 方法 / CSS 变量） + 五端兼容性表 + 「与 Vant 4 的 API 差异」链接。
-- 组件页每个示例带**在线预览**：真实运行 Kite UI 组件的 H5 demo（`packages/demo` 的 H5 构建），不是静态截图或伪造 mock。预览为 H5 端，App / iOS / 鸿蒙 / 微信小程序以真机验收为准，页面上如实标注。
+- 文档站组件页按 Vant 4 文档结构：页头 + 介绍 + 引入 + 代码演示（demo 卡片）+ API 表 + 样式变量 + 五端兼容性 + API 差异 + FAQ。
+- 在线预览 = 真实运行 Kite UI 组件的 H5 demo（`packages/demo` 的 H5 构建，部署在 `/kite-ui/playground/`），可交互；预览为 H5 端演示，App / iOS / HarmonyOS / 微信小程序以真机验收为准，页面如实标注。
+- 覆盖全部 **21 页**（20 组件 + ConfigProvider）。
 
-## 2. 运行时与部署（前置，需架构师确认方案）
+## 2. 运行时与部署（不变，前置）
 
-- 在线预览运行时 = `packages/demo` 的 **H5 构建产物**，部署到 GitHub Pages 同域子路径：`https://pangxieju.com/kite-ui/playground/`（与文档站同一个 Pages；架构师定稿：不另做 workflow，Docs job 里「VitePress 构建 → 合入 `docs-preview` orphan 分支的 `playground/` 到 `dist/playground` → 同一 Pages artifact 部署」；H5 产物放 `docs-preview` 分支，不进 main）。
-- H5 只能由本机 HBuilderX ≥ 5.33 构建（uni-app x 编译器未发 npm、无 headless，CI 无头不可行）。流程：owner 用 HBuilderX 打开 `packages/demo` → 发行 → 网站-H5 → 仓库根执行 `pnpm playground:publish` 发布到 `docs-preview` 分支；详见 `docs/architecture/h5-playground.md`。该步骤是 owner 侧人工节点，未发布前组件页不阻塞（用降级占位）。
-- 降级与探测：`KtDemo` 先 `HEAD` 探测 `playground/index.html` 是否存在，不存在则显示占位卡片（按 3.2 降级块），不得留空白；产物发布后同一位置自动切换为 iframe。
-- demo 里的 `embed=1` 只影响 H5 表现，不改变其他端逻辑（用 `#ifdef H5` 包住）。
+- 在线预览运行时 = `packages/demo` 的 H5 构建产物，部署到同域子路径 `https://pangxieju.com/kite-ui/playground/`（`docs-preview` orphan 分支 → Docs job 合入 `dist/playground` → 同一 Pages artifact；不进 main）。
+- H5 只能由本机 HBuilderX ≥ 5.33 构建（CI 无头不可行）：owner 打开 `packages/demo` → 发行 → 网站-H5 → 仓库根 `pnpm playground:publish`；步骤见 `docs/architecture/h5-playground.md`。
+- 探测与降级：挂载时 `HEAD {base}playground/index.html`（沿用现有探测）；失败/8s 超时 → 占位（§3.6），不阻塞文档上线、不报 404。
+- demo 的 `embed=1` 等参数只影响 H5 表现（`#ifdef H5` 包住），不改变其他端逻辑。
 
-## 3. 预览组件设计（Vant 式示例卡片）
+## 3. 预览组件设计
 
-### 3.1 组件形态
+### 3.1 KtDemo 卡片（代码演示块）
 
-在文档站主题里新增全局组件 `KtDemo`（`packages/docs/.vitepress/theme/components/KtDemo.vue`，在 `theme/index.ts` 注册），Markdown 中用法：
+按 `docs-site-visual-spec-v2.md` §7：
 
-```md
-<KtDemo title="基础用法" route="button" block="types">
-```vue
-<kt-button type="primary">Primary</kt-button>
+- 卡片：背景 `--kt-background`，1px `--kt-border-color`，圆角 8，块间距 16。
+- 头部：padding 12 16，min-height 44，左标题 14/500/`--kt-text-color-2` + 说明（可选）12/1.5/`--kt-text-color-3`；右操作：
+  - 「手机预览」（图标 16 + 文本 12；高 28，padding 0 8，圆角 4）：宽屏把右侧模拟器切到本 demo 的 `block` 并高亮（当前展示中的卡片标题前 4px 主色圆点）；<1280 打开手机预览弹层并定位该 `block`。
+  - 「新窗口打开」（图标 16，28×28，`target="_blank"`）：指向 playground 完整 demo 页（无 `embed`，带 `group/block/theme/locale`）；**`ready === false` 时隐藏**（含降级块，不允许 404 链接）。
+- 代码区：紧接头部，1px 顶部分隔线，底 `--kt-background-2`，padding 16，13/1.6 等宽，横向滚动；默认展开；>20 行或 <768 默认折叠为 3 行 +「展开代码 / 收起代码」整宽按钮（高 32，12/`--kt-text-color-3`）；复制按钮 28×28 保留。
+- **宽屏不内嵌 iframe**（v1 预览框移除）；<1280 也不在每卡片内嵌，统一走弹层（同页最多 1 个 iframe）。
+- 降级：未发布时卡片只显示头部（无新窗口）+ 代码，不渲染占位框；占位只出现在模拟器/弹层内（§3.6）。
+
+### 3.2 宽屏右侧手机模拟器（≥1280）
+
+- 形态：`KtPreviewDock.vue`（右侧列，宽 **415px**）+ `KtPhoneFrame.vue`（手机壳）。
+- 布局关系：
+  - ≥1280 组件页三栏：侧栏 280/300 + 正文（max 860，左右 32）+ 模拟器 415；**该页隐藏 VPDocAside 本页目录**（右侧列让给模拟器，避免遮挡正文/目录重叠）；指南页不显示模拟器，保留 VPDocAside。
+  - `position: sticky; top: 76px`（顶栏 56 + 20；架构文档 §2.1 的 84px 以视觉规范 v2 的 76px 为准）；高度 `calc(100vh - 96px)`，内容超出不滚动正文、不产生页面横向滚动条。
+  - 仅在有 demo 映射的组件页出现；指南/总览/FAQ 页不显示。
+- 头部（壳上方，宽 395，高 32，下间距 12）：左「手机预览」14/600/`--kt-text-color` + 组件名 12/`--kt-text-color-3`；右：刷新 28×28、新窗口打开 28×28（图标 16；`ready === false` 隐藏新窗口）。
+- 手机壳（`KtPhoneFrame`）：
+  - 屏幕 **375×812**（`--kt-phone-w: 375px; --kt-phone-h: 812px`，逻辑尺寸不变，视口不足时整体等比缩放）；机身 10px 边框 → 外框 **395×832**；外圆角 48，屏圆角 38；机身色 `#1c1c1e`（亮/暗一致），外圈 1px `#38383a`；亮色阴影 `0 12px 32px rgba(0,0,0,.16)`，暗色不加阴影仅 1px 边框。
+  - 屏幕内 flex 列：模拟状态栏 44px（时间 9:41 13/600 `--kt-text-color` 左 28；右信号/Wi-Fi/电池 14px 右 28；中央灵动岛 120×28 圆角 14 底 `#000` 顶 10）→ iframe 375×734（flex:1，`border:0`，`title="<组件名> 手机预览"`）→ Home 指示条区 34px（居中 134×5 圆角 3，`--kt-text-color` 20%/30% 透明）。
+  - 背景/文字全部走 `--kt-*`，状态栏与 Home 条随亮暗主题切换。
+- 状态：
+  - 加载中：屏幕内居中 12/`--kt-text-color-3`「预览加载中…」+ 顶部 2px 不确定进度条（`--kt-primary-color`，1.2s 循环）。
+  - 就绪：iframe 加载 playground（URL 见 §3.4）。
+  - 未发布/失败/超时：§3.6 占位卡。
+- 同步：语言（`zh-CN`/`en-US`）、亮暗（`light`/`dark`）、当前组件/block 由文档站状态生成 URL；变更时换 `key`/`src` 重载 iframe（P0 不做必需 postMessage；P2 可选无刷新同步）。
+- 无障碍：壳内 iframe 带 `title`；刷新/新窗口按钮 `aria-label`；装饰性状态栏/灵动岛 `aria-hidden="true"`、`pointer-events: none`。
+
+### 3.3 窄屏入口（<1280）
+
+- 入口：组件页页头右侧「手机预览」按钮（高 32，padding 0 12，圆角 8，1px `--kt-border-color`，14/`--kt-text-color-2`，图标 16；<768 收为 36×36 图标按钮，`aria-label`「手机预览 / Mobile preview」）。
+- 弹层（`KtPreviewDrawer.vue`）：
+  - 768–1279：居中弹层 + 遮罩 `--kt-overlay-color`，内嵌同一个 `KtPhoneFrame`（`transform: scale(min(1, (vh-96)/832))`，最大 1），右上关闭 36×36。
+  - <768：底部抽屉，高 92vh，顶部圆角 16，拖拽条 36×4 `--kt-border-color`，手机壳等比缩放（宽 ≤ 100vw-32），遮罩点击关闭、`Esc` 关闭、锁定 body 滚动。
+- 与宽屏共享 `usePreviewState()`（`{ componentId, route, group, activeBlock, theme, locale, ready }`）；打开时定位当前 `activeBlock`；关闭后保留 block；弹层内也可「新窗口打开」（仅 `ready` 时显示）。
+
+### 3.4 URL 契约与同步（与架构文档 §2.2 一致）
+
+- 嵌入地址：
+  `{base}playground/#/pages/<route>/index?embed=1&group=<componentId>&theme=<light|dark>&locale=<zh-CN|en-US>[&block=<blockId>]`
+  （`{base}` = `/kite-ui/`；`index.html#/...` 等价写法可保留）。
+- `embed=1`：隐藏 demo 页头/导航栏/页脚（`#ifdef H5`）；`group`：只显示该组件组（合并页 layout/display/media/nav 必填，单组件页可省略）；`block`：embed 模式只显示该 demo 块，未知 block 回退到 group 全部（或整页），不空白；非 embed 下作为定位/高亮参数不隐藏其它块。
+- `theme=light|dark`、`locale=<lang>`：初始化 demo 全局 `demo-settings`（ConfigProvider theme/locale + `Locale.use`）；embed 下优先级高于本地存储。
+- 新窗口打开（无 `embed`）：`{base}playground/#/pages/<route>/index?group=<componentId>&block=<blockId>&theme=<light|dark>&locale=<zh-CN|en-US>`（打开完整 demo 页并定位；`ready === false` 时隐藏入口）。
+- 文档站切暗黑/语言/路由：`useData()` 的 `isDark`/`lang`/页面变化 → 重新生成 URL 并重载 iframe；刷新/分享链接天然保持。
+
+### 3.5 demo 端配合（仅 H5，`#ifdef H5`）
+
+1. `embed=1`：隐藏 demo 页头、系统/uni 导航栏标题、底部兼容性说明块；不出现与文档页重复的标题。
+2. `group=<componentId>`：只显示对应组件组（合并页的块容器标 `data-group`/`group` 属性；未知 group → 显示整页）。
+3. `block=<blockId>`：只显示对应 demo 块；去掉多余上下留白（`padding-top: 0`、页头 margin 归零）；未知 block 回退。
+4. `theme=` / `locale=`：写入全局 `demo-settings` store，跨 demo 页/刷新保持；`ConfigProvider` 绑定；`locale` 需先 `Locale.use` 注册对应语言包（至少 zh-CN / en-US）。
+5. 预览态页面根 `flex:1`，高度随 iframe，不写死；内容超出 iframe 内自然滚动，无外层横向滚动条。
+6. 稳定 id：每个 demo 块有 kebab-case `block` id（如 `types`、`plain`、`sizes`）；每个组件组有 `group` id（= 文档页 id，见 §5）；与 `component-data.mjs` / `demo-data.mjs` 单一真源一致。
+7. 缺失补齐：`config-provider` demo 页新建（theme/locale/theme-vars）；合并页 layout/display/media/nav 补 `group` 与块级标题/锚点；demo 变体覆盖按 `kite-ui-vant-demo-coverage.md`。
+
+### 3.6 降级占位（未发布 / 加载失败 / 8s 超时）
+
+- 只出现在模拟器屏幕内（窄屏为弹层内），组件页每页最多一处；卡片内不重复占位。
+- 样式：屏幕内居中一张 280 宽卡片：背景 `--kt-background-2`，1px `--kt-border-color`，圆角 8，padding 20；图标 32 `--kt-text-color-4`（image 图标）；标题 14/500/`--kt-text-color`；说明 12/1.6/`--kt-text-color-3`，最多 2 行。
+- 文案（用户向，**不出现 HBuilderX / pnpm / 仓库路径等内部指令**）：
+  - 标题：「在线预览即将开放」/「Preview coming soon」
+  - 说明：「在线预览为 H5 端演示，App / iOS / HarmonyOS / 微信小程序以真机验收为准」/「Live preview is H5-only; App / iOS / HarmonyOS / WeChat Mini Program are verified on real devices」
+- 交互：不显示「新窗口打开」；刷新按钮可保留（重试 HEAD/加载）。亮/暗都成立（用 `--kt-background-2`/`--kt-border-color`/`--kt-text-color-3`，不出现纯黑大块 + 居中灰字）。
+- 开发/构建步骤只留在 `docs/architecture/h5-playground.md` 与 `packages/demo` README。
+
+### 3.7 非 H5 端
+
+- 不提供实时预览；不在组件页放空白截图框。五端状态由页头状态条 + 五端兼容性表表达；真机截图待验收 #7/#9 回填后由产品/测试统一提供。
+
+## 4. 组件页模板（21 页统一）
+
 ```
-</KtDemo>
+# <组件名> <中文名>              ← H1 28/600；英文页 <Name>
+<一句话介绍>                     ← 15/1.7 次级色，max 680
+<标签行>                         ← <kt-xxx> / Vant: Xxx / 分组 / 状态；右侧「手机预览」按钮（<1280 入口）
+<状态提示条>                     ← 五端：代码已实现，待真机验收（文档核实 · 真机待测）+「查看验收口径」链接；不出现长路径
+
+## 引入 {#usage}
+## 代码演示 {#demos}              ← 每个 demo：H3 标题（16/600，显式稳定 id）+ 说明段 13/次级色 + KtDemo 卡片
+## API {#api}
+### Props {#props}                ← 参数｜说明｜类型｜默认值
+### Events {#events}
+### Slots {#slots}
+### 方法 {#methods}               ← 函数式组件（Toast / Dialog / ConfigProvider）
+### 类型定义 {#types}
+## 主题定制 {#theming}            ← CSS 变量表：名称｜默认值｜说明（仅本组件可覆盖 --kt-*，链接完整 token 表）
+## 五端兼容性 {#compatibility}     ← 端｜状态｜说明；Android / iOS / HarmonyOS next / Web(H5) / 微信小程序
+## 与 Vant 4 的 API 差异 {#vant-diff} ← 条目号 + 一句话 + 链接 packages/components/README.md
+## 常见问题 {#faq}                ← 可选
 ```
 
-props：`title`（必填，示例标题，如「基础用法」）、`route`（demo 页面路由名，如 `button`、`cell`）、`block`（demo 块 id，见第 6 节）、`height`（可选，预览区高度，默认桌面 480 / 移动 420）、`code` 布尔（默认展开代码）。
+- 锚点中英完全一致（`usage/demos/api/props/events/slots/methods/types/theming/compatibility/vant-diff/faq`），每 demo 标题显式 id。
+- 表格（修 9c19eb1 复核 #3）：外容器 1px `--kt-border-color` 圆角 8 + `overflow-x: auto`；表头底 `--kt-background-2` 12/500 次级色；单元 padding 10 12，13/1.5；**参数/类型/默认值列内 `code` 设 `white-space: nowrap`**（不拆 `KtButtonType`、`'default'`、`icon-only`）；列宽参考 参数 14% / 说明 46% / 类型 20% / 默认值 20%；窄屏横向滚动不挤压；Events/Slots/CSS 变量表同规则。
+- 说明列全部译文（中文页中文、英文页英文），不出现英文 JSDoc 原文；标识符/类型/默认值保持等宽代码格式。
+- 状态提示条：精简为「五端：代码已实现，待真机验收（文档核实 · 真机待测）」+ 链接；长 token 用 `overflow-wrap: anywhere`，移动端不拆成 `COMPATIBILITY.m / d`。
+- 代码演示覆盖：Vant 4 对应组件页的全部 demo 小节都有对应或「首期不支持 / 差异」标注 + 链接 API 差异表与 issue 号，不静默省略；变体清单见 `kite-ui-vant-demo-coverage.md`；Tabs 不写「滑动切换」、Tabbar 不写「路由模式」。
+- 21 页 = 20 组件 + ConfigProvider（独立页，演示 theme / locale / theme-vars）。
 
-### 3.2 布局与视觉（对齐 Vant 4 文档示例卡片）
+## 5. 文档页 ↔ demo 路由 / group 映射（21 页）
 
-- 页面背景：亮 `#ffffff` / 暗 `#1c1c1e`（沿用文档站主题），卡片间距 16px。
-- 示例卡片：`border: 1px solid var(--kt-border-color)`、圆角 8、`overflow: hidden`；卡片头部（标题行）内边距 12px 16px，标题 14px / 500 / `--kt-text-color-2`，右侧两个小操作：「新窗口打开」（↗ 图标链接，`target="_blank"`，`href` = 预览地址去掉 `embed` 参数）与可选「刷新」；头部底部 1px 分隔线（`--kt-border-color`）。
-- 预览区：位于头部下方，居中展示一个 **375px 宽的移动预览框**（桌面 ≥ 1024px 时；≤ 1023px 时宽度 100%），高度取 `height`（默认 480/420），`border-radius: 8px`、1px `--kt-border-color`、白/暗底与文档站一致、内容超出在 iframe 内滚动；**iframe 外不得出现横向滚动条**。预览框上方或下方不出现重复的组件标题（由 demo 的 `embed=1` 隐藏其自带页头/导航栏）。
-- 代码区：紧接预览区下方（同一卡片内），与预览区用 1px 分隔线隔开；用 VitePress 原生 fenced code 渲染（保留复制按钮），可折叠（`code` 默认展开于桌面、移动端默认折叠，点击「查看代码 / 收起代码」切换，按钮 12px `--kt-text-color-3`、右对齐）。
-- 加载/失败态：iframe 加载中显示 12px 占位文字「预览加载中…」（`--kt-text-color-3`，居中）；`onerror` 或 8s 超时 → 显示降级块：静态截图（`packages/docs/public/previews/<route>-<block>.png`，真机验收后补；无截图时显示品牌占位）+ 一行说明「在线预览为 H5 端演示，App / iOS / HarmonyOS / 微信小程序以真机验收为准」+「新窗口打开在线预览」链接。**禁止出现空白框或控制台报错**。
-- 无障碍：iframe 带 `title`（如「Button 基础用法在线预览」）。
+与架构文档 §2.3 一致（单一真源 `component-data.mjs`；`group` 默认同 `id`，合并页必填）：
 
-### 3.3 iframe 地址与同步
-
-- 地址（hash 路由，uni-app H5 默认）：
-  `/kite-ui/playground/#/pages/<route>/index?embed=1&block=<block>&theme=<light|dark>&locale=<zh-CN|en-US>`
-- `theme`：取文档站当前明暗（VitePress `useData().isDark`）；文档站切换外观时**重新设置 iframe key 或 src** 使 demo 以新主题重载（不要求 postMessage 复杂通信）；demo 端读 `theme` 初始化全局设置（见整改清单 #9 的全局 `demo-settings`），并在 ConfigProvider 上应用。
-- `locale`：取文档站语言（中文 `zh-CN` / 英文 `en-US`）；demo 端读 `locale` 初始化。
-- 外层「新窗口打开」地址去掉 `embed`、`block`（打开完整 demo 页）。
-- 可选 P2：demo 通过 `postMessage({ type: 'kt-preview-height', height })` 报告内容高度，`KtDemo` 自适应高度；不做也不阻塞验收（固定高度 + iframe 内滚动即可）。
-
-### 3.4 demo 端配合改动（仅 H5，`#ifdef H5`）
-
-1. `embed=1`：隐藏 demo 页头（组件标题/描述/Theme 切换等）与 uni 默认导航栏标题（不能出现与文档页重复的标题栏；实现用 `uni.hideNavigationBar`/H5 DOM 隐藏均可，以页面不出现双导航为准）；隐藏页面底部「兼容性说明」块。
-2. `block=<id>`：只显示对应的 demo block（用 `v-if` 或隐藏其他块），并去掉页面上下多余留白（`padding-top: 0`、页头 margin 归零）。
-3. `theme=` / `locale=`：初始化全局 `demo-settings`（theme 支持 `light|dark|auto`；预览只传 `light|dark`）。
-4. 页面/块 id 需与第 6 节清单一致；未知 block → 显示该组件页全部 demo（不要让 iframe 空白）。
-5. 预览态下不写死高度：页面根 `flex:1`，让 iframe 高度决定；内容超过时 iframe 内自然滚动。
-
-## 4. 组件文档页模板（20 页统一）
-
-```
-# <组件名> <中文名>        ← 例如「Button 按钮」，20/600
-<一句话描述>                ← 14/`--kt-text-color-2`，与 demo 页头同文
-<状态徽标行>                ← 「五端：代码已实现，待真机验收（文档核实 · 真机待测）」
-
-## 代码演示
-<KtDemo title="基础用法" route="button" block="types"> … </KtDemo>
-<KtDemo title="..." ...> … </KtDemo>   ← 每页 3–8 个，顺序对齐 Vant（基础用法 → 类型/变体 → 尺寸 → 状态 → 组合/自定义）
-
-## API
-### Props
-| 参数 | 说明 | 类型 | 默认值 |
-### Events
-| 事件名 | 说明 | 回调参数 |
-### Slots
-| 名称 | 说明 | 作用域参数 |
-### 方法（仅 Toast / Dialog 等函数式）
-| 方法名 | 说明 | 参数 | 返回值 |
-### CSS 变量
-| 变量名 | 默认值 | 说明 |   ← 只列组件级可覆盖的 --kt-*；链接到主题定制页的完整 token 表
-
-## 五端兼容性
-| 端 | 状态 | 说明 |
-| Android / iOS / HarmonyOS next / Web(H5) / 微信小程序 |
-状态用「待真机验收（文档核实）」；差异引用 README 差异表条目号与 COMPATIBILITY.md，不重复细节。
-
-## 与 Vant 4 的 API 差异
-仅列本组件相关的条目号 + 一句话现象 + 链接 packages/components/README.md 对应小节（不复制整表）。
-
-## 常见问题（可选）
-```
-
-- 页头与示例标题、描述文案与 demo 页头（第 4 节页头规范）**保持同一套文案**，避免文档与 demo 说法不一。
-- 侧栏：组件 → 基础组件（Button、Icon、Cell、Popup、Layout、Space）/ 反馈组件（Toast、Dialog）/ 展示组件（Text、Divider、Tag、Badge、Image、Empty、Collapse）/ 导航组件（Grid、Sticky、NavBar、Tabs、Tabbar），逐组件一条；分类总览页保留为概览卡片。
-- 文档站视觉更贴近 Vant：启用本地搜索；首页 hero 一行不拆词；token 用 `kt-tokens.css` 而不是硬编码（详见整改清单 `docs/design/review-docs-demo-2026-12-22.md`）。
-
-## 5. 20 个组件页的最低示例清单（也是 demo 端 `block` id 清单）
-
-现有 demo 仅 15 个路由，组件页为 20 个（子组件并入父组件页）；`route` 对应 demo 页名，`block` 为需在 demo 页加上的稳定 id。**加粗**为当前 demo 缺失、需补的示例（同时属于整改清单 #19）。
-
-| # | 组件页 | route | 必含示例（block id：标题） |
+| 分组 | 文档页 id | demo route | group |
 | --- | --- | --- | --- |
-| 1 | Button 按钮 | button | types 按钮类型 / plain 朴素按钮 / sizes 按钮尺寸 / shape 形状与图标按钮 / icon-loading 图标与加载 / disabled-block 禁用与通栏 / **color 自定义颜色** |
-| 2 | Cell 单元格 | cell | basic 基础用法 / clickable 可点击与箭头 / inset 分组与插槽 / disabled 禁用 / **value-slot 自定义右侧插槽**（已有可归入） |
-| 3 | Icon 图标 | icon | basic 全部图标 / sizes 尺寸档位 / color-badge 着色与角标 / **src 图片回退** |
-| 4 | Popup 弹出层 | popup | position 弹出位置 / **round 圆角** / **overlay 遮罩与关闭事件** |
-| 5 | Toast 轻提示 | toast | basic 基础用法 / position 位置 / status 状态（加载/成功/失败） / **options 禁止点击与时长/手动关闭** |
-| 6 | Dialog 弹出框 | dialog | functional 函数式（确认框 + 提示框） / component 组件式 v-model:show / **before-close 异步关闭 loading** |
-| 7 | Layout 布局（Row/Col） | layout | basic 基础栅格 / gutter 列间距 / justify-offset 对齐与偏移 |
-| 8 | Space 间距 | layout | sizes 尺寸档位 / direction 方向与对齐（column/large 已有） |
-| 9 | Text 文本 | display | basic 类型与样式 / sizes 字号 / clamp 单行省略 / disabled 禁用 |
-| 10 | Divider 分割线 | display | basic 基础用法 / content 内容位置 / **dashed 虚线** / **vertical 竖线** |
-| 11 | Tag 标签 | display | types 类型与 plain / sizes 尺寸 / round 胶囊 / closeable 可关闭 |
-| 12 | Badge 徽标 | display | basic 数字与上限 / dot 圆点 / standalone 独立展示 / color 颜色 / wrapper 包裹角标 |
-| 13 | Image 图片 | media | basic 基础与 fit / round 圆角与圆形 / loading-error 加载与失败占位 / slots 自定义插槽 |
-| 14 | Empty 空状态 | media | basic 默认插画 / custom-image 自定义图片 / action 底部操作 |
-| 15 | Grid 宫格 | grid | basic 基础用法（4 列带边框） / clickable 可点击+角标 / column-num 3/5 列 / gutter 间距 / **square 方形宫格** |
-| 16 | Collapse 折叠面板 | collapse | basic 基础用法 / accordion 手风琴 / disabled 禁用 / multi 多开+无边框+图标 / **default-open 默认展开** |
-| 17 | Sticky 粘性布局 | nav | basic 吸顶 / **offset 顶部偏移** |
-| 18 | NavBar 导航栏 | nav | basic 基础用法 / fixed 固定+占位+安全区 / slots 左右图标文案 / **border 无边框** |
-| 19 | Tabs 标签页 | tabs | basic 基础用法 / disabled 禁用与 dot / border 无边框 / **custom 自定义主色与吸顶**（现有第二块可归入） |
-| 20 | Tabbar 标签栏 | tabbar | basic 基础用法（fixed） / **badge 角标与红点** / non-fixed 非固定 |
+| 基础 | button | button | button |
+| 基础 | cell | cell | cell |
+| 基础 | config-provider | config-provider | config-provider |
+| 基础 | icon | icon | icon |
+| 基础 | image | media | image |
+| 基础 | row-col（Layout） | layout | row-col |
+| 基础 | popup | popup | popup |
+| 基础 | space | layout | space |
+| 基础 | toast | toast | toast |
+| 反馈 | dialog | dialog | dialog |
+| 展示 | badge | display | badge |
+| 展示 | collapse | collapse | collapse |
+| 展示 | divider | display | divider |
+| 展示 | empty | media | empty |
+| 展示 | sticky | nav | sticky |
+| 展示 | tag | display | tag |
+| 展示 | text（Typography） | display | text |
+| 导航 | grid | grid | grid |
+| 导航 | navbar | nav | navbar |
+| 导航 | tabs | tabs | tabs |
+| 导航 | tabbar | tabbar | tabbar |
 
-> 说明：首期 Tabs 等宽均分、无横向滚动、静态指示条，示例标题不要写「滑动切换」；Tabbar 不写「路由模式」；差异统一在「与 Vant 4 的 API 差异」里引用条目号。
+- 表单 / 业务分组首期空：侧栏列「二期规划，见 issues」，不生成空组件页。
+- 合并页（layout / display / media / nav）每个组件组在 demo 页有 `group` 标注与组件级标题；块级 `block` id 稳定（与文档 demo 标题 id 一致）。
+- 缺口：`config-provider` demo 页新建；Typography 在页内注明无 Vant 对应组件；各组件 Vant demo 变体补齐按 `kite-ui-vant-demo-coverage.md`。
 
 ## 6. 分阶段实施与验收
 
 **Phase 1（解除阻塞）**
-1. 架构师/高级开发确定并跑通 `packages/demo` H5 构建，部署到 `/kite-ui/playground/`（docs-preview 分支 + Docs job 合并，owner HBuilderX 本地构建后 `pnpm playground:publish`）。
-2. demo 支持 `embed=1`、`block`、`theme`、`locale`；建全局 `demo-settings`（同时解决整改清单 #9 主题断链）。
-3. 按第 5 节补齐 demo 缺失示例与 block id，首页按「基础/反馈/展示/导航」重组（整改 #17–#19）。
+1. 架构师/高级开发确定并跑通 `packages/demo` H5 构建与 `/kite-ui/playground/` 部署（owner HBuilderX 本地构建 → `pnpm playground:publish`；docs.yml 合并 `docs-preview:playground/`）。
+2. demo 支持 `embed=1`、`group`、`block`、`theme`、`locale`；全局 `demo-settings` 跨页/刷新保持。
+3. 按 §5 补 `config-provider` 页、合并页 `group` 标注、稳定 block id 与 Vant 变体覆盖。
 
-**Phase 2（组件页 + 在线预览）**
-4. 实现 `KtDemo` 并注册；先落 Button/Cell/Icon/Popup/Toast/Dialog 6 页，再补其余 14 页（每页按第 4 节模板 + 第 5 节示例 + API 表按组件源码校对）。
-5. 侧栏改逐组件；总览/分类页改卡片网格；启用本地搜索；接入 logo（见 `docs/design/logo/README.md`）。
+**Phase 2（组件页 + 模拟器）**
+4. 实现 `KtPhoneFrame`、`KtPreviewDock`、`KtPreviewDrawer`、`usePreviewState()`；改造 `KtDemo`（§3.1）。
+5. 21 页按 §4 模板 + 中英双语生成；侧栏 6 分组 21 条目 + 指南 11 页；首页 Vant 式；设计资源页（内容见 `docs/design/design-resources-page-content.md`，logo 资源见 `packages/docs/public/logo/`）。
 
 **Phase 3（完善）**
-6. 真机验收后补各组件静态截图（降级用）与五端兼容表真实结论；页头「在线预览」全屏弹层/P2 高度自适应；英文组件页按需。
+6. playground 产物发布后验证真实 iframe；真机截图/五端结论按验收回填；P2 无刷新 postMessage 同步、可选 llms.txt。
 
 **设计复核口径（我按此验收）**
-- 线上 https://pangxieju.com/kite-ui/ 任一组件页（H5 产物发布后；未发布时按降级占位验收）：示例卡片含预览框与代码；iframe 只显示对应 block、无重复标题/导航条；文档站切暗色后预览同步变暗；「新窗口打开」落到该组件完整 demo 页；加载/失败时有占位或降级，不空白、不控制台报错。
-- 桌面 1440 与移动 390 宽度下无横向溢出、无裁切；预览框顶部圆角与卡片对齐、视觉与 Vant 4 示例卡片一致（卡片 1px 边框、圆角 8、标题 14/500 次色）。
-- 20 个组件页均有 ≥2 个可预览示例、完整 API 表、五端兼容表与差异链接；导航含 logo 与 favicon，侧栏逐组件条目。
-- `pnpm docs:build`、`pnpm lint` 通过。
+- 线上 https://pangxieju.com/kite-ui/ 组件页（1440 / 1280 / 1024 / 390；亮/暗；中/英）：
+  - ≥1280：右侧常驻手机壳 375×812（壳 395×832、状态栏/灵动岛/Home 条齐全），sticky 不随正文滚走，VPDocAside 已隐藏，正文无遮挡、无横向滚动条；切暗黑/语言后 iframe 重载并同步；点不同 demo 卡片「手机预览」切到对应 block；未发布时屏幕内显示 §3.6 紧凑占位（文案无内部构建指令、无新窗口链接、暗色成立）。
+  - <1280：页头「手机预览」按钮打开弹层/底部抽屉，手机壳等比缩放不裁切，遮罩/Esc 可关；卡片头部无「新窗口打开」（未发布）。
+  - 卡片：无内嵌 iframe；代码折叠/复制正常；标题 14/500 次级色、说明 12 三级色；表格 token 不拆行、窄屏横向滚动。
+- 20+1 组件页均具备 §4 全部区块；中英锚点一致、页面 1:1；`pnpm docs:build`、`pnpm lint` 通过。
+- 既有 9c19eb1 复核 3 项 P0（降级文案替换、降级块隐藏新窗口、API 表不拆词）并入本口径验收。
