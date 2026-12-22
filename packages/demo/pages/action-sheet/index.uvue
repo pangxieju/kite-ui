@@ -1,0 +1,145 @@
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { demoT as t } from "../../common/demo-settings";
+
+const basicShow = ref(false);
+const cancelShow = ref(false);
+const statusShow = ref(false);
+const componentShow = ref(false);
+const selected = ref("");
+const cancelCount = ref(0);
+
+const basicActions = computed(() => [
+  { name: t("ui.254") },
+  { name: t("ui.255") },
+  { name: t("ui.256") },
+]);
+
+const cancelActions = computed(() => [
+  { name: t("ui.258") },
+  { name: t("ui.259") },
+  { name: t("ui.260") },
+]);
+
+const statusActions = computed(() => [
+  { name: t("ui.258"), icon: "star", subname: t("ui.257") },
+  { name: t("ui.259"), icon: "delete", color: "var(--kt-danger-color)" },
+  { name: t("ui.262"), disabled: true },
+  { name: t("ui.261"), loading: true },
+]);
+
+function openBasic(): void {
+  selected.value = "";
+  basicShow.value = true;
+}
+
+function openCancel(): void {
+  selected.value = "";
+  cancelCount.value = 0;
+  cancelShow.value = true;
+}
+
+function openStatus(): void {
+  statusShow.value = true;
+}
+
+function openComponent(): void {
+  componentShow.value = true;
+}
+
+function onSelect(action: any, index: number): void {
+  selected.value = action.name + " #" + index;
+}
+
+function onCancel(): void {
+  cancelCount.value = cancelCount.value + 1;
+}
+</script>
+
+<template>
+  <demo-page title-key="page.action-sheet.title" desc-key="page.action-sheet.desc" note-key="page.action-sheet.note">
+    <demo-block title-key="block.action-sheet.basic.title" desc-key="block.action-sheet.basic.desc" block-id="basic">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" @click="openBasic">{{ t('ui.252') }}</kt-button>
+        </view>
+      </view>
+      <text class="demo-note">{{ t('ui.263') }}{{ selected === "" ? "-" : selected }}</text>
+    </demo-block>
+
+    <demo-block title-key="block.action-sheet.cancel.title" desc-key="block.action-sheet.cancel.desc" block-id="cancel">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" @click="openCancel">{{ t('ui.252') }}</kt-button>
+        </view>
+      </view>
+      <text class="demo-note">{{ t('ui.266') }}{{ cancelCount }}</text>
+    </demo-block>
+
+    <demo-block title-key="block.action-sheet.status.title" desc-key="block.action-sheet.status.desc" block-id="status">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" @click="openStatus">{{ t('ui.252') }}</kt-button>
+        </view>
+      </view>
+    </demo-block>
+
+    <demo-block
+      title-key="block.action-sheet.component.title"
+      desc-key="block.action-sheet.component.desc"
+      block-id="component"
+    >
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" @click="openComponent">{{ t('ui.252') }}</kt-button>
+        </view>
+      </view>
+    </demo-block>
+
+    <kt-action-sheet
+      v-model:show="basicShow"
+      :actions="basicActions"
+      close-on-click-action
+      @select="onSelect"
+    ></kt-action-sheet>
+
+    <kt-action-sheet
+      v-model:show="cancelShow"
+      :actions="cancelActions"
+      :description="t('ui.257')"
+      :cancel-text="t('ui.253')"
+      close-on-click-action
+      @select="onSelect"
+      @cancel="onCancel"
+    ></kt-action-sheet>
+
+    <kt-action-sheet
+      v-model:show="statusShow"
+      :actions="statusActions"
+      :cancel-text="t('ui.253')"
+    ></kt-action-sheet>
+
+    <kt-action-sheet
+      v-model:show="componentShow"
+      :title="t('ui.264')"
+      :cancel-text="t('ui.253')"
+      @cancel="onCancel"
+    >
+      <view class="action-sheet-custom">
+        <text class="action-sheet-custom-text">{{ t('ui.265') }}</text>
+      </view>
+    </kt-action-sheet>
+  </demo-page>
+</template>
+
+<style>
+  .action-sheet-custom {
+    padding: 16px;
+  }
+
+  .action-sheet-custom-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--kt-text-color);
+  }
+</style>

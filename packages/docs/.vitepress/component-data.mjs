@@ -656,6 +656,73 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
       全部: "函数式 API 需在当前页面挂载 <kt-notify></kt-notify> 宿主；安全区、遮罩与 setTimeout 计时逐端真机验证",
     },
   },
+  {
+    id: "action-sheet",
+    name: "ActionSheet",
+    zh: "动作面板",
+    tags: ["<kt-action-sheet>"],
+    category: "feedback",
+    summary:
+      "底部动作面板，支持选项图标/描述/禁用/加载、标题描述、取消按钮、遮罩点击关闭与底部安全区，复用 kt-popup。",
+    apiTypes: ["kt-action-sheet/types.ts"],
+    example: `<kt-action-sheet
+  v-model:show="show"
+  :actions="actions"
+  description="选择操作"
+  cancel-text="取消"
+  close-on-click-action
+  @select="onSelect"
+/>`,
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show 更新"],
+      ["select", "(action: KtActionSheetAction, index: number) => void", "点击选项"],
+      ["cancel", "() => void", "点击取消按钮或关闭图标"],
+      ["open / opened", "() => void", "打开开始 / 结束"],
+      ["close / closed", "() => void", "关闭开始 / 结束"],
+      ["clickOverlay", "() => void", "点击遮罩（close-on-click-overlay）"],
+    ],
+    slots: [
+      ["default", "选项列表之后的额外面板内容"],
+      ["title", "自定义标题"],
+      ["description", "自定义描述"],
+      ["action", "自定义选项内容（作用域 action / index）"],
+      ["cancel", "自定义取消按钮内容"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-action-sheet-max-height", "80%", "面板最大高度"],
+      ["--kt-action-sheet-header-height", "48px", "标题栏高度"],
+      ["--kt-action-sheet-header-font-size", "var(--kt-font-size-lg)", "标题字号"],
+      ["--kt-action-sheet-description-color", "var(--kt-text-color-2)", "描述文字颜色"],
+      ["--kt-action-sheet-description-font-size", "var(--kt-font-size-md)", "描述字号"],
+      ["--kt-action-sheet-description-line-height", "var(--kt-line-height-md)", "描述行高"],
+      ["--kt-action-sheet-item-background", "var(--kt-background-2)", "选项与取消按钮背景"],
+      ["--kt-action-sheet-item-font-size", "var(--kt-font-size-lg)", "选项字号"],
+      ["--kt-action-sheet-item-line-height", "var(--kt-line-height-lg)", "选项行高"],
+      ["--kt-action-sheet-item-text-color", "var(--kt-text-color)", "选项文字颜色"],
+      [
+        "--kt-action-sheet-item-disabled-text-color",
+        "var(--kt-text-color-3)",
+        "禁用/加载项文字颜色",
+      ],
+      ["--kt-action-sheet-item-icon-size", "18px", "选项图标尺寸"],
+      ["--kt-action-sheet-item-icon-margin-right", "var(--kt-padding-xs)", "选项图标右间距"],
+      ["--kt-action-sheet-subname-color", "var(--kt-text-color-2)", "选项副标题颜色"],
+      ["--kt-action-sheet-subname-font-size", "var(--kt-font-size-sm)", "选项副标题字号"],
+      ["--kt-action-sheet-subname-line-height", "var(--kt-line-height-sm)", "选项副标题行高"],
+      ["--kt-action-sheet-close-icon-size", "22px", "关闭图标尺寸"],
+      ["--kt-action-sheet-close-icon-color", "var(--kt-gray-5)", "关闭图标颜色"],
+      ["--kt-action-sheet-close-icon-padding", "0 var(--kt-padding-md)", "关闭图标左右内边距"],
+      ["--kt-action-sheet-cancel-text-color", "var(--kt-gray-7)", "取消按钮文字颜色"],
+      ["--kt-action-sheet-cancel-padding-top", "var(--kt-padding-xs)", "取消按钮上方间隙高度"],
+      ["--kt-action-sheet-cancel-padding-color", "var(--kt-background)", "取消按钮上方间隙背景"],
+      ["--kt-action-sheet-loading-icon-size", "22px", "加载项图标尺寸"],
+    ],
+    demoPage: "/pages/action-sheet/index",
+    compatNotes: {
+      全部: "复用 kt-popup 的 fixed 层级、transform 动画、遮罩与底部安全区；scroll-view 最大高度 80% 与按压态逐端真机验证",
+    },
+  },
 ];
 
 // Demo route / group mapping (single source for KtDemo + KtPreviewDock + generated pages).
@@ -680,6 +747,7 @@ const DEMO_MAP = {
   loading: ["loading", "loading"],
   skeleton: ["skeleton", "skeleton"],
   notify: ["notify", "notify"],
+  "action-sheet": ["action-sheet", "action-sheet"],
   grid: ["grid", "grid"],
   sticky: ["nav", "sticky"],
   navbar: ["nav", "navbar"],
@@ -728,6 +796,7 @@ const KITE_ORDER = [
   "popup",
   "space",
   "toast",
+  "action-sheet",
   "dialog",
   "loading",
   "notify",
@@ -783,4 +852,10 @@ export const KITE_DIFFS = {
     },
   ],
   notify: [{ no: 14, text: "函数式 API 需页面挂载宿主；新增 safe-area-inset-top 与可选 overlay" }],
+  "action-sheet": [
+    {
+      no: 15,
+      text: "复用 kt-popup；无 teleport/lock-scroll/close-on-popstate/beforeClose；close-icon 默认 close",
+    },
+  ],
 };

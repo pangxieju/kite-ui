@@ -404,6 +404,22 @@ export const DEMO_EN = {
     title: "Component mode and safe area",
     desc: "v-model:show controls visibility; safe-area-inset-top adds top safe-area padding, overlay dims the page.",
   },
+  "action-sheet.basic": {
+    title: "Basic usage",
+    desc: "actions renders the options; close-on-click-action closes after click; select returns action and index.",
+  },
+  "action-sheet.cancel": {
+    title: "Cancel button and description",
+    desc: "description appears above the options with a divider; cancel-text shows the cancel button and triggers cancel.",
+  },
+  "action-sheet.status": {
+    title: "Option status",
+    desc: "Supports icon, subname, color, disabled and loading; disabled or loading options ignore clicks.",
+  },
+  "action-sheet.component": {
+    title: "Custom content and round",
+    desc: "title + default slot customize the panel; round defaults to true and safe-area-inset-bottom adapts the bottom inset.",
+  },
 };
 
 // English API tables + notes per component.
@@ -958,6 +974,106 @@ export const COMPONENT_EN = {
       [
         "Why does component mode auto close after 3 seconds?",
         'duration defaults to 3000ms (same as the functional default); pass `:duration="0"` in component mode to keep it open, or control v-model:show yourself.',
+      ],
+    ],
+  },
+  "action-sheet": {
+    summary:
+      "Bottom action sheet with option icon/subname/disabled/loading, title/description, cancel button, overlay close and bottom safe area, built on kt-popup.",
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show update"],
+      ["select", "(action: KtActionSheetAction, index: number) => void", "Option clicked"],
+      ["cancel", "() => void", "Cancel button or close icon clicked"],
+      ["open / opened", "() => void", "Opening starts / finishes"],
+      ["close / closed", "() => void", "Closing starts / finishes"],
+      ["clickOverlay", "() => void", "Overlay clicked (close-on-click-overlay)"],
+    ],
+    slots: [
+      ["default", "Extra panel content after the option list"],
+      ["title", "Custom title"],
+      ["description", "Custom description"],
+      ["action", "Custom option content (scope: action / index)"],
+      ["cancel", "Custom cancel button content"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-action-sheet-max-height", "80%", "Panel maximum height"],
+      ["--kt-action-sheet-header-height", "48px", "Header height"],
+      ["--kt-action-sheet-header-font-size", "var(--kt-font-size-lg)", "Header font size"],
+      ["--kt-action-sheet-description-color", "var(--kt-text-color-2)", "Description text color"],
+      [
+        "--kt-action-sheet-description-font-size",
+        "var(--kt-font-size-md)",
+        "Description font size",
+      ],
+      [
+        "--kt-action-sheet-description-line-height",
+        "var(--kt-line-height-md)",
+        "Description line height",
+      ],
+      [
+        "--kt-action-sheet-item-background",
+        "var(--kt-background-2)",
+        "Option and cancel background",
+      ],
+      ["--kt-action-sheet-item-font-size", "var(--kt-font-size-lg)", "Option font size"],
+      ["--kt-action-sheet-item-line-height", "var(--kt-line-height-lg)", "Option line height"],
+      ["--kt-action-sheet-item-text-color", "var(--kt-text-color)", "Option text color"],
+      [
+        "--kt-action-sheet-item-disabled-text-color",
+        "var(--kt-text-color-3)",
+        "Disabled / loading option text color",
+      ],
+      ["--kt-action-sheet-item-icon-size", "18px", "Option icon size"],
+      [
+        "--kt-action-sheet-item-icon-margin-right",
+        "var(--kt-padding-xs)",
+        "Option icon right margin",
+      ],
+      ["--kt-action-sheet-subname-color", "var(--kt-text-color-2)", "Option subname color"],
+      ["--kt-action-sheet-subname-font-size", "var(--kt-font-size-sm)", "Option subname font size"],
+      [
+        "--kt-action-sheet-subname-line-height",
+        "var(--kt-line-height-sm)",
+        "Option subname line height",
+      ],
+      ["--kt-action-sheet-close-icon-size", "22px", "Close icon size"],
+      ["--kt-action-sheet-close-icon-color", "var(--kt-gray-5)", "Close icon color"],
+      [
+        "--kt-action-sheet-close-icon-padding",
+        "0 var(--kt-padding-md)",
+        "Close icon horizontal padding",
+      ],
+      ["--kt-action-sheet-cancel-text-color", "var(--kt-gray-7)", "Cancel button text color"],
+      [
+        "--kt-action-sheet-cancel-padding-top",
+        "var(--kt-padding-xs)",
+        "Gap height above the cancel button",
+      ],
+      [
+        "--kt-action-sheet-cancel-padding-color",
+        "var(--kt-background)",
+        "Gap background above the cancel button",
+      ],
+      ["--kt-action-sheet-loading-icon-size", "22px", "Loading option icon size"],
+    ],
+    compat: {
+      all: "Reuses kt-popup for fixed layering, transform motion, overlay and bottom safe area; scroll-view 80% max height and pressed states need device verification.",
+    },
+    diff: [
+      {
+        no: 15,
+        text: "Reuses `<kt-popup>`; no `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`; `close-icon` defaults to `close` (Kite icon set) instead of `cross`.",
+      },
+    ],
+    faq: [
+      [
+        "Why is there no cancel button?",
+        "Like Vant 4, the cancel button only renders when cancel-text or the #cancel slot is provided; an 8px gap (using --kt-action-sheet-cancel-padding-color) is rendered between options and the cancel button.",
+      ],
+      [
+        "Why is the default close icon close instead of cross?",
+        "The Kite icon set names the close glyph close; pass close-icon with any built-in icon name to replace it. See API differences #15.",
       ],
     ],
   },

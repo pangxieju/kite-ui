@@ -208,6 +208,20 @@ export const PROP_ZH = {
   "notify.safe-area-inset-top": "position=top 时顶部增加安全区内边距，默认 false",
   "notify.overlay": "显示全屏遮罩，默认 false",
   "notify.close-on-click-overlay": "点击遮罩是否关闭，默认 true",
+  "action-sheet.show": "是否显示，支持 v-model:show",
+  "action-sheet.title": "标题；为空时不显示标题区与关闭图标",
+  "action-sheet.description": "选项上方的描述文字",
+  "action-sheet.actions": "选项列表",
+  "action-sheet.cancel-text": "取消按钮文案；为空时不显示取消按钮",
+  "action-sheet.closeable": "显示标题栏关闭图标，默认 true",
+  "action-sheet.close-icon": "关闭图标名称（内置图标集），默认 close",
+  "action-sheet.round": "顶部圆角，默认 true",
+  "action-sheet.overlay": "显示遮罩，默认 true",
+  "action-sheet.close-on-click-overlay": "点击遮罩是否关闭，默认 true",
+  "action-sheet.close-on-click-action": "点击选项后是否关闭，默认 false",
+  "action-sheet.safe-area-inset-bottom": "底部安全区内边距，默认 true",
+  "action-sheet.duration": "动效时长（秒），默认 0.3",
+  "action-sheet.overlay-style": "遮罩自定义样式",
 };
 
 // --- v2 additions: template strings, FAQ and Vant-diff rows (zh) ---
@@ -361,6 +375,16 @@ export const FAQ_ZH = {
       'duration 默认 3000ms（与函数式默认一致）；组件式如需常驻请显式传 :duration="0"，或自行控制 v-model:show。',
     ],
   ],
+  "action-sheet": [
+    [
+      "为什么没有显示取消按钮？",
+      "与 Vant 4 一致，只有提供 cancel-text 或 #cancel 插槽时才渲染取消按钮；取消按钮与选项之间会渲染 8px 的间隙（--kt-action-sheet-cancel-padding-color）。",
+    ],
+    [
+      "关闭图标为什么默认是 close 而不是 cross？",
+      "Kite 内置图标集使用 close 作为关闭图标名称；可通过 close-icon 传入任意内置图标名称替换，差异见 API 差异 #15。",
+    ],
+  ],
 };
 
 export const VANT_DIFF_ZH = {
@@ -378,6 +402,7 @@ export const VANT_DIFF_ZH = {
   12: "Loading 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）",
   13: "Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity",
   14: "Notify 函数式 API 需页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index`",
+  15: "ActionSheet 复用 `<kt-popup>` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集）而非 `cross`",
 };
 
 export const VANT_DIFF_EN = {
@@ -395,6 +420,7 @@ export const VANT_DIFF_EN = {
   12: "Loading adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG)",
   13: "Skeleton merges Vant's Title/Avatar/Paragraph/Image subcomponents into one component's props and slots; `row-width` is a single value; animation is opacity only",
   14: "Notify's functional API needs a `<kt-notify></kt-notify>` host mounted on the page; adds `safe-area-inset-top` and an optional `overlay`; no `lock-scroll` / `teleport` / `z-index`",
+  15: "ActionSheet reuses `<kt-popup>` for the bottom sheet; no `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`; `close-icon` defaults to `close` (Kite icon set) instead of `cross`",
 };
 
 export const VANT_DIFF_BY_COMPONENT = {
@@ -410,4 +436,5 @@ export const VANT_DIFF_BY_COMPONENT = {
   loading: [12],
   skeleton: [13],
   notify: [14],
+  "action-sheet": [15],
 };

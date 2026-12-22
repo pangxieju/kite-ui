@@ -70,6 +70,12 @@
       }
     },
     {
+      "path": "pages/action-sheet/index",
+      "style": {
+        "navigationBarTitleText": "ActionSheet"
+      }
+    },
+    {
       "path": "pages/layout/index",
       "style": {
         "navigationBarTitleText": "Layout / Space"

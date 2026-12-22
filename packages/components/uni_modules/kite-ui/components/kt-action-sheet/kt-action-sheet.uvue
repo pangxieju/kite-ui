@@ -1,0 +1,432 @@
+<script setup lang="ts">
+import { computed, ref, useSlots, watch } from 'vue'
+import KtPopup from '../kt-popup/kt-popup.uvue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import KtLoading from '../kt-loading/kt-loading.uvue'
+import type { KtActionSheetAction, KtActionSheetProps } from './types'
+
+defineOptions({
+  name: 'kt-action-sheet'
+})
+
+const props = withDefaults(defineProps<KtActionSheetProps>(), {
+  show: false,
+  title: '',
+  description: '',
+  actions: () => [] as KtActionSheetAction[],
+  cancelText: '',
+  closeable: true,
+  closeIcon: 'close',
+  round: true,
+  overlay: true,
+  closeOnClickOverlay: true,
+  closeOnClickAction: false,
+  safeAreaInsetBottom: true,
+  duration: 0.3,
+  overlayStyle: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:show': [value: boolean]
+  select: [action: KtActionSheetAction, index: number]
+  cancel: []
+  open: []
+  opened: []
+  close: []
+  closed: []
+  clickOverlay: []
+}>()
+
+const slots = useSlots()
+const pressedIndex = ref(-1)
+const cancelPressed = ref(false)
+const maxHeightPx = ref(512)
+
+function measureMaxHeight(): void {
+  try {
+    const info = uni.getWindowInfo()
+    maxHeightPx.value = Math.round(info.windowHeight * 0.8)
+  } catch (_e) {
+    maxHeightPx.value = 512
+  }
+}
+
+watch(
+  () => props.show,
+  (value: boolean) => {
+    if (value) measureMaxHeight()
+  },
+  { immediate: true }
+)
+
+const hasTitle = computed((): boolean => props.title != '' || slots.title != null)
+const hasDescription = computed(
+  (): boolean => props.description != '' || slots.description != null
+)
+const hasCancel = computed((): boolean => props.cancelText != '' || slots.cancel != null)
+
+const popupStyle = computed((): string => (props.safeAreaInsetBottom ? '' : 'padding-bottom:0px;'))
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-action-sheet']
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const rootStyle = computed((): string => {
+  let style = 'max-height:' + maxHeightPx.value + 'px;'
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+
+function itemClass(action: KtActionSheetAction, index: number): string[] {
+  const list: string[] = ['kt-action-sheet__item']
+  if (action.loading == true) list.push('kt-action-sheet__item--loading')
+  if (action.disabled == true) list.push('kt-action-sheet__item--disabled')
+  if (
+    pressedIndex.value == index &&
+    action.disabled != true &&
+    action.loading != true
+  ) {
+    list.push('kt-action-sheet__item--pressed')
+  }
+  if (action.className != undefined && action.className != '') list.push(action.className)
+  return list
+}
+
+function itemStyle(action: KtActionSheetAction): string {
+  const color = action.color
+  if (color != undefined && color != '') return 'color:' + color + ';'
+  return ''
+}
+
+function iconColor(action: KtActionSheetAction): string {
+  const color = action.color
+  if (color != undefined && color != '') return color
+  if (action.disabled == true || action.loading == true) {
+    return 'var(--kt-action-sheet-item-disabled-text-color)'
+  }
+  return 'var(--kt-action-sheet-item-text-color)'
+}
+
+function onActionPressStart(action: KtActionSheetAction, index: number): void {
+  if (action.disabled == true || action.loading == true) return
+  pressedIndex.value = index
+}
+
+function onActionPressEnd(): void {
+  pressedIndex.value = -1
+}
+
+function onActionClick(action: KtActionSheetAction, index: number): void {
+  if (action.disabled == true || action.loading == true) return
+  pressedIndex.value = -1
+  const cb = action.callback
+  if (cb != null) cb(action)
+  if (props.closeOnClickAction) {
+    emit('update:show', false)
+  }
+  emit('select', action, index)
+}
+
+function onCancelPressStart(): void {
+  cancelPressed.value = true
+}
+
+function onCancelPressEnd(): void {
+  cancelPressed.value = false
+}
+
+function onCancel(): void {
+  cancelPressed.value = false
+  emit('update:show', false)
+  emit('cancel')
+}
+
+function onPopupUpdateShow(value: boolean): void {
+  emit('update:show', value)
+}
+
+function onPopupOpen(): void {
+  emit('open')
+}
+
+function onPopupOpened(): void {
+  emit('opened')
+}
+
+function onPopupClose(): void {
+  emit('close')
+}
+
+function onPopupClosed(): void {
+  emit('closed')
+}
+
+function onPopupClickOverlay(): void {
+  emit('clickOverlay')
+}
+</script>
+
+<template>
+  <kt-popup
+    :show="show"
+    position="bottom"
+    :round="round"
+    :overlay="overlay"
+    :close-on-click-overlay="closeOnClickOverlay"
+    :duration="duration"
+    :overlay-style="overlayStyle"
+    :custom-style="popupStyle"
+    @update:show="onPopupUpdateShow"
+    @open="onPopupOpen"
+    @opened="onPopupOpened"
+    @close="onPopupClose"
+    @closed="onPopupClosed"
+    @click-overlay="onPopupClickOverlay"
+  >
+    <view class="kt-action-sheet" :class="rootClass" :style="rootStyle">
+      <view v-if="hasTitle" class="kt-action-sheet__header">
+        <text class="kt-action-sheet__header-text"><slot name="title">{{ title }}</slot></text>
+        <view v-if="closeable" class="kt-action-sheet__close" @click="onCancel">
+          <kt-icon
+            :name="closeIcon"
+            size="var(--kt-action-sheet-close-icon-size)"
+            color="var(--kt-action-sheet-close-icon-color)"
+          ></kt-icon>
+        </view>
+      </view>
+
+      <view v-if="hasDescription" class="kt-action-sheet__description-wrap">
+        <view class="kt-action-sheet__description">
+          <text class="kt-action-sheet__description-text">
+            <slot name="description">{{ description }}</slot>
+          </text>
+        </view>
+        <view class="kt-action-sheet__description-border"></view>
+      </view>
+
+      <scroll-view scroll-y class="kt-action-sheet__content">
+        <view
+          v-for="(action, index) in actions"
+          :key="index"
+          class="kt-action-sheet__item"
+          :class="itemClass(action, index)"
+          :style="itemStyle(action)"
+          @touchstart="onActionPressStart(action, index)"
+          @touchend="onActionPressEnd"
+          @touchcancel="onActionPressEnd"
+          @touchmove="onActionPressEnd"
+          @click="onActionClick(action, index)"
+        >
+          <view v-if="action.icon != undefined && action.icon != ''" class="kt-action-sheet__item-icon">
+            <kt-icon
+              :name="action.icon"
+              size="var(--kt-action-sheet-item-icon-size)"
+              :color="iconColor(action)"
+            ></kt-icon>
+          </view>
+          <view v-if="action.loading == true" class="kt-action-sheet__loading-icon">
+            <kt-loading type="circular" size="var(--kt-action-sheet-loading-icon-size)"></kt-loading>
+          </view>
+          <template v-else>
+            <slot name="action" :action="action" :index="index">
+              <text class="kt-action-sheet__name">{{ action.name }}</text>
+              <text
+                v-if="action.subname != undefined && action.subname != ''"
+                class="kt-action-sheet__subname"
+              >{{ action.subname }}</text>
+            </slot>
+          </template>
+        </view>
+        <slot></slot>
+      </scroll-view>
+
+      <template v-if="hasCancel">
+        <view class="kt-action-sheet__gap"></view>
+        <view
+          class="kt-action-sheet__cancel"
+          :class="[cancelPressed ? 'kt-action-sheet__cancel--pressed' : '']"
+          @touchstart="onCancelPressStart"
+          @touchend="onCancelPressEnd"
+          @touchcancel="onCancelPressEnd"
+          @touchmove="onCancelPressEnd"
+          @click="onCancel"
+        >
+          <text class="kt-action-sheet__cancel-text"><slot name="cancel">{{ cancelText }}</slot></text>
+        </view>
+      </template>
+    </view>
+  </kt-popup>
+</template>
+
+<style>
+  .kt-action-sheet {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--kt-action-sheet-item-text-color);
+    background-color: var(--kt-action-sheet-item-background);
+  }
+
+  .kt-action-sheet__header {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: var(--kt-action-sheet-header-height);
+  }
+
+  .kt-action-sheet__header-text {
+    font-size: var(--kt-action-sheet-header-font-size);
+    line-height: var(--kt-action-sheet-header-height);
+    font-weight: var(--kt-font-weight-bold);
+    color: inherit;
+    text-align: center;
+  }
+
+  .kt-action-sheet__close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: var(--kt-action-sheet-close-icon-padding);
+  }
+
+  .kt-action-sheet__description-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .kt-action-sheet__description {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: var(--kt-padding-md);
+    padding-right: var(--kt-padding-md);
+    text-align: center;
+  }
+
+  .kt-action-sheet__description-text {
+    font-size: var(--kt-action-sheet-description-font-size);
+    line-height: var(--kt-action-sheet-description-line-height);
+    color: var(--kt-action-sheet-description-color);
+    text-align: center;
+  }
+
+  .kt-action-sheet__description-border {
+    position: absolute;
+    left: var(--kt-padding-md);
+    right: var(--kt-padding-md);
+    bottom: 0px;
+    height: 1px;
+    background-color: var(--kt-border-color);
+    transform: scaleY(0.5);
+  }
+
+  .kt-action-sheet__content {
+    flex: 1;
+    min-height: 0px;
+    overflow-y: auto;
+  }
+
+  .kt-action-sheet__item {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    padding-left: var(--kt-padding-md);
+    padding-right: var(--kt-padding-md);
+    color: inherit;
+    font-size: var(--kt-action-sheet-item-font-size);
+    line-height: var(--kt-action-sheet-item-line-height);
+    background-color: var(--kt-action-sheet-item-background);
+    text-align: center;
+  }
+
+  .kt-action-sheet__item--pressed {
+    background-color: var(--kt-active-color);
+  }
+
+  .kt-action-sheet__item--loading,
+  .kt-action-sheet__item--disabled {
+    color: var(--kt-action-sheet-item-disabled-text-color);
+  }
+
+  .kt-action-sheet__item-icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-right: var(--kt-action-sheet-item-icon-margin-right);
+  }
+
+  .kt-action-sheet__loading-icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kt-action-sheet__name {
+    font-size: var(--kt-action-sheet-item-font-size);
+    line-height: var(--kt-action-sheet-item-line-height);
+    color: inherit;
+  }
+
+  .kt-action-sheet__subname {
+    width: 100%;
+    margin-top: var(--kt-padding-xs);
+    font-size: var(--kt-action-sheet-subname-font-size);
+    line-height: var(--kt-action-sheet-subname-line-height);
+    color: var(--kt-action-sheet-subname-color);
+    text-align: center;
+  }
+
+  .kt-action-sheet__gap {
+    flex-shrink: 0;
+    height: var(--kt-action-sheet-cancel-padding-top);
+    background-color: var(--kt-action-sheet-cancel-padding-color);
+  }
+
+  .kt-action-sheet__cancel {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    padding-left: var(--kt-padding-md);
+    padding-right: var(--kt-padding-md);
+    font-size: var(--kt-action-sheet-item-font-size);
+    line-height: var(--kt-action-sheet-item-line-height);
+    color: var(--kt-action-sheet-cancel-text-color);
+    background-color: var(--kt-action-sheet-item-background);
+  }
+
+  .kt-action-sheet__cancel--pressed {
+    background-color: var(--kt-active-color);
+  }
+
+  .kt-action-sheet__cancel-text {
+    font-size: var(--kt-action-sheet-item-font-size);
+    line-height: var(--kt-action-sheet-item-line-height);
+    color: inherit;
+  }
+</style>

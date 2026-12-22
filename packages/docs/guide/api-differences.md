@@ -6,22 +6,23 @@
 
 ## 差异一览 {#diff-table}
 
-| #   | 差异项                                | 一句话摘要                                                                                                    |
-| --- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| 1   | Collapse `v-model`                    | 固定为 `string[]`（accordion 也只保留一项，仍传数组）                                                         |
-| 2   | Tabs / Tabbar `v-model` 名称          | 固定为 `string`                                                                                               |
-| 3   | Tabs 布局与指示条                     | 等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入）、仅 line 风格、无 swipeable（B 级）                 |
-| 4   | Tabbar 模式                           | 仅 `v-model` 受控，无 `route` 模式；`fixed` 与 `placeholder` 默认 true                                        |
-| 5   | NavBar 高度                           | 固定 46px，不做动态测高与滚动渐变                                                                             |
-| 6   | Sticky                                | `position: sticky`，不支持端降级普通流式（B 级）                                                              |
-| 7   | Grid 方形模式与边框                   | `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接                        |
-| 8   | Space 间距实现                        | flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33 基线                                                       |
-| 9   | Typography 省略                       | 仅单行 `ellipsis`；多行按原样换行不截断；`type` 为单值枚举                                                    |
-| 10  | Empty 默认插画                        | 自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）；`image` / `#image` 替换                     |
-| 11  | Tabs 手势切换（swipeable / animated） | 首期不做，仅点击切换                                                                                          |
-| 12  | Loading 类型与实现                    | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）                        |
-| 13  | Skeleton 子组件形态                   | Title/Avatar/Paragraph/Image 合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity                    |
-| 14  | Notify 宿主与扩展属性                 | 函数式 API 需页面挂载宿主；新增 `safe-area-inset-top` 与可选 `overlay`；无 `lock-scroll`/`teleport`/`z-index` |
+| #   | 差异项                                | 一句话摘要                                                                                                       |
+| --- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 1   | Collapse `v-model`                    | 固定为 `string[]`（accordion 也只保留一项，仍传数组）                                                            |
+| 2   | Tabs / Tabbar `v-model` 名称          | 固定为 `string`                                                                                                  |
+| 3   | Tabs 布局与指示条                     | 等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入）、仅 line 风格、无 swipeable（B 级）                    |
+| 4   | Tabbar 模式                           | 仅 `v-model` 受控，无 `route` 模式；`fixed` 与 `placeholder` 默认 true                                           |
+| 5   | NavBar 高度                           | 固定 46px，不做动态测高与滚动渐变                                                                                |
+| 6   | Sticky                                | `position: sticky`，不支持端降级普通流式（B 级）                                                                 |
+| 7   | Grid 方形模式与边框                   | `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接                           |
+| 8   | Space 间距实现                        | flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33 基线                                                          |
+| 9   | Typography 省略                       | 仅单行 `ellipsis`；多行按原样换行不截断；`type` 为单值枚举                                                       |
+| 10  | Empty 默认插画                        | 自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）；`image` / `#image` 替换                        |
+| 11  | Tabs 手势切换（swipeable / animated） | 首期不做，仅点击切换                                                                                             |
+| 12  | Loading 类型与实现                    | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）                           |
+| 13  | Skeleton 子组件形态                   | Title/Avatar/Paragraph/Image 合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity                       |
+| 14  | Notify 宿主与扩展属性                 | 函数式 API 需页面挂载宿主；新增 `safe-area-inset-top` 与可选 `overlay`；无 `lock-scroll`/`teleport`/`z-index`    |
+| 15  | ActionSheet 实现与属性                | 复用 kt-popup；无 `teleport`/`lock-scroll`/`close-on-popstate`/`before-close`/`z-index`；`close-icon` 默认 close |
 
 > 对某条差异有异议或希望二期支持：欢迎在 [GitHub Issues](https://github.com/pangxieju/kite-ui/issues) 提出（首期差异的二期跟进项见 issue #17–#22）。
 

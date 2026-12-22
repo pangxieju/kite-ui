@@ -96,7 +96,30 @@ export const KT_TOKENS_LIGHT: KtTokenMap = {
   '--kt-notify-primary-background': 'var(--kt-primary-color)',
   '--kt-notify-success-background': 'var(--kt-success-color)',
   '--kt-notify-danger-background': 'var(--kt-danger-color)',
-  '--kt-notify-warning-background': 'var(--kt-warning-color)'
+  '--kt-notify-warning-background': 'var(--kt-warning-color)',
+  '--kt-action-sheet-max-height': '80%',
+  '--kt-action-sheet-header-height': '48px',
+  '--kt-action-sheet-header-font-size': 'var(--kt-font-size-lg)',
+  '--kt-action-sheet-description-color': 'var(--kt-text-color-2)',
+  '--kt-action-sheet-description-font-size': 'var(--kt-font-size-md)',
+  '--kt-action-sheet-description-line-height': 'var(--kt-line-height-md)',
+  '--kt-action-sheet-item-background': 'var(--kt-background-2)',
+  '--kt-action-sheet-item-font-size': 'var(--kt-font-size-lg)',
+  '--kt-action-sheet-item-line-height': 'var(--kt-line-height-lg)',
+  '--kt-action-sheet-item-text-color': 'var(--kt-text-color)',
+  '--kt-action-sheet-item-disabled-text-color': 'var(--kt-text-color-3)',
+  '--kt-action-sheet-item-icon-size': '18px',
+  '--kt-action-sheet-item-icon-margin-right': 'var(--kt-padding-xs)',
+  '--kt-action-sheet-subname-color': 'var(--kt-text-color-2)',
+  '--kt-action-sheet-subname-font-size': 'var(--kt-font-size-sm)',
+  '--kt-action-sheet-subname-line-height': 'var(--kt-line-height-sm)',
+  '--kt-action-sheet-close-icon-size': '22px',
+  '--kt-action-sheet-close-icon-color': 'var(--kt-gray-5)',
+  '--kt-action-sheet-close-icon-padding': '0 var(--kt-padding-md)',
+  '--kt-action-sheet-cancel-text-color': 'var(--kt-gray-7)',
+  '--kt-action-sheet-cancel-padding-top': 'var(--kt-padding-xs)',
+  '--kt-action-sheet-cancel-padding-color': 'var(--kt-background)',
+  '--kt-action-sheet-loading-icon-size': '22px'
 }
 
 export const KT_TOKENS_DARK: KtTokenMap = {
@@ -194,7 +217,30 @@ export const KT_TOKENS_DARK: KtTokenMap = {
   '--kt-notify-primary-background': 'var(--kt-primary-color)',
   '--kt-notify-success-background': 'var(--kt-success-color)',
   '--kt-notify-danger-background': 'var(--kt-danger-color)',
-  '--kt-notify-warning-background': 'var(--kt-warning-color)'
+  '--kt-notify-warning-background': 'var(--kt-warning-color)',
+  '--kt-action-sheet-max-height': '80%',
+  '--kt-action-sheet-header-height': '48px',
+  '--kt-action-sheet-header-font-size': 'var(--kt-font-size-lg)',
+  '--kt-action-sheet-description-color': 'var(--kt-text-color-2)',
+  '--kt-action-sheet-description-font-size': 'var(--kt-font-size-md)',
+  '--kt-action-sheet-description-line-height': 'var(--kt-line-height-md)',
+  '--kt-action-sheet-item-background': 'var(--kt-background-2)',
+  '--kt-action-sheet-item-font-size': 'var(--kt-font-size-lg)',
+  '--kt-action-sheet-item-line-height': 'var(--kt-line-height-lg)',
+  '--kt-action-sheet-item-text-color': 'var(--kt-text-color)',
+  '--kt-action-sheet-item-disabled-text-color': 'var(--kt-text-color-3)',
+  '--kt-action-sheet-item-icon-size': '18px',
+  '--kt-action-sheet-item-icon-margin-right': 'var(--kt-padding-xs)',
+  '--kt-action-sheet-subname-color': 'var(--kt-text-color-2)',
+  '--kt-action-sheet-subname-font-size': 'var(--kt-font-size-sm)',
+  '--kt-action-sheet-subname-line-height': 'var(--kt-line-height-sm)',
+  '--kt-action-sheet-close-icon-size': '22px',
+  '--kt-action-sheet-close-icon-color': 'var(--kt-gray-5)',
+  '--kt-action-sheet-close-icon-padding': '0 var(--kt-padding-md)',
+  '--kt-action-sheet-cancel-text-color': 'var(--kt-gray-7)',
+  '--kt-action-sheet-cancel-padding-top': 'var(--kt-padding-xs)',
+  '--kt-action-sheet-cancel-padding-color': 'var(--kt-background)',
+  '--kt-action-sheet-loading-icon-size': '22px'
 }
 
 /** Build an inline style string declaring every --kt-* variable for a theme, then applying overrides. */

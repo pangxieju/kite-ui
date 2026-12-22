@@ -884,4 +884,57 @@ closeNotify()`,
       ),
     ],
   },
+  "action-sheet": {
+    route: "action-sheet",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "actions 数组渲染选项；close-on-click-action 点击选项后自动关闭，select 事件返回 action 与 index。",
+        `<kt-action-sheet
+  v-model:show="show"
+  :actions="actions"
+  close-on-click-action
+  @select="onSelect"
+/>`,
+      ),
+      d(
+        "cancel",
+        "取消按钮与描述",
+        "description 显示在选项上方并带分割线；cancel-text 提供取消按钮，点击触发 cancel 事件。",
+        `<kt-action-sheet
+  v-model:show="show"
+  :actions="actions"
+  description="描述文字"
+  cancel-text="取消"
+  close-on-click-action
+  @select="onSelect"
+  @cancel="onCancel"
+/>`,
+      ),
+      d(
+        "status",
+        "选项状态",
+        "支持 icon、subname、color、disabled 与 loading；禁用/加载项不触发点击。",
+        `<kt-action-sheet
+  v-model:show="show"
+  :actions="[
+    { name: '分享', icon: 'star', subname: '描述文字' },
+    { name: '收藏', icon: 'delete', color: 'var(--kt-danger-color)' },
+    { name: '禁用选项', disabled: true },
+    { name: '加载中选项', loading: true },
+  ]"
+  cancel-text="取消"
+/>`,
+      ),
+      d(
+        "component",
+        "自定义内容与圆角",
+        "title + 默认插槽可自定义面板内容；round 默认 true，safe-area-inset-bottom 适配底部安全区。",
+        `<kt-action-sheet v-model:show="show" title="自定义内容" cancel-text="取消">
+  <view style="padding: 16px">面板内容</view>
+</kt-action-sheet>`,
+      ),
+    ],
+  },
 };

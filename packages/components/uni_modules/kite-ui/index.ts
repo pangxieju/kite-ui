@@ -74,6 +74,10 @@ export type {
   KtSkeletonImageShape,
   KtSkeletonRowWidth
 } from './components/kt-skeleton/types'
+export type {
+  KtActionSheetProps,
+  KtActionSheetAction
+} from './components/kt-action-sheet/types'
 
 export type { KtGridProps } from './components/kt-grid/types'
 export type { KtGridItemProps } from './components/kt-grid-item/types'

@@ -1,6 +1,6 @@
 # Components
 
-Kite UI ships **21 documented components** (20 base components including subcomponents, plus ConfigProvider), aligned with Vant 4 in naming and visuals, using the `kt-` tag prefix and `--kt-*` CSS variables. The source of truth is `packages/components/uni_modules/kite-ui`; all components are **implemented**.
+Kite UI ships **25 documented components** (24 components including subcomponents, plus ConfigProvider), aligned with Vant 4 in naming and visuals, using the `kt-` tag prefix and `--kt-*` CSS variables. The source of truth is `packages/components/uni_modules/kite-ui`; all components are **implemented**.
 
 > Status label across the site: **implemented, pending device acceptance (documentation verified · device testing pending)**. Phase 1 requires all five platforms (Android / iOS / HarmonyOS next / Web(H5) / WeChat Mini Program) to reach A or B; never write "passed". The single source for definitions, capability items (C1–C19) and per-component items is `packages/components/COMPATIBILITY.md`; results are filled into [Compatibility](/en/compatibility).
 
@@ -14,8 +14,8 @@ Kite UI ships **21 documented components** (20 base components including subcomp
 | ---------- | ---------------------------------------------------------------------------------------------- |
 | Basic      | Button, Cell / CellGroup, ConfigProvider, Icon, Image, Layout (Row / Col), Popup, Space, Toast |
 | Form       | Phase 2 (Form / Field, Input, etc., see issues)                                                |
-| Feedback   | Dialog                                                                                         |
-| Display    | Badge, Collapse / CollapseItem, Divider, Empty, Sticky, Tag, Typography (Text)                 |
+| Feedback   | ActionSheet, Dialog, Loading, Notify                                                           |
+| Display    | Badge, Collapse / CollapseItem, Divider, Empty, Skeleton, Sticky, Tag, Typography (Text)       |
 | Navigation | Grid / GridItem, NavBar, Tabs / Tab, Tabbar / TabbarItem                                       |
 | Business   | Phase 2 (AddressEdit, ContactCard, Coupon, etc.)                                               |
 
