@@ -9,9 +9,9 @@
 
 ## 2. 运行时与部署（前置，需架构师确认方案）
 
-- 在线预览运行时 = `packages/demo` 的 **H5 构建产物**，部署到 GitHub Pages 同域子路径：`https://pangxieju.com/kite-ui/demo/`（与文档站同一个 Pages，Docs workflow 增加 H5 构建 + 产物拷入 `packages/docs/.vitepress/dist/demo/` 或独立 Pages job；构建命令待架构师/高级开发定，例如 `HBuilderX cli` 或可行 CI 方案）。
-- 产物不提交进 git（CI 构建），或按架构师结论处理；`packages/demo/README.md` 写明预览用 H5 构建方式。
-- 若短期无法在 CI 构建 H5：组件页仍按第 4 节结构上线，预览位先显示截图占位 +「打开在线预览」按钮（指向已部署的 demo 地址或提示构建中），不得留空白；H5 就绪后同一位置自动切换为 iframe。
+- 在线预览运行时 = `packages/demo` 的 **H5 构建产物**，部署到 GitHub Pages 同域子路径：`https://pangxieju.com/kite-ui/playground/`（与文档站同一个 Pages；架构师定稿：不另做 workflow，Docs job 里「VitePress 构建 → 合入 `docs-preview` orphan 分支的 `playground/` 到 `dist/playground` → 同一 Pages artifact 部署」；H5 产物放 `docs-preview` 分支，不进 main）。
+- H5 只能由本机 HBuilderX ≥ 5.33 构建（uni-app x 编译器未发 npm、无 headless，CI 无头不可行）。流程：owner 用 HBuilderX 打开 `packages/demo` → 发行 → 网站-H5 → 仓库根执行 `pnpm playground:publish` 发布到 `docs-preview` 分支；详见 `docs/architecture/h5-playground.md`。该步骤是 owner 侧人工节点，未发布前组件页不阻塞（用降级占位）。
+- 降级与探测：`KtDemo` 先 `HEAD` 探测 `playground/index.html` 是否存在，不存在则显示占位卡片（按 3.2 降级块），不得留空白；产物发布后同一位置自动切换为 iframe。
 - demo 里的 `embed=1` 只影响 H5 表现，不改变其他端逻辑（用 `#ifdef H5` 包住）。
 
 ## 3. 预览组件设计（Vant 式示例卡片）
@@ -42,7 +42,7 @@ props：`title`（必填，示例标题，如「基础用法」）、`route`（d
 ### 3.3 iframe 地址与同步
 
 - 地址（hash 路由，uni-app H5 默认）：
-  `/kite-ui/demo/#/pages/<route>/index?embed=1&block=<block>&theme=<light|dark>&locale=<zh-CN|en-US>`
+  `/kite-ui/playground/#/pages/<route>/index?embed=1&block=<block>&theme=<light|dark>&locale=<zh-CN|en-US>`
 - `theme`：取文档站当前明暗（VitePress `useData().isDark`）；文档站切换外观时**重新设置 iframe key 或 src** 使 demo 以新主题重载（不要求 postMessage 复杂通信）；demo 端读 `theme` 初始化全局设置（见整改清单 #9 的全局 `demo-settings`），并在 ConfigProvider 上应用。
 - `locale`：取文档站语言（中文 `zh-CN` / 英文 `en-US`）；demo 端读 `locale` 初始化。
 - 外层「新窗口打开」地址去掉 `embed`、`block`（打开完整 demo 页）。
@@ -126,7 +126,7 @@ props：`title`（必填，示例标题，如「基础用法」）、`route`（d
 ## 6. 分阶段实施与验收
 
 **Phase 1（解除阻塞）**
-1. 架构师/高级开发确定并跑通 `packages/demo` H5 构建，部署到 `/kite-ui/demo/`（Docs workflow 或独立 job）。
+1. 架构师/高级开发确定并跑通 `packages/demo` H5 构建，部署到 `/kite-ui/playground/`（docs-preview 分支 + Docs job 合并，owner HBuilderX 本地构建后 `pnpm playground:publish`）。
 2. demo 支持 `embed=1`、`block`、`theme`、`locale`；建全局 `demo-settings`（同时解决整改清单 #9 主题断链）。
 3. 按第 5 节补齐 demo 缺失示例与 block id，首页按「基础/反馈/展示/导航」重组（整改 #17–#19）。
 
@@ -138,7 +138,7 @@ props：`title`（必填，示例标题，如「基础用法」）、`route`（d
 6. 真机验收后补各组件静态截图（降级用）与五端兼容表真实结论；页头「在线预览」全屏弹层/P2 高度自适应；英文组件页按需。
 
 **设计复核口径（我按此验收）**
-- 线上 https://pangxieju.com/kite-ui/ 任一组件页：示例卡片含预览框与代码；iframe 只显示对应 block、无重复标题/导航条；文档站切暗色后预览同步变暗；「新窗口打开」落到该组件完整 demo 页；加载/失败时有占位或降级，不空白、不控制台报错。
+- 线上 https://pangxieju.com/kite-ui/ 任一组件页（H5 产物发布后；未发布时按降级占位验收）：示例卡片含预览框与代码；iframe 只显示对应 block、无重复标题/导航条；文档站切暗色后预览同步变暗；「新窗口打开」落到该组件完整 demo 页；加载/失败时有占位或降级，不空白、不控制台报错。
 - 桌面 1440 与移动 390 宽度下无横向溢出、无裁切；预览框顶部圆角与卡片对齐、视觉与 Vant 4 示例卡片一致（卡片 1px 边框、圆角 8、标题 14/500 次色）。
 - 20 个组件页均有 ≥2 个可预览示例、完整 API 表、五端兼容表与差异链接；导航含 logo 与 favicon，侧栏逐组件条目。
 - `pnpm docs:build`、`pnpm lint` 通过。
