@@ -1,0 +1,63 @@
+<script setup lang="ts">
+import { computed, provide } from 'vue'
+import type { KtGridProps } from './types'
+
+defineOptions({
+  name: 'kt-grid'
+})
+
+const props = withDefaults(defineProps<KtGridProps>(), {
+  columnNum: 4,
+  gutter: 0,
+  border: true,
+  clickable: false,
+  square: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const columnNumSafe = computed((): number => {
+  const n = props.columnNum
+  return n != null && n > 0 ? n : 4
+})
+
+provide('kt-grid-context', computed(() => ({
+  columnNum: columnNumSafe.value,
+  gutter: props.gutter != null && props.gutter > 0 ? props.gutter : 0,
+  border: props.border,
+  clickable: props.clickable,
+  square: props.square
+})))
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.border) list.push('kt-grid--border')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+</script>
+
+<template>
+  <view class="kt-grid" :class="rootClass" :style="customStyle">
+    <slot></slot>
+  </view>
+</template>
+
+<style>
+  .kt-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    background-color: var(--kt-background);
+  }
+
+  .kt-grid--border {
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: var(--kt-border-color);
+    border-left-width: 1px;
+    border-left-style: solid;
+    border-left-color: var(--kt-border-color);
+  }
+</style>

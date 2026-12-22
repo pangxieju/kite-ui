@@ -1,0 +1,103 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const active = ref('1')
+const active2 = ref('a')
+const lastChange = ref('')
+
+function onChange(name: string): void {
+  lastChange.value = name
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">基础 Tabs（内容懒渲染）</text>
+      </view>
+      <kt-tabs v-model="active" @change="onChange">
+        <kt-tab name="1" title="选项 1">
+          <view class="demo-tab-body"><text class="demo-tab-text">内容 1</text></view>
+        </kt-tab>
+        <kt-tab name="2" title="选项 2">
+          <view class="demo-tab-body"><text class="demo-tab-text">内容 2（首次激活才渲染）</text></view>
+        </kt-tab>
+        <kt-tab name="3" title="选项 3" dot>
+          <view class="demo-tab-body"><text class="demo-tab-text">内容 3（带红点）</text></view>
+        </kt-tab>
+        <kt-tab name="4" title="禁用" disabled>
+          <view class="demo-tab-body"><text class="demo-tab-text">不会显示</text></view>
+        </kt-tab>
+      </kt-tabs>
+
+      <view class="demo-gap"></view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">自定义主色 + 吸顶</text>
+      </view>
+      <kt-tabs v-model="active2" sticky :offset-top="0" color="var(--kt-success-color)" :border="false">
+        <kt-tab name="a" title="绿色主色">
+          <view class="demo-tab-body"><text class="demo-tab-text">自定义 color 生效</text></view>
+        </kt-tab>
+        <kt-tab name="b" title="标签 B">
+          <view class="demo-tab-body"><text class="demo-tab-text">标签 B 内容</text></view>
+        </kt-tab>
+      </kt-tabs>
+
+      <view class="demo-block">
+        <text class="demo-note">最近 change：{{ lastChange == '' ? '无' : lastChange }}</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">Tabs 标题项按等宽 flex 均分，不做横向滚动与指示条位移动画（B 级差异，需测量宽度）；sticky 吸顶依赖 position: sticky；当前状态：代码已实现，待真机验收。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .demo-tab-body {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .demo-tab-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--kt-text-color-2);
+  }
+
+  .demo-gap {
+    height: 12px;
+  }
+</style>

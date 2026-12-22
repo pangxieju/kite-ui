@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { KtStickyProps } from './types'
+
+defineOptions({
+  name: 'kt-sticky'
+})
+
+const props = withDefaults(defineProps<KtStickyProps>(), {
+  offsetTop: 0,
+  zIndex: 99,
+  background: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const rootStyle = computed((): string => {
+  const top = props.offsetTop != null && props.offsetTop > 0 ? props.offsetTop : 0
+  const z = props.zIndex != null ? props.zIndex : 99
+  let style = 'top:' + top + 'px;z-index:' + z + ';'
+  if (props.background != '') style += 'background-color:' + props.background + ';'
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-sticky']
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+</script>
+
+<template>
+  <view class="kt-sticky" :class="rootClass" :style="rootStyle">
+    <slot></slot>
+  </view>
+</template>
+
+<style>
+  .kt-sticky {
+    position: sticky;
+  }
+</style>

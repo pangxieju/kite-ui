@@ -62,6 +62,36 @@
       "style": {
         "navigationBarTitleText": "Image / Empty"
       }
+    },
+    {
+      "path": "pages/grid/index",
+      "style": {
+        "navigationBarTitleText": "Grid 宫格"
+      }
+    },
+    {
+      "path": "pages/collapse/index",
+      "style": {
+        "navigationBarTitleText": "Collapse 折叠面板"
+      }
+    },
+    {
+      "path": "pages/nav/index",
+      "style": {
+        "navigationBarTitleText": "NavBar / Sticky"
+      }
+    },
+    {
+      "path": "pages/tabs/index",
+      "style": {
+        "navigationBarTitleText": "Tabs 标签页"
+      }
+    },
+    {
+      "path": "pages/tabbar/index",
+      "style": {
+        "navigationBarTitleText": "Tabbar 标签栏"
+      }
     }
   ],
   "globalStyle": {

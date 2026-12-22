@@ -1,0 +1,94 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const clicked = ref('')
+const icons: string[] = ['home', 'cart', 'user', 'setting', 'star', 'like', 'eye', 'clock']
+
+function onItem(name: string): void {
+  clicked.value = name
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">基础用法（4 列，带边框）</text>
+        <kt-grid :column-num="4">
+          <kt-grid-item v-for="name in icons" :key="name" :icon="name" :text="name" @click="onItem(name)" />
+        </kt-grid>
+        <text class="demo-note">最近点击：{{ clicked == '' ? '无' : clicked }}</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">可点击 + 角标 + 红点</text>
+        <kt-grid :column-num="4" clickable>
+          <kt-grid-item icon="cart" text="购物车" badge="3" />
+          <kt-grid-item icon="user" text="我的" dot />
+          <kt-grid-item icon="star" text="收藏" badge="99+" />
+          <kt-grid-item icon="setting" text="设置" />
+        </kt-grid>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">3 列 / 5 列（column-num）</text>
+        <kt-grid :column-num="3">
+          <kt-grid-item icon="home" text="首页" />
+          <kt-grid-item icon="cart" text="购物车" />
+          <kt-grid-item icon="user" text="我的" />
+        </kt-grid>
+        <view class="demo-gap"></view>
+        <kt-grid :column-num="5" :border="false">
+          <kt-grid-item v-for="(name, i) in ['home', 'cart', 'user', 'setting', 'star']" :key="i" :icon="name" :text="name" />
+        </kt-grid>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">gutter = 12</text>
+        <kt-grid :column-num="4" :gutter="12" :border="false">
+          <kt-grid-item icon="home" text="首页" />
+          <kt-grid-item icon="cart" text="购物车" />
+          <kt-grid-item icon="user" text="我的" />
+          <kt-grid-item icon="setting" text="设置" />
+        </kt-grid>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">Grid 用 flex + 百分比宽度 + 边框线；square 模式用 padding-top:100% 百分比（需真机验证 ucss 百分比 padding）；gutter 为 item 左右 padding。当前状态：代码已实现，待真机验收。</text>
+      </view>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .demo-gap {
+    height: 12px;
+  }
+</style>

@@ -1,0 +1,114 @@
+<script setup lang="ts">
+import { computed, inject, ref, type ComputedRef } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import KtBadge from '../kt-badge/kt-badge.uvue'
+import type { KtTabbarItemProps } from './types'
+
+defineOptions({
+  name: 'kt-tabbar-item'
+})
+
+const props = withDefaults(defineProps<KtTabbarItemProps>(), {
+  name: '',
+  icon: '',
+  text: '',
+  dot: false,
+  badge: '',
+  customClass: '',
+  customStyle: ''
+})
+
+interface KtTabbarContext {
+  activeName: ComputedRef<string>
+  activeColor: ComputedRef<string>
+  inactiveColor: ComputedRef<string>
+  select: (name: string) => Promise<void>
+}
+
+const fallback: KtTabbarContext = {
+  activeName: computed((): string => ''),
+  activeColor: computed((): string => 'var(--kt-primary-color)'),
+  inactiveColor: computed((): string => 'var(--kt-text-color-3)'),
+  select: async (_name: string): Promise<void> => {}
+}
+
+const ctx = inject<KtTabbarContext>('kt-tabbar-context', fallback)
+
+const pressed = ref(false)
+
+const isActive = computed((): boolean => ctx.activeName.value == props.name)
+
+const color = computed((): string => isActive.value ? ctx.activeColor.value : ctx.inactiveColor.value)
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (pressed.value) list.push('kt-tabbar-item--pressed')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+function onPressStart(): void {
+  pressed.value = true
+}
+
+function onPressEnd(): void {
+  pressed.value = false
+}
+
+function onClick(): void {
+  ctx.select(props.name)
+}
+</script>
+
+<template>
+  <view
+    class="kt-tabbar-item"
+    :class="rootClass"
+    :style="customStyle"
+    @touchstart="onPressStart"
+    @touchend="onPressEnd"
+    @touchcancel="onPressEnd"
+    @touchmove="onPressEnd"
+    @click="onClick"
+  >
+    <view class="kt-tabbar-item__icon">
+      <kt-badge :content="badge" :dot="dot" :visible="badge != '' || dot">
+        <slot name="icon">
+          <kt-icon v-if="icon != ''" :name="icon" :size="22" :color="color" />
+        </slot>
+      </kt-badge>
+    </view>
+    <text class="kt-tabbar-item__text" :style="'color:' + color"><slot>{{ text }}</slot></text>
+  </view>
+</template>
+
+<style>
+  .kt-tabbar-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    background-color: var(--kt-background);
+  }
+
+  .kt-tabbar-item--pressed {
+    opacity: var(--kt-active-opacity);
+  }
+
+  .kt-tabbar-item__icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+  }
+
+  .kt-tabbar-item__text {
+    margin-top: 2px;
+    font-size: var(--kt-font-size-xs);
+    line-height: 12px;
+    text-align: center;
+  }
+</style>

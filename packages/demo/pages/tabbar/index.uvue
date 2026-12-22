@@ -1,0 +1,84 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const active = ref('home')
+const active2 = ref('home')
+const lastChange = ref('')
+
+function onChange(name: string): void {
+  lastChange.value = name
+}
+</script>
+
+<template>
+  <kt-config-provider theme="auto">
+    <view class="demo-page">
+      <view class="demo-block">
+        <text class="demo-block-title">当前选中：{{ active }}</text>
+        <text class="demo-note">Tabbar 默认 fixed 贴底 + placeholder 占位 + 底部安全区，页面底部留白已由其占位撑开。</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">基础 Tabbar（fixed）</text>
+        <kt-cell-group>
+          <kt-cell title="首页" value="home" />
+          <kt-cell title="购物车" value="cart" />
+          <kt-cell title="我的" value="user" />
+        </kt-cell-group>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">非固定 Tabbar（fixed=false）</text>
+      </view>
+      <kt-tabbar v-model="active2" :fixed="false" :safe-area-inset-bottom="false" @change="onChange">
+        <kt-tabbar-item name="home" icon="home" text="首页" badge="2" />
+        <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+        <kt-tabbar-item name="user" icon="user" text="我的" dot />
+      </kt-tabbar>
+
+      <view class="demo-block">
+        <text class="demo-note">最近 change：{{ lastChange == '' ? '无' : lastChange }}</text>
+      </view>
+
+      <view class="demo-block">
+        <text class="demo-block-title">兼容性说明</text>
+        <text class="demo-note">原生 tabBar 不可自定义样式，自定义底部栏请用 kt-tabbar 并在 pages.json 隐藏原生 tabBar；fixed 贴底与 --kt-safe-area-bottom 安全区、角标定位待真机验证；未做路由模式（route），首期只支持 v-model 受控切换；当前状态：代码已实现，待真机验收。</text>
+      </view>
+
+      <kt-tabbar v-model="active" @change="onChange">
+        <kt-tabbar-item name="home" icon="home" text="首页" />
+        <kt-tabbar-item name="cart" icon="cart" text="购物车" badge="3" />
+        <kt-tabbar-item name="message" icon="like" text="消息" dot />
+        <kt-tabbar-item name="user" icon="user" text="我的" />
+      </kt-tabbar>
+    </view>
+  </kt-config-provider>
+</template>
+
+<style>
+  .demo-page {
+    flex: 1;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+
+  .demo-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 16px;
+  }
+
+  .demo-block-title {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+    margin-bottom: 8px;
+  }
+
+  .demo-note {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+</style>

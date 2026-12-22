@@ -1,0 +1,203 @@
+<script setup lang="ts">
+import { computed, inject, ref, useSlots, type Ref } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import type { KtCollapseItemProps } from './types'
+
+defineOptions({
+  name: 'kt-collapse-item'
+})
+
+const props = withDefaults(defineProps<KtCollapseItemProps>(), {
+  name: '',
+  title: '',
+  label: '',
+  value: '',
+  icon: '',
+  isLink: true,
+  disabled: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  clickTitle: [name: string]
+}>()
+
+interface KtCollapseContext {
+  isActive: (name: string) => boolean
+  toggle: (name: string) => void
+  border: boolean
+}
+
+const fallback: KtCollapseContext = {
+  isActive: (_name: string): boolean => false,
+  toggle: (_name: string): void => {},
+  border: true
+}
+
+const ctx = inject<Ref<KtCollapseContext>>('kt-collapse-context', ref(fallback) as Ref<KtCollapseContext>)
+
+const slots = useSlots()
+const pressed = ref(false)
+
+const active = computed((): boolean => ctx.value.isActive(props.name))
+
+const hasTitle = computed((): boolean => props.title != '' || slots.title != null)
+
+const hasValue = computed((): boolean => props.value != '' || slots.value != null)
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (ctx.value.border) list.push('kt-collapse-item--border')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const titleClass = computed((): string[] => {
+  const list: string[] = []
+  if (pressed.value && !props.disabled) list.push('kt-collapse-item__title--pressed')
+  if (props.disabled) list.push('kt-collapse-item__title--disabled')
+  return list
+})
+
+function onPressStart(): void {
+  if (props.disabled) return
+  pressed.value = true
+}
+
+function onPressEnd(): void {
+  pressed.value = false
+}
+
+function onClickTitle(): void {
+  if (props.disabled) return
+  emit('clickTitle', props.name)
+  ctx.value.toggle(props.name)
+}
+</script>
+
+<template>
+  <view class="kt-collapse-item" :class="rootClass" :style="customStyle">
+    <view
+      class="kt-collapse-item__title"
+      :class="titleClass"
+      @touchstart="onPressStart"
+      @touchend="onPressEnd"
+      @touchcancel="onPressEnd"
+      @touchmove="onPressEnd"
+      @click="onClickTitle"
+    >
+      <view v-if="icon != ''" class="kt-collapse-item__icon">
+        <kt-icon :name="icon" :size="16" color="var(--kt-text-color-3)" />
+      </view>
+      <view class="kt-collapse-item__title-wrap">
+        <text v-if="hasTitle" class="kt-collapse-item__title-text"><slot name="title">{{ title }}</slot></text>
+        <text v-if="label != ''" class="kt-collapse-item__label">{{ label }}</text>
+      </view>
+      <view v-if="hasValue" class="kt-collapse-item__value">
+        <text class="kt-collapse-item__value-text"><slot name="value">{{ value }}</slot></text>
+      </view>
+      <view v-if="isLink" class="kt-collapse-item__arrow" :class="[active ? 'kt-collapse-item__arrow--open' : '']">
+        <kt-icon name="arrow-down" :size="16" color="var(--kt-text-color-3)" />
+      </view>
+    </view>
+    <view v-if="active" class="kt-collapse-item__content">
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-collapse-item {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--kt-background);
+  }
+
+  .kt-collapse-item--border {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--kt-border-color);
+  }
+
+  .kt-collapse-item__title {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: var(--kt-background);
+  }
+
+  .kt-collapse-item__title--pressed {
+    background-color: var(--kt-active-color);
+  }
+
+  .kt-collapse-item__title--disabled {
+    opacity: var(--kt-disabled-opacity);
+  }
+
+  .kt-collapse-item__icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-right: 8px;
+  }
+
+  .kt-collapse-item__title-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kt-collapse-item__title-text {
+    font-size: var(--kt-font-size-md);
+    line-height: 24px;
+    color: var(--kt-text-color);
+  }
+
+  .kt-collapse-item__label {
+    font-size: var(--kt-font-size-sm);
+    line-height: 18px;
+    color: var(--kt-text-color-3);
+  }
+
+  .kt-collapse-item__value {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 8px;
+  }
+
+  .kt-collapse-item__value-text {
+    font-size: var(--kt-font-size-sm);
+    line-height: 18px;
+    color: var(--kt-text-color-2);
+  }
+
+  .kt-collapse-item__arrow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+    transition-property: transform;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+  }
+
+  .kt-collapse-item__arrow--open {
+    transform: rotate(180deg);
+  }
+
+  .kt-collapse-item__content {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 12px;
+    background-color: var(--kt-background);
+  }
+</style>

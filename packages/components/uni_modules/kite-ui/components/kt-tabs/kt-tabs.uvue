@@ -1,0 +1,203 @@
+<script setup lang="ts">
+import { computed, provide, reactive, type ComputedRef } from 'vue'
+import type { KtTabItemMeta, KtTabsProps } from './types'
+
+defineOptions({
+  name: 'kt-tabs'
+})
+
+const props = withDefaults(defineProps<KtTabsProps>(), {
+  modelValue: '',
+  border: true,
+  sticky: false,
+  offsetTop: 0,
+  lazyRender: true,
+  color: '',
+  background: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [name: string]
+  change: [name: string]
+}>()
+
+const items = reactive<KtTabItemMeta[]>([])
+
+const activeName = computed((): string => props.modelValue)
+
+function select(name: string): void {
+  if (name == props.modelValue) return
+  emit('update:modelValue', name)
+  emit('change', name)
+}
+
+function register(item: KtTabItemMeta): void {
+  let index = -1
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].name == item.name) {
+      index = i
+      break
+    }
+  }
+  if (index >= 0) {
+    items[index] = item
+  } else {
+    items.push(item)
+  }
+}
+
+function unregister(name: string): void {
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].name == name) {
+      items.splice(i, 1)
+      return
+    }
+  }
+}
+
+provide('kt-tabs-context', {
+  activeName,
+  items,
+  select,
+  register,
+  unregister,
+  lazyRender: props.lazyRender
+})
+
+const navClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.border) list.push('kt-tabs__nav--border')
+  if (props.sticky) list.push('kt-tabs__nav--sticky')
+  return list
+})
+
+const navStyle = computed((): string => {
+  let style = ''
+  if (props.background != '') style += 'background-color:' + props.background + ';'
+  if (props.sticky) {
+    const top = props.offsetTop != null && props.offsetTop > 0 ? props.offsetTop : 0
+    style += 'top:' + top + 'px;'
+  }
+  return style
+})
+
+const lineStyle = computed((): string => {
+  const color = props.color != '' ? props.color : 'var(--kt-primary-color)'
+  return 'background-color:' + color + ';'
+})
+
+function onTabClick(item: KtTabItemMeta): void {
+  if (item.disabled) return
+  select(item.name)
+}
+</script>
+
+<template>
+  <view class="kt-tabs" :class="[customClass]" :style="customStyle">
+    <view class="kt-tabs__nav" :class="navClass" :style="navStyle">
+      <view
+        v-for="item in items"
+        :key="item.name"
+        class="kt-tabs__item"
+        :class="[item.disabled ? 'kt-tabs__item--disabled' : '', item.name == modelValue ? 'kt-tabs__item--active' : '']"
+        @click="onTabClick(item)"
+      >
+        <view class="kt-tabs__item-inner">
+          <text
+            class="kt-tabs__text"
+            :class="[item.name == modelValue ? 'kt-tabs__text--active' : '']"
+            :style="item.name == modelValue && color != '' ? 'color:' + color + ';' : ''"
+          >{{ item.title }}</text>
+          <view v-if="item.dot" class="kt-tabs__dot"></view>
+        </view>
+        <view v-if="item.name == modelValue" class="kt-tabs__line" :style="lineStyle"></view>
+      </view>
+    </view>
+    <view class="kt-tabs__content">
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-tabs {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--kt-background);
+  }
+
+  .kt-tabs__nav {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    height: 44px;
+    background-color: var(--kt-background);
+  }
+
+  .kt-tabs__nav--border {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--kt-border-color);
+  }
+
+  .kt-tabs__nav--sticky {
+    position: sticky;
+    z-index: 99;
+  }
+
+  .kt-tabs__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    position: relative;
+  }
+
+  .kt-tabs__item--disabled {
+    opacity: var(--kt-disabled-opacity);
+  }
+
+  .kt-tabs__item-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kt-tabs__text {
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    color: var(--kt-text-color-2);
+    text-align: center;
+  }
+
+  .kt-tabs__text--active {
+    color: var(--kt-text-color);
+    font-weight: var(--kt-font-weight-medium);
+  }
+
+  .kt-tabs__dot {
+    width: 8px;
+    height: 8px;
+    margin-left: 2px;
+    border-radius: var(--kt-radius-max);
+    background-color: var(--kt-danger-color);
+  }
+
+  .kt-tabs__line {
+    position: absolute;
+    bottom: 0px;
+    width: 40%;
+    height: 3px;
+    border-radius: var(--kt-radius-max);
+  }
+
+  .kt-tabs__content {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

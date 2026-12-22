@@ -67,7 +67,7 @@ const spans: number[] = [24, 12, 8, 6]
 
       <view class="demo-block">
         <text class="demo-block-title">兼容性说明</text>
-        <text class="demo-note">Row/Col 使用 flex + 百分比宽度 + 负边距（gutter），负边距支持情况待真机实测（Android/iOS/鸿蒙/微信小程序），不支持时降级为无间距。Space 使用 CSS gap：官方兼容表 Web 全版本、App 蒸汽模式需 HBuilderX 5.33+（5.26 App 上间距为 0，文档标注为 B 级差异，可改用 Row/Col 或自加 margin）。</text>
+        <text class="demo-note">Row/Col 使用 flex + 百分比宽度 + 负边距（gutter），负边距支持情况待真机实测（Android/iOS/鸿蒙/微信小程序），不支持时降级为无间距。Space 使用 CSS gap：Web 全版本可用；App 蒸汽模式需 HBuilderX >= 5.33（本项目基线即 5.33+，5.33 以下请升级，或用 Row/Col、自加 margin 替代）。当前状态：代码已实现，待真机验收。</text>
       </view>
     </view>
   </kt-config-provider>

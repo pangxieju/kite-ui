@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import { computed, provide } from 'vue'
+import type { KtCollapseProps } from './types'
+
+defineOptions({
+  name: 'kt-collapse'
+})
+
+const props = withDefaults(defineProps<KtCollapseProps>(), {
+  modelValue: () => [] as string[],
+  accordion: false,
+  border: true,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [value: string[]]
+  change: [name: string, active: boolean]
+  open: [name: string]
+  close: [name: string]
+}>()
+
+function isActive(name: string): boolean {
+  const list = props.modelValue
+  if (list == null) return false
+  return list.includes(name)
+}
+
+function toggle(name: string): void {
+  const current = props.modelValue != null ? props.modelValue : []
+  const active = current.includes(name)
+  let next: string[] = []
+  if (active) {
+    next = current.filter((item: string): boolean => item != name)
+  } else if (props.accordion) {
+    next = [name]
+  } else {
+    next = current.concat([name])
+  }
+  emit('update:modelValue', next)
+  emit('change', name, !active)
+  if (active) {
+    emit('close', name)
+  } else {
+    emit('open', name)
+  }
+}
+
+provide('kt-collapse-context', computed(() => ({
+  isActive,
+  toggle,
+  border: props.border
+})))
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.border) list.push('kt-collapse--border')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+</script>
+
+<template>
+  <view class="kt-collapse" :class="rootClass" :style="customStyle">
+    <slot></slot>
+  </view>
+</template>
+
+<style>
+  .kt-collapse {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background-color: var(--kt-background);
+  }
+
+  .kt-collapse--border {
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: var(--kt-border-color);
+  }
+</style>

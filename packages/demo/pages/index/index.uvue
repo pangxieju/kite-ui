@@ -53,6 +53,14 @@ function openPage(path: string): void {
         <kt-cell title="Image / Empty" label="图片裁剪占位、空状态" is-link @click="openPage('/pages/media/index')" />
       </kt-cell-group>
 
+      <kt-cell-group title="Components / 阶段 C">
+        <kt-cell title="Grid 宫格" label="kt-grid / kt-grid-item" is-link @click="openPage('/pages/grid/index')" />
+        <kt-cell title="Collapse 折叠面板" label="kt-collapse / kt-collapse-item" is-link @click="openPage('/pages/collapse/index')" />
+        <kt-cell title="NavBar / Sticky" label="导航栏、吸顶" is-link @click="openPage('/pages/nav/index')" />
+        <kt-cell title="Tabs 标签页" label="kt-tabs / kt-tab" is-link @click="openPage('/pages/tabs/index')" />
+        <kt-cell title="Tabbar 标签栏" label="kt-tabbar / kt-tabbar-item" is-link @click="openPage('/pages/tabbar/index')" />
+      </kt-cell-group>
+
       <view class="demo-section">
         <text class="demo-note">全端目标：Android / iOS / HarmonyOS next / Web(H5) / 微信小程序。每个组件页底部有兼容性说明，兼容性表格见文档站。</text>
       </view>

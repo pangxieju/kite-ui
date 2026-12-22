@@ -1,0 +1,148 @@
+<script setup lang="ts">
+import { computed, inject, ref, type Ref } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import KtBadge from '../kt-badge/kt-badge.uvue'
+import type { KtGridItemProps } from './types'
+
+defineOptions({
+  name: 'kt-grid-item'
+})
+
+const props = withDefaults(defineProps<KtGridItemProps>(), {
+  icon: '',
+  text: '',
+  dot: false,
+  badge: '',
+  clickable: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  click: [event: any]
+}>()
+
+interface KtGridContext {
+  columnNum: number
+  gutter: number
+  border: boolean
+  clickable: boolean
+  square: boolean
+}
+
+const fallback = computed((): KtGridContext => ({
+  columnNum: 4,
+  gutter: 0,
+  border: true,
+  clickable: false,
+  square: false
+}))
+
+const injected = inject<Ref<KtGridContext>>('kt-grid-context', ref(fallback.value) as Ref<KtGridContext>)
+
+const ctx = computed((): KtGridContext => injected.value)
+
+const pressed = ref(false)
+
+const interactive = computed((): boolean => props.clickable || ctx.value.clickable)
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (ctx.value.border) list.push('kt-grid-item--border')
+  if (ctx.value.clickable) list.push('kt-grid-item--clickable')
+  if (pressed.value && interactive.value) list.push('kt-grid-item--pressed')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const rootStyle = computed((): string => {
+  const c = ctx.value
+  let style = 'width:' + (100 / c.columnNum).toFixed(4) + '%;'
+  if (c.gutter > 0) {
+    style += 'padding-left:' + (c.gutter / 2) + 'px;padding-right:' + (c.gutter / 2) + 'px;'
+  }
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+
+function onPressStart(): void {
+  if (!interactive.value) return
+  pressed.value = true
+}
+
+function onPressEnd(): void {
+  pressed.value = false
+}
+
+function onClick(event: any): void {
+  if (!interactive.value) return
+  emit('click', event)
+}
+</script>
+
+<template>
+  <view
+    class="kt-grid-item"
+    :class="rootClass"
+    :style="rootStyle"
+    @touchstart="onPressStart"
+    @touchend="onPressEnd"
+    @touchcancel="onPressEnd"
+    @touchmove="onPressEnd"
+    @click="onClick"
+  >
+    <view class="kt-grid-item__body" :class="[ctx.square ? 'kt-grid-item__body--square' : '']">
+      <kt-badge :content="badge" :dot="dot" :visible="badge != '' || dot">
+        <slot name="icon">
+          <kt-icon v-if="icon != ''" :name="icon" :size="28" color="var(--kt-text-color)" />
+        </slot>
+      </kt-badge>
+      <text v-if="text != ''" class="kt-grid-item__text">{{ text }}</text>
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-grid-item {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kt-grid-item--border {
+    border-right-width: 1px;
+    border-right-style: solid;
+    border-right-color: var(--kt-border-color);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--kt-border-color);
+  }
+
+  .kt-grid-item--pressed {
+    background-color: var(--kt-active-color);
+  }
+
+  .kt-grid-item__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .kt-grid-item__body--square {
+    padding-top: 100%;
+    position: relative;
+  }
+
+  .kt-grid-item__text {
+    margin-top: 4px;
+    font-size: var(--kt-font-size-sm);
+    line-height: 16px;
+    color: var(--kt-text-color-2);
+    text-align: center;
+  }
+</style>

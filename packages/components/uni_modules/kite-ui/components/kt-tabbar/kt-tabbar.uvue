@@ -1,0 +1,126 @@
+<script setup lang="ts">
+import { computed, provide } from 'vue'
+import type { KtTabbarProps } from './types'
+
+defineOptions({
+  name: 'kt-tabbar'
+})
+
+const props = withDefaults(defineProps<KtTabbarProps>(), {
+  modelValue: '',
+  border: true,
+  fixed: true,
+  placeholder: true,
+  safeAreaInsetBottom: true,
+  zIndex: 200,
+  activeColor: '',
+  inactiveColor: '',
+  beforeChange: undefined,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [name: string]
+  change: [name: string]
+}>()
+
+let busy = false
+
+async function select(name: string): Promise<void> {
+  if (name == props.modelValue) return
+  if (busy) return
+  const bc = props.beforeChange
+  if (bc != null) {
+    busy = true
+    let allowed = false
+    try {
+      const res = bc(name)
+      if (typeof res == 'boolean') {
+        allowed = res
+      } else {
+        allowed = await res
+      }
+    } catch (_e) {
+      allowed = false
+    }
+    busy = false
+    if (!allowed) return
+  }
+  emit('update:modelValue', name)
+  emit('change', name)
+}
+
+provide('kt-tabbar-context', {
+  activeName: computed((): string => props.modelValue),
+  activeColor: computed((): string => props.activeColor != '' ? props.activeColor : 'var(--kt-primary-color)'),
+  inactiveColor: computed((): string => props.inactiveColor != '' ? props.inactiveColor : 'var(--kt-text-color-3)'),
+  select
+})
+
+const showPlaceholder = computed((): boolean => props.fixed && props.placeholder)
+
+const placeholderStyle = computed((): string => {
+  let style = 'height:50px;'
+  if (props.safeAreaInsetBottom) style += 'padding-bottom:var(--kt-safe-area-bottom, 0px);'
+  return style
+})
+
+const barClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.border) list.push('kt-tabbar--border')
+  if (props.fixed) list.push('kt-tabbar--fixed')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const barStyle = computed((): string => {
+  let style = 'z-index:' + props.zIndex + ';'
+  if (props.safeAreaInsetBottom) style += 'padding-bottom:var(--kt-safe-area-bottom, 0px);'
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+</script>
+
+<template>
+  <view class="kt-tabbar-host">
+    <view v-if="showPlaceholder" class="kt-tabbar__placeholder" :style="placeholderStyle"></view>
+    <view class="kt-tabbar" :class="barClass" :style="barStyle">
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-tabbar-host {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kt-tabbar__placeholder {
+    box-sizing: content-box;
+  }
+
+  .kt-tabbar {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    height: 50px;
+    background-color: var(--kt-background);
+  }
+
+  .kt-tabbar--border {
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-top-color: var(--kt-border-color);
+  }
+
+  .kt-tabbar--fixed {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+</style>
