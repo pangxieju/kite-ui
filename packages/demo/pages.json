@@ -58,6 +58,12 @@
       }
     },
     {
+      "path": "pages/skeleton/index",
+      "style": {
+        "navigationBarTitleText": "Skeleton"
+      }
+    },
+    {
       "path": "pages/layout/index",
       "style": {
         "navigationBarTitleText": "Layout / Space"

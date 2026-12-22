@@ -52,6 +52,12 @@ export type { KtBadgeProps } from './components/kt-badge/types'
 export type { KtImageProps, KtImageFit } from './components/kt-image/types'
 export type { KtEmptyProps } from './components/kt-empty/types'
 export type { KtLoadingProps, KtLoadingType } from './components/kt-loading/types'
+export type {
+  KtSkeletonProps,
+  KtSkeletonAvatarShape,
+  KtSkeletonImageShape,
+  KtSkeletonRowWidth
+} from './components/kt-skeleton/types'
 
 export type { KtGridProps } from './components/kt-grid/types'
 export type { KtGridItemProps } from './components/kt-grid-item/types'

@@ -20,6 +20,7 @@
 | 10  | Empty 默认插画                        | 自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）；`image` / `#image` 替换     |
 | 11  | Tabs 手势切换（swipeable / animated） | 首期不做，仅点击切换                                                                          |
 | 12  | Loading 类型与实现                    | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）        |
+| 13  | Skeleton 子组件形态                   | Title/Avatar/Paragraph/Image 合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity    |
 
 > 对某条差异有异议或希望二期支持：欢迎在 [GitHub Issues](https://github.com/pangxieju/kite-ui/issues) 提出（首期差异的二期跟进项见 issue #17–#22）。
 

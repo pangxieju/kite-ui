@@ -1,0 +1,63 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import { demoT as t } from "../../common/demo-settings";
+
+const loading = ref(true);
+</script>
+
+<template>
+  <demo-page title-key="page.skeleton.title" desc-key="page.skeleton.desc" note-key="page.skeleton.note">
+    <demo-block title-key="block.skeleton.basic.title" desc-key="block.skeleton.basic.desc" block-id="basic">
+      <view class="skeleton-demo">
+        <kt-skeleton title :row="3"></kt-skeleton>
+      </view>
+      <view class="skeleton-demo">
+        <kt-skeleton title :row="2" round></kt-skeleton>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.skeleton.avatar.title" desc-key="block.skeleton.avatar.desc" block-id="avatar">
+      <view class="skeleton-demo">
+        <kt-skeleton avatar title :row="2" :avatar-size="40"></kt-skeleton>
+      </view>
+      <view class="skeleton-demo">
+        <kt-skeleton avatar avatar-shape="square" title :row="2"></kt-skeleton>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.skeleton.image.title" desc-key="block.skeleton.image.desc" block-id="image">
+      <view class="skeleton-demo">
+        <kt-skeleton image image-shape="round" title :row="2"></kt-skeleton>
+      </view>
+      <view class="skeleton-demo">
+        <kt-skeleton image :image-size="64" :row="2"></kt-skeleton>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.skeleton.loading.title" desc-key="block.skeleton.loading.desc" block-id="loading">
+      <view class="skeleton-demo">
+        <kt-skeleton :loading="loading" title :row="3">
+          <text class="skeleton-real">{{ t('ui.233') }}</text>
+        </kt-skeleton>
+      </view>
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" @click="loading = !loading">{{ t('ui.234') }}</kt-button>
+        </view>
+      </view>
+    </demo-block>
+  </demo-page>
+</template>
+
+<style>
+  .skeleton-demo {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .skeleton-real {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--kt-text-color);
+  }
+</style>

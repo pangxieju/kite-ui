@@ -574,6 +574,45 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       全部: "CSS 旋转/透明度动画与暗黑模式 token 逐端真机验证；dots 为 Kite 扩展类型",
     },
   },
+  {
+    id: "skeleton",
+    name: "Skeleton",
+    zh: "骨架屏",
+    tags: ["<kt-skeleton>"],
+    category: "display",
+    summary:
+      "骨架屏占位，支持标题、头像、图片、段落行、圆角与透明度闪烁动效，loading 切换真实内容。",
+    apiTypes: ["kt-skeleton/types.ts"],
+    example: `<kt-skeleton title :row="3"></kt-skeleton>
+<kt-skeleton avatar title :row="2" round></kt-skeleton>
+<kt-skeleton :loading="false"><view>真实内容</view></kt-skeleton>`,
+    events: [],
+    slots: [
+      ["default", "loading=false 时渲染的真实内容"],
+      ["loading", "loading=true 时完全替换默认骨架屏"],
+      ["template", "替换头像 + 内容骨架模板"],
+      ["avatar", "自定义头像占位"],
+      ["title", "自定义标题占位"],
+      ["image", "自定义图片占位"],
+      ["row", "自定义段落行（作用域 index）"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-skeleton-duration", "1.2s", "闪烁动画周期"],
+      ["--kt-skeleton-paragraph-height", "16px", "标题与段落行高度"],
+      ["--kt-skeleton-paragraph-background", "var(--kt-active-color)", "标题与段落行背景"],
+      ["--kt-skeleton-paragraph-margin-top", "var(--kt-padding-sm)", "段落行之间的上间距"],
+      ["--kt-skeleton-title-width", "40%", "标题默认宽度"],
+      ["--kt-skeleton-avatar-size", "32px", "头像默认尺寸"],
+      ["--kt-skeleton-avatar-background", "var(--kt-active-color)", "头像背景"],
+      ["--kt-skeleton-image-size", "96px", "图片占位默认尺寸"],
+      ["--kt-skeleton-image-radius", "24px", "image-shape=round 时的圆角"],
+    ],
+    demoPage: "/pages/skeleton/index",
+    compatNotes: {
+      全部: "仅使用 opacity 动画与 view 样式，不依赖伪元素与 DOM 测量；五端渲染细节待真机验收",
+    },
+  },
 ];
 
 // Demo route / group mapping (single source for KtDemo + KtPreviewDock + generated pages).
@@ -596,6 +635,7 @@ const DEMO_MAP = {
   toast: ["toast", "toast"],
   dialog: ["dialog", "dialog"],
   loading: ["loading", "loading"],
+  skeleton: ["skeleton", "skeleton"],
   grid: ["grid", "grid"],
   sticky: ["nav", "sticky"],
   navbar: ["nav", "navbar"],
@@ -650,6 +690,7 @@ const KITE_ORDER = [
   "collapse",
   "divider",
   "empty",
+  "skeleton",
   "sticky",
   "tag",
   "text",
@@ -689,5 +730,11 @@ export const KITE_DIFFS = {
   ],
   loading: [
     { no: 12, text: "新增 dots 类型与 text 属性；circular 复用 kt-icon 圆环样式（边框旋转）" },
+  ],
+  skeleton: [
+    {
+      no: 13,
+      text: "单组件合并 Title/Avatar/Paragraph/Image 能力；row-width 仅单值；动画仅 opacity",
+    },
   ],
 };

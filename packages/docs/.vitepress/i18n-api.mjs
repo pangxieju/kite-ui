@@ -184,6 +184,20 @@ export const PROP_ZH = {
   "loading.text-color": "文案颜色，默认 --kt-loading-text-color；设置 color 时沿用 color",
   "loading.text-size": "文案字号（数字为 px），默认 14",
   "loading.vertical": "图标与文案纵向排列，默认 false",
+  "skeleton.row": "段落占位行数，默认 0",
+  "skeleton.row-width": "段落行宽度（单值，数字为 px），默认 100%（最后一行 60%）",
+  "skeleton.round": "标题与段落行使用胶囊圆角，默认 false",
+  "skeleton.title": "显示标题占位，默认 false",
+  "skeleton.title-width": "标题宽度（数字为 px），默认 --kt-skeleton-title-width（40%）",
+  "skeleton.avatar": "显示头像占位，默认 false",
+  "skeleton.avatar-size": "头像尺寸（数字为 px），默认 32",
+  "skeleton.avatar-shape": "头像形状：round（默认）/ square",
+  "skeleton.image": "显示图片占位，默认 false",
+  "skeleton.image-size": "图片占位尺寸（数字为 px），默认 96",
+  "skeleton.image-shape": "图片形状：square（默认）/ round",
+  "skeleton.paragraph": "row > 0 时渲染段落行，默认 true",
+  "skeleton.loading": "显示骨架屏；false 时渲染默认插槽内容，默认 true",
+  "skeleton.animate": "透明度闪烁动画，默认 true",
 };
 
 // --- v2 additions: template strings, FAQ and Vant-diff rows (zh) ---
@@ -317,6 +331,16 @@ export const FAQ_ZH = {
       "不是。dots 是按 issue #1 要求新增的 Kite 扩展类型；Vant 4.10.2 仅提供 circular / spinner。",
     ],
   ],
+  skeleton: [
+    [
+      "为什么把 Title / Avatar / Paragraph / Image 合并到一个组件？",
+      "uni-app X 没有独立子组件的全局注册机制，合并后在 kt-skeleton 内通过 title / avatar / image / row / row-width 与具名插槽组合，接入成本更低；与 Vant 分包组件形态的差异见 API 差异 #13。",
+    ],
+    [
+      "row-width 可以传数组吗？",
+      "首期仅支持单个宽度值（string | number），默认最后一行 60%；如需逐行不同宽度，请使用 #row 插槽自行控制。",
+    ],
+  ],
 };
 
 export const VANT_DIFF_ZH = {
@@ -332,6 +356,7 @@ export const VANT_DIFF_ZH = {
   10: "Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）",
   11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
   12: "Loading 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）",
+  13: "Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity",
 };
 
 export const VANT_DIFF_EN = {
@@ -347,6 +372,7 @@ export const VANT_DIFF_EN = {
   10: "Empty ships a 120×120 illustration that switches light/dark assets with the theme (no CSS filter)",
   11: "No swipeable / animated gesture switching for Tabs in phase 1",
   12: "Loading adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG)",
+  13: "Skeleton merges Vant's Title/Avatar/Paragraph/Image subcomponents into one component's props and slots; `row-width` is a single value; animation is opacity only",
 };
 
 export const VANT_DIFF_BY_COMPONENT = {
@@ -360,4 +386,5 @@ export const VANT_DIFF_BY_COMPONENT = {
   text: [9],
   empty: [10],
   loading: [12],
+  skeleton: [13],
 };

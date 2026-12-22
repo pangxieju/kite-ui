@@ -372,6 +372,22 @@ export const DEMO_EN = {
     title: "Inline usage",
     desc: "Drop it inside buttons, lists or pages; dark mode follows the --kt-* tokens automatically.",
   },
+  "skeleton.basic": {
+    title: "Basic usage",
+    desc: "title + row=3 makes the last row 60% wide by default; round enables pill corners.",
+  },
+  "skeleton.avatar": {
+    title: "Avatar and rows",
+    desc: "avatar + avatar-size + avatar-shape; content gets 8px top padding when an avatar is shown.",
+  },
+  "skeleton.image": {
+    title: "Image placeholder",
+    desc: "image shows a 96×96 image placeholder with the built-in icon; image-shape=round uses 24px radius.",
+  },
+  "skeleton.loading": {
+    title: "Loading switch",
+    desc: "loading=true shows the skeleton, loading=false renders the default slot; animate can be toggled.",
+  },
 };
 
 // English API tables + notes per component.
@@ -823,6 +839,55 @@ export const COMPONENT_EN = {
       [
         "Is dots a Vant 4 type?",
         "No. dots is a Kite extension added for issue #1; Vant 4.10.2 only provides circular and spinner.",
+      ],
+    ],
+  },
+  skeleton: {
+    summary:
+      "Skeleton placeholder with title, avatar, image, paragraph rows, round corners and opacity blink; loading reveals real content.",
+    events: [],
+    slots: [
+      ["default", "Real content rendered when loading is false"],
+      ["loading", "Replaces the default skeleton when loading is true"],
+      ["template", "Replaces the avatar + content skeleton template"],
+      ["avatar", "Custom avatar placeholder"],
+      ["title", "Custom title placeholder"],
+      ["image", "Custom image placeholder"],
+      ["row", "Custom paragraph row (scope: index)"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-skeleton-duration", "1.2s", "Blink animation duration"],
+      ["--kt-skeleton-paragraph-height", "16px", "Title and paragraph row height"],
+      [
+        "--kt-skeleton-paragraph-background",
+        "var(--kt-active-color)",
+        "Title and paragraph background",
+      ],
+      ["--kt-skeleton-paragraph-margin-top", "var(--kt-padding-sm)", "Gap between paragraph rows"],
+      ["--kt-skeleton-title-width", "40%", "Default title width"],
+      ["--kt-skeleton-avatar-size", "32px", "Default avatar size"],
+      ["--kt-skeleton-avatar-background", "var(--kt-active-color)", "Avatar background"],
+      ["--kt-skeleton-image-size", "96px", "Default image placeholder size"],
+      ["--kt-skeleton-image-radius", "24px", "Radius when image-shape is round"],
+    ],
+    compat: {
+      all: "Opacity animation and plain view styles only, no pseudo-elements or DOM measurement; per-platform rendering details need device verification.",
+    },
+    diff: [
+      {
+        no: 13,
+        text: "Merges Title/Avatar/Paragraph/Image into one component; `row-width` is a single value; animation is opacity only.",
+      },
+    ],
+    faq: [
+      [
+        "Why are Title / Avatar / Paragraph / Image merged into one component?",
+        "uni-app X does not have a global subcomponent registration mechanism; one kt-skeleton composes title / avatar / image / row / row-width and named slots with less setup. The difference from Vant's split components is documented in API differences #13.",
+      ],
+      [
+        "Can row-width be an array?",
+        "Phase 1 supports a single width value (string | number) and defaults the last row to 60%; use the #row slot when rows need different widths.",
       ],
     ],
   },

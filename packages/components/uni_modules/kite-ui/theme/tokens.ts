@@ -79,7 +79,16 @@ export const KT_TOKENS_LIGHT: KtTokenMap = {
   '--kt-loading-text-font-size': 'var(--kt-font-size-md)',
   '--kt-loading-spinner-color': 'var(--kt-gray-5)',
   '--kt-loading-spinner-size': '30px',
-  '--kt-loading-spinner-duration': '0.8s'
+  '--kt-loading-spinner-duration': '0.8s',
+  '--kt-skeleton-duration': '1.2s',
+  '--kt-skeleton-paragraph-height': '16px',
+  '--kt-skeleton-paragraph-background': 'var(--kt-active-color)',
+  '--kt-skeleton-paragraph-margin-top': 'var(--kt-padding-sm)',
+  '--kt-skeleton-title-width': '40%',
+  '--kt-skeleton-avatar-size': '32px',
+  '--kt-skeleton-avatar-background': 'var(--kt-active-color)',
+  '--kt-skeleton-image-size': '96px',
+  '--kt-skeleton-image-radius': '24px'
 }
 
 export const KT_TOKENS_DARK: KtTokenMap = {
@@ -160,7 +169,16 @@ export const KT_TOKENS_DARK: KtTokenMap = {
   '--kt-loading-text-font-size': 'var(--kt-font-size-md)',
   '--kt-loading-spinner-color': 'var(--kt-gray-5)',
   '--kt-loading-spinner-size': '30px',
-  '--kt-loading-spinner-duration': '0.8s'
+  '--kt-loading-spinner-duration': '0.8s',
+  '--kt-skeleton-duration': '1.2s',
+  '--kt-skeleton-paragraph-height': '16px',
+  '--kt-skeleton-paragraph-background': 'var(--kt-active-color)',
+  '--kt-skeleton-paragraph-margin-top': 'var(--kt-padding-sm)',
+  '--kt-skeleton-title-width': '40%',
+  '--kt-skeleton-avatar-size': '32px',
+  '--kt-skeleton-avatar-background': 'var(--kt-active-color)',
+  '--kt-skeleton-image-size': '96px',
+  '--kt-skeleton-image-radius': '24px'
 }
 
 /** Build an inline style string declaring every --kt-* variable for a theme, then applying overrides. */

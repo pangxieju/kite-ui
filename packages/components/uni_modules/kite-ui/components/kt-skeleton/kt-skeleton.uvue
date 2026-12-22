@@ -1,0 +1,270 @@
+<script setup lang="ts">
+import { computed, useSlots } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import type { KtSkeletonProps } from './types'
+
+defineOptions({
+  name: 'kt-skeleton'
+})
+
+interface KtSkeletonRowItem {
+  width: string
+  marginTop: string
+}
+
+const props = withDefaults(defineProps<KtSkeletonProps>(), {
+  row: 0,
+  rowWidth: '100%',
+  round: false,
+  title: false,
+  titleWidth: '40%',
+  avatar: false,
+  avatarSize: 32,
+  avatarShape: 'round',
+  image: false,
+  imageSize: 96,
+  imageShape: 'square',
+  paragraph: true,
+  loading: true,
+  animate: true,
+  customClass: '',
+  customStyle: ''
+})
+
+const slots = useSlots()
+
+function addUnit(value: string | number): string {
+  if (typeof value == 'number') return value + 'px'
+  const str = String(value)
+  if (str.length == 0) return ''
+  const numeric = str.split('').every((c: string): boolean => (c >= '0' && c <= '9') || c == '.')
+  return numeric ? str + 'px' : str
+}
+
+const rowCount = computed((): number => {
+  const raw = props.row
+  if (typeof raw == 'number') return raw > 0 ? Math.floor(raw) : 0
+  const parsed = parseInt(String(raw))
+  return parsed > 0 ? parsed : 0
+})
+
+const showRows = computed((): boolean => props.paragraph && rowCount.value > 0)
+
+const hasLoadingSlot = computed((): boolean => slots.loading != null)
+const hasTemplateSlot = computed((): boolean => slots.template != null)
+const hasRowSlot = computed((): boolean => slots.row != null)
+const hasAvatarSlot = computed((): boolean => slots.avatar != null)
+const hasTitleSlot = computed((): boolean => slots.title != null)
+const hasImageSlot = computed((): boolean => slots.image != null)
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.loading) list.push('kt-skeleton--loading')
+  if (props.animate) list.push('kt-skeleton--animate')
+  if (props.round) list.push('kt-skeleton--round')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const contentClass = computed((): string[] => {
+  const list: string[] = ['kt-skeleton__content']
+  if (props.avatar) list.push('kt-skeleton__content--with-avatar')
+  return list
+})
+
+const avatarClass = computed((): string[] => {
+  const list: string[] = ['kt-skeleton__avatar']
+  if (props.avatarShape == 'round') list.push('kt-skeleton__avatar--round')
+  return list
+})
+
+const avatarStyle = computed((): string => {
+  const raw = props.avatarSize
+  const isDefault = raw == 32 || raw == '32' || raw == '32px'
+  if (isDefault) return ''
+  const s = addUnit(raw)
+  return s != '' ? 'width:' + s + ';height:' + s + ';' : ''
+})
+
+const titleClass = computed((): string[] => {
+  const list: string[] = ['kt-skeleton__title']
+  if (props.round) list.push('kt-skeleton__title--round')
+  return list
+})
+
+const titleStyle = computed((): string => {
+  const raw = props.titleWidth
+  const isDefault = raw == '40%'
+  if (isDefault) return ''
+  const s = addUnit(raw)
+  return s != '' ? 'width:' + s + ';' : ''
+})
+
+const imageClass = computed((): string[] => {
+  const list: string[] = ['kt-skeleton__image']
+  if (props.imageShape == 'round') list.push('kt-skeleton__image--round')
+  if (props.title || showRows.value) list.push('kt-skeleton__image--spaced')
+  return list
+})
+
+const imageStyle = computed((): string => {
+  const raw = props.imageSize
+  const isDefault = raw == 96 || raw == '96' || raw == '96px'
+  if (isDefault) return ''
+  const s = addUnit(raw)
+  return s != '' ? 'width:' + s + ';height:' + s + ';' : ''
+})
+
+const rowClass = computed((): string[] => {
+  const list: string[] = ['kt-skeleton__row']
+  if (props.round) list.push('kt-skeleton__row--round')
+  return list
+})
+
+const rows = computed((): KtSkeletonRowItem[] => {
+  const list: KtSkeletonRowItem[] = []
+  if (!showRows.value) return list
+  const count = rowCount.value
+  for (let i = 0; i < count; i++) {
+    let widthValue: string | number = props.rowWidth
+    if (widthValue == '100%' && i == count - 1) widthValue = '60%'
+    let width = addUnit(widthValue)
+    if (width == '') width = '100%'
+    let marginTop = 'var(--kt-skeleton-paragraph-margin-top)'
+    if (i == 0) marginTop = props.title ? '20px' : '0px'
+    list.push({ width: width, marginTop: marginTop })
+  }
+  return list
+})
+
+function rowStyle(row: KtSkeletonRowItem): string {
+  return 'width:' + row.width + ';margin-top:' + row.marginTop + ';'
+}
+</script>
+
+<template>
+  <view class="kt-skeleton" :class="rootClass" :style="customStyle">
+    <slot v-if="!loading"></slot>
+    <template v-else>
+      <slot v-if="hasLoadingSlot" name="loading"></slot>
+      <slot v-else-if="hasTemplateSlot" name="template"></slot>
+      <template v-else>
+        <slot v-if="avatar" name="avatar">
+          <view v-if="!hasAvatarSlot" :class="avatarClass" :style="avatarStyle"></view>
+        </slot>
+        <view :class="contentClass">
+          <slot v-if="image" name="image">
+            <view v-if="!hasImageSlot" :class="imageClass" :style="imageStyle">
+              <kt-icon name="image" :size="48" color="var(--kt-gray-5)"></kt-icon>
+            </view>
+          </slot>
+          <slot v-if="title" name="title">
+            <view v-if="!hasTitleSlot" :class="titleClass" :style="titleStyle"></view>
+          </slot>
+          <template v-if="showRows">
+            <template v-if="hasRowSlot">
+              <view v-for="(row, index) in rows" :key="index" class="kt-skeleton__row-slot">
+                <slot name="row" :index="index"></slot>
+              </view>
+            </template>
+            <template v-else>
+              <view
+                v-for="(row, index) in rows"
+                :key="index"
+                :class="rowClass"
+                :style="rowStyle(row)"
+              ></view>
+            </template>
+          </template>
+        </view>
+      </template>
+    </template>
+  </view>
+</template>
+
+<style>
+  .kt-skeleton {
+    display: block;
+  }
+
+  .kt-skeleton--loading {
+    display: flex;
+    flex-direction: row;
+    padding-left: var(--kt-padding-md);
+    padding-right: var(--kt-padding-md);
+  }
+
+  .kt-skeleton--animate {
+    animation: kt-skeleton-blink var(--kt-skeleton-duration) ease-in-out infinite;
+  }
+
+  .kt-skeleton__content {
+    width: 100%;
+  }
+
+  .kt-skeleton__content--with-avatar {
+    padding-top: var(--kt-padding-xs);
+  }
+
+  .kt-skeleton__avatar {
+    flex-shrink: 0;
+    width: var(--kt-skeleton-avatar-size);
+    height: var(--kt-skeleton-avatar-size);
+    margin-right: var(--kt-padding-md);
+    background-color: var(--kt-skeleton-avatar-background);
+  }
+
+  .kt-skeleton__avatar--round {
+    border-radius: var(--kt-radius-max);
+  }
+
+  .kt-skeleton__title {
+    width: var(--kt-skeleton-title-width);
+    height: var(--kt-skeleton-paragraph-height);
+    margin: 0px;
+    background-color: var(--kt-skeleton-paragraph-background);
+  }
+
+  .kt-skeleton__title--round {
+    border-radius: var(--kt-radius-max);
+  }
+
+  .kt-skeleton__row {
+    height: var(--kt-skeleton-paragraph-height);
+    background-color: var(--kt-skeleton-paragraph-background);
+  }
+
+  .kt-skeleton__row--round {
+    border-radius: var(--kt-radius-max);
+  }
+
+  .kt-skeleton__image {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: var(--kt-skeleton-image-size);
+    height: var(--kt-skeleton-image-size);
+    background-color: var(--kt-active-color);
+  }
+
+  .kt-skeleton__image--round {
+    border-radius: var(--kt-skeleton-image-radius);
+  }
+
+  .kt-skeleton__image--spaced {
+    margin-bottom: var(--kt-padding-md);
+  }
+
+  @keyframes kt-skeleton-blink {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+</style>

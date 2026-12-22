@@ -805,4 +805,39 @@ Locale.use('en-US', enUS)
       ),
     ],
   },
+  skeleton: {
+    route: "skeleton",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "title + row=3 默认最后一行 60% 宽度；round 开启胶囊圆角。",
+        `<kt-skeleton title :row="3"></kt-skeleton>
+<kt-skeleton title :row="2" round></kt-skeleton>`,
+      ),
+      d(
+        "avatar",
+        "头像与段落",
+        "avatar + avatar-size + avatar-shape；有头像时内容区顶部留 8px。",
+        `<kt-skeleton avatar title :row="2" :avatar-size="40"></kt-skeleton>
+<kt-skeleton avatar avatar-shape="square" title :row="2"></kt-skeleton>`,
+      ),
+      d(
+        "image",
+        "图片占位",
+        "image 显示 96×96 图片占位与内置图标；image-shape=round 为 24px 圆角。",
+        `<kt-skeleton image image-shape="round" title :row="2"></kt-skeleton>
+<kt-skeleton image :image-size="64" :row="2"></kt-skeleton>`,
+      ),
+      d(
+        "loading",
+        "加载切换",
+        "loading=true 显示骨架屏，loading=false 渲染默认插槽真实内容；可切换 animate。",
+        `<kt-skeleton :loading="loading" title :row="3">
+  <text>真实内容：列表项标题</text>
+</kt-skeleton>
+<kt-button type="primary" @click="loading = !loading">切换加载状态</kt-button>`,
+      ),
+    ],
+  },
 };
