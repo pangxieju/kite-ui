@@ -102,11 +102,7 @@ const boxStyle = computed((): string => {
       <view v-if="hasIcon" class="kt-toast__icon">
         <kt-icon :name="iconName" :size="36" color="var(--kt-white)" />
       </view>
-      <text
-        v-if="ktToastState.message != ''"
-        class="kt-toast__text"
-        :class="[hasIcon && ktToastState.type != 'text' ? 'kt-toast__text--small' : '']"
-      >{{ ktToastState.message }}</text>
+      <text v-if="ktToastState.message != ''" class="kt-toast__text">{{ ktToastState.message }}</text>
     </view>
   </view>
 </template>
@@ -174,7 +170,7 @@ const boxStyle = computed((): string => {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
 
   .kt-toast__text {
@@ -182,10 +178,5 @@ const boxStyle = computed((): string => {
     line-height: 20px;
     color: var(--kt-white);
     text-align: center;
-  }
-
-  .kt-toast__text--small {
-    font-size: var(--kt-font-size-sm);
-    line-height: 16px;
   }
 </style>
