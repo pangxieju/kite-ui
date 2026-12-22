@@ -120,7 +120,7 @@
 
 - Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
 - `docs.yml` 权限已声明 `contents: read`、`pages: write`、`id-token: write`，`environment: github-pages`；构建时 `DOCS_BASE=/kite-ui/`。
-- 默认站点地址：`https://pangxieju.github.io/kite-ui/`；如绑定自定义域名，可将 `DOCS_BASE` 改为 `/` 并配置自定义域名/CNAME。
+- 默认站点地址：`https://pangxieju.com/kite-ui/`；如绑定自定义域名，可将 `DOCS_BASE` 改为 `/` 并配置自定义域名/CNAME。
 - 需 owner 先生成仓库并推送 `main` 才能首次触发部署；本轮未在远端执行。
 
 ### 5.4 标签导入

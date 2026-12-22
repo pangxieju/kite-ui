@@ -2,7 +2,7 @@
 
 **面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端 UI 组件库**：Vant 4 设计语言、强类型 UTS/TS、五端兼容性声明、文档与真机 demo 同源。
 
-[English](./README.en-US.md) · [文档站](https://pangxieju.github.io/kite-ui/) · [贡献指南](./CONTRIBUTING.md) · [MIT 许可](./LICENSE)
+[English](./README.en-US.md) · [文档站](https://pangxieju.com/kite-ui/) · [贡献指南](./CONTRIBUTING.md) · [MIT 许可](./LICENSE)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-07c160.svg)](./LICENSE)
 [![uni-app X](https://img.shields.io/badge/uni--app%20X-HBuilderX%205.33%2B-1989fa.svg)](https://doc.dcloud.net.cn/uni-app-x/)
@@ -97,7 +97,7 @@ const onClick = () => {
 
 > **npm 次要分发（实验性）**：`@kite-ui/uni` 对应 `packages/components`，其 `files` 直接包含 `uni_modules/kite-ui` 与 `README.md`（见 `packages/components/package.json`），不再生成 dist 镜像目录。**uni-app X 中 npm 依赖内的 `.vue`/`.uvue` 编译尚未实测**，请优先使用 uni_modules。`pnpm build:npm` 会校验包清单必需文件并执行 `npm pack --dry-run`。
 
-详细步骤、主题定制、暗黑模式与国际化见 [文档站](https://pangxieju.github.io/kite-ui/) 或 `packages/docs/`。
+详细步骤、主题定制、暗黑模式与国际化见 [文档站](https://pangxieju.com/kite-ui/) 或 `packages/docs/`。
 
 ## 仓库导航
 

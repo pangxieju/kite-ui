@@ -124,7 +124,7 @@ node -e "const l=require('./.github/labels.json');for(const x of l)console.log([
 
 - Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
 - `docs.yml` 在 `main` push 后构建 VitePress（`base: /kite-ui/`，可由 `DOCS_BASE` 覆盖）并上传 `packages/docs/.vitepress/dist`，通过 `actions/deploy-pages@v4` 部署。
-- 默认站点地址：`https://pangxieju.github.io/kite-ui/`；如绑定自定义域名，可覆盖 `DOCS_BASE=/` 并配置 CNAME。
+- 默认站点地址：`https://pangxieju.com/kite-ui/`；如绑定自定义域名，可覆盖 `DOCS_BASE=/` 并配置 CNAME。
 - 需在仓库 Settings → Actions 中允许 workflow 使用 `pages: write` 与 `id-token: write`（workflow 已声明权限）。
 
 ## 7. 合入前检查清单
