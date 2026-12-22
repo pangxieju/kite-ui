@@ -15,10 +15,11 @@ Minimal uni-app x HBuilderX project that exercises the stage A components on all
 - `pages/nav/index.uvue` — NavBar/Sticky
 - `pages/tabs/index.uvue` — Tabs/Tab
 - `pages/tabbar/index.uvue` — Tabbar/TabbarItem
-- `uni_modules/kite-ui` — Windows directory junction to `packages/components/uni_modules/kite-ui` (git-ignored; run `scripts/sync-demo-uni-modules.*` from the repo root or recreate with `mklink /J`)
+- `uni_modules/kite-ui` — git-ignored **copy mirror** of `packages/components/uni_modules/kite-ui` (the source of truth lives in `packages/components/uni_modules/kite-ui`; never edit the copy). After changing any component run `pnpm sync:demo` from the repo root before running the demo in HBuilderX.
 
 ## Run (HBuilderX >= 5.33, 蒸汽模式)
 
+0. From the repo root run `pnpm sync:demo` first (creates/refreshes the git-ignored copy `packages/demo/uni_modules/kite-ui` from the source of truth `packages/components/uni_modules/kite-ui`; re-run it after every component change).
 1. Open this folder in HBuilderX.
 2. Run → Web (H5) first for a fast smoke check.
 3. Run → Android / iOS / HarmonyOS next (App) and 微信开发者工具 for the device matrix.

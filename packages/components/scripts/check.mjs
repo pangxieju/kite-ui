@@ -47,6 +47,13 @@ try {
 
 function walk(dir, out) {
   if (!existsSync(dir)) return out;
+  const rel = dir.replace(/\\/g, "/");
+  // Skip the git-ignored copy mirrored into the demo project: only the source of truth is checked.
+  if (
+    rel.endsWith("packages/demo/uni_modules") ||
+    rel.endsWith("packages/demo/uni_modules/kite-ui")
+  )
+    return out;
   for (const name of readdirSync(dir)) {
     if (name === "node_modules" || name === ".git" || name === "unpackage") continue;
     const p = join(dir, name);
