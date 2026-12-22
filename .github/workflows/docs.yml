@@ -42,6 +42,18 @@ jobs:
         env:
           DOCS_BASE: /kite-ui/
 
+      - name: Attach H5 playground from docs-preview branch (optional)
+        run: |
+          if git fetch --depth 1 origin docs-preview 2>/dev/null && git cat-file -e FETCH_HEAD:playground/index.html 2>/dev/null; then
+            mkdir -p "$RUNNER_TEMP/playground-src"
+            git archive FETCH_HEAD playground | tar -x -C "$RUNNER_TEMP/playground-src"
+            rm -rf packages/docs/.vitepress/dist/playground
+            cp -r "$RUNNER_TEMP/playground-src/playground" packages/docs/.vitepress/dist/playground
+            echo "[playground] attached: $(find packages/docs/.vitepress/dist/playground -type f | wc -l) files"
+          else
+            echo "[playground] docs-preview branch or playground/index.html not found; docs build without playground (KtDemo falls back to placeholder)"
+          fi
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

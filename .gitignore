@@ -10,6 +10,9 @@ packages/docs/.vitepress/dist/
 # generated / synced uni_modules in demo (source of truth: packages/components/uni_modules/kite-ui)
 packages/demo/uni_modules/
 
+# transient worktree used by scripts/publish-playground.mjs
+.playground-worktree/
+
 # tooling caches and logs
 .eslintcache
 *.log

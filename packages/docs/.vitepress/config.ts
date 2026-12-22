@@ -1,6 +1,11 @@
 import { defineConfig } from "vitepress";
 import { KITE_COMPONENTS, KITE_CATEGORIES } from "./component-data.mjs";
 
+// 站点部署在 GitHub Pages 的同域子路径 /kite-ui/（自定义域名 https://pangxieju.com/kite-ui/）。
+// 注意：head 中的链接不会自动叠加 base，必须自己拼上 docsBase；
+// themeConfig.logo 的 /logo.svg 由 VitePress 自动叠加 base。
+const docsBase = process.env.DOCS_BASE ?? "/kite-ui/";
+
 const componentNavItems = (link: string, textOf: (c) => string) =>
   KITE_CATEGORIES.map((cat) => ({
     text: cat.title,
@@ -55,10 +60,15 @@ export default defineConfig({
   title: "Kite UI",
   description:
     "面向 uni-app X 的移动端 UI 组件库：一套 UTS/Vue 代码覆盖 Android、iOS、鸿蒙 next、Web H5 与微信小程序，设计与命名对齐 Vant 4。",
-  base: process.env.DOCS_BASE ?? "/kite-ui/",
+  base: docsBase,
   cleanUrls: true,
   lastUpdated: true,
-  head: [["meta", { name: "theme-color", content: "#1989fa" }]],
+  head: [
+    ["meta", { name: "theme-color", content: "#1989fa" }],
+    ["link", { rel: "icon", href: `${docsBase}favicon.ico` }],
+    ["link", { rel: "icon", type: "image/png", href: `${docsBase}favicon.png` }],
+    ["link", { rel: "apple-touch-icon", href: `${docsBase}apple-touch-icon.png` }],
+  ],
   locales: {
     root: {
       label: "简体中文",

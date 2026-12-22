@@ -17,6 +17,7 @@
     "docs:build": "pnpm --filter @kite-ui/docs build",
     "docs:preview": "pnpm --filter @kite-ui/docs preview",
     "sync:demo": "node scripts/sync-demo.mjs",
+    "playground:publish": "node scripts/publish-playground.mjs",
     "build:npm": "node scripts/build-npm.mjs",
     "tokens:build": "node scripts/build-tokens.mjs",
     "changeset": "changeset",

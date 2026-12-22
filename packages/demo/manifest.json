@@ -24,6 +24,10 @@
     "usingComponents": true
   },
   "h5": {
-    "title": "Kite UI Demo"
+    "title": "Kite UI Demo",
+    "router": {
+      "mode": "hash",
+      "base": "/kite-ui/playground/"
+    }
   }
 }
