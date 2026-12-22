@@ -8,7 +8,7 @@ export type { KtTokenMap } from './theme/tokens'
 
 export { loadKtIconFont, KT_ICON_FONT_FAMILY } from './theme/icon-font'
 
-export { ktGlobalConfig, setKtGlobalConfig } from './composables/config'
+export { ktGlobalConfig, setKtGlobalConfig, setKtResolvedTheme } from './composables/config'
 export type { KtGlobalConfig, KtThemeName, KtThemeSetting } from './composables/config'
 
 export { KT_LOCALES, KT_DEFAULT_LOCALE, ktTranslate, useKtLocale } from './locale'

@@ -10,6 +10,11 @@ Minimal uni-app x HBuilderX project that exercises the stage A components on all
 - `pages/layout/index.uvue` — Row/Col/Space
 - `pages/display/index.uvue` — Text/Divider/Tag/Badge
 - `pages/media/index.uvue` — Image/Empty
+- `pages/grid/index.uvue` — Grid/GridItem
+- `pages/collapse/index.uvue` — Collapse/CollapseItem
+- `pages/nav/index.uvue` — NavBar/Sticky
+- `pages/tabs/index.uvue` — Tabs/Tab
+- `pages/tabbar/index.uvue` — Tabbar/TabbarItem
 - `uni_modules/kite-ui` — Windows directory junction to `packages/components/uni_modules/kite-ui` (git-ignored; run `scripts/sync-demo-uni-modules.*` from the repo root or recreate with `mklink /J`)
 
 ## Run (HBuilderX 5.x, 蒸汽模式)

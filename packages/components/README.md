@@ -35,7 +35,18 @@ Stage B components:
 | `<kt-tag>` | `components/kt-tag` | types, plain, round, large, closeable, optional click |
 | `<kt-badge>` | `components/kt-badge` | standalone or wrapping (`#default` slot), max/99+, dot, custom color |
 | `<kt-image>` | `components/kt-image` | fit modes, radius/round, loading + error placeholders, lazyLoad |
-| `<kt-empty>` | `components/kt-empty` | built-in placeholder illustration, description (i18n), bottom slot |
+| `<kt-empty>` | `components/kt-empty` | built-in 120px light/dark illustration (switches with ConfigProvider theme), description (i18n), `image` prop / `#image` slot override, bottom slot |
+
+Stage C components:
+
+| Tag | Folder | Notes |
+| --- | --- | --- |
+| `<kt-grid>` / `<kt-grid-item>` | `components/kt-grid`, `components/kt-grid-item` | `column-num`, `gutter`, `border`, `clickable`, `square` (percentage padding, verify on device), item `icon`/`text`/`dot`/`badge` |
+| `<kt-collapse>` / `<kt-collapse-item>` | `components/kt-collapse`, `components/kt-collapse-item` | `v-model` is `string[]`; `accordion`; arrow rotate; content is `v-if` show/hide (no height animation) |
+| `<kt-sticky>` | `components/kt-sticky` | `position: sticky` + `offset-top`/`z-index`/`background`; verify per platform, degrade to normal flow |
+| `<kt-navbar>` | `components/kt-navbar` | slots left/title/right, `fixed` + placeholder, `safe-area-inset-top`, border, z-index 100 |
+| `<kt-tabs>` / `<kt-tab>` | `components/kt-tabs`, `components/kt-tab` | tabs register metadata; `lazyRender`; `sticky`; custom `color`; equal-width labels (no sliding indicator), dot/disabled |
+| `<kt-tabbar>` / `<kt-tabbar-item>` | `components/kt-tabbar`, `components/kt-tabbar-item` | fixed bottom + placeholder, `safe-area-inset-bottom`, `beforeChange`, `dot`/`badge`; no route mode in v1 |
 
 ## Usage
 
@@ -76,6 +87,10 @@ uni-app x has no app-wide view layer, so there is no implicit global mount point
 - App CSS is a ucss subset: only class selectors, no pseudo-elements, no descendant combinators in component styles; `var()` with fallback is used (`var(--kt-safe-area-bottom, 0px)`).
 - Safe-area tokens: `--kt-safe-area-top` / `--kt-safe-area-bottom` default to `var(--uni-safe-area-inset-*, env(safe-area-inset-*, 0px))`. A page shell can override them with a fixed px value when `env()` is unavailable.
 
+## Toolchain baseline
+
+HBuilderX >= 5.33 in uni-app x 蒸汽模式 (required for CSS `gap` used by `kt-space` on App). Older 5.26 installs only support Web; see the design spec section 6.
+
 ## Static checks
 
 Run before every commit (no HBuilderX required; borrows `@vue/compiler-sfc` + `esbuild` from the local HBuilderX install, override with `HBUILDERX_HOME`):
@@ -98,7 +113,7 @@ Not done yet (requires HBuilderX GUI/CLI with project open and real devices):
 - H5 build, Android / iOS / HarmonyOS next builds, WeChat mini-program build.
 - Device checks: `var(--kt-*)`, inline style variable sets, `page` / `.kt-theme-*` class switching, system theme listeners (`onAppThemeChange` / `onHostThemeChange`), `loadFontFace` base64 ttf, `position: fixed` layering against native navbar/tabbar, `transform` sheet animations, `env()` safe-area, `prefers-color-scheme` in App, `@touch*` press feedback.
 
-The HBuilderX CLI in this environment reported "未检测到已打开的HBuilderX", so builds are deferred to a machine/session where HBuilderX can open `packages/demo` (see `packages/demo/README.md`).
+The HBuilderX CLI in this environment reported "未检测到已打开的HBuilderX", so builds are deferred to a machine/session where HBuilderX can open `packages/demo` (see `packages/demo/README.md`). Stage B/C components are additionally marked "代码已实现，待真机验收" in their demo pages.
 
 ## Directory map
 

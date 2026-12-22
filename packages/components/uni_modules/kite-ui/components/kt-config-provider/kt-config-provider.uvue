@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { loadKtIconFont } from '../../theme/icon-font'
 import { ktThemeStyle } from '../../theme/tokens'
-import { ktGlobalConfig } from '../../composables/config'
+import { ktGlobalConfig, setKtGlobalConfig, setKtResolvedTheme } from '../../composables/config'
 import type { KtConfigProviderProps, KtConfigTheme } from './types'
 
 defineOptions({
@@ -75,15 +75,19 @@ const rootStyle = computed((): string => {
   return style
 })
 
+function syncResolvedTheme(): void {
+  setKtResolvedTheme(resolvedTheme.value == 'dark' ? 'dark' : 'light')
+}
+
 function syncGlobalConfig(): void {
-  ktGlobalConfig.theme = props.theme
-  ktGlobalConfig.locale = props.locale
-  ktGlobalConfig.zIndexBase = props.zIndexBase
+  setKtGlobalConfig(props.theme, props.locale, props.zIndexBase)
+  syncResolvedTheme()
 }
 
 watch(() => props.theme, () => syncGlobalConfig())
 watch(() => props.locale, () => syncGlobalConfig())
 watch(() => props.zIndexBase, () => syncGlobalConfig())
+watch(resolvedTheme, () => syncResolvedTheme())
 
 onMounted(() => {
   loadKtIconFont()

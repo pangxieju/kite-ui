@@ -47,7 +47,7 @@ function onImageError(): void {
 
       <view class="demo-block">
         <text class="demo-block-title">兼容性说明</text>
-        <text class="demo-note">Image：@load/@error 事件、mode 映射、lazy-load、圆角裁剪需逐端实测；默认插画为内置占位图形，image 属性或 #image 插槽可替换。Empty 描述文案接入 i18n（暂无数据 / No data）。</text>
+        <text class="demo-note">Image：@load/@error 事件、mode 映射、lazy-load、圆角裁剪需逐端实测。Empty 默认插画 120×120，按 ConfigProvider 解析后的亮/暗主题切换 light/dark 资源（不用 CSS filter）；传入 image 属性或 #image 插槽时完全替换；描述文案接入 i18n（暂无数据 / No data）。当前状态：代码已实现，待真机验收。</text>
       </view>
     </view>
   </kt-config-provider>
