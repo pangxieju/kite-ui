@@ -135,6 +135,7 @@ function onClick(event: any): void {
 
   .kt-grid-item__body--square {
     padding-top: 100%;
+    min-height: 88px;
     position: relative;
   }
 

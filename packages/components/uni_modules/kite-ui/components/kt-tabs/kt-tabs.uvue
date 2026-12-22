@@ -194,6 +194,16 @@ function onTabClick(item: KtTabItemMeta): void {
     width: 40%;
     height: 3px;
     border-radius: var(--kt-radius-max);
+    animation: kt-tabs-line-in 0.2s ease;
+  }
+
+  @keyframes kt-tabs-line-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   .kt-tabs__content {
