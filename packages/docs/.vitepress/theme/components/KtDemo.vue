@@ -182,16 +182,12 @@ const frameTitle = computed(() => (props.title ? props.title + " 在线预览" :
       <div v-else-if="!probed" class="kite-demo__state">预览加载中…</div>
       <div v-else class="kite-demo__fallback">
         <p class="kite-demo__fallback-title">
-          {{
-            ready
-              ? "在线预览加载失败"
-              : "在线预览尚未发布：需要 HBuilderX 5.33+ 构建 packages/demo 的 H5 产物并执行 pnpm playground:publish"
-          }}
+          {{ ready ? "在线预览加载失败" : "在线预览即将开放（H5 演示尚未发布）" }}
         </p>
         <p class="kite-demo__fallback-desc">
           在线预览为 H5 端演示，App / iOS / HarmonyOS / 微信小程序以真机验收为准。
         </p>
-        <a class="kite-demo__open" :href="fullPageUrl" target="_blank" rel="noopener"
+        <a v-if="ready" class="kite-demo__open" :href="fullPageUrl" target="_blank" rel="noopener"
           >新窗口打开在线预览 ↗</a
         >
       </div>
