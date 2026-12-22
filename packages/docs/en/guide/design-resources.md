@@ -4,7 +4,7 @@ Brand marks, illustrations, design tokens and component design guidelines for Ki
 
 ## Logo {#logo}
 
-The Kite UI mark follows the Vant 4 logo style: multi-facet linear gradients, no tile, no outline. An upright kite with four gradient facets, a white cross-frame and a segmented tail with three bow diamonds — unmistakably a kite. Three sets: light, dark and mono. Prefer SVG; PNG is provided where SVG is not supported.
+The Kite UI mark follows the Vant 4 logo style: multi-facet linear gradients, no tile, no outline. An upright kite with four gradient facets, a white cross-frame and a segmented tail with three bow diamonds — unmistakably a kite. Rotated 45° counter-clockwise around the center and scaled so its bounding box fills 94% of the canvas, the mark visually fills the square (the tail bows trail to the bottom-right). Three sets: light, dark and mono. Prefer SVG; PNG is provided where SVG is not supported.
 
 <div class="kt-resource-row">
   <div class="kt-resource-card">
