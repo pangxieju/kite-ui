@@ -19,7 +19,9 @@ Minimal uni-app X HBuilderX project that exercises the stage A components on all
 
 ## Demo copy, language and theme
 
-- All demo copy (page header/desc/note, block titles/descs, home cards, compatibility hints, inline results) lives in `common/demo-i18n.ts` (`zh-CN` / `en-US`) and must be rendered through `t(key)` so it re-renders when the language changes. Do not hardcode Chinese in pages; `pnpm check:demo:i18n` fails on CJK outside comments, on key parity gaps and on empty translations.
+- All demo copy (page header/desc/note, block titles/descs, home cards, compatibility hints, inline results) lives in `common/demo-i18n.ts` (`zh-CN` / `en-US`) and must be rendered through `t(key)` / `demoT(key)` so it re-renders when the language changes. Do not hardcode Chinese in pages; `pnpm check:demo:i18n` fails on CJK outside comments, on key parity gaps and on empty translations.
+- Nav bar titles in `pages.json` are neutral English fallbacks (e.g. `Button`, `Dialog`): `demo-page` replaces the runtime title with the translated page title after mount, so a Chinese literal there would flash on cold start. `check:demo:i18n` also rejects CJK in `pages.json` and `App.uvue`.
+- Every dictionary key must be referenced by a page, a shared demo component, `common/*.ts` or the platform-key list; unused keys fail the check, so delete dead entries from both packs instead of leaving them around.
 - The header buttons switch `demoState.theme` (`auto` → `light` → `dark`) and `demoState.locale` (`zh-CN` ↔ `en-US`). Both are persisted (`uni.setStorageSync`, plus `localStorage` on Web) and restored on the next launch.
 - URL parameters win over storage for that page load and are not written back: the docs preview passes `theme`/`locale` inside the hash (`#/pages/button/index?theme=dark&locale=en-US`), which is the documented form. `?locale=en-US#/pages/button/index` is accepted as a fallback for hand-written links, and the hash form always wins over the query before the hash.
 
