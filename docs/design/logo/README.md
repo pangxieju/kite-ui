@@ -1,0 +1,68 @@
+# Kite UI 品牌标识（Logo）规范
+
+版本：v1（2026-12-22）· 设计：UI交互设计师 · 状态：已交付，待接入
+
+## 1. 设计理念
+
+- **风筝即 Kite**：菱形风筝由 4 个切面组成，双色切面（`#ffffff` 白 + `#d6ebff` 浅蓝）表达风筝的折面与受光，同时暗合 UI 组件的「面」与层级。
+- **12° 倾角 + 短尾绳与尾结**：让静态菱形有「放飞」的方向感，也避免被误读为普通菱形/箭头。
+- **扁平、克制、对齐 Vant**：品牌蓝 `#1989fa`（`--kt-primary-color`）圆角方底（圆角 27/120 ≈ 22.5%），无渐变、无阴影、无描边，16px 下仍可辨认。
+
+## 2. 构造
+
+| 项 | 值 |
+| --- | --- |
+| 画板 | 120 × 120（viewBox 0 0 120 120） |
+| 底 | 圆角方 120×120，rx 27，`#1989fa` |
+| 风筝顶点（旋转前） | 顶 (60,20)、右 (88,52)、底 (60,96)、左 (32,52)，中心 (60,52) |
+| 旋转 | `rotate(-12 60 58)` |
+| 切面配色 | 左上 + 右下 `#ffffff`；右上 + 左下 `#d6ebff` |
+| 尾绳 | 折线 60,95 → 56.5,102 → 60.5,106 → 67,108，线宽 3.5 圆头；尾结圆心 (68.5,108) r 2.8，白色 |
+| 字标 | "Kite UI"，Segoe UI Semibold 600；亮底 `#323233`（`--kt-text-color`），暗底 `#f5f5f5` |
+
+## 3. 使用规则
+
+- 最小尺寸：图标 16px（favicon 下限）；导航展示 32–40px；**不要在 16px 下附加任何额外元素或文字**。
+- 安全留白：四周 ≥ 图标边长的 10%（例如 32px 图标两侧各 ≥ 3px）。
+- 亮色/暗色背景都用同一蓝底圆角方图标（对比充足），**不要为暗色反白底**；仅字标颜色随背景切换（亮 `#323233` / 暗 `#f5f5f5`）。
+- 允许：整组等比缩放、字标锁排（横向 lockup）。
+- 禁止：改变风筝倾角/切面配色、拉伸压扁、加渐变/阴影/外发光、旋转整个底或字标、只保留半个风筝、把图标放在会吞掉蓝色对比的低对比背景上。
+- 可放置在白色、`#f7f8fa`、`#000000`、`#1c1c1e` 背景上。
+
+## 4. 文件清单
+
+设计源（`docs/design/logo/`，改图先改 `gen-logo.py` 与 SVG 并重新导出，不手改 PNG）：
+
+| 文件 | 用途 |
+| --- | --- |
+| `logo-mark.svg` | 图标 SVG 母版（120 viewBox） |
+| `logo-lockup-light.svg` / `logo-lockup-dark.svg` | 横向锁排 SVG（图标 + 字标） |
+| `logo-mark-512.png` / `-192` / `-48` / `-32` / `-16` | 图标 PNG 导出（应用图标、商店、文档） |
+| `logo-lockup-light.png` / `logo-lockup-dark.png` | 横向锁排 PNG（160px 高 @1x 底；README、封面、幻灯片） |
+| `apple-touch-icon-180.png` | 不透明方底（蓝底满幅 + 风筝，供 iOS 主屏自动圆角） |
+| `favicon-32.png`、`favicon.ico`（16/32/48/64） | 站点图标 |
+| `logo-preview.png` | 亮/暗背景 + 小尺寸一览（评审/展示用） |
+| `gen-logo.py` | Pillow 生成脚本（PNG 导出；需 Pillow） |
+
+已放入文档站公共目录（`packages/docs/public/`，VitePress 自动随站点部署）：
+
+- `logo.svg`（导航/文档用图标母版）
+- `logo.png`（240px PNG，备用）
+- `favicon.ico`、`favicon.png`（32）、`apple-touch-icon.png`（180）
+
+## 5. 文档站接入（交给高级开发）
+
+1. `packages/docs/.vitepress/config.ts` 的 `themeConfig` 增加：
+   ```ts
+   logo: { src: '/logo.svg', alt: 'Kite UI' },
+   ```
+   VitePress 会自动处理 `/kite-ui/` 基路径；构建后在页面里确认 nav 左侧同时出现图标与「Kite UI」标题。
+2. `head` 增加站点图标（**注意 Pages 基路径 `/kite-ui/`**：先写 `/favicon.ico`，构建后检查 HTML 是否已带基路径；若未自动加前缀，改为 `/kite-ui/favicon.ico`、`/kite-ui/apple-touch-icon.png`）：
+   ```ts
+   ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }],
+   ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+   ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
+   ```
+3. 首页/README 顶部可使用横向锁排（README 用浅色版，大图放 `docs/design/logo/logo-lockup-light.png`；暗色页面用 `logo-lockup-dark.png`/`logo-lockup-dark.svg`）；首页 hero 仍保留「Kite UI」文字标题，不必重复放图。
+4. 暗色模式不需要替换 `logo.svg`（蓝底图标在亮/暗都成立）；如需 VitePress `srcDark` 可同指 `/logo.svg`。
+5. 验收：`pnpm docs:build` 通过；在 https://pangxieju.com/kite-ui/ 导航左上显示图标（32px 清晰不糊）、浏览器标签页显示 kite favicon、移动端书签图标正常；DevTools 无 404。
