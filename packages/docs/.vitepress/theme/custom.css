@@ -294,7 +294,13 @@ body {
   border: 0;
   border-radius: 0;
   width: 100%;
-  min-width: 560px;
+  min-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .kt-table-wrap > table {
+    min-width: 560px;
+  }
 }
 
 /* Brand words must not break (§2.3) */
