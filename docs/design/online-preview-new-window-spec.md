@@ -28,8 +28,8 @@
 
 | 项 | 值 |
 | --- | --- |
-| 页面（body）背景 | `var(--kt-background-2)`（亮 `#f7f8fa` / 暗 `#000`） |
-| 手机列 | 宽 **360px**，`margin: 0 auto`，`min-height: 100vh`，背景 `var(--kt-background)`（亮 `#fff` / 暗 `#1c1c1e`） |
+| 页面（body）背景 | `var(--kt-background)`（亮 `#f7f8fa` / 暗 `#000`） |
+| 手机列 | 宽 **360px**，`margin: 0 auto`，`min-height: 100vh`，背景 `var(--kt-background-2)`（亮 `#fff` / 暗 `#1c1c1e`） |
 | 侧边分隔 | 左右各 1px `var(--kt-border-color)`（亮 `#ebedf0` / 暗 `#3a3a3c`），仅 ≥480px 显示；不加阴影、不加圆角 |
 | 列内布局 | 与 dock 内 360 宽视口一致：demo 页原有页头（标题/描述）+ demo 块 + 底部兼容性说明；宽度、字号、间距全部沿用现有 demo 页样式（不新增内边距） |
 | 滚动 | 页面纵向滚动；横向不滚动（`overflow-x: hidden` 仅作用于列外背景，不裁内容） |
@@ -37,7 +37,7 @@
 
 ### 3.2 窄视口（视口 ≤ 480px，如手机浏览器）
 
-- 手机列宽 `100%`，无左右 1px 边框、无外边距、背景 `var(--kt-background)`；内容宽 = 视口宽（与真机一致）。
+- 手机列宽 `100%`，无左右 1px 边框、无外边距、背景 `var(--kt-background-2)`；内容宽 = 视口宽（与真机一致）。
 - 无横向滚动；长代码/长标识符沿用 demo 页既有处理。
 
 ### 3.3 页头与 chrome
@@ -50,7 +50,7 @@
 1. `packages/docs/.vitepress/theme/composables/preview.js`：`buildFullUrl()` 在 query 末尾追加 `frame=1`（有 `group/block/theme/locale` 时用 `&`）。
 2. `packages/demo`（仅 `#ifdef H5`）：
    - 读取 hash query 的 `frame`；`frame=1 && !embed` 时给页面根节点加 class `demo-frame`（或设置全局 `demo-settings.frame`）。
-   - `demo-frame` 样式：`page/body` 背景 `var(--kt-background-2)`；根容器 `width:360px; max-width:100%; margin:0 auto; min-height:100vh; background:var(--kt-background); border-left:1px solid var(--kt-border-color); border-right:1px solid var(--kt-border-color); box-sizing:border-box`；`@media (max-width:480px)` 去掉宽度/边框（`width:100%; border:0`）。
+   - `demo-frame` 样式：`page/body` 背景 `var(--kt-background)`；根容器 `width:360px; max-width:100%; margin:0 auto; min-height:100vh; background:var(--kt-background-2); border-left:1px solid var(--kt-border-color); border-right:1px solid var(--kt-border-color); box-sizing:border-box`；`@media (max-width:480px)` 去掉宽度/边框（`width:100%; border:0`）。
    - 不改 demo 内容宽度相关样式（保持 360 视口下的既有排版）；`block` 仍走现有非 embed 定位逻辑。
    - `embed=1` 时忽略 `frame`；未知/缺失按裸页。
 3. 文档站 `KtDemo.vue` / `KtPreviewDock.vue` / 抽屉的「新窗口打开」统一走 `buildFullUrl()`（已统一，无需改组件）。
