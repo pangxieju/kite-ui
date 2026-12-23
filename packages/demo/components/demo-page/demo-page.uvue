@@ -62,6 +62,23 @@ const activeBlock = computed((): string => {
 });
 provide("demo-active-block", activeBlock);
 
+/** H5 only: hide/show the system uni page head / nav bar elements. */
+function setSystemNavHidden(hidden: boolean): void {
+  // #ifdef WEB
+  try {
+    const doc = (globalThis as any).document;
+    if (doc == null || typeof doc.querySelector !== "function") return;
+    const selectors = ["uni-page-head", ".uni-page-head", "uni-nav-bar"];
+    for (let i = 0; i < selectors.length; i++) {
+      const el = doc.querySelector(selectors[i]);
+      if (el != null && el.style != null) el.style.display = hidden ? "none" : "";
+    }
+  } catch (_e) {
+    // ignore DOM access failures
+  }
+  // #endif
+}
+
 function hideNavigationInEmbed(): void {
   if (!demoEmbed.embed) return;
   try {
@@ -69,16 +86,22 @@ function hideNavigationInEmbed(): void {
   } catch (_e) {
     // not supported on this platform
   }
+  setSystemNavHidden(true);
+}
+
+/**
+ * H5 only: `?frame=1` new-window pages should show only the demo page's own header.
+ * On desktop (>=480px) hide the system uni-page-head (full-width 44px bar with back arrow
+ * + duplicate title) so the 360px frame column starts at y0. On mobile (<=480px) the frame
+ * is full-width and keeps the system bar. Bare pages (no frame) are never touched.
+ */
+function applyFrameHeadVisibility(): void {
   // #ifdef WEB
   try {
-    const doc = (globalThis as any).document;
-    if (doc != null) {
-      const selectors = ["uni-page-head", ".uni-page-head", "uni-nav-bar"];
-      for (let i = 0; i < selectors.length; i++) {
-        const el = doc.querySelector(selectors[i]);
-        if (el != null && el.style != null) el.style.display = "none";
-      }
-    }
+    if (demoEmbed.embed || !demoEmbed.frame) return;
+    const win: any = globalThis as any;
+    const width = win != null && win.innerWidth != null ? Number(win.innerWidth) : 0;
+    setSystemNavHidden(width >= 480);
   } catch (_e) {
     // ignore DOM access failures
   }
@@ -96,6 +119,7 @@ function syncNavigationTitle(): void {
 }
 
 let frameChromeApplied = false;
+let onWindowResize: any = null;
 
 /** H5 only: keep page/body chrome tokens in sync with the ConfigProvider theme for non-embed pages. */
 function syncFramePageChrome(active: boolean): void {
@@ -193,15 +217,36 @@ onMounted(() => {
   hideNavigationInEmbed();
   if (!isEmbed.value) syncNavigationTitle();
   syncFramePageChrome(!isEmbed.value);
+  applyFrameHeadVisibility();
+  const g: any = globalThis as any;
+  if (g != null && typeof g.addEventListener === "function") {
+    onWindowResize = () => applyFrameHeadVisibility();
+    g.addEventListener("resize", onWindowResize);
+  }
+  // Re-apply once the page head DOM has settled (frame=1 new-window).
+  if (g != null && typeof g.setTimeout === "function") {
+    g.setTimeout(() => applyFrameHeadVisibility(), 150);
+  }
   scheduleScrollToQueryBlock();
 });
 
 onUnmounted(() => {
   syncFramePageChrome(false);
+  const g: any = globalThis as any;
+  if (g != null && typeof g.removeEventListener === "function" && onWindowResize != null) {
+    g.removeEventListener("resize", onWindowResize);
+    onWindowResize = null;
+  }
+  // Restore the system bar if a frameful desktop page hid it.
+  if (!demoEmbed.embed && demoEmbed.frame) setSystemNavHidden(false);
 });
 
 watch([isEmbed, (): string => ktGlobalConfig.resolvedTheme], () => {
   syncFramePageChrome(!isEmbed.value);
+});
+
+watch([isFrame, isEmbed], () => {
+  applyFrameHeadVisibility();
 });
 
 watch(
