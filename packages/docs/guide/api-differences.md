@@ -16,7 +16,7 @@
 | 6   | Sticky                                | `position: sticky`，不支持端降级普通流式（B 级）                                                                 |
 | 7   | Grid 方形模式与边框                   | `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接                           |
 | 8   | Space 间距实现                        | flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33 基线                                                          |
-| 9   | Typography 省略                       | 仅单行 `ellipsis`；多行按原样换行不截断；`type` 为单值枚举                                                       |
+| 9   | Typography 省略                       | 支持单行 `ellipsis` 与 `rows=2/3` 多行省略（原生 `max-lines`，不支持端降级单行）；`type` 为单值枚举              |
 | 10  | Empty 默认插画                        | 自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）；`image` / `#image` 替换                        |
 | 11  | Tabs 手势切换（swipeable / animated） | 首期不做，仅点击切换                                                                                             |
 | 12  | Popup 关闭图标位置                    | 支持 closeable / close-icon；关闭图标固定右上角，不提供 close-icon-position                                      |

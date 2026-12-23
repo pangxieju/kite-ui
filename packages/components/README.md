@@ -30,7 +30,7 @@ Stage B components:
 | --- | --- | --- |
 | `<kt-row>` / `<kt-col>` | `components/kt-row`, `components/kt-col` | 24-column flex grid, `gutter` via provide/inject + negative row margins, percentage widths |
 | `<kt-space>` | `components/kt-space` | flex container using CSS `gap` (Web all versions; App vapor needs HBuilderX 5.33+, otherwise gap = 0 — B-level difference) |
-| `<kt-text>` | `components/kt-text` | semantic colors/weights, size tokens, single-line ellipsis |
+| `<kt-text>` | `components/kt-text` | semantic colors/weights, size tokens, single-line / multi-line ellipsis (`rows`) |
 | `<kt-divider>` | `components/kt-divider` | horizontal/vertical, content left/center/right, dashed |
 | `<kt-tag>` | `components/kt-tag` | types, plain, round, large, closeable, optional click |
 | `<kt-badge>` | `components/kt-badge` | standalone or wrapping (`#default` slot), max/99+, dot, custom color |
@@ -128,7 +128,7 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 6 | Sticky | 基于 `position: sticky`，带容器边界、吸顶状态事件 | 基于 `position: sticky` + `offset-top`/`z-index`/`background`；不支持该属性的端降级为普通流式；不提供吸顶状态回调 | uni-app x 各端对 `position: sticky` 支持不一致，且无法在不测量 DOM 的情况下可靠判定吸顶状态 | 真机验证后按端补降级说明；二期 issue：如需状态事件再评估 |
 | 7 | Grid 方形模式与边框 | `.van-grid--square` 用 `padding-top` 百分比，边框用伪元素，`gutter` 用负边距 | `square` 用 `padding-top: 100%` 并以 `min-height: 88px` 兜底；边框为容器外框 + item 右边框/底边框拼接；`gutter` 为 item 左右 padding | uni-app x App 端不支持伪元素；负边距各端表现待验证，改用 item padding 更稳 | 真机验证百分比 padding 与边框拼接；若个别端不解析百分比 padding，square 改用固定高度步进（issue） |
 | 8 | Space 间距实现 | flex + `margin`/`gap` | flex + CSS `gap`；App 蒸汽模式需 HBuilderX >= 5.33（Web 全版本可用）；低于 5.33 或 VDOM 间距为 0 | uni-app x 不支持 render 函数/JSX，无法给默认插槽子项逐个包一层；`gap` 官方兼容表 Web 全版本、App 蒸汽 5.33+ | 工具链基线统一 >= 5.33；低版本用 Row/Col `gutter` 或自加 margin。保持 |
-| 9 | Typography 省略 | `line-clamp` 多行省略，type 支持数组（primary + strong 组合） | 仅单行 `ellipsis`（overflow + nowrap + text-overflow）；多行按原样换行不截断；`type` 为单值枚举（default/primary/success/warning/danger/secondary/plain/disabled/strong/italic） | App 端 `-webkit-line-clamp` 未验证且 ucss 对多行截断支持有限；type 数组在 uvue 模板绑定风险高 | 二期 issue：多行省略（按端实测结果决定是否提供）；`type` 保持单值，可叠加 custom-style |
+| 9 | Typography 省略 | `line-clamp` 多行省略，type 支持数组（primary + strong 组合） | 支持单行 `ellipsis` 与 `ellipsis + rows>1` 多行省略（原生 text `max-lines`，固定行高 + overflow hidden，不用 `-webkit-line-clamp`）；不支持端降级为单行省略（B 级）；`type` 为单值枚举 | uni-app X 原生 `max-lines` 在 Web/App 可用，微信小程序/HarmonyOS 支持待验证；type 数组在 uvue 模板绑定风险高 | `rows` 保持单值 number，非法值归一为 1；type 保持单值，可叠加 custom-style |
 | 10 | Empty 默认插画 | 内置 Vant 空态插画 | 内置自绘默认插画 120×120（`static/empty/empty-light/dark@3x.png`），按 ConfigProvider 解析后的亮/暗主题切换，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换 | 产品/设计要求自有默认插画，不沿用 Vant 空态图；暗色需换图而非滤镜（filter 跨端不可靠） | 保持；新增插画走 issue |
 | 11 | Tabs 手势切换（swipeable） | 支持左右滑动手势切换标签与内容 | 首期不做，仅点击切换；`animated` 过渡未实现 | 手势冲突与跨端事件差异大，首期保证点击切换稳定 | 二期 issue：swipeable + animated（配合 scroll-view 标题栏一起评估） |
 | 12 | Popup 关闭图标位置 | 支持 `closeable` / `close-icon` / `close-icon-position` | 支持 `closeable` / `close-icon`（默认 `close`）；关闭图标固定右上角，不提供 `close-icon-position` | 首个 UI 验收版本按设计固定右上角，减少跨端绝对定位差异 | 二期如需自定义关闭图标位置再评估 |

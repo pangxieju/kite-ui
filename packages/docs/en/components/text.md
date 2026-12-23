@@ -5,7 +5,7 @@ demoGroup: text
 
 # Typography Text
 
-Text component with semantic colors, weights, size scale and single-line ellipsis.
+Text component with semantic colors, weights, size scale and single/multi-line ellipsis.
 
 Tags: `<kt-text>` · Group: Display
 
@@ -51,6 +51,7 @@ pnpm add @kite-ui/uni
 <kt-text type="secondary" text="次要文本" />
 <kt-text type="strong" size="xl" text="强调标题" />
 <kt-text ellipsis text="很长很长的一段单行省略文本" />
+<kt-text ellipsis :rows="2" text="很长很长的一段两行省略文本" />
 ```
 
 ## Demos {#demos}
@@ -86,12 +87,44 @@ xs..display scale or a numeric px value.
 
 ### Single-line ellipsis {#demo-text-clamp}
 
-`ellipsis` truncates one line; multiple lines wrap as-is.
+`ellipsis` with rows=1 (default): single-line ellipsis.
 
 <KtDemo title="Single-line ellipsis" route="display" group="text" block="text-clamp">
 
 ```vue
 <kt-text ellipsis text="这是一段很长很长很长很长很长很长的文本，用于验证单行省略号效果" />
+```
+
+</KtDemo>
+
+### Two-line ellipsis {#demo-text-clamp-2}
+
+`ellipsis` + rows=2 truncates after two lines (degrades to single-line where max-lines is unsupported).
+
+<KtDemo title="Two-line ellipsis" route="display" group="text" block="text-clamp-2">
+
+```vue
+<kt-text
+  ellipsis
+  :rows="2"
+  text="两行省略：这是一段很长很长很长很长很长很长很长很长很长的文本，用于验证两行省略号效果"
+/>
+```
+
+</KtDemo>
+
+### Three-line ellipsis {#demo-text-clamp-3}
+
+`ellipsis` + rows=3 truncates after three lines (degrades to single-line where max-lines is unsupported).
+
+<KtDemo title="Three-line ellipsis" route="display" group="text" block="text-clamp-3">
+
+```vue
+<kt-text
+  ellipsis
+  :rows="3"
+  text="三行省略：这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证三行省略号效果"
+/>
 ```
 
 </KtDemo>
@@ -118,7 +151,8 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | ---------- | ------------------------------------------------------------------------------------------------------------------------ | ------------ | ----------- |
 | `type`     | Semantic color/weight: default primary success warning danger secondary plain disabled strong italic. Default "default". | `KtTextType` | `'default'` |
 | `size`     | Size token bucket (xs..display) or a number in px. Default "md" (14px).                                                  | `KtTextSize` | `'md'`      |
-| `ellipsis` | Single-line ellipsis. Multi-line line-clamp is not supported in v1.                                                      | `boolean`    | `false`     |
+| `ellipsis` | Single-line ellipsis by default. When true and rows &gt; 1, truncate after rows lines.                                   | `boolean`    | `false`     |
+| `rows`     | Number of lines before the ellipsis when ellipsis is true. Default 1. Invalid values fall back to 1.                     | `number`     | `1`         |
 | `text`     | Text content (alternative to the default slot).                                                                          | `string`     | `''`        |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
@@ -157,13 +191,13 @@ See [Theming](/en/guide/theming) for the complete token table.
 
 The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".
 
-| Platform            | Status                                 | Differences / Notes                                                                                |
-| ------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Android             | Implemented, pending device acceptance | Only single-line ellipsis in phase 1; multiple lines wrap as-is; italic needs device verification. |
-| iOS                 | Implemented, pending device acceptance | Only single-line ellipsis in phase 1; multiple lines wrap as-is; italic needs device verification. |
-| HarmonyOS next      | Implemented, pending device acceptance | Only single-line ellipsis in phase 1; multiple lines wrap as-is; italic needs device verification. |
-| Web / H5            | Implemented, pending device acceptance | Only single-line ellipsis in phase 1; multiple lines wrap as-is; italic needs device verification. |
-| WeChat Mini Program | Implemented, pending device acceptance | Only single-line ellipsis in phase 1; multiple lines wrap as-is; italic needs device verification. |
+| Platform            | Status                                 | Differences / Notes                                                                                                                                                               |
+| ------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android             | Implemented, pending device acceptance | Multi-line ellipsis relies on the native text max-lines attribute; platforms where it is unavailable degrade to single-line ellipsis (B level); italic needs device verification. |
+| iOS                 | Implemented, pending device acceptance | Multi-line ellipsis relies on the native text max-lines attribute; platforms where it is unavailable degrade to single-line ellipsis (B level); italic needs device verification. |
+| HarmonyOS next      | Implemented, pending device acceptance | Multi-line ellipsis relies on the native text max-lines attribute; platforms where it is unavailable degrade to single-line ellipsis (B level); italic needs device verification. |
+| Web / H5            | Implemented, pending device acceptance | Multi-line ellipsis relies on the native text max-lines attribute; platforms where it is unavailable degrade to single-line ellipsis (B level); italic needs device verification. |
+| WeChat Mini Program | Implemented, pending device acceptance | Multi-line ellipsis relies on the native text max-lines attribute; platforms where it is unavailable degrade to single-line ellipsis (B level); italic needs device verification. |
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
@@ -171,15 +205,15 @@ Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
 Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
 
-| #   | Description |
-| --- | ----------- |
-| #9  |             |
+| #   | Description                                                                                                                                                                 |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #9  | Supports single-line `ellipsis` and rows&gt;1 multi-line ellipsis via native `max-lines`; unsupported platforms degrade to single-line (B level); `type` is a single value. |
 
 ## FAQ {#faq}
 
-### Does `kt-text` support multi-line line-clamp? {#faq-1}
+### Does `kt-text` support multi-line ellipsis? {#faq-1}
 
-No. Phase 1 only supports single-line `ellipsis`; multi-line text wraps as-is (Vant TextEllipsis has no direct Kite equivalent).
+Yes. Set `ellipsis` with `rows` (e.g. `:rows="2"`). If a platform/device does not support native `max-lines`, it degrades to single-line ellipsis (B-level difference) and never expands the full text.
 
 ## Related {#related}
 
