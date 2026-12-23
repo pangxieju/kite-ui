@@ -74,6 +74,21 @@ function backToIndex() {
   view.value = "index";
 }
 
+// Index view also shows a back arrow (Vant parity): it returns to the previous
+// page; the demo view's arrow returns to the demo index list.
+const backLabel = computed(() => {
+  if (view.value === "demo") return isEn.value ? "Back to demo list" : "返回示例列表";
+  return isEn.value ? "Back" : "返回";
+});
+
+function goBack() {
+  if (view.value === "demo") {
+    backToIndex();
+    return;
+  }
+  if (typeof window !== "undefined" && window.history.length > 1) window.history.back();
+}
+
 const hasDemo = computed(() => route.value !== "");
 
 const src = computed(() =>
@@ -214,12 +229,11 @@ watch(previewState, () => {
       <div class="kt-dock__card">
         <div class="kt-dock__card-head">
           <button
-            v-if="view === 'demo'"
             class="kt-dock__back"
             type="button"
-            :aria-label="isEn ? 'Back to demo list' : '返回示例列表'"
-            :title="isEn ? 'Back to demo list' : '返回示例列表'"
-            @click="backToIndex"
+            :aria-label="backLabel"
+            :title="backLabel"
+            @click="goBack"
           >
             <svg
               width="18"

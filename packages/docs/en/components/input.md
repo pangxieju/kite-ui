@@ -53,11 +53,11 @@ pnpm add @kite-ui/uni
 
 ## Demos {#demos}
 
-### Basic usage {#demo-basic}
+### kt-input {#demo-input}
 
-v-model two-way binding with label / placeholder / clearable.
+kt-input is a thin kt-field wrapper with no label / validation / error.
 
-<KtDemo title="Basic usage" route="form" group="input" block="basic">
+<KtDemo title="kt-input" route="form" group="input" block="input">
 
 ```vue
 <kt-input v-model="keyword" placeholder="Search content" left-icon="search" clearable />

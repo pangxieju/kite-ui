@@ -68,15 +68,97 @@ v-model two-way binding with label / placeholder / clearable.
 <KtDemo title="Basic usage" route="form" group="field" block="basic">
 
 ```vue
-<kt-field v-model="username" label="Username" placeholder="Enter your username" clearable />
+<kt-field v-model="basic" label="Username" placeholder="Enter your username" clearable />
+<text>Current input: {{ basic }}</text>
+```
+
+</KtDemo>
+
+### Form validation {#demo-rules}
+
+kt-form + rules: required / pattern; a passing submit emits submit, a failing one emits failed.
+
+<KtDemo title="Form validation" route="form" group="field" block="rules">
+
+```vue
+<kt-form ref="formRef" :show-error="true" @submit="onSubmit" @failed="onFailed">
+  <kt-field v-model="name" name="name" label="Username" placeholder="Enter your username" :rules="nameRules" />
+  <kt-field v-model="phone" name="phone" label="Phone" placeholder="Enter phone number" :rules="phoneRules" />
+  <kt-button type="primary" size="small" @click="submitForm">Submit</kt-button>
+  <kt-button size="small" @click="resetForm">Reset</kt-button>
+</kt-form>
+```
+
+</KtDemo>
+
+### Password {#demo-password}
+
+type=password with a right-side clear icon.
+
+<KtDemo title="Password" route="form" group="field" block="password">
+
+```vue
+<kt-field
+  v-model="password"
+  type="password"
+  label="Password"
+  placeholder="Enter your password"
+  clearable
+/>
+```
+
+</KtDemo>
+
+### Textarea and word limit {#demo-textarea}
+
+type=textarea with maxlength=50, show-word-limit word count and autosize auto-height.
+
+<KtDemo title="Textarea and word limit" route="form" group="field" block="textarea">
+
+```vue
 <kt-field
   v-model="remark"
   type="textarea"
   label="Remark"
+  placeholder="Enter a remark"
   :maxlength="50"
   show-word-limit
   :autosize="true"
 />
+```
+
+</KtDemo>
+
+### Error state {#demo-error}
+
+Controlled error state: the input turns red and shows error-message.
+
+<KtDemo title="Error state" route="form" group="field" block="error">
+
+```vue
+<kt-field
+  v-model="email"
+  label="Email"
+  placeholder="Enter your email"
+  error
+  error-message="Invalid email address"
+/>
+```
+
+</KtDemo>
+
+### Extra slot {#demo-extra}
+
+The #extra slot appends an action (e.g. send code) at the row end without squeezing the input.
+
+<KtDemo title="Extra slot" route="form" group="field" block="extra">
+
+```vue
+<kt-field v-model="code" label="Code" placeholder="Enter the code">
+  <template v-slot:extra>
+    <kt-button type="primary" size="small" @click="sendCode">Send</kt-button>
+  </template>
+</kt-field>
 ```
 
 </KtDemo>

@@ -166,6 +166,8 @@ const CODE_EN = {
   拦截示例: "intercept example",
   打开右侧: "Open right",
   禁用滑动: "Disabled swipe",
+  下拉即可刷新: "Pull to refresh",
+  释放即可刷新: "Release to refresh",
   下拉刷新: "Pull to refresh",
   页面滚动: "page scroll",
   刷新成功: "Refresh success",

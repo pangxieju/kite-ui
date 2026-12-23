@@ -356,7 +356,7 @@ function buildPage(comp, lang) {
         `\`${p.name}\``,
         lang === "zh" ? p.desc : p.descEn,
         `\`${p.type}\``,
-        `\`${p.default}\``,
+        `\`${localizeCode(p.default, lang)}\``,
       ]),
     ),
   );

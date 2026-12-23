@@ -118,6 +118,31 @@ for (const r of zhSet) {
   if (phMatch) fail(`en/${r}: placeholder text "${phMatch[1]}"`);
 }
 
+// 4) English component pages: no CJK left in demo code or prose/description.
+//    The generic leftover scan above strips fenced code and skips table rows,
+//    so Chinese in a demo snippet or a props-default cell (e.g. `'下拉即可刷新...'`)
+//    slips through. Scan en/components/*.md directly; only whitelisted CJK is
+//    allowed — URL targets (Chinese anchors), language names, and the
+//    language-switch label — so code identifiers / brand names do not trip it.
+const enComponentsRoot = path.join(enRoot, "components");
+const ALLOW_CJK = ["简体中文", "繁體中文（香港）", "繁體中文（台灣）", "繁體中文", "日本語"];
+for (const f of enFiles) {
+  if (!f.startsWith(enComponentsRoot + path.sep)) continue;
+  const label = "en/" + rel(f, enRoot);
+  const lines = fs.readFileSync(f, "utf8").split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    let scrubbed = lines[i]
+      .replace(/\]\([^)]*\)/g, "](#)")
+      .replace(/https?:\/\/[^\s)"]+/g, "")
+      .replace(/\b(?:href|src|to)="[^"]*"/g, "");
+    for (const phrase of ALLOW_CJK) scrubbed = scrubbed.split(phrase).join("");
+    scrubbed = scrubbed.replace(/中\s*\/\s*EN/g, "");
+    if (CJK.test(scrubbed)) {
+      fail(`${label}:${i + 1}: CJK in demo/description: "${lines[i].trim().slice(0, 60)}"`);
+    }
+  }
+}
+
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
 
 if (errors.length) {
@@ -126,5 +151,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `[check:docs:i18n] OK — ${zhSet.size} zh / ${enSet.size} en pages paired, anchors consistent, no English leftovers`,
+  `[check:docs:i18n] OK — ${zhSet.size} zh / ${enSet.size} en pages paired, anchors consistent, no English leftovers, no CJK in en component demos/descriptions`,
 );
