@@ -610,8 +610,17 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       d(
         "accordion",
         "手风琴模式",
-        "accordion：同时只展开一项（v-model 仍为数组）。",
+        "accordion：同时只展开一项（v-model 仍为 string[]）。",
         `<kt-collapse v-model="active2" accordion>
+  <kt-collapse-item name="a" title="手风琴 1">内容</kt-collapse-item>
+  <kt-collapse-item name="b" title="手风琴 2">内容</kt-collapse-item>
+</kt-collapse>`,
+      ),
+      d(
+        "accordion-active",
+        "手风琴单值 v-model:active",
+        "accordion 场景可用 `active` / `update:active`（`v-model:active`）直接绑定单个 string；原数组 v-model 保留且同步，空字符串表示全部收起，不依赖 DOM 测量。",
+        `<kt-collapse v-model:active="activeName" accordion>
   <kt-collapse-item name="a" title="手风琴 1">内容</kt-collapse-item>
   <kt-collapse-item name="b" title="手风琴 2">内容</kt-collapse-item>
 </kt-collapse>`,
@@ -644,6 +653,14 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
         "offset-top 设置吸顶距顶距离（px）。",
         `<kt-sticky :offset-top="8" background="var(--kt-background)">
   <view>offset-top = 8</view>
+</kt-sticky>`,
+      ),
+      d(
+        "sticky-event",
+        "吸顶状态事件",
+        "监听节流 `scroll` 事件返回 `{ scrollTop, isFixed }`：`isFixed` 仅由异步 `uni.createIntersectionObserver`（1px 哨兵 + relativeToViewport）计算，`scrollTop` 通过约 200ms 节流的异步 selectorQuery 读取；API 不可用端保持 `isFixed=false` 且不触发事件（B 级）。",
+        `<kt-sticky :offset-top="0" background="var(--kt-background)" @scroll="onStickyScroll">
+  <view>{{ fixed ? '已吸顶' : '未吸顶' }} · scrollTop = {{ scrollTop }}</view>
 </kt-sticky>`,
       ),
     ],
@@ -712,10 +729,33 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       d(
         "custom",
         "自定义主色与吸顶",
-        "color 覆盖主色；sticky + offset-top 吸顶。首期等宽均分、无横向滚动与指示条位移（B 级差异）。",
+        "color 覆盖主色；sticky + offset-top 吸顶。",
         `<kt-tabs v-model="active" sticky :offset-top="0" color="var(--kt-success-color)">
   <kt-tab name="a" title="绿色主色">内容</kt-tab>
   <kt-tab name="b" title="标签 B">内容</kt-tab>
+</kt-tabs>`,
+      ),
+      d(
+        "card",
+        "卡片型标签",
+        '`type="card"` 渲染分段卡片标题栏，同样支持横向滚动与溢出。',
+        `<kt-tabs v-model="active" type="card">
+  <kt-tab name="c1" title="选项 1">卡片型标签内容</kt-tab>
+  <kt-tab name="c2" title="选项 2">卡片型标签内容</kt-tab>
+  <kt-tab name="c3" title="选项 3">卡片型标签内容</kt-tab>
+</kt-tabs>`,
+      ),
+      d(
+        "scroll",
+        "长标题横向滚动",
+        "标题栏为 `scroll-view` 横向滚动，取消单屏标签数限制；选中项通过 `scroll-into-view` 自动滚入，line 指示条由异步 `createSelectorQuery` 测量后做 transform 位移过渡；测量不可用端降级为 active 项内固定静态指示条（B 级），滚入位置跨端可能为贴边而非居中；不提供 swipeable 手势。",
+        `<kt-tabs v-model="active">
+  <kt-tab name="s1" title="推荐内容">内容</kt-tab>
+  <kt-tab name="s2" title="关注动态">内容</kt-tab>
+  <kt-tab name="s3" title="热门榜单">内容</kt-tab>
+  <kt-tab name="s4" title="视频精选推荐">内容</kt-tab>
+  <kt-tab name="s5" title="同城生活服务">内容</kt-tab>
+  <kt-tab name="s6" title="直播与短视频精选">内容</kt-tab>
 </kt-tabs>`,
       ),
     ],

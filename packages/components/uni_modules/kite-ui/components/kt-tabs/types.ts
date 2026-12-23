@@ -1,6 +1,8 @@
 export interface KtTabsProps {
   /** Active tab name, supports v-model. Names are strings. */
   modelValue?: string
+  /** Nav style. `line` renders a scrollable tab bar with a sliding underline; `card` renders a bordered segmented bar. Default `line`. */
+  type?: KtTabsType
   /** Bottom border under the nav bar. Default true. */
   border?: boolean
   /** Stick the nav bar to the top while scrolling. Default false. */
@@ -16,6 +18,9 @@ export interface KtTabsProps {
   customClass?: string
   customStyle?: string
 }
+
+/** Nav layout style: `line` (sliding underline) or `card` (segmented). */
+export type KtTabsType = 'line' | 'card'
 
 export interface KtTabProps {
   /** Unique tab name (required, must match the v-model value). */

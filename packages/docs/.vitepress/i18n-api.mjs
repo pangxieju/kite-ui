@@ -103,6 +103,8 @@ export const PROP_ZH = {
   "empty.image-size": "插画尺寸：数字（px）或 CSS 长度，默认 120",
 
   "collapse.model-value": "展开项名称数组（v-model）；始终为数组，accordion 模式下只保留一项",
+  "collapse.active":
+    "accordion 模式下的单值激活项，支持 v-model:active；非空时优先于 modelValue，空字符串表示全部收起",
   "collapse.accordion": "手风琴模式：同时只展开一项，默认 false",
   "collapse.border": "绘制分隔线（容器顶边 + 每项底边），默认 true",
   "collapse-item.name": "该项唯一名称（必填）",
@@ -155,11 +157,12 @@ export const PROP_ZH = {
   "navbar.z-index": "fixed 时层级，默认 100",
 
   "tabs.model-value": "当前标签 name，支持 v-model（名称为字符串）",
+  "tabs.type": "标题栏风格：line（可横向滚动的下划线指示条）或 card（分段卡片），默认 line",
   "tabs.border": "标题栏底部边框，默认 true",
   "tabs.sticky": "标题栏滚动吸顶，默认 false",
   "tabs.offset-top": "吸顶偏移（px，仅 sticky 时生效），默认 0",
   "tabs.lazy-render": "内容首次激活后才渲染，默认 true",
-  "tabs.color": "选中主色，默认 --kt-primary-color",
+  "tabs.color": "选中主色（line 指示条与激活文字，card 激活项背景），默认 --kt-primary-color",
   "tabs.background": "标题栏背景色，默认 --kt-background",
   "tab.name": "标签唯一名称（必填，需与 v-model 值一致）",
   "tab.title": "标题栏文字",
@@ -352,16 +355,26 @@ export const FAQ_ZH = {
       "给 `showConfirmDialog` 传 `beforeClose` 并返回 Promise：确认按钮进入加载态，resolve false 保持打开。",
     ],
   ],
+  collapse: [
+    [
+      "accordion 场景如何绑定单个值？",
+      "使用 `v-model:active`（`active` / `update:active`）直接绑定单个 string；原数组 `v-model` 仍保留并同步，二者不会合并为联合类型。空字符串表示全部收起。",
+    ],
+  ],
   sticky: [
     [
       "吸顶容器不吸顶怎么办？",
       "滚动容器裁剪或该端不支持 `position: sticky`。Kite UI 会降级为普通流式，可改用 fixed NavBar。",
     ],
+    [
+      "isFixed / scroll 事件有哪些跨端风险？",
+      "`isFixed` 仅由异步 `uni.createIntersectionObserver`（1px 哨兵 + `relativeToViewport`）计算；`scrollTop` 由约 200ms 节流的异步 `selectorQuery.scrollOffset` 读取，组件销毁时自动清理。不支持这些 API 的端保持 `isFixed=false` 且不触发 `scroll`（B 级）；请以视觉吸顶为准，不要强依赖事件做关键逻辑。",
+    ],
   ],
   tabs: [
     [
       "标签很多时可以横向滚动吗？",
-      "首期等宽均分、不支持横向滚动；请控制标签数量，或改用 Grid 宫格入口。",
+      "可以。标题栏使用 `scroll-view` 横向滚动，选中项通过 `scroll-into-view` 自动滚入可视区，不再限制单屏标签数量；line 指示条由异步 `createSelectorQuery` 测量后做 transform 位移过渡，测量不可用端降级为 active 项内的固定静态指示条（B 级）；`scroll-into-view` 的滚入位置在不同端可能为贴边而非居中；不提供 swipeable 手势。",
     ],
   ],
   "config-provider": [
@@ -413,12 +426,12 @@ export const FAQ_ZH = {
 };
 
 export const VANT_DIFF_ZH = {
-  1: "Collapse `v-model` 固定为 `string[]`（accordion 也只保留一项，仍传数组）",
+  1: "Collapse 数组 `v-model` 固定为 `string[]`（accordion 也只保留一项，仍传数组）；accordion 额外提供单值 `v-model:active`，两者并存，不引入联合类型",
   2: "Tabs / Tabbar `v-model` 名称固定为 `string`",
-  3: "Tabs 布局与指示条：等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入），仅 line 风格",
+  3: 'Tabs 标题栏改为 `scroll-view` 横向滚动（不再限制单屏标签数），支持 `type="card"` 与指示条位移过渡；指示条位置依赖异步测量，测量不可用端降级为固定静态指示条（B 级）；无 `swipe-threshold` 滚动居中与 swipeable 手势',
   4: "Tabbar 仅 `v-model` 受控，无 `route` 模式；`fixed` 与 `placeholder` 默认 true",
   5: "NavBar 高度固定 46px，不做动态测高与滚动渐变",
-  6: "Sticky 基于 `position: sticky`，不支持端降级普通流式（B 级）",
+  6: "Sticky 基于 `position: sticky`，不支持端降级普通流式；新增 `isFixed` 状态与节流 `scroll` 事件（仅异步 createIntersectionObserver 计算 isFixed，scrollTop 约 200ms 节流轮询 selectViewport.scrollOffset 读取，API 不可用端不触发，B 级）",
   7: "Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接；square 固定 1:1，窄列宽下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案",
   8: "Space 间距用 flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33",
   9: "Typography 支持单行 `ellipsis` 与 `rows>1` 多行省略（原生 `max-lines`）；不支持端降级为单行省略（B 级）；`type` 为单值枚举",
@@ -434,12 +447,12 @@ export const VANT_DIFF_ZH = {
 };
 
 export const VANT_DIFF_EN = {
-  1: "Collapse `v-model` is a `string[]` (accordion keeps only one entry but still uses an array)",
+  1: "Collapse array `v-model` is a `string[]` (accordion keeps only one entry but still uses an array); accordion also offers a single-value `v-model:active` alongside it with no union type",
   2: "Tabs / Tabbar `v-model` names are always `string`",
-  3: "Tabs layout: equal widths, no horizontal scroll and no sliding indicator (0.2s opacity fade), line style only",
+  3: 'Tabs uses a horizontally scrollable `scroll-view` tab bar (no per-screen tab limit), supports `type="card"` and a sliding indicator; indicator placement relies on async measurement and falls back to a static indicator where unavailable (grade B); no `swipe-threshold` centering or swipeable gesture',
   4: "Tabbar is controlled by `v-model` only; no `route` mode; `fixed` and `placeholder` default to true",
   5: "NavBar has a fixed 46px height, no dynamic measurement or scroll gradient",
-  6: "Sticky uses `position: sticky`; unsupported platforms degrade to normal flow (B level)",
+  6: "Sticky uses `position: sticky` and degrades to normal flow where unsupported; adds an `isFixed` state and a throttled `scroll` event (isFixed only from async createIntersectionObserver; scrollTop from a ~200ms throttled selectViewport.scrollOffset poll; not emitted where the APIs are unavailable, grade B)",
   7: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths (same as Vant) — prefer icon-only or a shorter label",
   8: "Space uses flex + CSS `gap`; App steam mode requires HBuilderX >= 5.33",
   9: "Typography supports single-line `ellipsis` and rows>1 multi-line ellipsis via native `max-lines`; unsupported platforms degrade to single-line (B level); `type` is a single value",

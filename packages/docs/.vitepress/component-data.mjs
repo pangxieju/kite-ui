@@ -335,7 +335,8 @@ export const KITE_COMPONENTS = [
     zh: "折叠面板",
     tags: ["<kt-collapse>", "<kt-collapse-item>"],
     category: "display",
-    summary: "折叠面板，支持手风琴、多开、禁用与自定义标题插槽。",
+    summary:
+      "折叠面板，支持手风琴（数组 v-model 或单值 v-model:active）、多开、禁用与自定义标题插槽。",
     apiTypes: ["kt-collapse/types.ts", "kt-collapse-item/types.ts"],
     example: `<kt-collapse v-model="active">
   <kt-collapse-item name="1" title="折叠标题" value="内容">
@@ -344,6 +345,11 @@ export const KITE_COMPONENTS = [
 </kt-collapse>`,
     events: [
       ["update:modelValue", "(value: string[]) => void", "kt-collapse：v-model（始终为数组）"],
+      [
+        "update:active",
+        "(name: string) => void",
+        "kt-collapse：accordion 单值 v-model:active（空字符串表示全部收起）",
+      ],
       ["change", "(name: string, active: boolean) => void", "kt-collapse：展开状态变化"],
       ["open", "(name: string) => void", "kt-collapse：某项展开"],
       ["close", "(name: string) => void", "kt-collapse：某项收起"],
@@ -357,7 +363,15 @@ export const KITE_COMPONENTS = [
     methods: [],
     cssVars: [],
     demoPage: "/pages/collapse/index",
-    compatNotes: { 全部: "箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；无高度动画" },
+    compatNotes: {
+      全部: "无高度动画：箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；accordion 单值 v-model:active 与数组 v-model 并存（非空 active 优先），不依赖 DOM 测量",
+      "Web / H5":
+        "P2 新增（#22）accordion 单值 v-model:active 未随 87fcdb4 基线重新验收，按代码已实现待验收；其余差异同上",
+    },
+    compatStatus: {
+      zh: "已验收 A（87fcdb4 基线）；P2 新增待验收",
+      en: "Accepted A (87fcdb4 baseline); P2 additions pending acceptance",
+    },
   },
   {
     id: "toast",
@@ -457,17 +471,32 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
     zh: "吸顶",
     tags: ["<kt-sticky>"],
     category: "display",
-    summary: "吸顶容器，基于 position: sticky 提供顶部偏移、层级与背景色。",
+    summary:
+      "吸顶容器，基于 position: sticky 提供顶部偏移、层级与背景色，并通过异步 IntersectionObserver 暴露吸顶状态与节流 scroll 事件。",
     apiTypes: ["kt-sticky/types.ts"],
-    example: `<kt-sticky :offset-top="0" background="var(--kt-background)">
-  <view>我是吸顶栏</view>
+    example: `<kt-sticky :offset-top="0" background="var(--kt-background)" @scroll="onStickyScroll">
+  <view>{{ isFixed ? '已吸顶' : '未吸顶' }} · scrollTop = {{ scrollTop }}</view>
 </kt-sticky>`,
-    events: [],
+    events: [
+      [
+        "scroll",
+        "(payload: { scrollTop: number; isFixed: boolean }) => void",
+        "节流滚动事件（约 200ms），载荷为 { scrollTop, isFixed }",
+      ],
+    ],
     slots: [["default", "吸顶内容"]],
     methods: [],
     cssVars: [],
     demoPage: "/pages/nav/index",
-    compatNotes: { 全部: "依赖 position: sticky；不支持端降级为普通流式（B 级）" },
+    compatNotes: {
+      全部: "依赖 position: sticky，不支持端降级为普通流式；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证）",
+      "Web / H5":
+        "P2 新增（#22）isFixed / scroll 事件未随 87fcdb4 基线重新验收，按代码已实现待验收；其余差异同上",
+    },
+    compatStatus: {
+      zh: "已验收 A（87fcdb4 基线）；P2 新增待验收",
+      en: "Accepted A (87fcdb4 baseline); P2 additions pending acceptance",
+    },
   },
   {
     id: "navbar",
@@ -501,7 +530,8 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
     zh: "标签页",
     tags: ["<kt-tabs>", "<kt-tab>"],
     category: "navigation",
-    summary: "标签页，支持等宽标签、懒渲染、禁用/红点、自定义主色与吸顶。",
+    summary:
+      "标签页，支持 scroll-view 横向滚动标题栏、line / card 两种风格、指示条位移过渡、懒渲染、禁用/红点、自定义主色与吸顶。",
     apiTypes: ["kt-tabs/types.ts", "kt-tab/types.ts"],
     example: `<kt-tabs v-model="active" @change="onChange">
   <kt-tab name="1" title="选项 1"><text>内容 1</text></kt-tab>
@@ -516,7 +546,13 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
     cssVars: [],
     demoPage: "/pages/tabs/index",
     compatNotes: {
-      全部: "首期等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入），无 swipeable 手势（B 级）；单屏建议 <= 5 个标签",
+      全部: "标题栏为 scroll-view 横向滚动（scroll-into-view 自动滚入选中项），不再限制单屏标签数；line 指示条位置由异步 createSelectorQuery 测量并做 transform 位移过渡，测量不可用端降级为 active 项内固定静态指示条（B 级）；card 型为分段卡片高亮；不提供 swipeable 手势；scroll-view / scroll-into-view 行为需逐端真机验收",
+      "Web / H5":
+        "P2 新增（#17）scroll-view 横向滚动、card 型与指示条位移未随 87fcdb4 基线重新验收，按代码已实现待验收；其余差异同上",
+    },
+    compatStatus: {
+      zh: "已验收 A（87fcdb4 基线）；P2 新增待验收",
+      en: "Accepted A (87fcdb4 baseline); P2 additions pending acceptance",
     },
   },
   {
@@ -909,18 +945,31 @@ export const KITE_DIFFS = {
   empty: [
     { no: 10, text: "默认自绘 120×120 亮/暗插画，按主题切图不用 CSS filter；image/#image 可替换" },
   ],
-  collapse: [{ no: 1, text: "v-model 固定为 string[]（accordion 也只保留一项，仍传数组）" }],
+  collapse: [
+    {
+      no: 1,
+      text: "数组 v-model 固定为 string[]；accordion 模式额外提供单值 v-model:active（active / update:active），两者并存且不引入联合类型",
+    },
+  ],
   grid: [
     {
       no: 7,
       text: "square 用 padding-top:100%（min-height:88px 兜底）；边框为外框 + item 边框拼接",
     },
   ],
-  sticky: [{ no: 6, text: "基于 position: sticky，不支持端降级为普通流式（B 级）" }],
+  sticky: [
+    {
+      no: 6,
+      text: "基于 position: sticky，不支持端降级为普通流式；isFixed 仅由异步 createIntersectionObserver 哨兵计算，节流 scroll 事件（约 200ms 的异步 selectorQuery 轮询）在 API 不可用端不触发（B 级）",
+    },
+  ],
   navbar: [{ no: 5, text: "高度固定 46px，不做动态测高与滚动渐变" }],
   tabs: [
     { no: 2, text: "v-model 名称固定为 string" },
-    { no: 3, text: "等宽均分、无横向滚动、无指示条位移动画（0.2s 透明度淡入）、仅 line 风格" },
+    {
+      no: 3,
+      text: "标题栏为 scroll-view 横向滚动（不再限制单屏标签数），支持 type=card 与指示条 transform 位移过渡；指示条位置依赖异步测量，测量不可用端降级为固定静态指示条（B 级）；无 swipe-threshold 滚动居中与 swipeable 手势",
+    },
     { no: 11, text: "首期不做 swipeable 手势与 animated 切换" },
   ],
   tabbar: [

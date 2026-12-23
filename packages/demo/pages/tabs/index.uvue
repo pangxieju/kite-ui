@@ -5,6 +5,8 @@ import { ref } from "vue";
 const active = ref("1");
 const active2 = ref("a");
 const activeDisabled = ref("x1");
+const activeCard = ref("c1");
+const activeScroll = ref("s1");
 const lastChange = ref("");
 
 function onChange(name: string): void {
@@ -58,6 +60,52 @@ function onChange(name: string): void {
         </kt-tab>
         <kt-tab name="b" :title="t('ui.192')">
           <view class="tab-body"><text class="tab-text">{{ t('ui.185') }}</text></view>
+        </kt-tab>
+      </kt-tabs>
+    </demo-block>
+
+    <demo-block title-key="block.tabs.card.title" desc-key="block.tabs.card.desc" block-id="card">
+      <kt-tabs v-model="activeCard" type="card">
+        <kt-tab name="c1" :title="t('ui.186')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.310') }}</text></view>
+        </kt-tab>
+        <kt-tab name="c2" :title="t('ui.187')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.310') }}</text></view>
+        </kt-tab>
+        <kt-tab name="c3" :title="t('ui.308')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.310') }}</text></view>
+        </kt-tab>
+        <kt-tab name="c4" :title="t('ui.309')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.310') }}</text></view>
+        </kt-tab>
+      </kt-tabs>
+    </demo-block>
+
+    <demo-block title-key="block.tabs.scroll.title" desc-key="block.tabs.scroll.desc" block-id="scroll">
+      <kt-tabs v-model="activeScroll">
+        <kt-tab name="s1" :title="t('ui.300')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.311') }}</text></view>
+        </kt-tab>
+        <kt-tab name="s2" :title="t('ui.301')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.311') }}</text></view>
+        </kt-tab>
+        <kt-tab name="s3" :title="t('ui.302')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.311') }}</text></view>
+        </kt-tab>
+        <kt-tab name="s4" :title="t('ui.303')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.311') }}</text></view>
+        </kt-tab>
+        <kt-tab name="s5" :title="t('ui.304')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.311') }}</text></view>
+        </kt-tab>
+        <kt-tab name="s6" :title="t('ui.305')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.311') }}</text></view>
+        </kt-tab>
+        <kt-tab name="s7" :title="t('ui.306')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.311') }}</text></view>
+        </kt-tab>
+        <kt-tab name="s8" :title="t('ui.307')">
+          <view class="tab-body"><text class="tab-text">{{ t('ui.311') }}</text></view>
         </kt-tab>
       </kt-tabs>
     </demo-block>

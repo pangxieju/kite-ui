@@ -83,7 +83,7 @@ export type { KtGridProps } from './components/kt-grid/types'
 export type { KtGridItemProps } from './components/kt-grid-item/types'
 export type { KtCollapseProps } from './components/kt-collapse/types'
 export type { KtCollapseItemProps } from './components/kt-collapse-item/types'
-export type { KtStickyProps } from './components/kt-sticky/types'
+export type { KtStickyProps, KtStickyScrollPayload } from './components/kt-sticky/types'
 export type {
   KtSwipeCellProps,
   KtSwipeCellPosition,
@@ -97,7 +97,7 @@ export type {
   KtPullRefreshExpose
 } from './components/kt-pull-refresh/types'
 export type { KtNavBarProps } from './components/kt-navbar/types'
-export type { KtTabsProps, KtTabItemMeta } from './components/kt-tabs/types'
+export type { KtTabsProps, KtTabsType, KtTabItemMeta } from './components/kt-tabs/types'
 export type { KtTabProps } from './components/kt-tab/types'
 export type { KtTabbarProps } from './components/kt-tabbar/types'
 export type { KtTabbarItemProps } from './components/kt-tabbar-item/types'

@@ -4,9 +4,16 @@ import { ref } from "vue";
 
 const lastEvent = ref("");
 const showFixed = ref(false);
+const stickyFixed = ref(false);
+const stickyTop = ref(0);
 
 function logEvent(name: string): void {
   lastEvent.value = name;
+}
+
+function onStickyScroll(payload: { scrollTop: number; isFixed: boolean }): void {
+  stickyTop.value = payload.scrollTop;
+  stickyFixed.value = payload.isFixed;
 }
 
 function toggleFixed(): void {
@@ -68,6 +75,18 @@ function toggleFixed(): void {
       </kt-cell-group>
       <text class="demo-note">{{ t('ui.035') }}{{ lastEvent === "" ? t('ui.012') : lastEvent }}</text>
     </demo-block>
+
+    <demo-block title-key="block.nav.sticky-event.title" desc-key="block.nav.sticky-event.desc" block-id="sticky-event" group="sticky">
+      <kt-sticky :offset-top="0" background="var(--kt-background)" @scroll="onStickyScroll">
+        <view class="sticky-head sticky-head--status">
+          <text class="sticky-text">{{ stickyFixed ? t('ui.298') : t('ui.299') }}</text>
+          <text class="sticky-status">scrollTop = {{ stickyTop }}</text>
+        </view>
+      </kt-sticky>
+      <kt-cell-group :border="false">
+        <kt-cell v-for="i in 12" :key="i" :title="t('ui.220') + i" :value="i % 2 === 0 ? t('ui.221') : t('ui.222')" />
+      </kt-cell-group>
+    </demo-block>
   </demo-page>
 </template>
 
@@ -84,6 +103,16 @@ function toggleFixed(): void {
 
   .sticky-head--alt {
     background-color: var(--kt-warning-color-light);
+  }
+
+  .sticky-head--status {
+    justify-content: space-between;
+    background-color: var(--kt-success-color-light);
+  }
+
+  .sticky-status {
+    font-size: 12px;
+    color: var(--kt-gray-7);
   }
 
   .sticky-text {

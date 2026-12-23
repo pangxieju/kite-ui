@@ -7,7 +7,7 @@ demoGroup: collapse
 
 Tags: `<kt-collapse>` · `<kt-collapse-item>` · Group: Display
 
-Collapse panels with accordion, multiple-open, disabled items and custom title slots.
+Collapse panels with accordion (array v-model or single-value v-model:active), multiple-open, disabled items and custom title slots.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -113,6 +113,21 @@ Disabled items use 0.5 opacity and ignore clicks.
 
 </KtDemo>
 
+### Accordion single value {#demo-accordion-active}
+
+`v-model:active` binds a single string directly; the array v-model still works (empty string closes all).
+
+<KtDemo title="Accordion single value" route="collapse" group="collapse" block="accordion-active">
+
+```vue
+<kt-collapse v-model:active="activeName" accordion>
+  <kt-collapse-item name="a" title="Accordion 1">Content</kt-collapse-item>
+  <kt-collapse-item name="b" title="Accordion 2">Content</kt-collapse-item>
+</kt-collapse>
+```
+
+</KtDemo>
+
 ### Multiple, borderless, icon {#demo-multi}
 
 border=false, with a leading icon per item.
@@ -134,30 +149,32 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-| Prop          | Description                                                                                    | Type       | Default                |
-| ------------- | ---------------------------------------------------------------------------------------------- | ---------- | ---------------------- |
-| `model-value` | Active item names, supports v-model. Always an array; in accordion mode only one name is kept. | `string[]` | `() => [] as string[]` |
-| `accordion`   | Accordion mode: only one item open at a time. Default false.                                   | `boolean`  | `false`                |
-| `border`      | Draw separators (top border on the container, bottom border on each item). Default true.       | `boolean`  | `true`                 |
-| `name`        | Unique name of this item (required).                                                           | `string`   | `''`                   |
-| `title`       | Title text.                                                                                    | `string`   | `''`                   |
-| `label`       | Secondary label under the title.                                                               | `string`   | `''`                   |
-| `value`       | Right-side value text.                                                                         | `string`   | `''`                   |
-| `icon`        | Left icon name.                                                                                | `string`   | `''`                   |
-| `is-link`     | Show the expand arrow. Default true.                                                           | `boolean`  | `true`                 |
-| `disabled`    | Disable toggling: opacity 0.5, no events.                                                      | `boolean`  | `false`                |
+| Prop          | Description                                                                                                                                                                      | Type       | Default                |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------------------- |
+| `model-value` | Active item names, supports v-model. Always an array; in accordion mode only one name is kept.                                                                                   | `string[]` | `() => [] as string[]` |
+| `active`      | Active item name in accordion mode, supports `v-model:active`. Kept separate from the array v-model to avoid a union type; when non-empty it takes precedence over `modelValue`. | `string`   | `''`                   |
+| `accordion`   | Accordion mode: only one item open at a time. Default false.                                                                                                                     | `boolean`  | `false`                |
+| `border`      | Draw separators (top border on the container, bottom border on each item). Default true.                                                                                         | `boolean`  | `true`                 |
+| `name`        | Unique name of this item (required).                                                                                                                                             | `string`   | `''`                   |
+| `title`       | Title text.                                                                                                                                                                      | `string`   | `''`                   |
+| `label`       | Secondary label under the title.                                                                                                                                                 | `string`   | `''`                   |
+| `value`       | Right-side value text.                                                                                                                                                           | `string`   | `''`                   |
+| `icon`        | Left icon name.                                                                                                                                                                  | `string`   | `''`                   |
+| `is-link`     | Show the expand arrow. Default true.                                                                                                                                             | `boolean`  | `true`                 |
+| `disabled`    | Disable toggling: opacity 0.5, no events.                                                                                                                                        | `boolean`  | `false`                |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 
 ### Events {#events}
 
-| Event               | Callback params                           | Description                            |
-| ------------------- | ----------------------------------------- | -------------------------------------- |
-| `update:modelValue` | `(value: string[]) => void`               | kt-collapse: v-model (always an array) |
-| `change`            | `(name: string, active: boolean) => void` | kt-collapse: expand state changed      |
-| `open`              | `(name: string) => void`                  | kt-collapse: an item opened            |
-| `close`             | `(name: string) => void`                  | kt-collapse: an item closed            |
-| `clickTitle`        | `(name: string) => void`                  | kt-collapse-item: title clicked        |
+| Event               | Callback params                           | Description                                                                  |
+| ------------------- | ----------------------------------------- | ---------------------------------------------------------------------------- |
+| `update:modelValue` | `(value: string[]) => void`               | kt-collapse: v-model (always an array)                                       |
+| `update:active`     | `(name: string) => void`                  | kt-collapse: accordion single-value v-model:active (empty string closes all) |
+| `change`            | `(name: string, active: boolean) => void` | kt-collapse: expand state changed                                            |
+| `open`              | `(name: string) => void`                  | kt-collapse: an item opened                                                  |
+| `close`             | `(name: string) => void`                  | kt-collapse: an item closed                                                  |
+| `clickTitle`        | `(name: string) => void`                  | kt-collapse-item: title clicked                                              |
 
 ### Slots {#slots}
 
@@ -190,13 +207,13 @@ See [Theming](/en/guide/theming) for the complete token table.
 
 The single source of truth for status is `packages/components/COMPATIBILITY.md`. Web / H5 is accepted against build `87fcdb4` (2026-12-23, Chromium 153 headless 360×900 DPR1, sampling 320/390/520): 16 cases, 15 A + 1 P2, no FAIL (0 P0/P1). Android / iOS / HarmonyOS next / WeChat Mini Program remain "implemented, pending device acceptance" and must not be marked "passed" before device testing.
 
-| Platform            | Status                                 | Differences / Notes                                                                          |
-| ------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------- |
-| Android             | Implemented, pending device acceptance | Arrow rotate(180deg) and a 0.2s content fade; verify on each platform (no height animation). |
-| iOS                 | Implemented, pending device acceptance | Arrow rotate(180deg) and a 0.2s content fade; verify on each platform (no height animation). |
-| HarmonyOS next      | Implemented, pending device acceptance | Arrow rotate(180deg) and a 0.2s content fade; verify on each platform (no height animation). |
-| Web / H5            | Accepted A (87fcdb4)                   | Arrow rotate(180deg) and a 0.2s content fade; verify on each platform (no height animation). |
-| WeChat Mini Program | Implemented, pending device acceptance | Arrow rotate(180deg) and a 0.2s content fade; verify on each platform (no height animation). |
+| Platform            | Status                                                         | Differences / Notes                                                                                                                                                                                                     |
+| ------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android             | Implemented, pending device acceptance                         | No height animation: arrow rotate(180deg) and a 0.2s content fade need device verification; accordion single-value v-model:active coexists with the array v-model (non-empty active wins) and needs no DOM measurement. |
+| iOS                 | Implemented, pending device acceptance                         | No height animation: arrow rotate(180deg) and a 0.2s content fade need device verification; accordion single-value v-model:active coexists with the array v-model (non-empty active wins) and needs no DOM measurement. |
+| HarmonyOS next      | Implemented, pending device acceptance                         | No height animation: arrow rotate(180deg) and a 0.2s content fade need device verification; accordion single-value v-model:active coexists with the array v-model (non-empty active wins) and needs no DOM measurement. |
+| Web / H5            | Accepted A (87fcdb4 baseline); P2 additions pending acceptance | P2 addition (#22) accordion single-value v-model:active was not re-accepted with the 87fcdb4 baseline; treated as implemented pending acceptance; other differences as above.                                           |
+| WeChat Mini Program | Implemented, pending device acceptance                         | No height animation: arrow rotate(180deg) and a 0.2s content fade need device verification; accordion single-value v-model:active coexists with the array v-model (non-empty active wins) and needs no DOM measurement. |
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
@@ -207,6 +224,12 @@ Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`pa
 | #   | Description |
 | --- | ----------- |
 | #1  |             |
+
+## FAQ {#faq}
+
+### How do I bind a single value in accordion mode? {#faq-1}
+
+Use `v-model:active` (`active` / `update:active`) to bind a single string; the array `v-model` remains supported and stays in sync. The two are never combined into a union type. An empty string closes all items.
 
 ## Related {#related}
 

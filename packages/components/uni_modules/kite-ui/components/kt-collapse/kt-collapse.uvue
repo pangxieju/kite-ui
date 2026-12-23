@@ -8,6 +8,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<KtCollapseProps>(), {
   modelValue: () => [] as string[],
+  active: '',
   accordion: false,
   border: true,
   customClass: '',
@@ -16,12 +17,19 @@ const props = withDefaults(defineProps<KtCollapseProps>(), {
 
 const emit = defineEmits<{
   'update:modelValue': [value: string[]]
+  'update:active': [name: string]
   change: [name: string, active: boolean]
   open: [name: string]
   close: [name: string]
 }>()
 
+function usesActiveModel(): boolean {
+  return props.accordion && props.active != null && props.active != ''
+}
+
 function isActive(name: string): boolean {
+  // In accordion mode a non-empty `active` (v-model:active) wins over the array v-model.
+  if (usesActiveModel()) return props.active == name
   const list = props.modelValue
   if (list == null) return false
   return list.includes(name)
@@ -29,18 +37,25 @@ function isActive(name: string): boolean {
 
 function toggle(name: string): void {
   const current = props.modelValue != null ? props.modelValue : []
-  const active = current.includes(name)
+  const wasActive = isActive(name)
   let next: string[] = []
-  if (active) {
-    next = current.filter((item: string): boolean => item != name)
+  if (wasActive) {
+    if (props.accordion) {
+      next = []
+    } else {
+      next = current.filter((item: string): boolean => item != name)
+    }
   } else if (props.accordion) {
     next = [name]
   } else {
     next = current.concat([name])
   }
   emit('update:modelValue', next)
-  emit('change', name, !active)
-  if (active) {
+  if (props.accordion) {
+    emit('update:active', wasActive ? '' : name)
+  }
+  emit('change', name, !wasActive)
+  if (wasActive) {
     emit('close', name)
   } else {
     emit('open', name)
