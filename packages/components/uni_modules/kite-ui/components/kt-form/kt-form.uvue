@@ -1,0 +1,181 @@
+<script setup lang="ts">
+import { computed, provide, ref } from 'vue'
+import type { KtFormProps, KtFormValues, KtFormValidateResult, KtFieldHandle } from './types'
+
+defineOptions({
+  name: 'kt-form'
+})
+
+const props = withDefaults(defineProps<KtFormProps>(), {
+  disabled: false,
+  readonly: false,
+  required: false,
+  labelWidth: '87px',
+  labelAlign: 'left',
+  inputAlign: 'left',
+  errorMessageAlign: 'left',
+  showError: false,
+  showErrorMessage: true,
+  scrollToError: false,
+  validateTrigger: 'onChange',
+  validateFirst: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  submit: [values: KtFormValues]
+  failed: [payload: { values: KtFormValues; errors: { name: string; message: string }[] }]
+}>()
+
+const handles = ref<KtFieldHandle[]>([])
+
+const formProps = computed(() => ({
+  disabled: props.disabled,
+  readonly: props.readonly,
+  required: props.required,
+  labelWidth: props.labelWidth,
+  labelAlign: props.labelAlign,
+  inputAlign: props.inputAlign,
+  errorMessageAlign: props.errorMessageAlign,
+  showError: props.showError,
+  showErrorMessage: props.showErrorMessage,
+  scrollToError: props.scrollToError,
+  validateTrigger: props.validateTrigger,
+  validateFirst: props.validateFirst
+}))
+
+function register(handle: KtFieldHandle): void {
+  const list = handles.value.filter((item: KtFieldHandle): boolean => item.id != handle.id)
+  list.push(handle)
+  handles.value = list
+}
+
+function unregister(id: number): void {
+  handles.value = handles.value.filter((item: KtFieldHandle): boolean => item.id != id)
+}
+
+provide('kt-form-context', {
+  formProps,
+  register,
+  unregister
+})
+
+function targetsOf(name: string | undefined): KtFieldHandle[] {
+  if (name == null) return handles.value.slice()
+  return handles.value.filter((item: KtFieldHandle): boolean => item.getName() == name)
+}
+
+async function validate(name?: string): Promise<KtFormValidateResult> {
+  const targets = targetsOf(name)
+  const errors: { name: string; message: string }[] = []
+  if (props.validateFirst) {
+    for (let i = 0; i < targets.length; i++) {
+      const err = await targets[i].validate()
+      if (err != null) {
+        errors.push(err)
+        break
+      }
+    }
+  } else {
+    const results = await Promise.all(
+      targets.map((item: KtFieldHandle): Promise<{ name: string; message: string } | undefined> => item.validate())
+    )
+    for (let i = 0; i < results.length; i++) {
+      const err = results[i]
+      if (err != null) errors.push(err)
+    }
+  }
+  return { valid: errors.length == 0, errors }
+}
+
+function resetValidation(name?: string): void {
+  const targets = targetsOf(name)
+  for (let i = 0; i < targets.length; i++) targets[i].resetValidation()
+}
+
+function getValues(): KtFormValues {
+  const values: KtFormValues = {}
+  for (let i = 0; i < handles.value.length; i++) {
+    const item = handles.value[i]
+    const name = item.getName()
+    if (name != '') values[name] = item.getValue()
+  }
+  return values
+}
+
+function getValidationStatus(): Record<string, string> {
+  const result: Record<string, string> = {}
+  for (let i = 0; i < handles.value.length; i++) {
+    const item = handles.value[i]
+    result[item.getName()] = item.getStatus()
+  }
+  return result
+}
+
+function scrollToField(name: string): void {
+  const target = handles.value.find((item: KtFieldHandle): boolean => item.getName() == name)
+  if (target == null) return
+  const id = target.getElementId()
+  try {
+    const query = uni.createSelectorQuery()
+    query.select('#' + id).boundingClientRect()
+    query.selectViewport().scrollOffset()
+    query.exec((res: any[]) => {
+      const rect = res != null && res.length > 0 ? res[0] : null
+      const viewport = res != null && res.length > 1 ? res[1] : null
+      if (rect == null) return
+      const currentScroll = viewport != null && viewport.scrollTop != null ? viewport.scrollTop : 0
+      const top = currentScroll + (rect.top != null ? rect.top : 0) - 12
+      try {
+        uni.pageScrollTo({ scrollTop: top > 0 ? top : 0, duration: 0 })
+      } catch (e) {
+        // ignore: unsupported platform
+      }
+    })
+  } catch (e) {
+    // ignore: selector query / pageScrollTo unsupported
+  }
+}
+
+async function submit(): Promise<void> {
+  const result = await validate()
+  const values = getValues()
+  if (result.valid) {
+    emit('submit', values)
+    return
+  }
+  emit('failed', { values, errors: result.errors })
+  if (props.scrollToError && result.errors.length > 0) {
+    scrollToField(result.errors[0].name)
+  }
+}
+
+defineExpose({
+  validate,
+  resetValidation,
+  submit,
+  getValues,
+  scrollToField,
+  getValidationStatus
+})
+
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+</script>
+
+<template>
+  <view class="kt-form" :class="rootClass" :style="customStyle">
+    <slot></slot>
+  </view>
+</template>
+
+<style>
+  .kt-form {
+    display: flex;
+    flex-direction: column;
+  }
+</style>

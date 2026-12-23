@@ -46,6 +46,10 @@ function openPage(path: string): void {
       <kt-cell :title="t('ui.129')" :label="t('ui.130')" is-link @click="openPage('/pages/tabbar/index')" />
     </kt-cell-group>
 
+    <kt-cell-group :title="t('ui.335')">
+      <kt-cell :title="t('ui.333')" :label="t('ui.334')" is-link @click="openPage('/pages/form/index')" />
+    </kt-cell-group>
+
     <view class="home-tip">
       <text class="demo-note">{{ t('ui.087') }}</text>
     </view>

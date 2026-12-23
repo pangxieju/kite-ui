@@ -101,3 +101,32 @@ export type { KtTabsProps, KtTabsType, KtTabItemMeta } from './components/kt-tab
 export type { KtTabProps } from './components/kt-tab/types'
 export type { KtTabbarProps } from './components/kt-tabbar/types'
 export type { KtTabbarItemProps } from './components/kt-tabbar-item/types'
+
+export type {
+  KtFieldProps,
+  KtFieldRule,
+  KtFieldType,
+  KtFieldSize,
+  KtFieldLabelAlign,
+  KtFieldTextAlign,
+  KtFieldClearTrigger,
+  KtFieldValidateTrigger,
+  KtFieldValidateStatus,
+  KtFieldValidateError,
+  KtFieldValidator,
+  KtFieldAsyncValidator
+} from './components/kt-field/types'
+export type {
+  KtFormProps,
+  KtFormValues,
+  KtFormValidateResult,
+  KtFormFailedPayload,
+  KtFormContext,
+  KtFieldHandle
+} from './components/kt-form/types'
+export type {
+  KtInputProps,
+  KtInputType,
+  KtInputSize,
+  KtInputClearTrigger
+} from './components/kt-input/types'

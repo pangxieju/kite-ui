@@ -11,6 +11,22 @@
 // longer phrase.
 
 const CODE_EN = {
+  请输入用户名: "Enter your username",
+  请输入密码: "Enter your password",
+  请输入备注: "Enter a remark",
+  请输入验证码: "Enter the code",
+  请输入手机号: "Enter your phone number",
+  邮箱格式不正确: "Invalid email address",
+  手机号格式不正确: "Invalid phone number",
+  用户名: "Username",
+  密码: "Password",
+  备注: "Remark",
+  验证码: "Code",
+  手机号: "Phone",
+  邮箱: "Email",
+  搜索内容: "Search content",
+  当前输入: "Current input",
+  发送: "Send",
   "三行省略：这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证三行省略号效果":
     "Three-line ellipsis: a very long text used to verify the three-line ellipsis effect",
   "两行省略：这是一段很长很长很长很长很长很长很长很长很长的文本，用于验证两行省略号效果":

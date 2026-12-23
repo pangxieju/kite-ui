@@ -134,6 +134,12 @@
       "style": {
         "navigationBarTitleText": "PullRefresh"
       }
+    },
+    {
+      "path": "pages/form/index",
+      "style": {
+        "navigationBarTitleText": "Form"
+      }
     }
   ],
   "globalStyle": {

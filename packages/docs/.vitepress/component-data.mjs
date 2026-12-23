@@ -114,6 +114,120 @@ export const KITE_COMPONENTS = [
     compatNotes: {},
   },
   {
+    id: "form",
+    name: "Form",
+    zh: "表单",
+    tags: ["<kt-form>"],
+    category: "form",
+    summary:
+      "表单容器：provide 上下文、Field 注册、统一 validate / resetValidation / submit / getValues / scrollToField，并派发 submit / failed。",
+    apiTypes: ["kt-form/types.ts"],
+    example: `<kt-form ref="formRef" :show-error="true" @submit="onSubmit" @failed="onFailed">
+  <kt-field v-model="name" name="name" label="用户名" :rules="nameRules" />
+  <kt-field v-model="phone" name="phone" label="手机号" :rules="phoneRules" />
+</kt-form>
+<kt-button type="primary" @click="submit">提交</kt-button>`,
+    events: [
+      [
+        "submit",
+        "(values: Record<string, string>) => void",
+        "全部校验通过后派发，values 只含 name 非空的 Field",
+      ],
+      [
+        "failed",
+        "(payload: { values, errors }) => void",
+        "校验失败后派发，errors 按 Field 注册顺序",
+      ],
+    ],
+    slots: [["default", "放置 kt-field 等子内容（Form 不渲染额外容器 / 卡片 / padding）"]],
+    methods: [
+      ["validate(name?): Promise<{ valid, errors }>", "校验全部或指定 name 的 Field（不 reject）"],
+      ["resetValidation(name?): void", "清除指定 / 全部 Field 的校验状态与错误"],
+      ["submit(): Promise<void>", "收集 values → 校验 → 派发 submit / failed"],
+      ["getValues(): Record<string, string>", "获取所有具名 Field 的当前值"],
+      ["scrollToField(name): void", "滚动到指定 Field（异步，unsupported 端 no-op）"],
+      ["getValidationStatus(): Record<string, string>", "按 name 返回校验状态"],
+    ],
+    cssVars: [],
+    demoPage: "/pages/form/index",
+    webH5Accepted: false,
+    compatNotes: {
+      全部: "异步校验 Promise 与 scrollToField 的 selector query / pageScrollTo 逐端真机验证",
+    },
+  },
+  {
+    id: "field",
+    name: "Field",
+    zh: "输入框",
+    tags: ["<kt-field>"],
+    category: "form",
+    summary:
+      "表单输入行：原生 input/textarea，label / 必填 / clear / 字数 / 错误 / rules 校验，ref 暴露 validate / resetValidation，#extra 行尾插槽。",
+    apiTypes: ["kt-field/types.ts"],
+    example: `<kt-field v-model="username" label="用户名" placeholder="请输入用户名" clearable />
+<kt-field v-model="remark" type="textarea" label="备注" :maxlength="50" show-word-limit :autosize="true" />`,
+    events: [
+      ["update:modelValue", "(value: string) => void", "输入变化 / 清除后派发"],
+      ["focus", "(value: string) => void", "聚焦（传当前值）"],
+      ["blur", "(value: string) => void", "失焦（传当前值）"],
+      ["clear", "() => void", "点击清除后派发"],
+      ["clickLeftIcon", "(value: string) => void", "点击左图标"],
+      ["clickRightIcon", "(value: string) => void", "点击右图标"],
+    ],
+    slots: [
+      ["label", "替换标签内容"],
+      ["input", "替换默认输入控件（输入区 14/24 与错误色由使用方负责）"],
+      ["left-icon", "自定义左图标区域"],
+      ["right-icon", "自定义右图标区域"],
+      ["button", "输入区右侧按钮（左内边距 8px）"],
+      ["extra", "行尾附加区域（value 列之后，垂直居中，与 value 列间距 8px）"],
+    ],
+    methods: [
+      [
+        "validate(rules?): Promise<string>",
+        "执行 rules/validator/asyncValidator，返回错误文案（'' 通过）",
+      ],
+      ["resetValidation(): void", "清除校验状态与错误"],
+      [
+        "getValidationStatus(): KtFieldValidateStatus",
+        "当前校验状态 unvalidated / passed / failed",
+      ],
+      ["getValue(): string", "当前值"],
+    ],
+    cssVars: [],
+    demoPage: "/pages/form/index",
+    webH5Accepted: false,
+    compatNotes: {
+      全部: "原生 input/textarea 键盘类型、placeholder 错误色与 asyncValidator（Promise prop）逐端真机验证",
+    },
+  },
+  {
+    id: "input",
+    name: "Input",
+    zh: "输入框（轻量）",
+    tags: ["<kt-input>"],
+    category: "form",
+    summary:
+      "kt-field 的薄封装：转发 input 子集 props 与 update:modelValue / focus / blur / clear / 左右图标点击，无 label / rules / 校验 / 错误。",
+    apiTypes: ["kt-input/types.ts"],
+    example: `<kt-input v-model="keyword" placeholder="搜索内容" left-icon="search" clearable />`,
+    events: [
+      ["update:modelValue", "(value: string) => void", "输入变化 / 清除后派发"],
+      ["focus", "(value: string) => void", "聚焦"],
+      ["blur", "(value: string) => void", "失焦"],
+      ["clear", "() => void", "点击清除"],
+      ["clickLeftIcon", "(value: string) => void", "点击左图标"],
+      ["clickRightIcon", "(value: string) => void", "点击右图标"],
+    ],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/form/index",
+    webH5Accepted: false,
+    compatNotes: {
+      全部: "复用 kt-field 原生输入，键盘类型与 clear 图标逐端真机验证",
+    },
+  },
+  {
     id: "icon",
     name: "Icon",
     zh: "图标",
@@ -843,6 +957,9 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
 const DEMO_MAP = {
   button: ["button", "button"],
   cell: ["cell", "cell"],
+  form: ["form", "form"],
+  field: ["form", "field"],
+  input: ["form", "input"],
   icon: ["icon", "icon"],
   popup: ["popup", "popup"],
   "row-col": ["layout", "row-col"],
@@ -903,6 +1020,9 @@ KITE_COMPONENTS.push({
 const KITE_ORDER = [
   "button",
   "cell",
+  "form",
+  "field",
+  "input",
   "config-provider",
   "icon",
   "image",
@@ -1002,6 +1122,28 @@ export const KITE_DIFFS = {
     {
       no: 18,
       text: "页面/scroll-view 滚动位置异步读取（selectViewport/scrollOffset）；success 文案展示时长走 success-duration",
+    },
+  ],
+  form: [
+    {
+      no: 19,
+      text: "validate(name?) 返回 Promise<{ valid, errors }> 且不 reject；name 仅支持单字符串；无 colon / scrollToErrorPosition / submitOnEnter；required 仅 boolean（星号由 rules.required 推导）；scrollToError 固定顶部余量 12px",
+    },
+  ],
+  field: [
+    {
+      no: 20,
+      text: "rules 为纯数据规则：pattern 用字符串（无 flags）、message 仅字符串、trigger 单枚举或 'all'、无 formatter；自定义校验拆为独立 validator（同步 string→string）与 asyncValidator（Promise<string>），返回 '' 通过 / 非空错误；disabled/readonly 与 Form 取 OR，showErrorMessage 取 AND",
+    },
+    {
+      no: 21,
+      text: "modelValue 固定 string；autosize 仅 boolean + autosizeMinHeight/MaxHeight；focus/blur 事件传当前 string 值而非原生 Event；clearIcon 默认 close（Vant clear 为圆形×，首期用 close 可覆盖）；不实现 keypress/startValidate/endValidate/clickInput",
+    },
+  ],
+  input: [
+    {
+      no: 22,
+      text: "kt-input 为 kt-field 的薄封装（无 label / rules / 校验 / 错误），只转发 input 子集 props 与 update:modelValue/focus/blur/clear/左右图标点击；不暴露 name / label / rules / error / validator",
     },
   ],
 };
