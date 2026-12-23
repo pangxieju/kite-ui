@@ -102,7 +102,8 @@ const git = (args, cwd = root, allowFail = false) => {
 };
 
 const sourceCommit = git(["rev-parse", "--short", "HEAD"]).stdout.trim();
-const sourceBranch = git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout.trim();
+const headBranch = git(["rev-parse", "--abbrev-ref", "HEAD"]).stdout.trim();
+const sourceBranch = headBranch === "HEAD" ? "main" : headBranch;
 
 // 清理旧 worktree
 if (fs.existsSync(worktreeDir)) {

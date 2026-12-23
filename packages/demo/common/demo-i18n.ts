@@ -538,8 +538,8 @@ export const DEMO_I18N: Record<string, DemoMessages> = {
     "block.display.text-clamp-2.desc": "ellipsis + rows=2；超过两行显示省略号（不支持 max-lines 的端降级单行）",
     "block.display.text-clamp-3.title": "三行省略",
     "block.display.text-clamp-3.desc": "ellipsis + rows=3；超过三行显示省略号（不支持 max-lines 的端降级单行）",
-    "ui.269": "两行省略：这是一段很长很长很长很长很长很长很长很长很长的文本，用于验证两行省略号效果",
-    "ui.270": "三行省略：这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证三行省略号效果",
+    "ui.271": "两行省略：这是一段很长很长很长很长很长很长很长很长很长的文本，用于验证两行省略号效果",
+    "ui.272": "三行省略：这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证三行省略号效果",
 
   },
   "en-US": {
@@ -1066,8 +1066,8 @@ export const DEMO_I18N: Record<string, DemoMessages> = {
     "block.display.text-clamp-2.desc": "`ellipsis` + rows=2 truncates after two lines (degrades to single-line where max-lines is unsupported).",
     "block.display.text-clamp-3.title": "Three-line ellipsis",
     "block.display.text-clamp-3.desc": "`ellipsis` + rows=3 truncates after three lines (degrades to single-line where max-lines is unsupported).",
-    "ui.269": "Two-line ellipsis: this is a long, long, long, long, long, long, long, long text for validating the two-line ellipsis effect",
-    "ui.270": "Three-line ellipsis: this is a long, long, long, long, long, long, long, long, long, long text for validating the three-line ellipsis effect",
+    "ui.271": "Two-line ellipsis: this is a long, long, long, long, long, long, long, long text for validating the two-line ellipsis effect",
+    "ui.272": "Three-line ellipsis: this is a long, long, long, long, long, long, long, long, long, long text for validating the three-line ellipsis effect",
 
   },
 }
