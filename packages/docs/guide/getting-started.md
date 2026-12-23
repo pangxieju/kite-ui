@@ -1,6 +1,6 @@
 # 快速开始
 
-本页介绍如何在 uni-app X 工程中接入 Kite UI。组件真源位于仓库 `packages/components/uni_modules/kite-ui`；首期 **20 个组件**与 P0 基座代码已全部实现并通过静态检查，**五端真机验收进行中**，全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**。组件清单见 [组件总览](/components/)，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。
+本页介绍如何在 uni-app X 工程中接入 Kite UI。组件真源位于仓库 `packages/components/uni_modules/kite-ui`；首期 **20 个组件**与 P0 基座代码已全部实现并通过静态检查，**Web/H5 已按构建 `06ed65c` 验收（已验收 A；Space 为 B），其余四端仍待真机实测**，全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**。组件清单见 [组件总览](/components/)，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。
 
 ## 环境要求 {#requirements}
 

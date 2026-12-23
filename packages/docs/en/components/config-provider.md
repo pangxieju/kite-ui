@@ -149,14 +149,14 @@ See [Theming](/en/guide/theming) for the complete token table.
 
 ## Five-platform compatibility {#compatibility}
 
-The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".
+The single source of truth for status is `packages/components/COMPATIBILITY.md`. Web / H5 is accepted against build `06ed65c` (2026-12-23, Chromium 153 headless 360×900 DPR1, sampling 320/390/520): 15 cases, 14 A + 1 P2, no FAIL. Android / iOS / HarmonyOS next / WeChat Mini Program remain "implemented, pending device acceptance" and must not be marked "passed" before device testing.
 
 | Platform            | Status                                 | Differences / Notes                                                                                                                                      |
 | ------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Android             | Implemented, pending device acceptance | Theme switching relies on system theme events (onAppThemeChange / onHostThemeChange); platforms without support keep explicit light/dark switching only. |
 | iOS                 | Implemented, pending device acceptance | Theme switching relies on system theme events (onAppThemeChange / onHostThemeChange); platforms without support keep explicit light/dark switching only. |
 | HarmonyOS next      | Implemented, pending device acceptance | Theme switching relies on system theme events (onAppThemeChange / onHostThemeChange); platforms without support keep explicit light/dark switching only. |
-| Web / H5            | Implemented, pending device acceptance | Theme switching relies on system theme events (onAppThemeChange / onHostThemeChange); platforms without support keep explicit light/dark switching only. |
+| Web / H5            | Accepted A (06ed65c)                   | Theme switching relies on system theme events (onAppThemeChange / onHostThemeChange); platforms without support keep explicit light/dark switching only. |
 | WeChat Mini Program | Implemented, pending device acceptance | Theme switching relies on system theme events (onAppThemeChange / onHostThemeChange); platforms without support keep explicit light/dark switching only. |
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).

@@ -2,7 +2,7 @@
 
 配套文档：`docs/compatibility/acceptance.md`（验收流程与记录表）、`packages/docs/compatibility.md`（文档站兼容性矩阵）、`packages/components/README.md`「与 Vant 4 的 API 差异（首期）」。
 
-当前状态：首期 20 个组件代码已全部实现；`pnpm check:components` 81 源文件 0 错；demo 的微信小程序编译已通过（HBuilderX 5.39，2026-12）。**逐端真机/浏览器行为尚未验收**，文档矩阵统一写「待真机验证（代码已实现）」，不得写「已通过」。
+当前状态：首期 20 个组件代码已全部实现；`pnpm check:components` 81 源文件 0 错；demo 的微信小程序编译已通过（HBuilderX 5.39，2026-12）。**Web/H5 已按构建 `06ed65c`（2026-12-23）完成抽验并签收（15 项 14 A + 1 P2、无 FAIL）**；**Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**，这些端在文档矩阵统一写「待真机验证（代码已实现）」，不得写「已通过」。H5 验收的基线、机型与证据要点见 `docs/compatibility/acceptance.md` 第 5 节与 `packages/docs/compatibility.md`。
 
 ## 1. 回填口径（谁、往哪填、填什么）
 
@@ -20,6 +20,7 @@
 2. B 级必须写清：哪一端、什么现象、降级/规避方式（如 sticky 不支持 → 降级普通流式）。
 3. 失败项保留原始报错文本（含 HBuilderX 版本、端、基础库版本、demo 页面路径），修复后重新验收再改等级。
 4. 任何一端的 1px 边框/字号/间距视觉偏差记 B 级并在「差异说明」写明，不影响主流程。
+5. Web/H5 已按构建 `06ed65c`（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）验收为已验收（A，Space 为 B——P2 容器 computed=flex 已知差异）；Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测，不得回填为已验。
 
 ## 2. 全局能力实测单（C1–C19）
 

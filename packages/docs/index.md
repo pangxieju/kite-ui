@@ -38,7 +38,7 @@ features:
 
 Kite UI 是面向 <span class="kt-nowrap">uni-app X</span> 的移动端 UI 组件库。它为使用 <span class="kt-nowrap">uni-app X</span> 的团队与个人开发者提供一套 **Vant 4 风格**、**类型友好**、**五端兼容性可查** 的组件与设计 token。
 
-> 当前状态：首期 **20 个基础组件 + ConfigProvider** 代码已全部实现，通过 `pnpm check:components` 静态检查，demo 微信小程序编译已通过；**五端真机验收进行中**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。
+> 当前状态：首期 **20 个基础组件 + ConfigProvider** 代码已全部实现，通过 `pnpm check:components` 静态检查，demo 微信小程序编译已通过；**Web/H5 已按构建 `06ed65c`（2026-12-23）完成抽验并签收（已验收 A；Space 为 B），Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。
 
 ## 特性 {#features}
 

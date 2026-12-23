@@ -193,14 +193,14 @@ See [Theming](/en/guide/theming) for the complete token table.
 
 ## Five-platform compatibility {#compatibility}
 
-The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".
+The single source of truth for status is `packages/components/COMPATIBILITY.md`. Web / H5 is accepted against build `06ed65c` (2026-12-23, Chromium 153 headless 360×900 DPR1, sampling 320/390/520): 15 cases, 14 A + 1 P2, no FAIL. Android / iOS / HarmonyOS next / WeChat Mini Program remain "implemented, pending device acceptance" and must not be marked "passed" before device testing.
 
 | Platform            | Status                                 | Differences / Notes                                                                                                                                                          |
 | ------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Android             | Implemented, pending device acceptance | Functional API needs a &lt;kt-notify&gt;&lt;/kt-notify&gt; host mounted on the current page; safe area, overlay and setTimeout timing need per-platform device verification. |
 | iOS                 | Implemented, pending device acceptance | Functional API needs a &lt;kt-notify&gt;&lt;/kt-notify&gt; host mounted on the current page; safe area, overlay and setTimeout timing need per-platform device verification. |
 | HarmonyOS next      | Implemented, pending device acceptance | Functional API needs a &lt;kt-notify&gt;&lt;/kt-notify&gt; host mounted on the current page; safe area, overlay and setTimeout timing need per-platform device verification. |
-| Web / H5            | Implemented, pending device acceptance | Functional API needs a &lt;kt-notify&gt;&lt;/kt-notify&gt; host mounted on the current page; safe area, overlay and setTimeout timing need per-platform device verification. |
+| Web / H5            | Accepted A (06ed65c)                   | Functional API needs a &lt;kt-notify&gt;&lt;/kt-notify&gt; host mounted on the current page; safe area, overlay and setTimeout timing need per-platform device verification. |
 | WeChat Mini Program | Implemented, pending device acceptance | Functional API needs a &lt;kt-notify&gt;&lt;/kt-notify&gt; host mounted on the current page; safe area, overlay and setTimeout timing need per-platform device verification. |
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).

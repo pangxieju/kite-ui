@@ -163,14 +163,14 @@ _None_
 
 ## 五端兼容性 {#compatibility}
 
-状态唯一来源为 `packages/components/COMPATIBILITY.md`；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
+状态唯一来源为 `packages/components/COMPATIBILITY.md`。Web/H5 已按构建 `06ed65c` 验收（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）：15 项用例 14 A + 1 P2、无 FAIL；Android / iOS / 鸿蒙 next / 微信小程序仍为「代码已实现，待真机验收」，真机验收前不得写“已通过”。
 
 | 端             | 状态                   | 差异 / 说明                                              |
 | -------------- | ---------------------- | -------------------------------------------------------- |
 | Android        | 代码已实现，待真机验收 | gutter 使用行负边距 + 列左右 padding，负边距逐端真机验证 |
 | iOS            | 代码已实现，待真机验收 | gutter 使用行负边距 + 列左右 padding，负边距逐端真机验证 |
 | HarmonyOS next | 代码已实现，待真机验收 | gutter 使用行负边距 + 列左右 padding，负边距逐端真机验证 |
-| Web / H5       | 代码已实现，待真机验收 | gutter 使用行负边距 + 列左右 padding，负边距逐端真机验证 |
+| Web / H5       | 已验收 A（06ed65c）    | gutter 使用行负边距 + 列左右 padding，负边距逐端真机验证 |
 | 微信小程序     | 代码已实现，待真机验收 | gutter 使用行负边距 + 列左右 padding，负边距逐端真机验证 |
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
