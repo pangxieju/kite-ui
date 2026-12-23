@@ -60,12 +60,12 @@ function logEvent(name: string): void {
 
     <demo-block title-key="block.popup.closeable.title" desc-key="block.popup.closeable.desc" block-id="closeable">
       <view class="demo-row">
-        <view class="demo-item"><kt-button @click="closeableShow = true">{{ t('ui.224') }}</kt-button></view>
+        <view class="demo-item"><kt-button @click="closeableShow = true">{{ t('ui.269') }}</kt-button></view>
       </view>
       <kt-popup v-model:show="closeableShow" position="center" :round="true" closeable @close="logEvent('closeable close')">
         <view class="popup-panel">
-          <text class="popup-panel-title">{{ t('ui.224') }}</text>
-          <text class="demo-note">{{ t('ui.225') }}</text>
+          <text class="popup-panel-title">{{ t('ui.269') }}</text>
+          <text class="demo-note">{{ t('ui.270') }}</text>
         </view>
       </kt-popup>
     </demo-block>

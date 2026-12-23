@@ -48,6 +48,15 @@ Stage C components:
 | `<kt-tabs>` / `<kt-tab>` | `components/kt-tabs`, `components/kt-tab` | tabs register metadata; `lazyRender`; `sticky`; custom `color`; equal-width labels (no sliding indicator), dot/disabled |
 | `<kt-tabbar>` / `<kt-tabbar-item>` | `components/kt-tabbar`, `components/kt-tabbar-item` | fixed bottom + placeholder, `safe-area-inset-bottom`, `beforeChange`, `dot`/`badge`; no route mode in v1 |
 
+Phase 2 widgets:
+
+| Tag | Folder | Functional API | Notes |
+| --- | --- | --- | --- |
+| `<kt-loading>` | `components/kt-loading` | — | `circular` / `spinner` / `dots`, `size`/`color`/`text`, `vertical`; reuses the kt-icon ring style for `circular` |
+| `<kt-skeleton>` | `components/kt-skeleton` | — | merges Vant Skeleton/Title/Avatar/Paragraph/Image into props and slots; opacity-only animation |
+| `<kt-notify>` | `components/kt-notify` | `showNotify` / `closeNotify` / `setNotifyDefaultOptions` / `resetNotifyDefaultOptions` | top/bottom bar; functional API needs a page-mounted host like Toast |
+| `<kt-action-sheet>` | `components/kt-action-sheet` | — | bottom sheet built on `<kt-popup>`; options, description, cancel, overlay and bottom safe area |
+
 ## Usage
 
 1. Copy `packages/components/uni_modules/kite-ui` into your project's `uni_modules/` (or install `@kite-ui/uni` once the npm mirror is verified on your HBuilderX version).
@@ -73,9 +82,9 @@ Stage C components:
 
 4. Style with tokens only (`var(--kt-*)`), never hard-coded colors/radius/font sizes.
 
-### Functional Toast / Dialog
+### Functional Toast / Dialog / Notify
 
-uni-app x has no app-wide view layer, so there is no implicit global mount point. Mount one `<kt-toast></kt-toast>` and/or `<kt-dialog></kt-dialog>` on every page that calls `showToast()` / `showDialog()` / `showConfirmDialog()`. Both hosts read the shared reactive state in `composables/toast.ts` and `composables/dialog.ts`; component mode (`v-model:show`) and functional mode can share the same `<kt-dialog>` tag (`props.show` wins when bound).
+uni-app x has no app-wide view layer, so there is no implicit global mount point. Mount one `<kt-toast></kt-toast>`, `<kt-dialog></kt-dialog>` and/or `<kt-notify></kt-notify>` on every page that calls `showToast()` / `showDialog()` / `showConfirmDialog()` / `showNotify()`. The hosts read shared reactive state in `composables/toast.ts`, `composables/dialog.ts` and `composables/notify.ts`; component mode (`v-model:show`) and functional mode can share the same tag (`props.show` wins when bound).
 
 ### Icons
 
@@ -123,6 +132,10 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 10 | Empty 默认插画 | 内置 Vant 空态插画 | 内置自绘默认插画 120×120（`static/empty/empty-light/dark@3x.png`），按 ConfigProvider 解析后的亮/暗主题切换，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换 | 产品/设计要求自有默认插画，不沿用 Vant 空态图；暗色需换图而非滤镜（filter 跨端不可靠） | 保持；新增插画走 issue |
 | 11 | Tabs 手势切换（swipeable） | 支持左右滑动手势切换标签与内容 | 首期不做，仅点击切换；`animated` 过渡未实现 | 手势冲突与跨端事件差异大，首期保证点击切换稳定 | 二期 issue：swipeable + animated（配合 scroll-view 标题栏一起评估） |
 | 12 | Popup 关闭图标位置 | 支持 `closeable` / `close-icon` / `close-icon-position` | 支持 `closeable` / `close-icon`（默认 `close`）；关闭图标固定右上角，不提供 `close-icon-position` | 首个 UI 验收版本按设计固定右上角，减少跨端绝对定位差异 | 二期如需自定义关闭图标位置再评估 |
+| 13 | Loading 类型与实现 | `type` 仅 `circular` / `spinner`，`circular` 用 SVG 圆环，文案仅默认插槽 | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG） | issue #1 要求 dots 与 text；uni-app X 各端 SVG 动画一致性风险高，边框圆环五端更稳 | 保持；如需 SVG 圆环可后续按端评估 |
+| 14 | Skeleton 子组件形态 | Title / Avatar / Paragraph / Image 为独立子组件，`row-width` 支持数组 | 合并为单个 `kt-skeleton` 的 props（title / avatar / image / paragraph / row-width 等）与具名插槽；`row-width` 仅单值；动画仅 opacity | uni-app X 无全局子组件注册机制，单组件接入成本低且避免数组/标量联合 props 风险；issue #2 要求 opacity 动效 | 保持；需要逐行不同宽度可用 `#row` 插槽 |
+| 15 | Notify 宿主与扩展属性 | 函数式全局挂载实例，`lock-scroll` / `teleport` / `z-index` 等属性 | 函数式 API 需当前页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay` / `close-on-click-overlay`；不提供 `lock-scroll` / `teleport` / `z-index` | uni-app X 无全局视图层，与 Toast/Dialog 统一采用页面宿主；issue #3 要求安全区适配 | 保持；安全区需真机实测后按端微调 |
+| 16 | ActionSheet 实现与属性 | 独立 Popup/Overlay，支持 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index` | 复用 `<kt-popup>` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集） | issue #4 要求复用 Popup/Overlay；uni-app X 无 teleport/全局滚动锁能力，页面内宿主更稳 | 保持；需要的属性通过 ConfigProvider / custom-style 兜底 |
 
 ## Verification status (honest)
 
@@ -156,6 +169,7 @@ packages/components/uni_modules/kite-ui/
     config.ts                   global reactive config (theme / locale / zIndexBase)
     toast.ts                    reactive toast state + showToast(...) / closeToast()
     dialog.ts                   reactive dialog state + showDialog(...) / showConfirmDialog()
+    notify.ts                   reactive notify state + showNotify(...) / closeNotify()
   components/
     kt-config-provider/
     kt-button/
@@ -165,6 +179,10 @@ packages/components/uni_modules/kite-ui/
     kt-popup/
     kt-toast/
     kt-dialog/
+    kt-loading/
+    kt-skeleton/
+    kt-notify/
+    kt-action-sheet/
   static/fonts/kt-icon.ttf
 ```
 
@@ -172,5 +190,5 @@ packages/components/uni_modules/kite-ui/
 
 - `<kt-config-provider>` updates a module-level global config, so one provider per app is the expected setup.
 - Popup/Dialog do not implement scroll locking or focus trapping (not reliable across uni-app x platforms); document per-platform behavior.
-- Toast/Dialog close timers rely on `setTimeout`; verify when the page is backgrounded.
+- Toast/Dialog/Notify close timers rely on `setTimeout`; verify when the page is backgrounded.
 - `z-index` values are literals matching the token table (`--kt-z-index-*` documents intent); CSS `var()` in `z-index` is not used because support is uncertain.

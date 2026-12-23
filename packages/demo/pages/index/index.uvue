@@ -21,6 +21,9 @@ function openPage(path: string): void {
 
     <kt-cell-group :title="t('ui.107')">
       <kt-cell :title="t('ui.108')" :label="t('ui.109')" is-link @click="openPage('/pages/dialog/index')" />
+      <kt-cell :title="t('ui.231')" :label="t('ui.232')" is-link @click="openPage('/pages/loading/index')" />
+      <kt-cell :title="t('ui.250')" :label="t('ui.251')" is-link @click="openPage('/pages/notify/index')" />
+      <kt-cell :title="t('ui.267')" :label="t('ui.268')" is-link @click="openPage('/pages/action-sheet/index')" />
     </kt-cell-group>
 
     <kt-cell-group :title="t('ui.110')">
@@ -28,6 +31,7 @@ function openPage(path: string): void {
       <kt-cell :title="t('ui.112')" :label="t('ui.113')" is-link @click="openPage('/pages/collapse/index')" />
       <kt-cell :title="t('ui.063')" :label="t('ui.114')" is-link @click="openPage('/pages/display/index')" />
       <kt-cell :title="t('ui.115')" :label="t('ui.116')" is-link @click="openPage('/pages/media/index')" />
+      <kt-cell :title="t('ui.235')" :label="t('ui.236')" is-link @click="openPage('/pages/skeleton/index')" />
       <kt-cell :title="t('ui.117')" :label="t('ui.118')" is-link @click="openPage('/pages/nav/index')" />
       <kt-cell :title="t('ui.065')" :label="t('ui.119')" is-link @click="openPage('/pages/display/index')" />
       <kt-cell :title="t('ui.120')" :label="t('ui.121')" is-link @click="openPage('/pages/display/index')" />

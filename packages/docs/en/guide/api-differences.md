@@ -6,20 +6,24 @@ Phase 1 takes uni-app X (Android / iOS / HarmonyOS next / Web / WeChat Mini Prog
 
 ## Differences {#diff-table}
 
-| #   | Difference                    | Summary                                                                                                                     |
-| --- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Collapse `v-model`            | Always `string[]` (accordion keeps one entry but still uses an array)                                                       |
-| 2   | Tabs / Tabbar `v-model` names | Always `string`                                                                                                             |
-| 3   | Tabs layout and indicator     | Equal widths, no horizontal scroll, no sliding indicator (0.2s opacity fade), line style only, no swipeable (B level)       |
-| 4   | Tabbar mode                   | `v-model` controlled only, no `route` mode; `fixed` and `placeholder` default to true                                       |
-| 5   | NavBar height                 | Fixed 46px, no dynamic measurement or scroll gradient                                                                       |
-| 6   | Sticky                        | `position: sticky`; unsupported platforms degrade to normal flow (B level)                                                  |
-| 7   | Grid square and borders       | `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are a frame plus item borders                      |
-| 8   | Space spacing                 | flex + CSS `gap`; App steam mode requires HBuilderX >= 5.33                                                                 |
-| 9   | Typography ellipsis           | Single-line `ellipsis` only; multiple lines wrap as-is; `type` is a single value                                            |
-| 10  | Empty illustration            | Custom 120×120 illustration that switches light/dark assets with the theme (no CSS filter); replace with `image` / `#image` |
-| 11  | Tabs gesture switching        | Not implemented in phase 1 (tap only)                                                                                       |
-| 12  | Popup close icon position     | Supports closeable / close-icon; the close icon is fixed to the top-right corner without close-icon-position                |
+| #   | Difference                       | Summary                                                                                                                     |
+| --- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Collapse `v-model`               | Always `string[]` (accordion keeps one entry but still uses an array)                                                       |
+| 2   | Tabs / Tabbar `v-model` names    | Always `string`                                                                                                             |
+| 3   | Tabs layout and indicator        | Equal widths, no horizontal scroll, no sliding indicator (0.2s opacity fade), line style only, no swipeable (B level)       |
+| 4   | Tabbar mode                      | `v-model` controlled only, no `route` mode; `fixed` and `placeholder` default to true                                       |
+| 5   | NavBar height                    | Fixed 46px, no dynamic measurement or scroll gradient                                                                       |
+| 6   | Sticky                           | `position: sticky`; unsupported platforms degrade to normal flow (B level)                                                  |
+| 7   | Grid square and borders          | `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are a frame plus item borders                      |
+| 8   | Space spacing                    | flex + CSS `gap`; App steam mode requires HBuilderX >= 5.33                                                                 |
+| 9   | Typography ellipsis              | Single-line `ellipsis` only; multiple lines wrap as-is; `type` is a single value                                            |
+| 10  | Empty illustration               | Custom 120×120 illustration that switches light/dark assets with the theme (no CSS filter); replace with `image` / `#image` |
+| 11  | Tabs gesture switching           | Not implemented in phase 1 (tap only)                                                                                       |
+| 12  | Popup close icon position        | Supports closeable / close-icon; the close icon is fixed to the top-right corner without close-icon-position                |
+| 13  | Loading types and implementation | Adds `dots` and `text`; `circular` reuses the kt-icon ring style (border rotation, no SVG)                                  |
+| 14  | Skeleton component shape         | Merges Title/Avatar/Paragraph/Image into one component's props and slots; `row-width` single value; opacity animation only  |
+| 15  | Notify host and extensions       | Functional API needs a page host; adds `safe-area-inset-top` and optional `overlay`; no `lock-scroll`/`teleport`/`z-index`  |
+| 16  | ActionSheet implementation       | Reuses kt-popup; no `teleport`/`lock-scroll`/`close-on-popstate`/`before-close`/`z-index`; `close-icon` defaults to close   |
 
 > Disagree with an entry or want it in phase 2? Open a [GitHub issue](https://github.com/pangxieju/kite-ui/issues) (phase-2 follow-ups are tracked in issues #17–#22).
 

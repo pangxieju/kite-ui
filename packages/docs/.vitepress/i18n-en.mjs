@@ -360,6 +360,70 @@ export const DEMO_EN = {
     title: "Theme variables",
     desc: "theme-vars overrides any --kt-* token for the subtree.",
   },
+  "loading.type": {
+    title: "Loading types",
+    desc: "circular (default, reuses the kt-icon ring style) / spinner (12 lines) / dots (Kite extension).",
+  },
+  "loading.text": {
+    title: "Text and layout",
+    desc: "Use the text prop or the default slot; vertical stacks the spinner above the text.",
+  },
+  "loading.color": {
+    title: "Size and color",
+    desc: "size sets width and height; color overrides the spinner, text-color controls the text separately.",
+  },
+  "loading.usage": {
+    title: "Inline usage",
+    desc: "Drop it inside buttons, lists or pages; dark mode follows the --kt-* tokens automatically.",
+  },
+  "skeleton.basic": {
+    title: "Basic usage",
+    desc: "title + row=3 makes the last row 60% wide by default; round enables pill corners.",
+  },
+  "skeleton.avatar": {
+    title: "Avatar and rows",
+    desc: "avatar + avatar-size + avatar-shape; content gets 8px top padding when an avatar is shown.",
+  },
+  "skeleton.image": {
+    title: "Image placeholder",
+    desc: "image shows a 96×96 image placeholder with the built-in icon; image-shape=round uses 24px radius.",
+  },
+  "skeleton.loading": {
+    title: "Loading switch",
+    desc: "loading=true shows the skeleton, loading=false renders the default slot; animate can be toggled.",
+  },
+  "notify.type": {
+    title: "Notify types",
+    desc: "primary / success / danger (default) / warning; showNotify accepts a string or an options object.",
+  },
+  "notify.position": {
+    title: "Position and duration",
+    desc: "position=bottom slides in from the bottom; duration sets auto-close ms, 0 stays open until closeNotify.",
+  },
+  "notify.custom": {
+    title: "Custom color",
+    desc: "color sets the text color; background overrides the type background.",
+  },
+  "notify.component": {
+    title: "Component mode and safe area",
+    desc: "v-model:show controls visibility; safe-area-inset-top adds top safe-area padding, overlay dims the page.",
+  },
+  "action-sheet.basic": {
+    title: "Basic usage",
+    desc: "actions renders the options; close-on-click-action closes after click; select returns action and index.",
+  },
+  "action-sheet.cancel": {
+    title: "Cancel button and description",
+    desc: "description appears above the options with a divider; cancel-text shows the cancel button and triggers cancel.",
+  },
+  "action-sheet.status": {
+    title: "Option status",
+    desc: "Supports icon, subname, color, disabled and loading; disabled or loading options ignore clicks.",
+  },
+  "action-sheet.component": {
+    title: "Custom content and round",
+    desc: "title + default slot customize the panel; round defaults to true and safe-area-inset-bottom adapts the bottom inset.",
+  },
 };
 
 // English API tables + notes per component.
@@ -791,6 +855,245 @@ export const COMPONENT_EN = {
       [
         "Where should I place ConfigProvider?",
         "Put exactly one `<kt-config-provider>` at the app or page root and wrap all Kite UI components, so theme, locale and z-index stay in sync.",
+      ],
+    ],
+  },
+  loading: {
+    summary:
+      "Loading indicator with circular / spinner / dots, size and color, text and vertical layout, dark mode ready.",
+    events: [],
+    slots: [
+      ["default", "Loading text (takes precedence over the text prop)"],
+      ["icon", "Custom loading icon"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-loading-text-color", "var(--kt-text-color-2)", "Text color"],
+      ["--kt-loading-text-font-size", "var(--kt-font-size-md)", "Text font size"],
+      ["--kt-loading-spinner-color", "var(--kt-gray-5)", "Spinner color"],
+      ["--kt-loading-spinner-size", "30px", "Spinner size"],
+      ["--kt-loading-spinner-duration", "0.8s", "Spinner rotation duration"],
+    ],
+    compat: {
+      all: "CSS rotation/opacity motion and dark mode tokens need per-platform device verification; dots is a Kite extension.",
+    },
+    diff: [
+      {
+        no: 12,
+        text: "Adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG).",
+      },
+    ],
+    faq: [
+      [
+        "Why does circular not use an SVG ring?",
+        "For consistent rendering across all five platforms, circular reuses the kt-icon spinner border ring (width/height 100%, currentColor border with a transparent top edge) instead of SVG; size and stroke adapt to the size prop.",
+      ],
+      [
+        "Is dots a Vant 4 type?",
+        "No. dots is a Kite extension added for issue #1; Vant 4.10.2 only provides circular and spinner.",
+      ],
+    ],
+  },
+  skeleton: {
+    summary:
+      "Skeleton placeholder with title, avatar, image, paragraph rows, round corners and opacity blink; loading reveals real content.",
+    events: [],
+    slots: [
+      ["default", "Real content rendered when loading is false"],
+      ["loading", "Replaces the default skeleton when loading is true"],
+      ["template", "Replaces the avatar + content skeleton template"],
+      ["avatar", "Custom avatar placeholder"],
+      ["title", "Custom title placeholder"],
+      ["image", "Custom image placeholder"],
+      ["row", "Custom paragraph row (scope: index)"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-skeleton-duration", "1.2s", "Blink animation duration"],
+      ["--kt-skeleton-paragraph-height", "16px", "Title and paragraph row height"],
+      [
+        "--kt-skeleton-paragraph-background",
+        "var(--kt-active-color)",
+        "Title and paragraph background",
+      ],
+      ["--kt-skeleton-paragraph-margin-top", "var(--kt-padding-sm)", "Gap between paragraph rows"],
+      ["--kt-skeleton-title-width", "40%", "Default title width"],
+      ["--kt-skeleton-avatar-size", "32px", "Default avatar size"],
+      ["--kt-skeleton-avatar-background", "var(--kt-active-color)", "Avatar background"],
+      ["--kt-skeleton-image-size", "96px", "Default image placeholder size"],
+      ["--kt-skeleton-image-radius", "24px", "Radius when image-shape is round"],
+    ],
+    compat: {
+      all: "Opacity animation and plain view styles only, no pseudo-elements or DOM measurement; per-platform rendering details need device verification.",
+    },
+    diff: [
+      {
+        no: 13,
+        text: "Merges Title/Avatar/Paragraph/Image into one component; `row-width` is a single value; animation is opacity only.",
+      },
+    ],
+    faq: [
+      [
+        "Why are Title / Avatar / Paragraph / Image merged into one component?",
+        "uni-app X does not have a global subcomponent registration mechanism; one kt-skeleton composes title / avatar / image / row / row-width and named slots with less setup. The difference from Vant's split components is documented in API differences #14.",
+      ],
+      [
+        "Can row-width be an array?",
+        "Phase 1 supports a single width value (string | number) and defaults the last row to 60%; use the #row slot when rows need different widths.",
+      ],
+    ],
+  },
+  notify: {
+    summary:
+      "Top/bottom notification bar with types, color, background, duration and functional API; mounted with a page host like Toast.",
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show update"],
+      ["click", "(event: any) => void", "Notify panel clicked"],
+      ["open / opened", "() => void", "Opening starts / finishes"],
+      ["close / closed", "() => void", "Closing starts / finishes"],
+      ["clickOverlay", "() => void", "Overlay clicked (overlay=true and close-on-click-overlay)"],
+    ],
+    slots: [["default", "Custom notify content (takes precedence over message)"]],
+    methods: [
+      [
+        "showNotify(options | string)",
+        "Show a notify; a string maps to { message }; auto closes after 3000ms by default",
+      ],
+      ["closeNotify()", "Close the current notify and clear the timer"],
+      ["setNotifyDefaultOptions(options)", "Modify the defaults used by showNotify"],
+      ["resetNotifyDefaultOptions()", "Reset the defaults used by showNotify"],
+      [
+        "<kt-notify> instance show(options) / close()",
+        "Component methods equivalent to the functional API",
+      ],
+    ],
+    cssVars: [
+      ["--kt-notify-text-color", "var(--kt-white)", "Notify text color"],
+      ["--kt-notify-padding", "var(--kt-padding-xs) var(--kt-padding-md)", "Notify padding"],
+      ["--kt-notify-font-size", "var(--kt-font-size-md)", "Notify font size"],
+      ["--kt-notify-line-height", "var(--kt-line-height-md)", "Notify line height"],
+      ["--kt-notify-primary-background", "var(--kt-primary-color)", "primary background"],
+      ["--kt-notify-success-background", "var(--kt-success-color)", "success background"],
+      ["--kt-notify-danger-background", "var(--kt-danger-color)", "danger background"],
+      ["--kt-notify-warning-background", "var(--kt-warning-color)", "warning background"],
+    ],
+    compat: {
+      all: "Functional API needs a <kt-notify></kt-notify> host mounted on the current page; safe area, overlay and setTimeout timing need per-platform device verification.",
+    },
+    diff: [
+      {
+        no: 14,
+        text: "Notify's functional API needs a `<kt-notify></kt-notify>` host on the page; adds `safe-area-inset-top` and an optional `overlay`; no `lock-scroll` / `teleport` / `z-index`.",
+      },
+    ],
+    faq: [
+      [
+        "Why does showNotify do nothing?",
+        "Mount exactly one `<kt-notify></kt-notify>` host on the current page. uni-app X has no app-wide view layer, so there is no implicit global mount point.",
+      ],
+      [
+        "Why does component mode auto close after 3 seconds?",
+        'duration defaults to 3000ms (same as the functional default); pass `:duration="0"` in component mode to keep it open, or control v-model:show yourself.',
+      ],
+    ],
+  },
+  "action-sheet": {
+    summary:
+      "Bottom action sheet with option icon/subname/disabled/loading, title/description, cancel button, overlay close and bottom safe area, built on kt-popup.",
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show update"],
+      ["select", "(action: KtActionSheetAction, index: number) => void", "Option clicked"],
+      ["cancel", "() => void", "Cancel button or close icon clicked"],
+      ["open / opened", "() => void", "Opening starts / finishes"],
+      ["close / closed", "() => void", "Closing starts / finishes"],
+      ["clickOverlay", "() => void", "Overlay clicked (close-on-click-overlay)"],
+    ],
+    slots: [
+      ["default", "Extra panel content after the option list"],
+      ["title", "Custom title"],
+      ["description", "Custom description"],
+      ["action", "Custom option content (scope: action / index)"],
+      ["cancel", "Custom cancel button content"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-action-sheet-max-height", "80%", "Panel maximum height"],
+      ["--kt-action-sheet-header-height", "48px", "Header height"],
+      ["--kt-action-sheet-header-font-size", "var(--kt-font-size-lg)", "Header font size"],
+      ["--kt-action-sheet-description-color", "var(--kt-text-color-2)", "Description text color"],
+      [
+        "--kt-action-sheet-description-font-size",
+        "var(--kt-font-size-md)",
+        "Description font size",
+      ],
+      [
+        "--kt-action-sheet-description-line-height",
+        "var(--kt-line-height-md)",
+        "Description line height",
+      ],
+      [
+        "--kt-action-sheet-item-background",
+        "var(--kt-background-2)",
+        "Option and cancel background",
+      ],
+      ["--kt-action-sheet-item-font-size", "var(--kt-font-size-lg)", "Option font size"],
+      ["--kt-action-sheet-item-line-height", "var(--kt-line-height-lg)", "Option line height"],
+      ["--kt-action-sheet-item-text-color", "var(--kt-text-color)", "Option text color"],
+      [
+        "--kt-action-sheet-item-disabled-text-color",
+        "var(--kt-text-color-3)",
+        "Disabled / loading option text color",
+      ],
+      ["--kt-action-sheet-item-icon-size", "18px", "Option icon size"],
+      [
+        "--kt-action-sheet-item-icon-margin-right",
+        "var(--kt-padding-xs)",
+        "Option icon right margin",
+      ],
+      ["--kt-action-sheet-subname-color", "var(--kt-text-color-2)", "Option subname color"],
+      ["--kt-action-sheet-subname-font-size", "var(--kt-font-size-sm)", "Option subname font size"],
+      [
+        "--kt-action-sheet-subname-line-height",
+        "var(--kt-line-height-sm)",
+        "Option subname line height",
+      ],
+      ["--kt-action-sheet-close-icon-size", "22px", "Close icon size"],
+      ["--kt-action-sheet-close-icon-color", "var(--kt-gray-5)", "Close icon color"],
+      [
+        "--kt-action-sheet-close-icon-padding",
+        "0 var(--kt-padding-md)",
+        "Close icon horizontal padding",
+      ],
+      ["--kt-action-sheet-cancel-text-color", "var(--kt-gray-7)", "Cancel button text color"],
+      [
+        "--kt-action-sheet-cancel-padding-top",
+        "var(--kt-padding-xs)",
+        "Gap height above the cancel button",
+      ],
+      [
+        "--kt-action-sheet-cancel-padding-color",
+        "var(--kt-background)",
+        "Gap background above the cancel button",
+      ],
+      ["--kt-action-sheet-loading-icon-size", "22px", "Loading option icon size"],
+    ],
+    compat: {
+      all: "Reuses kt-popup for fixed layering, transform motion, overlay and bottom safe area; scroll-view 80% max height and pressed states need device verification.",
+    },
+    diff: [
+      {
+        no: 15,
+        text: "Reuses `<kt-popup>`; no `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`; `close-icon` defaults to `close` (Kite icon set) instead of `cross`.",
+      },
+    ],
+    faq: [
+      [
+        "Why is there no cancel button?",
+        "Like Vant 4, the cancel button only renders when cancel-text or the #cancel slot is provided; an 8px gap (using --kt-action-sheet-cancel-padding-color) is rendered between options and the cancel button.",
+      ],
+      [
+        "Why is the default close icon close instead of cross?",
+        "The Kite icon set names the close glyph close; pass close-icon with any built-in icon name to replace it. See API differences #16.",
       ],
     ],
   },

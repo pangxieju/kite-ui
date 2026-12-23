@@ -179,6 +179,51 @@ export const PROP_ZH = {
   "tabbar-item.text": "文字标签",
   "tabbar-item.dot": "图标上红点",
   "tabbar-item.badge": "图标上角标内容",
+  "loading.type": "加载样式：circular（默认）/ spinner / dots",
+  "loading.size": "加载图标宽高（数字为 px），默认 30",
+  "loading.color": "加载图标颜色，默认 --kt-loading-spinner-color",
+  "loading.text": "加载文案；提供默认插槽时以插槽为准",
+  "loading.text-color": "文案颜色，默认 --kt-loading-text-color；设置 color 时沿用 color",
+  "loading.text-size": "文案字号（数字为 px），默认 14",
+  "loading.vertical": "图标与文案纵向排列，默认 false",
+  "skeleton.row": "段落占位行数，默认 0",
+  "skeleton.row-width": "段落行宽度（单值，数字为 px），默认 100%（最后一行 60%）",
+  "skeleton.round": "标题与段落行使用胶囊圆角，默认 false",
+  "skeleton.title": "显示标题占位，默认 false",
+  "skeleton.title-width": "标题宽度（数字为 px），默认 --kt-skeleton-title-width（40%）",
+  "skeleton.avatar": "显示头像占位，默认 false",
+  "skeleton.avatar-size": "头像尺寸（数字为 px），默认 32",
+  "skeleton.avatar-shape": "头像形状：round（默认）/ square",
+  "skeleton.image": "显示图片占位，默认 false",
+  "skeleton.image-size": "图片占位尺寸（数字为 px），默认 96",
+  "skeleton.image-shape": "图片形状：square（默认）/ round",
+  "skeleton.paragraph": "row > 0 时渲染段落行，默认 true",
+  "skeleton.loading": "显示骨架屏；false 时渲染默认插槽内容，默认 true",
+  "skeleton.animate": "透明度闪烁动画，默认 true",
+  "notify.show": "是否显示，支持 v-model:show",
+  "notify.type": "通知类型：primary / success / danger（默认）/ warning",
+  "notify.message": "通知文案；提供默认插槽时以插槽为准",
+  "notify.background": "背景色；设置后覆盖类型背景色",
+  "notify.color": "文字颜色，默认 --kt-notify-text-color",
+  "notify.duration": "自动关闭毫秒数，0 常驻需手动关闭，默认 3000",
+  "notify.position": "显示位置：top（默认）/ bottom",
+  "notify.safe-area-inset-top": "position=top 时顶部增加安全区内边距，默认 false",
+  "notify.overlay": "显示全屏遮罩，默认 false",
+  "notify.close-on-click-overlay": "点击遮罩是否关闭，默认 true",
+  "action-sheet.show": "是否显示，支持 v-model:show",
+  "action-sheet.title": "标题；为空时不显示标题区与关闭图标",
+  "action-sheet.description": "选项上方的描述文字",
+  "action-sheet.actions": "选项列表",
+  "action-sheet.cancel-text": "取消按钮文案；为空时不显示取消按钮",
+  "action-sheet.closeable": "显示标题栏关闭图标，默认 true",
+  "action-sheet.close-icon": "关闭图标名称（内置图标集），默认 close",
+  "action-sheet.round": "顶部圆角，默认 true",
+  "action-sheet.overlay": "显示遮罩，默认 true",
+  "action-sheet.close-on-click-overlay": "点击遮罩是否关闭，默认 true",
+  "action-sheet.close-on-click-action": "点击选项后是否关闭，默认 false",
+  "action-sheet.safe-area-inset-bottom": "底部安全区内边距，默认 true",
+  "action-sheet.duration": "动效时长（秒），默认 0.3",
+  "action-sheet.overlay-style": "遮罩自定义样式",
 };
 
 // --- v2 additions: template strings, FAQ and Vant-diff rows (zh) ---
@@ -308,6 +353,46 @@ export const FAQ_ZH = {
       "放在应用或页面根节点，并且只放一个，包裹全部 Kite UI 组件，以保证主题、语言与层级同步。",
     ],
   ],
+  loading: [
+    [
+      "circular 为什么没有使用 SVG 圆环？",
+      "为了五端一致，circular 复用 kt-icon 的 spinner 边框圆环样式（宽高 100%、边框色 currentColor、透明顶边），不依赖 SVG；大小与描边随 size 自适应。",
+    ],
+    [
+      "dots 是 Vant 4 的类型吗？",
+      "不是。dots 是按 issue #1 要求新增的 Kite 扩展类型；Vant 4.10.2 仅提供 circular / spinner。",
+    ],
+  ],
+  skeleton: [
+    [
+      "为什么把 Title / Avatar / Paragraph / Image 合并到一个组件？",
+      "uni-app X 没有独立子组件的全局注册机制，合并后在 kt-skeleton 内通过 title / avatar / image / row / row-width 与具名插槽组合，接入成本更低；与 Vant 分包组件形态的差异见 API 差异 #14。",
+    ],
+    [
+      "row-width 可以传数组吗？",
+      "首期仅支持单个宽度值（string | number），默认最后一行 60%；如需逐行不同宽度，请使用 #row 插槽自行控制。",
+    ],
+  ],
+  notify: [
+    [
+      "调用 showNotify 没有反应？",
+      "请确保当前页面挂载了唯一的 <kt-notify></kt-notify> 宿主。uni-app X 没有全局视图层，不存在隐式全局挂载点。",
+    ],
+    [
+      "组件式调用为什么 3 秒后自动关闭？",
+      'duration 默认 3000ms（与函数式默认一致）；组件式如需常驻请显式传 :duration="0"，或自行控制 v-model:show。',
+    ],
+  ],
+  "action-sheet": [
+    [
+      "为什么没有显示取消按钮？",
+      "与 Vant 4 一致，只有提供 cancel-text 或 #cancel 插槽时才渲染取消按钮；取消按钮与选项之间会渲染 8px 的间隙（--kt-action-sheet-cancel-padding-color）。",
+    ],
+    [
+      "关闭图标为什么默认是 close 而不是 cross？",
+      "Kite 内置图标集使用 close 作为关闭图标名称；可通过 close-icon 传入任意内置图标名称替换，差异见 API 差异 #16。",
+    ],
+  ],
 };
 
 export const VANT_DIFF_ZH = {
@@ -323,6 +408,10 @@ export const VANT_DIFF_ZH = {
   10: "Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）",
   11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
   12: "Popup 关闭图标位置固定右上角，不提供 close-icon-position（closeable / close-icon 与 Vant 一致）",
+  13: "Loading 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）",
+  14: "Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity",
+  15: "Notify 函数式 API 需页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index`",
+  16: "ActionSheet 复用 `<kt-popup>` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集）而非 `cross`",
 };
 
 export const VANT_DIFF_EN = {
@@ -338,6 +427,10 @@ export const VANT_DIFF_EN = {
   10: "Empty ships a 120×120 illustration that switches light/dark assets with the theme (no CSS filter)",
   11: "No swipeable / animated gesture switching for Tabs in phase 1",
   12: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon match Vant)",
+  13: "Loading adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG)",
+  14: "Skeleton merges Vant's Title/Avatar/Paragraph/Image subcomponents into one component's props and slots; `row-width` is a single value; animation is opacity only",
+  15: "Notify's functional API needs a `<kt-notify></kt-notify>` host mounted on the page; adds `safe-area-inset-top` and an optional `overlay`; no `lock-scroll` / `teleport` / `z-index`",
+  16: "ActionSheet reuses `<kt-popup>` for the bottom sheet; no `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`; `close-icon` defaults to `close` (Kite icon set) instead of `cross`",
 };
 
 export const VANT_DIFF_BY_COMPONENT = {
@@ -351,4 +444,8 @@ export const VANT_DIFF_BY_COMPONENT = {
   text: [9],
   empty: [10],
   popup: [12],
+  loading: [13],
+  skeleton: [14],
+  notify: [15],
+  "action-sheet": [16],
 };

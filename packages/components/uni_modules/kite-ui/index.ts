@@ -1,7 +1,8 @@
 // Kite UI - public entry for @kite-ui/uni (uni-app x).
 // Components are consumed with easycom: <kt-button>, <kt-cell>, <kt-icon>, <kt-popup>, <kt-toast>, <kt-dialog>, <kt-config-provider>,
 // <kt-row>, <kt-col>, <kt-space>, <kt-text>, <kt-divider>, <kt-tag>, <kt-badge>, <kt-image>, <kt-empty>,
-// <kt-grid>, <kt-grid-item>, <kt-collapse>, <kt-collapse-item>, <kt-sticky>, <kt-navbar>, <kt-tabs>, <kt-tab>, <kt-tabbar>, <kt-tabbar-item>.
+// <kt-grid>, <kt-grid-item>, <kt-collapse>, <kt-collapse-item>, <kt-sticky>, <kt-navbar>, <kt-tabs>, <kt-tab>, <kt-tabbar>, <kt-tabbar-item>,
+// <kt-loading>, <kt-skeleton>, <kt-notify>, <kt-action-sheet>.
 
 export { ktThemeStyle, KT_TOKENS_LIGHT, KT_TOKENS_DARK } from './theme/tokens'
 export type { KtTokenMap } from './theme/tokens'
@@ -41,6 +42,22 @@ export type { KtConfigProviderProps, KtConfigTheme } from './components/kt-confi
 export type { KtToastProps, KtToastExpose } from './components/kt-toast/types'
 export type { KtDialogProps } from './components/kt-dialog/types'
 
+export {
+  ktNotifyState,
+  showNotify,
+  closeNotify,
+  setNotifyDefaultOptions,
+  resetNotifyDefaultOptions
+} from './composables/notify'
+export type {
+  KtNotifyProps,
+  KtNotifyOptions,
+  KtNotifyType,
+  KtNotifyPosition,
+  KtNotifyState,
+  KtNotifyExpose
+} from './components/kt-notify/types'
+
 export type { KtRowProps, KtRowJustify, KtRowAlign } from './components/kt-row/types'
 export type { KtColProps } from './components/kt-col/types'
 export type { KtSpaceProps, KtSpaceDirection, KtSpaceSize, KtSpaceAlign } from './components/kt-space/types'
@@ -50,6 +67,17 @@ export type { KtTagProps, KtTagType, KtTagSize } from './components/kt-tag/types
 export type { KtBadgeProps } from './components/kt-badge/types'
 export type { KtImageProps, KtImageFit } from './components/kt-image/types'
 export type { KtEmptyProps } from './components/kt-empty/types'
+export type { KtLoadingProps, KtLoadingType } from './components/kt-loading/types'
+export type {
+  KtSkeletonProps,
+  KtSkeletonAvatarShape,
+  KtSkeletonImageShape,
+  KtSkeletonRowWidth
+} from './components/kt-skeleton/types'
+export type {
+  KtActionSheetProps,
+  KtActionSheetAction
+} from './components/kt-action-sheet/types'
 
 export type { KtGridProps } from './components/kt-grid/types'
 export type { KtGridItemProps } from './components/kt-grid-item/types'

@@ -52,6 +52,30 @@
       }
     },
     {
+      "path": "pages/loading/index",
+      "style": {
+        "navigationBarTitleText": "Loading"
+      }
+    },
+    {
+      "path": "pages/skeleton/index",
+      "style": {
+        "navigationBarTitleText": "Skeleton"
+      }
+    },
+    {
+      "path": "pages/notify/index",
+      "style": {
+        "navigationBarTitleText": "Notify"
+      }
+    },
+    {
+      "path": "pages/action-sheet/index",
+      "style": {
+        "navigationBarTitleText": "ActionSheet"
+      }
+    },
+    {
       "path": "pages/layout/index",
       "style": {
         "navigationBarTitleText": "Layout / Space"

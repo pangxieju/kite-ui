@@ -16,7 +16,7 @@ Android · iOS · HarmonyOS next · Web / H5 · WeChat Mini Program
 | B     | Usable on all five platforms, with documented differences and mitigations on some platforms   | Phase-1 target                                      |
 | C     | Unusable on a platform or blocked by a defect                                                 | Not allowed unlabelled in phase 1; needs a fallback |
 
-**Phase-1 requirement**: all 20 components reach A or B; any unlabelled C or difference fails acceptance.
+**Phase-1 requirement**: all 20 phase-1 components (plus the 4 phase-2 widgets in this PR) reach A or B; any unlabelled C or difference fails acceptance.
 
 ## Component matrix {#matrix}
 
@@ -28,6 +28,9 @@ Android · iOS · HarmonyOS next · Web / H5 · WeChat Mini Program
 | 4   | Popup                   | `<kt-popup>`                           | Implemented, pending device acceptance |
 | 5   | Toast                   | `<kt-toast>`                           | Implemented, pending device acceptance |
 | 6   | Dialog                  | `<kt-dialog>`                          | Implemented, pending device acceptance |
+| 21  | ActionSheet             | `<kt-action-sheet>`                    | Implemented, pending device acceptance |
+| 22  | Loading                 | `<kt-loading>`                         | Implemented, pending device acceptance |
+| 23  | Notify                  | `<kt-notify>`                          | Implemented, pending device acceptance |
 | 7   | Layout (Row / Col)      | `<kt-row>` / `<kt-col>`                | Implemented, pending device acceptance |
 | 8   | Space                   | `<kt-space>`                           | Implemented, pending device acceptance |
 | 9   | Typography (Text)       | `<kt-text>`                            | Implemented, pending device acceptance |
@@ -36,6 +39,7 @@ Android · iOS · HarmonyOS next · Web / H5 · WeChat Mini Program
 | 12  | Badge                   | `<kt-badge>`                           | Implemented, pending device acceptance |
 | 13  | Image                   | `<kt-image>`                           | Implemented, pending device acceptance |
 | 14  | Empty                   | `<kt-empty>`                           | Implemented, pending device acceptance |
+| 24  | Skeleton                | `<kt-skeleton>`                        | Implemented, pending device acceptance |
 | 15  | Grid / GridItem         | `<kt-grid>` / `<kt-grid-item>`         | Implemented, pending device acceptance |
 | 16  | Collapse / CollapseItem | `<kt-collapse>` / `<kt-collapse-item>` | Implemented, pending device acceptance |
 | 17  | Sticky                  | `<kt-sticky>`                          | Implemented, pending device acceptance |

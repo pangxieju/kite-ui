@@ -778,4 +778,172 @@ Locale.use('en-US', enUS)
       ),
     ],
   },
+  loading: {
+    route: "loading",
+    demos: [
+      d(
+        "type",
+        "加载类型",
+        "circular（默认，复用 kt-icon 圆环样式）/ spinner（12 线条）/ dots（Kite 扩展）。",
+        `<kt-loading text="默认 circular"></kt-loading>
+<kt-loading type="spinner" text="spinner 12 线条"></kt-loading>
+<kt-loading type="dots" text="dots 三点"></kt-loading>`,
+      ),
+      d(
+        "text",
+        "文案与排列",
+        "使用 text 属性或默认插槽；vertical 让图标与文案纵向排列。",
+        `<kt-loading text="加载中..."></kt-loading>
+<kt-loading type="spinner" vertical text="垂直排列"></kt-loading>`,
+      ),
+      d(
+        "color",
+        "尺寸与颜色",
+        "size 同时设置宽高；color 覆盖图标颜色，text-color 单独控制文案颜色。",
+        `<kt-loading color="var(--kt-primary-color)" text="自定义颜色"></kt-loading>
+<kt-loading type="spinner" :size="40" color="var(--kt-success-color)"
+  text-color="var(--kt-success-color)" text="大尺寸"></kt-loading>
+<kt-loading type="dots" :size="40" color="var(--kt-warning-color)"></kt-loading>`,
+      ),
+      d(
+        "usage",
+        "按钮与页面加载",
+        "独立组件可放在按钮、列表或页面任意位置；暗黑模式自动跟随 --kt-* token。",
+        `<kt-button type="primary" :loading="true" text="按钮内加载"></kt-button>
+<kt-loading type="spinner" :size="18" text="加载中..."></kt-loading>`,
+      ),
+    ],
+  },
+  skeleton: {
+    route: "skeleton",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "title + row=3 默认最后一行 60% 宽度；round 开启胶囊圆角。",
+        `<kt-skeleton title :row="3"></kt-skeleton>
+<kt-skeleton title :row="2" round></kt-skeleton>`,
+      ),
+      d(
+        "avatar",
+        "头像与段落",
+        "avatar + avatar-size + avatar-shape；有头像时内容区顶部留 8px。",
+        `<kt-skeleton avatar title :row="2" :avatar-size="40"></kt-skeleton>
+<kt-skeleton avatar avatar-shape="square" title :row="2"></kt-skeleton>`,
+      ),
+      d(
+        "image",
+        "图片占位",
+        "image 显示 96×96 图片占位与内置图标；image-shape=round 为 24px 圆角。",
+        `<kt-skeleton image image-shape="round" title :row="2"></kt-skeleton>
+<kt-skeleton image :image-size="64" :row="2"></kt-skeleton>`,
+      ),
+      d(
+        "loading",
+        "加载切换",
+        "loading=true 显示骨架屏，loading=false 渲染默认插槽真实内容；可切换 animate。",
+        `<kt-skeleton :loading="loading" title :row="3">
+  <text>真实内容：列表项标题</text>
+</kt-skeleton>
+<kt-button type="primary" @click="loading = !loading">切换加载状态</kt-button>`,
+      ),
+    ],
+  },
+  notify: {
+    route: "notify",
+    demos: [
+      d(
+        "type",
+        "通知类型",
+        "primary / success / danger（默认）/ warning，showNotify 支持字符串或选项对象。",
+        `<kt-notify></kt-notify>
+import { showNotify } from '@/uni_modules/kite-ui/index'
+showNotify({ type: 'primary', message: '通知消息示例' })
+showNotify({ type: 'success', message: '通知消息示例' })
+showNotify({ type: 'danger', message: '通知消息示例' })
+showNotify({ type: 'warning', message: '通知消息示例' })`,
+      ),
+      d(
+        "position",
+        "位置与时长",
+        "position=bottom 从底部滑入；duration 控制自动关闭毫秒数，0 常驻需手动 closeNotify。",
+        `<kt-notify></kt-notify>
+showNotify({ position: 'bottom', message: '通知消息示例', duration: 2000 })
+showNotify({ type: 'success', message: '通知消息示例', duration: 0 })
+closeNotify()`,
+      ),
+      d(
+        "custom",
+        "自定义颜色",
+        "color 控制文字颜色，background 覆盖类型背景色。",
+        `showNotify({ message: '通知消息示例', color: '#ad0000', background: '#ffe1e1', duration: 2000 })`,
+      ),
+      d(
+        "component",
+        "组件式与安全区",
+        "v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边距，overlay 打开遮罩。",
+        `<kt-notify
+  v-model:show="show"
+  type="primary"
+  message="通知消息示例"
+  :duration="0"
+  :safe-area-inset-top="true"
+  :overlay="true"
+></kt-notify>`,
+      ),
+    ],
+  },
+  "action-sheet": {
+    route: "action-sheet",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "actions 数组渲染选项；close-on-click-action 点击选项后自动关闭，select 事件返回 action 与 index。",
+        `<kt-action-sheet
+  v-model:show="show"
+  :actions="actions"
+  close-on-click-action
+  @select="onSelect"
+/>`,
+      ),
+      d(
+        "cancel",
+        "取消按钮与描述",
+        "description 显示在选项上方并带分割线；cancel-text 提供取消按钮，点击触发 cancel 事件。",
+        `<kt-action-sheet
+  v-model:show="show"
+  :actions="actions"
+  description="描述文字"
+  cancel-text="取消"
+  close-on-click-action
+  @select="onSelect"
+  @cancel="onCancel"
+/>`,
+      ),
+      d(
+        "status",
+        "选项状态",
+        "支持 icon、subname、color、disabled 与 loading；禁用/加载项不触发点击。",
+        `<kt-action-sheet
+  v-model:show="show"
+  :actions="[
+    { name: '分享', icon: 'star', subname: '描述文字' },
+    { name: '收藏', icon: 'delete', color: 'var(--kt-danger-color)' },
+    { name: '禁用选项', disabled: true },
+    { name: '加载中选项', loading: true },
+  ]"
+  cancel-text="取消"
+/>`,
+      ),
+      d(
+        "component",
+        "自定义内容与圆角",
+        "title + 默认插槽可自定义面板内容；round 默认 true，safe-area-inset-bottom 适配底部安全区。",
+        `<kt-action-sheet v-model:show="show" title="自定义内容" cancel-text="取消">
+  <view style="padding: 16px">面板内容</view>
+</kt-action-sheet>`,
+      ),
+    ],
+  },
 };

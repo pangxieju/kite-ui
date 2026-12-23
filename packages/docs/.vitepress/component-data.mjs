@@ -544,6 +544,185 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       全部: "fixed 默认 true + placeholder 占位（50px + --kt-safe-area-bottom）；无 route 路由模式（B 级）；角标定位逐端真机验证",
     },
   },
+  {
+    id: "loading",
+    name: "Loading",
+    zh: "加载",
+    tags: ["<kt-loading>"],
+    category: "feedback",
+    summary:
+      "加载提示，支持 circular / spinner / dots 三种样式、尺寸颜色、文案与垂直排列，适配暗黑模式。",
+    apiTypes: ["kt-loading/types.ts"],
+    example: `<kt-loading></kt-loading>
+<kt-loading type="spinner" text="加载中..."></kt-loading>
+<kt-loading type="dots" :size="40" color="var(--kt-primary-color)"></kt-loading>`,
+    events: [],
+    slots: [
+      ["default", "加载文案（优先于 text 属性）"],
+      ["icon", "自定义加载图标"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-loading-text-color", "var(--kt-text-color-2)", "文案颜色"],
+      ["--kt-loading-text-font-size", "var(--kt-font-size-md)", "文案字号"],
+      ["--kt-loading-spinner-color", "var(--kt-gray-5)", "加载图标颜色"],
+      ["--kt-loading-spinner-size", "30px", "加载图标尺寸"],
+      ["--kt-loading-spinner-duration", "0.8s", "spinner 旋转周期"],
+    ],
+    demoPage: "/pages/loading/index",
+    compatNotes: {
+      全部: "CSS 旋转/透明度动画与暗黑模式 token 逐端真机验证；dots 为 Kite 扩展类型",
+    },
+  },
+  {
+    id: "skeleton",
+    name: "Skeleton",
+    zh: "骨架屏",
+    tags: ["<kt-skeleton>"],
+    category: "display",
+    summary:
+      "骨架屏占位，支持标题、头像、图片、段落行、圆角与透明度闪烁动效，loading 切换真实内容。",
+    apiTypes: ["kt-skeleton/types.ts"],
+    example: `<kt-skeleton title :row="3"></kt-skeleton>
+<kt-skeleton avatar title :row="2" round></kt-skeleton>
+<kt-skeleton :loading="false"><view>真实内容</view></kt-skeleton>`,
+    events: [],
+    slots: [
+      ["default", "loading=false 时渲染的真实内容"],
+      ["loading", "loading=true 时完全替换默认骨架屏"],
+      ["template", "替换头像 + 内容骨架模板"],
+      ["avatar", "自定义头像占位"],
+      ["title", "自定义标题占位"],
+      ["image", "自定义图片占位"],
+      ["row", "自定义段落行（作用域 index）"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-skeleton-duration", "1.2s", "闪烁动画周期"],
+      ["--kt-skeleton-paragraph-height", "16px", "标题与段落行高度"],
+      ["--kt-skeleton-paragraph-background", "var(--kt-active-color)", "标题与段落行背景"],
+      ["--kt-skeleton-paragraph-margin-top", "var(--kt-padding-sm)", "段落行之间的上间距"],
+      ["--kt-skeleton-title-width", "40%", "标题默认宽度"],
+      ["--kt-skeleton-avatar-size", "32px", "头像默认尺寸"],
+      ["--kt-skeleton-avatar-background", "var(--kt-active-color)", "头像背景"],
+      ["--kt-skeleton-image-size", "96px", "图片占位默认尺寸"],
+      ["--kt-skeleton-image-radius", "24px", "image-shape=round 时的圆角"],
+    ],
+    demoPage: "/pages/skeleton/index",
+    compatNotes: {
+      全部: "仅使用 opacity 动画与 view 样式，不依赖伪元素与 DOM 测量；五端渲染细节待真机验收",
+    },
+  },
+  {
+    id: "notify",
+    name: "Notify",
+    zh: "消息通知",
+    tags: ["<kt-notify>"],
+    category: "feedback",
+    summary:
+      "顶部/底部消息通知条，支持 primary / success / danger / warning、自定义颜色背景、时长与函数式调用，与 Toast 共用页面宿主挂载机制。",
+    apiTypes: ["kt-notify/types.ts"],
+    example: `<kt-notify></kt-notify>
+import { showNotify, closeNotify } from '@/uni_modules/kite-ui/index'
+showNotify({ type: 'success', message: '保存成功' })
+showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1' })`,
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show 更新"],
+      ["click", "(event: any) => void", "点击通知面板"],
+      ["open / opened", "() => void", "打开开始 / 结束"],
+      ["close / closed", "() => void", "关闭开始 / 结束"],
+      ["clickOverlay", "() => void", "点击遮罩（overlay=true 且 close-on-click-overlay）"],
+    ],
+    slots: [["default", "自定义通知内容（优先于 message 属性）"]],
+    methods: [
+      ["showNotify(options | string)", "显示通知；字符串等价于 { message }，默认 3000ms 自动关闭"],
+      ["closeNotify()", "关闭当前通知并清除计时"],
+      ["setNotifyDefaultOptions(options)", "修改 showNotify 的默认配置"],
+      ["resetNotifyDefaultOptions()", "重置 showNotify 默认配置"],
+      ["<kt-notify> 实例 show(options) / close()", "组件方法，等价于上述函数"],
+    ],
+    cssVars: [
+      ["--kt-notify-text-color", "var(--kt-white)", "通知文字颜色"],
+      ["--kt-notify-padding", "var(--kt-padding-xs) var(--kt-padding-md)", "通知内边距"],
+      ["--kt-notify-font-size", "var(--kt-font-size-md)", "通知字号"],
+      ["--kt-notify-line-height", "var(--kt-line-height-md)", "通知行高"],
+      ["--kt-notify-primary-background", "var(--kt-primary-color)", "primary 背景色"],
+      ["--kt-notify-success-background", "var(--kt-success-color)", "success 背景色"],
+      ["--kt-notify-danger-background", "var(--kt-danger-color)", "danger 背景色"],
+      ["--kt-notify-warning-background", "var(--kt-warning-color)", "warning 背景色"],
+    ],
+    demoPage: "/pages/notify/index",
+    compatNotes: {
+      全部: "函数式 API 需在当前页面挂载 <kt-notify></kt-notify> 宿主；安全区、遮罩与 setTimeout 计时逐端真机验证",
+    },
+  },
+  {
+    id: "action-sheet",
+    name: "ActionSheet",
+    zh: "动作面板",
+    tags: ["<kt-action-sheet>"],
+    category: "feedback",
+    summary:
+      "底部动作面板，支持选项图标/描述/禁用/加载、标题描述、取消按钮、遮罩点击关闭与底部安全区，复用 kt-popup。",
+    apiTypes: ["kt-action-sheet/types.ts"],
+    example: `<kt-action-sheet
+  v-model:show="show"
+  :actions="actions"
+  description="选择操作"
+  cancel-text="取消"
+  close-on-click-action
+  @select="onSelect"
+/>`,
+    events: [
+      ["update:show", "(value: boolean) => void", "v-model:show 更新"],
+      ["select", "(action: KtActionSheetAction, index: number) => void", "点击选项"],
+      ["cancel", "() => void", "点击取消按钮或关闭图标"],
+      ["open / opened", "() => void", "打开开始 / 结束"],
+      ["close / closed", "() => void", "关闭开始 / 结束"],
+      ["clickOverlay", "() => void", "点击遮罩（close-on-click-overlay）"],
+    ],
+    slots: [
+      ["default", "选项列表之后的额外面板内容"],
+      ["title", "自定义标题"],
+      ["description", "自定义描述"],
+      ["action", "自定义选项内容（作用域 action / index）"],
+      ["cancel", "自定义取消按钮内容"],
+    ],
+    methods: [],
+    cssVars: [
+      ["--kt-action-sheet-max-height", "80%", "面板最大高度"],
+      ["--kt-action-sheet-header-height", "48px", "标题栏高度"],
+      ["--kt-action-sheet-header-font-size", "var(--kt-font-size-lg)", "标题字号"],
+      ["--kt-action-sheet-description-color", "var(--kt-text-color-2)", "描述文字颜色"],
+      ["--kt-action-sheet-description-font-size", "var(--kt-font-size-md)", "描述字号"],
+      ["--kt-action-sheet-description-line-height", "var(--kt-line-height-md)", "描述行高"],
+      ["--kt-action-sheet-item-background", "var(--kt-background-2)", "选项与取消按钮背景"],
+      ["--kt-action-sheet-item-font-size", "var(--kt-font-size-lg)", "选项字号"],
+      ["--kt-action-sheet-item-line-height", "var(--kt-line-height-lg)", "选项行高"],
+      ["--kt-action-sheet-item-text-color", "var(--kt-text-color)", "选项文字颜色"],
+      [
+        "--kt-action-sheet-item-disabled-text-color",
+        "var(--kt-text-color-3)",
+        "禁用/加载项文字颜色",
+      ],
+      ["--kt-action-sheet-item-icon-size", "18px", "选项图标尺寸"],
+      ["--kt-action-sheet-item-icon-margin-right", "var(--kt-padding-xs)", "选项图标右间距"],
+      ["--kt-action-sheet-subname-color", "var(--kt-text-color-2)", "选项副标题颜色"],
+      ["--kt-action-sheet-subname-font-size", "var(--kt-font-size-sm)", "选项副标题字号"],
+      ["--kt-action-sheet-subname-line-height", "var(--kt-line-height-sm)", "选项副标题行高"],
+      ["--kt-action-sheet-close-icon-size", "22px", "关闭图标尺寸"],
+      ["--kt-action-sheet-close-icon-color", "var(--kt-gray-5)", "关闭图标颜色"],
+      ["--kt-action-sheet-close-icon-padding", "0 var(--kt-padding-md)", "关闭图标左右内边距"],
+      ["--kt-action-sheet-cancel-text-color", "var(--kt-gray-7)", "取消按钮文字颜色"],
+      ["--kt-action-sheet-cancel-padding-top", "var(--kt-padding-xs)", "取消按钮上方间隙高度"],
+      ["--kt-action-sheet-cancel-padding-color", "var(--kt-background)", "取消按钮上方间隙背景"],
+      ["--kt-action-sheet-loading-icon-size", "22px", "加载项图标尺寸"],
+    ],
+    demoPage: "/pages/action-sheet/index",
+    compatNotes: {
+      全部: "复用 kt-popup 的 fixed 层级、transform 动画、遮罩与底部安全区；scroll-view 最大高度 80% 与按压态逐端真机验证",
+    },
+  },
 ];
 
 // Demo route / group mapping (single source for KtDemo + KtPreviewDock + generated pages).
@@ -565,6 +744,10 @@ const DEMO_MAP = {
   collapse: ["collapse", "collapse"],
   toast: ["toast", "toast"],
   dialog: ["dialog", "dialog"],
+  loading: ["loading", "loading"],
+  skeleton: ["skeleton", "skeleton"],
+  notify: ["notify", "notify"],
+  "action-sheet": ["action-sheet", "action-sheet"],
   grid: ["grid", "grid"],
   sticky: ["nav", "sticky"],
   navbar: ["nav", "navbar"],
@@ -613,11 +796,15 @@ const KITE_ORDER = [
   "popup",
   "space",
   "toast",
+  "action-sheet",
   "dialog",
+  "loading",
+  "notify",
   "badge",
   "collapse",
   "divider",
   "empty",
+  "skeleton",
   "sticky",
   "tag",
   "text",
@@ -654,5 +841,21 @@ export const KITE_DIFFS = {
   tabbar: [
     { no: 2, text: "v-model 名称固定为 string" },
     { no: 4, text: "仅 v-model 受控，无 route 模式；fixed 与 placeholder 默认 true" },
+  ],
+  loading: [
+    { no: 12, text: "新增 dots 类型与 text 属性；circular 复用 kt-icon 圆环样式（边框旋转）" },
+  ],
+  skeleton: [
+    {
+      no: 13,
+      text: "单组件合并 Title/Avatar/Paragraph/Image 能力；row-width 仅单值；动画仅 opacity",
+    },
+  ],
+  notify: [{ no: 14, text: "函数式 API 需页面挂载宿主；新增 safe-area-inset-top 与可选 overlay" }],
+  "action-sheet": [
+    {
+      no: 15,
+      text: "复用 kt-popup；无 teleport/lock-scroll/close-on-popstate/beforeClose；close-icon 默认 close",
+    },
   ],
 };
