@@ -29,6 +29,9 @@ const GUIDE_PAGES = {
     ["五端兼容性", "/compatibility", "compatibility"],
     ["常见问题", "/faq", "faq"],
     ["更新日志", "/changelog", "changelog"],
+    ["4.0 更新介绍", "/guide/upgrade#whats-new", "upgrade-whats-new"],
+    ["从 v2 升级", "/guide/upgrade#from-v2", "upgrade-from-v2"],
+    ["从 v3 升级", "/guide/upgrade#from-v3", "upgrade-from-v3"],
     ["贡献指南", "/guide/contributing", "contributing"],
     ["设计资源", "/guide/design-resources", "design-resources"],
   ],
@@ -42,6 +45,9 @@ const GUIDE_PAGES = {
     ["Compatibility", "/en/compatibility", "compatibility"],
     ["FAQ", "/en/faq", "faq"],
     ["Changelog", "/en/changelog", "changelog"],
+    ["What's new in 4.0", "/en/guide/upgrade#whats-new", "upgrade-whats-new"],
+    ["Upgrade from v2", "/en/guide/upgrade#from-v2", "upgrade-from-v2"],
+    ["Upgrade from v3", "/en/guide/upgrade#from-v3", "upgrade-from-v3"],
     ["Contributing", "/en/guide/contributing", "contributing"],
     ["Design Resources", "/en/guide/design-resources", "design-resources"],
   ],
@@ -89,16 +95,10 @@ function buildSidebar(key) {
   return guide;
 }
 
-function buildNav(key) {
-  const ui = UI[key].nav;
-  const prefix = key === "root" ? "" : "/en";
-  return [
-    { text: ui.guide, link: `${prefix}/guide/getting-started`, activeMatch: `${prefix}/guide/` },
-    { text: ui.components, link: `${prefix}/components/`, activeMatch: `${prefix}/components/` },
-    { text: ui.compatibility, link: `${prefix}/compatibility` },
-    { text: ui.changelog, link: `${prefix}/changelog` },
-    { text: ui.faq, link: `${prefix}/faq` },
-  ];
+function buildNav(_key) {
+  // Vant parity (batch 5): the top bar has no horizontal menu — all navigation
+  // lives in the 220px sidebar. Keep the function so locale wiring stays stable.
+  return [];
 }
 
 const localeEntries = Object.fromEntries(

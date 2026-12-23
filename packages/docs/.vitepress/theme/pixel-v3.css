@@ -232,7 +232,7 @@
     color: #ffffff;
   }
   .kt-lang-switch {
-    height: 32px;
+    height: auto;
   }
   .kt-lang-switch__item {
     font-size: 14px;

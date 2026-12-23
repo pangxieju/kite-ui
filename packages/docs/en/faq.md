@@ -30,7 +30,7 @@ The token source is `theme/tokens.json`; run `pnpm tokens:build` to generate `va
 
 ## Why does every compatibility cell say "implemented, pending device acceptance"? {#faq-status}
 
-All 20 components are implemented and pass the static checks, and the demo compiles for WeChat Mini Program, but five-platform device acceptance is not complete. Before acceptance, the matrix, component pages and PRs use **implemented, pending device acceptance** and must never say "passed" or A/B. See `packages/components/COMPATIBILITY.md`.
+All 25 components are implemented and pass the static checks, and the demo compiles for WeChat Mini Program, but five-platform device acceptance is not complete. Before acceptance, the matrix, component pages and PRs use **implemented, pending device acceptance** and must never say "passed" or A/B. See `packages/components/COMPATIBILITY.md`.
 
 ## How do I preview the docs site locally? {#faq-docs}
 
