@@ -5,9 +5,9 @@ demoGroup: toast
 
 # Toast
 
-Lightweight toast with text, loading, success, fail and top/center/bottom positions; functional API.
-
 Tags: `<kt-toast>` · Group: Basic
+
+Lightweight toast with text, loading, success, fail and top/center/bottom positions; functional API.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -48,11 +48,11 @@ pnpm add @kite-ui/uni
 ### Usage {#import-usage}
 
 ```vue
-// 页面挂载宿主：
+// Mount host on page:
 <kt-toast></kt-toast>
 import { showToast, showSuccessToast, showLoadingToast, closeToast } from
-'@/uni_modules/kite-ui/index' showToast({ message: '这是一条文字提示' }) showSuccessToast({ message:
-'成功' }) showLoadingToast({ message: '加载中...', forbidClick: true, duration: 0 })
+'@/uni_modules/kite-ui/index' showToast({ message: 'This is a text hint' }) showSuccessToast({
+message: 'Success' }) showLoadingToast({ message: 'Loading...', forbidClick: true, duration: 0 })
 ```
 
 ## Demos {#demos}
@@ -64,8 +64,8 @@ Mount the `<kt-toast>` host then call the functional API; closes after 2000ms by
 <KtDemo title="Basic usage" route="toast" group="toast" block="basic">
 
 ```vue
-import { showToast } from '@/uni_modules/kite-ui/index' showToast({ message: '这是一条文字提示' })
-showToast({ message: '3 秒后关闭', duration: 3000 })
+import { showToast } from '@/uni_modules/kite-ui/index' showToast({ message: 'This is a text hint'
+}) showToast({ message: '3 seconds later', duration: 3000 })
 ```
 
 </KtDemo>
@@ -77,7 +77,7 @@ position accepts center (default) / top / bottom.
 <KtDemo title="Position" route="toast" group="toast" block="position">
 
 ```vue
-showToast({ message: '顶部提示', position: 'top' }) showToast({ message: '底部提示', position:
+showToast({ message: 'Top toast', position: 'top' }) showToast({ message: 'Bottom toast', position:
 'bottom' })
 ```
 
@@ -90,8 +90,8 @@ loading / success / fail; loading does not auto-close and blocks clicks by defau
 <KtDemo title="Status" route="toast" group="toast" block="status">
 
 ```vue
-showLoadingToast({ message: '加载中...', forbidClick: true, duration: 0 }) showSuccessToast({
-message: '成功' }) showFailToast({ message: '失败' }) closeToast()
+showLoadingToast({ message: 'Loading...', forbidClick: true, duration: 0 }) showSuccessToast({
+message: 'Success' }) showFailToast({ message: 'Failed' }) closeToast()
 ```
 
 </KtDemo>
@@ -103,7 +103,7 @@ message: '成功' }) showFailToast({ message: '失败' }) closeToast()
 <KtDemo title="Forbid click and duration" route="toast" group="toast" block="options">
 
 ```vue
-showToast({ message: '期间拦截点击', forbidClick: true, duration: 1500 })
+showToast({ message: 'Block clicks during', forbidClick: true, duration: 1500 })
 ```
 
 </KtDemo>
@@ -134,7 +134,7 @@ _None_
 | `showLoadingToast(options)`                          | Show a loading toast (does not auto close, blocks clicks) |
 | `showSuccessToast(options) / showFailToast(options)` | Show a success / fail toast                               |
 | `closeToast()`                                       | Close the current toast                                   |
-| `&lt;kt-toast&gt; 实例 show(options) / close()`      | Component methods equivalent to the functional API        |
+| `&lt;kt-toast&gt; instance show(options) / close()`  | Component methods equivalent to the functional API        |
 
 ### Type definitions {#types}
 

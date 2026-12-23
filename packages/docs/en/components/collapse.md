@@ -5,9 +5,9 @@ demoGroup: collapse
 
 # Collapse
 
-Collapse panels with accordion, multiple-open, disabled items and custom title slots.
-
 Tags: `<kt-collapse>` · `<kt-collapse-item>` · Group: Display
+
+Collapse panels with accordion, multiple-open, disabled items and custom title slots.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,8 +49,8 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-collapse v-model="active">
-  <kt-collapse-item name="1" title="折叠标题" value="内容">
-    <text>折叠内容区</text>
+  <kt-collapse-item name="1" title="Collapse title" value="Content">
+    <text>Collapse content area</text>
   </kt-collapse-item>
 </kt-collapse>
 ```
@@ -65,8 +65,8 @@ v-model is a string[]; click a title to toggle.
 
 ```vue
 <kt-collapse v-model="active">
-  <kt-collapse-item name="1" title="标题一" value="内容">内容</kt-collapse-item>
-  <kt-collapse-item name="2" title="带描述" label="描述信息">内容</kt-collapse-item>
+  <kt-collapse-item name="1" title="Title one" value="Content">Content</kt-collapse-item>
+  <kt-collapse-item name="2" title="With description" label="Description">Content</kt-collapse-item>
 </kt-collapse>
 ```
 
@@ -80,7 +80,7 @@ Initialize v-model with `['1']` to open an item.
 
 ```vue
 <kt-collapse v-model="activeDefault">
-  <kt-collapse-item name="1" title="默认展开项" value="内容">初始即展开</kt-collapse-item>
+  <kt-collapse-item name="1" title="Default expanded item" value="Content">Expanded initially</kt-collapse-item>
 </kt-collapse>
 ```
 
@@ -93,7 +93,7 @@ Disabled items use 0.5 opacity and ignore clicks.
 <KtDemo title="Disabled" route="collapse" group="collapse" block="disabled">
 
 ```vue
-<kt-collapse-item name="d1" title="禁用项" disabled>不会展开</kt-collapse-item>
+<kt-collapse-item name="d1" title="Disabled item" disabled>will not expand</kt-collapse-item>
 ```
 
 </KtDemo>
@@ -106,8 +106,8 @@ Disabled items use 0.5 opacity and ignore clicks.
 
 ```vue
 <kt-collapse v-model="active2" accordion>
-  <kt-collapse-item name="a" title="手风琴 1">内容</kt-collapse-item>
-  <kt-collapse-item name="b" title="手风琴 2">内容</kt-collapse-item>
+  <kt-collapse-item name="a" title="Accordion 1">Content</kt-collapse-item>
+  <kt-collapse-item name="b" title="Accordion 2">Content</kt-collapse-item>
 </kt-collapse>
 ```
 
@@ -121,8 +121,8 @@ border=false, with a leading icon per item.
 
 ```vue
 <kt-collapse v-model="active3" :border="false">
-  <kt-collapse-item name="a" title="项 A" icon="setting">A 内容</kt-collapse-item>
-  <kt-collapse-item name="b" title="项 B" icon="user">B 内容</kt-collapse-item>
+  <kt-collapse-item name="a" title="item A" icon="setting">A Content</kt-collapse-item>
+  <kt-collapse-item name="b" title="item B" icon="user">B Content</kt-collapse-item>
 </kt-collapse>
 ```
 

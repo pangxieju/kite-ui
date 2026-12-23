@@ -5,9 +5,9 @@ demoGroup: navbar
 
 # NavBar
 
-Top navigation bar, fixed 46px height, left/right text or icons, slots, fixed placeholder and top safe area.
-
 Tags: `<kt-navbar>` · Group: Navigation
+
+Top navigation bar, fixed 46px height, left/right text or icons, slots, fixed placeholder and top safe area.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -50,8 +50,8 @@ pnpm add @kite-ui/uni
 ```vue
 <kt-navbar
   title="Kite UI"
-  left-text="返回"
-  right-text="菜单"
+  left-text="Back"
+  right-text="Menu"
   @click-left="onBack"
   @click-right="onMenu"
 />
@@ -68,8 +68,8 @@ title / left-text / right-text, with clickLeft and clickRight events.
 ```vue
 <kt-navbar
   title="Kite UI"
-  left-text="返回"
-  right-text="菜单"
+  left-text="Back"
+  right-text="Menu"
   @click-left="onBack"
   @click-right="onMenu"
 />
@@ -84,7 +84,7 @@ left-arrow / left-icon / right-icon.
 <KtDemo title="Icons" route="nav" group="navbar" block="navbar-slots">
 
 ```vue
-<kt-navbar title="搜索" :left-arrow="true" right-icon="search" />
+<kt-navbar title="Search" :left-arrow="true" right-icon="search" />
 ```
 
 </KtDemo>
@@ -96,7 +96,7 @@ border=false removes the bottom divider.
 <KtDemo title="Borderless" route="nav" group="navbar" block="navbar-border">
 
 ```vue
-<kt-navbar title="无边框导航栏" :border="false" left-text="返回" right-text="菜单" />
+<kt-navbar title="Borderless nav bar" :border="false" left-text="Back" right-text="Menu" />
 ```
 
 </KtDemo>
@@ -108,7 +108,7 @@ fixed + placeholder; safe-area-inset-top accounts for the status bar (46px + saf
 <KtDemo title="Fixed top" route="nav" group="navbar" block="navbar-fixed">
 
 ```vue
-<kt-navbar title="固定导航栏" fixed :placeholder="true" :safe-area-inset-top="true" />
+<kt-navbar title="Fixed nav bar" fixed :placeholder="true" :safe-area-inset-top="true" />
 ```
 
 </KtDemo>

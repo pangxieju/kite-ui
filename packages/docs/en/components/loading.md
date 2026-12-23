@@ -5,9 +5,9 @@ demoGroup: loading
 
 # Loading
 
-Loading indicator with circular / spinner / dots, size and color, text and vertical layout, dark mode ready.
-
 Tags: `<kt-loading>` · Group: Feedback
+
+Loading indicator with circular / spinner / dots, size and color, text and vertical layout, dark mode ready.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,7 +49,7 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-loading></kt-loading>
-<kt-loading type="spinner" text="加载中..."></kt-loading>
+<kt-loading type="spinner" text="Loading..."></kt-loading>
 <kt-loading type="dots" :size="40" color="var(--kt-primary-color)"></kt-loading>
 ```
 
@@ -62,9 +62,9 @@ circular (default, reuses the kt-icon ring style) / spinner (12 lines) / dots (K
 <KtDemo title="Loading types" route="loading" group="loading" block="type">
 
 ```vue
-<kt-loading text="默认 circular"></kt-loading>
-<kt-loading type="spinner" text="spinner 12 线条"></kt-loading>
-<kt-loading type="dots" text="dots 三点"></kt-loading>
+<kt-loading text="Default circular"></kt-loading>
+<kt-loading type="spinner" text="spinner 12 Line"></kt-loading>
+<kt-loading type="dots" text="dots More"></kt-loading>
 ```
 
 </KtDemo>
@@ -76,8 +76,8 @@ Use the text prop or the default slot; vertical stacks the spinner above the tex
 <KtDemo title="Text and layout" route="loading" group="loading" block="text">
 
 ```vue
-<kt-loading text="加载中..."></kt-loading>
-<kt-loading type="spinner" vertical text="垂直排列"></kt-loading>
+<kt-loading text="Loading..."></kt-loading>
+<kt-loading type="spinner" vertical text="Vertical layout"></kt-loading>
 ```
 
 </KtDemo>
@@ -89,13 +89,13 @@ size sets width and height; color overrides the spinner, text-color controls the
 <KtDemo title="Size and color" route="loading" group="loading" block="color">
 
 ```vue
-<kt-loading color="var(--kt-primary-color)" text="自定义颜色"></kt-loading>
+<kt-loading color="var(--kt-primary-color)" text="Custom color"></kt-loading>
 <kt-loading
   type="spinner"
   :size="40"
   color="var(--kt-success-color)"
   text-color="var(--kt-success-color)"
-  text="大尺寸"
+  text="Large"
 ></kt-loading>
 <kt-loading type="dots" :size="40" color="var(--kt-warning-color)"></kt-loading>
 ```
@@ -109,8 +109,8 @@ Drop it inside buttons, lists or pages; dark mode follows the --kt-* tokens auto
 <KtDemo title="Inline usage" route="loading" group="loading" block="usage">
 
 ```vue
-<kt-button type="primary" :loading="true" text="按钮内加载"></kt-button>
-<kt-loading type="spinner" :size="18" text="加载中..."></kt-loading>
+<kt-button type="primary" :loading="true" text="Loading inside button"></kt-button>
+<kt-loading type="spinner" :size="18" text="Loading..."></kt-loading>
 ```
 
 </KtDemo>

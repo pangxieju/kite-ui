@@ -5,9 +5,9 @@ demoGroup: undefined
 
 # ConfigProvider
 
-Global config provider: theme (light/dark/auto), locale, theme variable overrides and z-index base — the single entry for theming and i18n.
-
 Tags: `<kt-config-provider>` · Group: Basic
+
+Global config provider: theme (light/dark/auto), locale, theme variable overrides and z-index base — the single entry for theming and i18n.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 

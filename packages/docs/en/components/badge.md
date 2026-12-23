@@ -5,9 +5,9 @@ demoGroup: badge
 
 # Badge
 
-Badge for numbers, dots or wrapping children with a top-right corner badge.
-
 Tags: `<kt-badge>` · Group: Display
+
+Badge for numbers, dots or wrapping children with a top-right corner badge.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -100,7 +100,7 @@ Without children the badge renders on its own.
 <KtDemo title="Standalone" route="display" group="badge" block="badge-standalone">
 
 ```vue
-<kt-badge content="独立徽标" />
+<kt-badge content="Standalone badge" />
 <kt-badge content="99+" />
 ```
 

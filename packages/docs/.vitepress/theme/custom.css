@@ -135,11 +135,11 @@ body {
 }
 
 .VPDoc .content-container {
-  max-width: var(--kt-doc-content-max);
+  max-width: var(--kt-doc-content-max) !important;
 }
 
 .VPDoc.has-aside .content-container {
-  max-width: var(--kt-doc-content-max);
+  max-width: var(--kt-doc-content-max) !important;
 }
 
 .VPDoc,

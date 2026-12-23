@@ -5,9 +5,9 @@ demoGroup: row-col
 
 # Layout Row / Col 布局 栅格
 
-基于 flex 的 24 栅格布局，支持 gutter、justify、align、offset 与换行。
-
 标签：`<kt-row>` · `<kt-col>` · 分组：基础组件
+
+基于 flex 的 24 栅格布局，支持 gutter、justify、align、offset 与换行。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 

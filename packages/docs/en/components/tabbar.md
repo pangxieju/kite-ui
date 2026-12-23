@@ -5,9 +5,9 @@ demoGroup: tabbar
 
 # Tabbar
 
-Custom bottom tab bar with controlled switching, fixed placement and placeholder, bottom safe area, badges and beforeChange.
-
 Tags: `<kt-tabbar>` · `<kt-tabbar-item>` · Group: Navigation
+
+Custom bottom tab bar with controlled switching, fixed placement and placeholder, bottom safe area, badges and beforeChange.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,8 +49,8 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-tabbar v-model="active">
-  <kt-tabbar-item name="home" icon="home" text="首页" />
-  <kt-tabbar-item name="cart" icon="cart" text="购物车" badge="3" />
+  <kt-tabbar-item name="home" icon="home" text="Home" />
+  <kt-tabbar-item name="cart" icon="cart" text="Cart" badge="3" />
 </kt-tabbar>
 ```
 
@@ -64,10 +64,10 @@ v-model controlled; fixed and placeholder default to true and the bottom safe ar
 
 ```vue
 <kt-tabbar v-model="active">
-  <kt-tabbar-item name="home" icon="home" text="首页" />
-  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
-  <kt-tabbar-item name="message" icon="like" text="消息" />
-  <kt-tabbar-item name="user" icon="user" text="我的" />
+  <kt-tabbar-item name="home" icon="home" text="Home" />
+  <kt-tabbar-item name="cart" icon="cart" text="Cart" />
+  <kt-tabbar-item name="message" icon="like" text="Message" />
+  <kt-tabbar-item name="user" icon="user" text="Mine" />
 </kt-tabbar>
 ```
 
@@ -81,9 +81,9 @@ v-model controlled; fixed and placeholder default to true and the bottom safe ar
 
 ```vue
 <kt-tabbar v-model="active" :fixed="false">
-  <kt-tabbar-item name="home" icon="home" text="首页" badge="2" />
-  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
-  <kt-tabbar-item name="user" icon="user" text="我的" dot />
+  <kt-tabbar-item name="home" icon="home" text="Home" badge="2" />
+  <kt-tabbar-item name="cart" icon="cart" text="Cart" />
+  <kt-tabbar-item name="user" icon="user" text="Mine" dot />
 </kt-tabbar>
 ```
 
@@ -97,8 +97,8 @@ fixed=false keeps the tabbar in the document flow.
 
 ```vue
 <kt-tabbar v-model="active" :fixed="false" :safe-area-inset-bottom="false">
-  <kt-tabbar-item name="home" icon="home" text="首页" />
-  <kt-tabbar-item name="cart" icon="cart" text="购物车" />
+  <kt-tabbar-item name="home" icon="home" text="Home" />
+  <kt-tabbar-item name="cart" icon="cart" text="Cart" />
 </kt-tabbar>
 ```
 

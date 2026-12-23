@@ -5,9 +5,9 @@ demoGroup: text
 
 # Typography Text
 
-Text component with semantic colors, weights, size scale and single/multi-line ellipsis.
-
 Tags: `<kt-text>` · Group: Display
+
+Text component with semantic colors, weights, size scale and single/multi-line ellipsis.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -48,10 +48,10 @@ pnpm add @kite-ui/uni
 ### Usage {#import-usage}
 
 ```vue
-<kt-text type="secondary" text="次要文本" />
-<kt-text type="strong" size="xl" text="强调标题" />
-<kt-text ellipsis text="很长很长的一段单行省略文本" />
-<kt-text ellipsis :rows="2" text="很长很长的一段两行省略文本" />
+<kt-text type="secondary" text="Secondary text" />
+<kt-text type="strong" size="xl" text="Emphasis title" />
+<kt-text ellipsis text="very long single-line ellipsis text" />
+<kt-text ellipsis :rows="2" text="very long two-line ellipsis text" />
 ```
 
 ## Demos {#demos}
@@ -63,9 +63,9 @@ type supports default / primary / success / warning / danger / secondary / plain
 <KtDemo title="Type and style" route="display" group="text" block="text-basic">
 
 ```vue
-<kt-text type="primary" text="primary 主色文本" />
-<kt-text type="secondary" text="secondary 次要文本" />
-<kt-text type="strong" size="xl" text="strong 强调标题" />
+<kt-text type="primary" text="primary Primary text" />
+<kt-text type="secondary" text="secondary Secondary text" />
+<kt-text type="strong" size="xl" text="strong Emphasis title" />
 ```
 
 </KtDemo>
@@ -92,7 +92,7 @@ xs..display scale or a numeric px value.
 <KtDemo title="Single-line ellipsis" route="display" group="text" block="text-clamp">
 
 ```vue
-<kt-text ellipsis text="这是一段很长很长很长很长很长很长的文本，用于验证单行省略号效果" />
+<kt-text ellipsis text="This is a very long text used to verify the single-line ellipsis effect" />
 ```
 
 </KtDemo>
@@ -107,7 +107,7 @@ xs..display scale or a numeric px value.
 <kt-text
   ellipsis
   :rows="2"
-  text="两行省略：这是一段很长很长很长很长很长很长很长很长很长的文本，用于验证两行省略号效果"
+  text="Two-line ellipsis: a very long text used to verify the two-line ellipsis effect"
 />
 ```
 
@@ -123,7 +123,7 @@ xs..display scale or a numeric px value.
 <kt-text
   ellipsis
   :rows="3"
-  text="三行省略：这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证三行省略号效果"
+  text="Three-line ellipsis: a very long text used to verify the three-line ellipsis effect"
 />
 ```
 
@@ -136,7 +136,7 @@ xs..display scale or a numeric px value.
 <KtDemo title="Disabled" route="display" group="text" block="text-disabled">
 
 ```vue
-<kt-text type="disabled" text="disabled 禁用文本" />
+<kt-text type="disabled" text="disabled Disabled text" />
 ```
 
 </KtDemo>

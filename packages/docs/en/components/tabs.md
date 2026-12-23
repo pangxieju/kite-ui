@@ -5,9 +5,9 @@ demoGroup: tabs
 
 # Tabs
 
-Tabs with equal-width labels, lazy rendering, disabled/dot, custom color and sticky.
-
 Tags: `<kt-tabs>` · `<kt-tab>` · Group: Navigation
+
+Tabs with equal-width labels, lazy rendering, disabled/dot, custom color and sticky.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,8 +49,8 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-tabs v-model="active" @change="onChange">
-  <kt-tab name="1" title="选项 1"><text>内容 1</text></kt-tab>
-  <kt-tab name="2" title="选项 2" dot><text>内容 2</text></kt-tab>
+  <kt-tab name="1" title="Option 1"><text>Content 1</text></kt-tab>
+  <kt-tab name="2" title="Option 2" dot><text>Content 2</text></kt-tab>
 </kt-tabs>
 ```
 
@@ -64,8 +64,8 @@ v-model is a string name; lazyRender defaults to true (content renders on first 
 
 ```vue
 <kt-tabs v-model="active">
-  <kt-tab name="1" title="选项卡 1">内容 1</kt-tab>
-  <kt-tab name="2" title="选项卡 2">内容 2</kt-tab>
+  <kt-tab name="1" title="Tab 1">Content 1</kt-tab>
+  <kt-tab name="2" title="Tab 2">Content 2</kt-tab>
 </kt-tabs>
 ```
 
@@ -79,9 +79,9 @@ Disabled tabs cannot be clicked; `dot` shows a red dot on the title.
 
 ```vue
 <kt-tabs v-model="active">
-  <kt-tab name="x1" title="可用">可用</kt-tab>
-  <kt-tab name="x2" title="红点标签" dot>红点标签</kt-tab>
-  <kt-tab name="x3" title="禁用" disabled>不会显示</kt-tab>
+  <kt-tab name="x1" title="Available">Available</kt-tab>
+  <kt-tab name="x2" title="Dot label" dot>Dot label</kt-tab>
+  <kt-tab name="x3" title="Disabled" disabled>will not show</kt-tab>
 </kt-tabs>
 ```
 
@@ -95,8 +95,8 @@ border=false removes the bottom divider of the tab bar.
 
 ```vue
 <kt-tabs v-model="active" :border="false">
-  <kt-tab name="a" title="标签 A">内容</kt-tab>
-  <kt-tab name="b" title="标签 B">内容</kt-tab>
+  <kt-tab name="a" title="Tag A">Content</kt-tab>
+  <kt-tab name="b" title="Tag B">Content</kt-tab>
 </kt-tabs>
 ```
 
@@ -110,8 +110,8 @@ color overrides the primary color; sticky + offset-top pins the tab bar. Phase 1
 
 ```vue
 <kt-tabs v-model="active" sticky :offset-top="0" color="var(--kt-success-color)">
-  <kt-tab name="a" title="绿色主色">内容</kt-tab>
-  <kt-tab name="b" title="标签 B">内容</kt-tab>
+  <kt-tab name="a" title="Green primary">Content</kt-tab>
+  <kt-tab name="b" title="Tag B">Content</kt-tab>
 </kt-tabs>
 ```
 

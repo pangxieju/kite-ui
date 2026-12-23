@@ -1,13 +1,27 @@
-// markdown-it plugin: wrap each top-level section (split on H2 headings) in a
-// `van-doc-card` div so component/guide pages render Vant-style white cards on
-// the grey page background.
+// markdown-it plugin: wrap top-level sections in Vant-style `van-doc-card`
+// blocks so component/guide pages show white cards on the grey page.
 //
-// The "代码演示 / Demos" section is NOT wrapped: its demo blocks already render
-// their own white `.kite-demo` cards, so an outer card would double up.
-//
-// Uses html_block open/close tokens; VitePress concatenates these into the page
-// template, producing real wrapper elements at build time (no client-side DOM
-// surgery, no hydration flash).
+// Layout contract (batch 3):
+//   - The H1 title and the "标签 … 分组 …" meta line stay OUTSIDE the cards
+//     (page header), so the first card starts at the intro description.
+//   - Each H2 section becomes its own card (w767 / r20 / pad 28 28 32 / mb32).
+//   - The "代码演示 / Demos" section is left bare: its demo blocks are already
+//     white `.kite-demo` cards, so an outer card would double up.
+
+const OPENERS = new Set([
+  "heading_open",
+  "paragraph_open",
+  "blockquote_open",
+  "bullet_list_open",
+  "ordered_list_open",
+  "table_open",
+  "fence",
+  "code_block",
+  "html_block",
+  "html_inline",
+  "inline",
+  "hr",
+]);
 
 function isDemosHeading(token, inlineToken) {
   if (token.attrGet("id") === "demos") return true;
@@ -15,54 +29,85 @@ function isDemosHeading(token, inlineToken) {
   return /代码演示|^\s*Demos?\s*$/i.test(text.trim());
 }
 
+function isTagline(text) {
+  return /^(标签|Tags)\s*[:：]/.test((text || "").trim());
+}
+
 export function sectionCardsPlugin(md) {
   md.core.ruler.push("van_doc_card_sections", (state) => {
     const tokens = state.tokens;
     if (!tokens.length) return;
 
+    // Collect top-level block spans [start, end).
+    const starts = [];
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i];
+      if (t.level === 0 && OPENERS.has(t.type)) starts.push(i);
+    }
+    if (!starts.length) return;
+    const blocks = starts.map((s, k) => ({
+      start: s,
+      end: k + 1 < starts.length ? starts[k + 1] : tokens.length,
+    }));
+
     const out = [];
-    let open = false;
     const openCard = () => {
       const t = new state.Token("html_block", "", 0);
       t.content = '<div class="van-doc-card">\n';
       out.push(t);
-      open = true;
     };
     const closeCard = () => {
       const t = new state.Token("html_block", "", 0);
       t.content = "</div>\n";
       out.push(t);
-      open = false;
+    };
+    const pushBlock = (b) => {
+      for (let i = b.start; i < b.end; i++) out.push(tokens[i]);
     };
 
-    // Does the document begin with an H2? If so, do not pre-open a card for a
-    // leading chunk that has no content above the first H2.
-    let firstTop = -1;
-    for (let i = 0; i < tokens.length; i++) {
-      if (tokens[i].level === 0) {
-        firstTop = i;
-        break;
-      }
-    }
-    const firstTok = firstTop >= 0 ? tokens[firstTop] : null;
-    const firstIsNonDemoH2 =
-      firstTok &&
-      firstTok.type === "heading_open" &&
-      firstTok.tag === "h2" &&
-      !isDemosHeading(firstTok, tokens[firstTop + 1]);
-    if (!firstIsNonDemoH2) openCard();
-
-    for (let i = 0; i < tokens.length; i++) {
-      const tok = tokens[i];
-      const isTopH2 = tok.level === 0 && tok.type === "heading_open" && tok.tag === "h2";
-      if (isTopH2) {
-        const demos = isDemosHeading(tok, tokens[i + 1]);
-        if (open) closeCard();
-        if (!demos) openCard();
-        out.push(tok);
+    let open = false;
+    let leading = true; // still before the first H2
+    for (const b of blocks) {
+      const t = tokens[b.start];
+      if (t.type === "heading_open" && t.tag === "h1") {
+        // H1 stays outside the cards (page header).
+        if (open) {
+          closeCard();
+          open = false;
+        }
+        pushBlock(b);
         continue;
       }
-      out.push(tok);
+      if (t.type === "heading_open" && t.tag === "h2") {
+        if (open) {
+          closeCard();
+          open = false;
+        }
+        leading = false;
+        const demos = isDemosHeading(t, tokens[b.start + 1]);
+        if (!demos) {
+          openCard();
+          open = true;
+        }
+        pushBlock(b);
+        continue;
+      }
+      if (leading) {
+        // First block after H1: skip the tag/meta paragraph (outside the card).
+        const inline = tokens[b.start + 1];
+        if (t.type === "paragraph_open" && isTagline(inline && inline.content)) {
+          pushBlock(b);
+          continue;
+        }
+        if (!open) {
+          openCard();
+          open = true;
+        }
+        pushBlock(b);
+        continue;
+      }
+      // Inside the current section card, or the bare demo section.
+      pushBlock(b);
     }
     if (open) closeCard();
     state.tokens = out;

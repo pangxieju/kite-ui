@@ -5,9 +5,9 @@ demoGroup: notify
 
 # Notify 消息通知
 
-顶部/底部消息通知条，支持 primary / success / danger / warning、自定义颜色背景、时长与函数式调用，与 Toast 共用页面宿主挂载机制。
-
 标签：`<kt-notify>` · 分组：反馈组件
+
+顶部/底部消息通知条，支持 primary / success / danger / warning、自定义颜色背景、时长与函数式调用，与 Toast 共用页面宿主挂载机制。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 

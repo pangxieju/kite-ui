@@ -5,9 +5,9 @@ demoGroup: popup
 
 # Popup 弹出层
 
-遮罩与弹出面板，支持 center / bottom / top / left / right 五个方向与进出场动效。
-
 标签：`<kt-popup>` · 分组：基础组件
+
+遮罩与弹出面板，支持 center / bottom / top / left / right 五个方向与进出场动效。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 

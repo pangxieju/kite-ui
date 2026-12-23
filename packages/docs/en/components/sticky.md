@@ -5,9 +5,9 @@ demoGroup: sticky
 
 # Sticky
 
-Sticky container based on position: sticky with top offset, z-index and background color.
-
 Tags: `<kt-sticky>` · Group: Display
+
+Sticky container based on position: sticky with top offset, z-index and background color.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,7 +49,7 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-sticky :offset-top="0" background="var(--kt-background)">
-  <view>我是吸顶栏</view>
+  <view>I am a sticky bar</view>
 </kt-sticky>
 ```
 
@@ -63,7 +63,7 @@ Based on position: sticky, z-index 99; set an opaque background.
 
 ```vue
 <kt-sticky :offset-top="0" :z-index="99" background="var(--kt-background)">
-  <view>我是吸顶栏</view>
+  <view>I am a sticky bar</view>
 </kt-sticky>
 ```
 
