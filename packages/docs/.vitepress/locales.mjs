@@ -32,7 +32,7 @@ export const UI = {
       faq: "FAQ",
     },
     sidebar: {
-      guide: "指南",
+      guide: "开发指南",
       components: "组件",
       overview: "组件总览",
       reference: "参考",
@@ -72,7 +72,7 @@ export const UI = {
       faq: "FAQ",
     },
     sidebar: {
-      guide: "Guide",
+      guide: "Development Guide",
       components: "Components",
       overview: "Overview",
       reference: "Reference",

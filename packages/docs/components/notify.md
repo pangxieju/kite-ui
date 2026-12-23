@@ -217,7 +217,7 @@ v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边�
 
 ### 调用 showNotify 没有反应？ {#faq-1}
 
-请确保当前页面挂载了唯一的 <kt-notify></kt-notify> 宿主。uni-app X 没有全局视图层，不存在隐式全局挂载点。
+请确保当前页面挂载了唯一的 `<kt-notify></kt-notify>` 宿主。uni-app X 没有全局视图层，不存在隐式全局挂载点。
 
 ### 组件式调用为什么 3 秒后自动关闭？ {#faq-2}
 

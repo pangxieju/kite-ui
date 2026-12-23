@@ -32,6 +32,7 @@ const enHref = computed(() => withBase("/en/" + (zhRel.value ? zhRel.value : "")
       aria-label="简体中文"
       >中</a
     >
+    <span class="kt-lang-switch__sep" aria-hidden="true">/</span>
     <a
       class="kt-lang-switch__item"
       :class="{ 'is-active': isEn }"
