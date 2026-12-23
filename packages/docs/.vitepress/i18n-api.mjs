@@ -434,7 +434,7 @@ export const FAQ_ZH = {
   sticky: [
     [
       "吸顶容器不吸顶怎么办？",
-      "滚动容器裁剪或该端不支持 `position: sticky`。Kite UI 会降级为普通流式，可改用 fixed NavBar。",
+      "滚动容器裁剪或该端不支持 `position: sticky`。`position: sticky` 只有在其与滚动容器之间的所有祖先都没有 `overflow: hidden/auto/scroll`（未被裁剪）时才会生效；页面或任一祖先设了 `overflow: hidden/auto`（uni-app H5 的基础样式默认给 `uni-view` 设 `overflow: hidden`）都会让 sticky 失效。请让滚动路径上的容器保持 `overflow: visible`（或改用页面级滚动 + 不裁剪的容器）；不支持 sticky 的端会降级为普通流式，可改用 fixed NavBar。",
     ],
     [
       "isFixed / scroll 事件有哪些跨端风险？",

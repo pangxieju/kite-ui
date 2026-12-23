@@ -16,6 +16,14 @@ page {
 }
 
 /* 页面级共享工具类（样式隔离 2.0 下页面可引用全局 class；组件内部不引用） */
+
+/* Sticky 演示依赖页面级 position: sticky：uni-app H5 的基础样式会给所有 uni-view 设
+   `overflow: hidden`，其中 .demo-root / .demo-block / .demo-block__body 已在各自组件内改为
+   visible；这里再放掉 kt-config-provider 根节点的裁剪，保证吸顶演示的祖先链不被裁剪。
+   仅调整 overflow，不改动 demo 卡片的圆角与内边距。 */
+.kt-config-provider {
+  overflow: visible;
+}
 .demo-row {
   display: flex;
   flex-direction: row;

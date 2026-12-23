@@ -318,6 +318,8 @@ watch(
     padding-left: 16px;
     padding-right: 16px;
     background-color: var(--kt-background-2);
+    /* Do not clip: page-level position: sticky demos need a non-clipping ancestor chain. */
+    overflow: visible;
   }
 
   .demo-root--embed {

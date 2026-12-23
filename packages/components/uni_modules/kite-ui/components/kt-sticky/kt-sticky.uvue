@@ -19,6 +19,8 @@ const emit = defineEmits<{
 }>()
 
 const instance = getCurrentInstance()
+const componentId = 'kt-sticky-' + (instance != null ? instance.uid : 0)
+const sentinelId = componentId + '-sentinel'
 const isFixed = ref(false)
 const scrollTop = ref(0)
 let observer: any = null
@@ -81,6 +83,14 @@ function setupObserver(): void {
   } catch (e) {
     winHeight = 0
   }
+  // H5 fallback: getWindowInfo may be unavailable, but window.innerHeight is not. Without a
+  // real height the negative margins below collapse the reference area to the whole viewport.
+  if (winHeight <= 0) {
+    const g: any = globalThis as any
+    if (g != null && g.window != null && typeof g.window.innerHeight === 'number') {
+      winHeight = g.window.innerHeight
+    }
+  }
 
   try {
     observer = uni.createIntersectionObserver(proxy, { thresholds: [0, 0.01, 0.99, 1] })
@@ -93,7 +103,9 @@ function setupObserver(): void {
     } else {
       observer.relativeToViewport()
     }
-    observer.observe('.kt-sticky__sentinel', (res: any) => {
+    // Observe a per-instance sentinel id (the class selector is shared by every sticky
+    // instance, which made only the first instance ever toggle isFixed).
+    observer.observe('#' + sentinelId, (res: any) => {
       const ratio = res != null && typeof res.intersectionRatio === 'number' ? res.intersectionRatio : 0
       const rect = res != null ? res.intersectionRect : null
       const height = rect != null && typeof rect.height === 'number' ? rect.height : 0
@@ -143,7 +155,7 @@ onUnmounted(() => {
 
 <template>
   <view class="kt-sticky" :class="rootClass" :style="rootStyle">
-    <view class="kt-sticky__sentinel"></view>
+    <view class="kt-sticky__sentinel" :id="sentinelId"></view>
     <slot></slot>
   </view>
 </template>
