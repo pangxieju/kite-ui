@@ -2,5 +2,5 @@
 
 本目录由 `pnpm playground:publish` 从 `packages/demo` 的 H5 构建产物生成，Docs workflow 会把它合入文档站 `/kite-ui/playground/`。
 
-- 源提交：4ec757b（main）
+- 源提交：06ed65c（main）
 - 发布分支：docs-preview
