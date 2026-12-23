@@ -1,5 +1,5 @@
 <script setup>
-// 语言切换分段控件（规范 §4）：「中 / EN」，当前项主色浅底高亮；切换到等价页面。
+// 语言胶囊：只显示「目标语言」（中文站显示 EN，英文站显示 中文），点击切换到等价页面。
 import { computed } from "vue";
 import { useData, withBase } from "vitepress";
 
@@ -21,24 +21,20 @@ const zhRel = computed(() => {
 });
 const zhHref = computed(() => withBase("/" + (zhRel.value ? zhRel.value : "")));
 const enHref = computed(() => withBase("/en/" + (zhRel.value ? zhRel.value : "")));
+
+// Target language of the pill: from zh we go to EN, from en we go to 中文.
+const targetLabel = computed(() => (isEn.value ? "中文" : "EN"));
+const targetHref = computed(() => (isEn.value ? zhHref.value : enHref.value));
+const targetAria = computed(() => (isEn.value ? "简体中文" : "English"));
 </script>
 
 <template>
-  <div class="kt-lang-switch" role="group" aria-label="Language">
-    <a
-      class="kt-lang-switch__item"
-      :class="{ 'is-active': !isEn }"
-      :href="zhHref"
-      aria-label="简体中文"
-      >中</a
-    >
-    <span class="kt-lang-switch__sep" aria-hidden="true">/</span>
-    <a
-      class="kt-lang-switch__item"
-      :class="{ 'is-active': isEn }"
-      :href="enHref"
-      aria-label="English"
-      >EN</a
-    >
-  </div>
+  <a
+    class="kt-lang-switch"
+    :href="targetHref"
+    :aria-label="targetAria"
+    rel="alternate"
+    :hreflang="isEn ? 'zh-CN' : 'en'"
+    >{{ targetLabel }}</a
+  >
 </template>
