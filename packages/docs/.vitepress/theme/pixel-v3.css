@@ -597,3 +597,18 @@ html.dark .vp-doc .vp-adaptive-theme code span {
     padding-left: 0 !important;
   }
 }
+
+/* P0: remove VitePress's light divider under the nav title / nav bar on the
+   deep-navy header (it uses --vp-c-divider = --kt-border-color). Keep the
+   header visually seamless on component and home pages, zh/en. */
+.VPNavBar,
+.VPNavBar.has-sidebar,
+.VPNavBarTitle .title,
+.VPNavBarTitle.has-sidebar .title {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.VPNavBar .divider,
+.VPNavBar .divider-line {
+  display: none !important;
+}
