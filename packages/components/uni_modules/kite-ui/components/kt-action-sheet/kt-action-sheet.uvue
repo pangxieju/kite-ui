@@ -330,6 +330,7 @@ function onPopupClickOverlay(): void {
     height: 1px;
     background-color: var(--kt-border-color);
     transform: scaleY(0.5);
+    transform-origin: bottom;
   }
 
   .kt-action-sheet__content {
