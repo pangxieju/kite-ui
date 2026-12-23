@@ -108,12 +108,13 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-| Prop           | Description                                                                                            | Type                           | Default                                         |
-| -------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------ | ----------------------------------------------- |
-| `theme`        | Theme mode. "auto" follows the host system theme. Default "auto".                                      | `KtConfigTheme`                | `'auto'`                                        |
-| `locale`       | Locale key, "zh-CN" or "en-US". Default "zh-CN".                                                       | `string`                       | `'zh-CN'`                                       |
-| `theme-vars`   | Override any --kt-* token, e.g. { "--kt-primary-color": "#0f766e" } or { "primary-color": "#0f766e" }. | `Record&lt;string, string&gt;` | `() =&gt; ({} as Record&lt;string, string&gt;)` |
-| `z-index-base` | Base offset added to every Kite UI layer z-index. Default 0.                                           | `number`                       | `0`                                             |
+| Prop           | Description                                                                                                                                       | Type                           | Default                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------- |
+| `theme`        | Theme mode. "auto" follows the host system theme. Default "auto".                                                                                 | `KtConfigTheme`                | `'auto'`                                        |
+| `color-scheme` | Alias for `theme`; when non-empty it takes precedence over `theme` (uni-app x H5 workaround for the staticized `theme` prop binding). Default "". | `KtConfigTheme \| ''`          | `''`                                            |
+| `locale`       | Locale key, "zh-CN" or "en-US". Default "zh-CN".                                                                                                  | `string`                       | `'zh-CN'`                                       |
+| `theme-vars`   | Override any --kt-* token, e.g. { "--kt-primary-color": "#0f766e" } or { "primary-color": "#0f766e" }.                                            | `Record&lt;string, string&gt;` | `() =&gt; ({} as Record&lt;string, string&gt;)` |
+| `z-index-base` | Base offset added to every Kite UI layer z-index. Default 0.                                                                                      | `number`                       | `0`                                             |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 

@@ -11,6 +11,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<KtConfigProviderProps>(), {
   theme: 'auto',
+  colorScheme: '',
   locale: 'zh-CN',
   themeVars: () => ({} as Record<string, string>),
   zIndexBase: 0,
@@ -60,8 +61,13 @@ function stopThemeListeners(): void {
   } catch (_e) {}
 }
 
+/** Effective theme setting: `colorScheme` (alias) wins when non-empty, else `theme`. */
+const effectiveThemeSetting = computed((): KtConfigTheme => {
+  return props.colorScheme != '' ? props.colorScheme : props.theme
+})
+
 const resolvedTheme = computed((): string => {
-  const setting: KtConfigTheme = props.theme
+  const setting: KtConfigTheme = effectiveThemeSetting.value
   if (setting == 'dark') return 'dark'
   if (setting == 'light') return 'light'
   return systemDark.value ? 'dark' : 'light'
@@ -80,11 +86,12 @@ function syncResolvedTheme(): void {
 }
 
 function syncGlobalConfig(): void {
-  setKtGlobalConfig(props.theme, props.locale, props.zIndexBase)
+  setKtGlobalConfig(effectiveThemeSetting.value, props.locale, props.zIndexBase)
   syncResolvedTheme()
 }
 
 watch(() => props.theme, () => syncGlobalConfig())
+watch(() => props.colorScheme, () => syncGlobalConfig())
 watch(() => props.locale, () => syncGlobalConfig())
 watch(() => props.zIndexBase, () => syncGlobalConfig())
 watch(resolvedTheme, () => syncResolvedTheme())

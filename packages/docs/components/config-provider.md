@@ -108,12 +108,13 @@ theme-vars 覆盖任意 --kt-* token（键可带或不带 --kt- 前缀），只�
 
 ### Props {#props}
 
-| 参数           | 说明                                                                                                   | 类型                           | 默认值                                          |
-| -------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------ | ----------------------------------------------- |
-| `theme`        | Theme mode. "auto" follows the host system theme. Default "auto".                                      | `KtConfigTheme`                | `'auto'`                                        |
-| `locale`       | Locale key, "zh-CN" or "en-US". Default "zh-CN".                                                       | `string`                       | `'zh-CN'`                                       |
-| `theme-vars`   | Override any --kt-* token, e.g. { "--kt-primary-color": "#0f766e" } or { "primary-color": "#0f766e" }. | `Record&lt;string, string&gt;` | `() =&gt; ({} as Record&lt;string, string&gt;)` |
-| `z-index-base` | Base offset added to every Kite UI layer z-index. Default 0.                                           | `number`                       | `0`                                             |
+| 参数           | 说明                                                                                                                                              | 类型                           | 默认值                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------- |
+| `theme`        | Theme mode. "auto" follows the host system theme. Default "auto".                                                                                 | `KtConfigTheme`                | `'auto'`                                        |
+| `color-scheme` | Alias for `theme`; when non-empty it takes precedence over `theme` (uni-app x H5 workaround for the staticized `theme` prop binding). Default "". | `KtConfigTheme \| ''`          | `''`                                            |
+| `locale`       | Locale key, "zh-CN" or "en-US". Default "zh-CN".                                                                                                  | `string`                       | `'zh-CN'`                                       |
+| `theme-vars`   | Override any --kt-* token, e.g. { "--kt-primary-color": "#0f766e" } or { "primary-color": "#0f766e" }.                                            | `Record&lt;string, string&gt;` | `() =&gt; ({} as Record&lt;string, string&gt;)` |
+| `z-index-base` | Base offset added to every Kite UI layer z-index. Default 0.                                                                                      | `number`                       | `0`                                             |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

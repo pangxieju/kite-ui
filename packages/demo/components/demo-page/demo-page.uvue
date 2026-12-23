@@ -221,7 +221,7 @@ watch(
 </script>
 
 <template>
-  <kt-config-provider :key="demoState.theme" :theme="demoState.theme" :locale="demoState.locale">
+  <kt-config-provider :key="demoState.theme" :theme="demoState.theme" :color-scheme="demoState.theme" :locale="demoState.locale">
     <view class="demo-root" :class="[isEmbed ? 'demo-root--embed' : '', isFrame ? 'demo-frame' : '']">
       <view v-if="!isEmbed" class="demo-header">
         <text class="demo-header__title">{{ titleText }}</text>
