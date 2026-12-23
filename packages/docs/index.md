@@ -1,5 +1,12 @@
 ---
-layout: home
+layout: doc
+pageClass: kt-home-doc
+aside: false
+outline: false
+prev: false
+next: false
+editLink: false
+lastUpdated: false
 hero:
   name: Kite UI
   text: uni-app X 组件库
@@ -27,18 +34,20 @@ features:
   - title: 强类型 UTS
     details: 组件以 UTS 实现，提供类型产物与编辑器诊断，降低跨端运行时差异带来的隐患。
   - title: 25 个组件文档页
-    details: 20 个基础组件 + ConfigProvider 均已实现，每个组件页含代码演示、API、样式变量与五端兼容性。
+    details: 25 个组件均已实现，每个组件页含代码演示、API、样式变量与五端兼容性。
   - title: 内置 39 个语言包
     details: Locale.use / add 切换，按语言单独引入，默认仅打包 zh-CN。
   - title: 开源协作
     details: MIT 许可，issues 驱动缺陷与需求，Changesets 管理语义化版本与变更日志。
 ---
 
+<KtHomeIntro />
+
 ## 项目定位 {#overview}
 
 Kite UI 是面向 <span class="kt-nowrap">uni-app X</span> 的移动端 UI 组件库。它为使用 <span class="kt-nowrap">uni-app X</span> 的团队与个人开发者提供一套 **Vant 4 风格**、**类型友好**、**五端兼容性可查** 的组件与设计 token。
 
-> 当前状态：首期 **20 个基础组件 + ConfigProvider** 代码已全部实现，通过 `pnpm check:components` 静态检查，demo 微信小程序编译已通过；**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（已验收 A；Space 为 B），Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。
+> 当前状态：首期 **25 个组件** 代码已全部实现，通过 `pnpm check:components` 静态检查，demo 微信小程序编译已通过；**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（已验收 A；Space 为 B），Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。
 
 ## 特性 {#features}
 
@@ -70,7 +79,7 @@ Kite UI 是面向 <span class="kt-nowrap">uni-app X</span> 的移动端 UI 组�
 | -------- | --------------------------------------------- |
 | 当前版本 | `v0.1.0`                                      |
 | 状态     | 代码已实现，待真机验收（文档核实 · 真机待测） |
-| 组件数   | 20 个基础组件 + ConfigProvider                |
+| 组件数   | 25 个组件                                     |
 | 文档语言 | 简体中文 / English                            |
 | 语言包   | 39 个（与 Vant 4 对齐）                       |
 | 许可     | MIT                                           |

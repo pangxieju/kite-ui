@@ -394,6 +394,169 @@ body {
   background-color: var(--kt-background);
 }
 
+/* ---------- P0-2 Vant-style section cards (van-doc-card) ---------- */
+/* markdown-section-cards.mjs wraps each H2 section in .van-doc-card so docs
+   render as white cards (w767 / r20 / pad 28 28 32 / mb32 / #fff) on the grey
+   page background, matching Vant. The 代码演示 section stays bare because its
+   demo blocks are already white cards. */
+.van-doc-card {
+  background-color: var(--kt-background-2);
+  border-radius: 20px;
+  padding: 28px 28px 32px;
+  margin-bottom: 32px;
+}
+.van-doc-card > :first-child {
+  margin-top: 0;
+}
+.van-doc-card > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- P0-3 Vant three-column home (pageClass: kt-home-doc) ---------- */
+/* Home renders with the doc layout so the real 220px VPSidebar is the left
+   nav and .vp-doc gives the 764px content column. A fixed right rail card
+   (KtHomeSide) appears at >=1440 like Vant; hidden on narrower viewports. */
+.kt-home-doc .van-doc-card:first-child {
+  padding: 40px 24px;
+}
+@media (min-width: 1440px) {
+  .kt-home-doc .VPDoc {
+    padding-top: 40px;
+  }
+  .kt-home-doc .vp-doc {
+    width: 764px;
+    max-width: 764px;
+  }
+}
+.kt-home-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.kt-home-intro__logo {
+  display: block;
+  width: 120px;
+  height: 120px;
+}
+.kt-home-intro__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 16px;
+}
+.kt-home-intro__name {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--kt-text-color);
+  white-space: nowrap;
+}
+.kt-home-intro__text {
+  margin-top: 4px;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--kt-text-color);
+  white-space: nowrap;
+}
+.kt-home-intro .kt-home-intro__tagline {
+  max-width: 560px;
+  margin: 12px auto 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--kt-text-color-2, #646566);
+  text-wrap: balance;
+}
+.kt-home-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+.kt-home-intro .kt-home-intro__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.kt-home-intro .kt-home-intro__btn--brand {
+  background-color: var(--kt-primary-color);
+  color: var(--kt-white);
+}
+.kt-home-intro .kt-home-intro__btn--brand:hover {
+  background-color: var(--kt-primary-color-dark, #0e7be5);
+}
+.kt-home-intro .kt-home-intro__btn--alt {
+  border: 1px solid var(--kt-border-color);
+  background-color: var(--kt-background-2);
+  color: var(--kt-text-color);
+}
+.kt-home-intro .kt-home-intro__btn--alt:hover {
+  background-color: var(--kt-active-color);
+}
+
+/* Right rail component list card (>=1440 only) */
+.kt-home-side {
+  display: none;
+}
+@media (min-width: 1440px) {
+  .kt-home-side {
+    display: block;
+    position: fixed;
+    top: 96px;
+    right: max(20px, calc((100vw - 1440px) / 2 + 20px));
+    z-index: 20;
+    width: 372px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .kt-home-side__card {
+    border: 1px solid var(--kt-border-color);
+    border-radius: 20px;
+    background-color: var(--kt-background-2);
+    padding: 20px 8px;
+  }
+  .kt-home-side__title {
+    padding: 0 16px 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--kt-text-color);
+  }
+  .kt-home-side__group {
+    margin-top: 12px;
+  }
+  .kt-home-side__group-title {
+    padding: 4px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--kt-text-color-3, #969799);
+  }
+  .kt-home-side__item {
+    display: block;
+    padding: 6px 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--kt-text-color-2, #646566);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kt-home-side__item:hover {
+    color: var(--kt-primary-color);
+    background-color: var(--kt-active-color);
+  }
+}
+
 /* ---------- Component grid (ComponentGrid.vue) ---------- */
 .kt-comp-grid {
   display: grid;

@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
 import { KITE_COMPONENTS, KITE_CATEGORIES } from "./component-data.mjs";
 import { DOCS_LOCALES, UI } from "./locales.mjs";
+import { sectionCardsPlugin } from "./theme/markdown-section-cards.mjs";
 
 // 站点部署在 GitHub Pages 的同域子路径 /kite-ui/（自定义域名 https://pangxieju.com/kite-ui/）。
 // 注意：head 中的链接不会自动叠加 base，必须自己拼上 docsBase；
@@ -143,6 +144,11 @@ export default defineConfig({
     "面向 uni-app X 的移动端 UI 组件库：一套 UTS/Vue 代码覆盖 Android、iOS、鸿蒙 next、Web H5 与微信小程序，设计与命名对齐 Vant 4。",
   base: docsBase,
   cleanUrls: true,
+  markdown: {
+    config(md) {
+      sectionCardsPlugin(md);
+    },
+  },
   vite: {
     define: {
       __DOCS_BUILD_ID__: JSON.stringify(
