@@ -1,6 +1,6 @@
 # 组件总览
 
-Kite UI 提供 **25 个文档组件**（24 个组件含子组件 + ConfigProvider），视觉与命名对齐 Vant 4，统一使用 `kt-` 标签前缀与 `--kt-*` CSS 变量。真源位于 `packages/components/uni_modules/kite-ui`，**25 个组件代码已全部实现**。
+Kite UI 提供 **30 个文档组件**（29 个组件含子组件 + ConfigProvider），视觉与命名对齐 Vant 4，统一使用 `kt-` 标签前缀与 `--kt-*` CSS 变量。真源位于 `packages/components/uni_modules/kite-ui`，**30 个组件代码已全部实现**。
 
 > 状态说明：全站统一口径 **代码已实现，待真机验收（文档核实 · 真机待测）**。首期要求五端（Android / iOS / HarmonyOS next / Web H5 / 微信小程序）全部达到 A 或 B 级；真机验收前不得写“已通过”。状态定义、能力实测单（C1–C19）与逐组件待测项唯一来源：仓库 `packages/components/COMPATIBILITY.md`；验收结果回填到 [兼容性表格](/compatibility)。
 
@@ -13,7 +13,7 @@ Kite UI 提供 **25 个文档组件**（24 个组件含子组件 + ConfigProvide
 | 分组     | 组件                                                                                            |
 | -------- | ----------------------------------------------------------------------------------------------- |
 | 基础组件 | Button、Cell / CellGroup、ConfigProvider、Icon、Image、Layout（Row / Col）、Popup、Space、Toast |
-| 表单组件 | 二期（Form / Field、Input 等，见 issues）                                                       |
+| 表单组件 | Form / Field、Input                                                                             |
 | 反馈组件 | ActionSheet、Dialog、Loading、Notify                                                            |
 | 展示组件 | Badge、Collapse / CollapseItem、Divider、Empty、Skeleton、Sticky、Tag、Typography（Text）       |
 | 导航组件 | Grid / GridItem、NavBar、Tabs / Tab、Tabbar / TabbarItem                                        |

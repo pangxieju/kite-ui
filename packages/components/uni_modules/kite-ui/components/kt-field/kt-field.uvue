@@ -1,0 +1,762 @@
+<script setup lang="ts">
+import { computed, inject, onMounted, onUnmounted, ref, useSlots } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import { nextKtFieldId } from './uid'
+import type {
+  KtFieldProps,
+  KtFieldLabelAlign,
+  KtFieldTextAlign,
+  KtFieldRule,
+  KtFieldValidateStatus,
+  KtFieldValidateError
+} from './types'
+import type { KtFormContext, KtFieldHandle } from '../kt-form/types'
+
+defineOptions({
+  name: 'kt-field'
+})
+
+const props = withDefaults(defineProps<KtFieldProps>(), {
+  modelValue: '',
+  name: '',
+  label: '',
+  labelWidth: '',
+  labelAlign: '',
+  required: false,
+  rules: () => [],
+  type: 'text',
+  placeholder: '',
+  maxlength: -1,
+  showWordLimit: false,
+  clearable: false,
+  clearTrigger: 'focus',
+  clearIcon: 'close',
+  leftIcon: '',
+  rightIcon: '',
+  border: true,
+  size: 'normal',
+  disabled: false,
+  readonly: false,
+  inputAlign: '',
+  autosize: false,
+  autosizeMinHeight: 0,
+  autosizeMaxHeight: 0,
+  rows: 0,
+  autocapitalize: '',
+  error: false,
+  errorMessage: '',
+  errorMessageAlign: '',
+  showErrorMessage: true,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [value: string]
+  focus: [value: string]
+  blur: [value: string]
+  clear: []
+  clickLeftIcon: [value: string]
+  clickRightIcon: [value: string]
+}>()
+
+// ---- Form context (optional) -------------------------------------------------
+interface KtFormPropsResolved {
+  disabled: boolean
+  readonly: boolean
+  required: boolean
+  labelWidth: string | number
+  labelAlign: KtFieldLabelAlign
+  inputAlign: KtFieldTextAlign
+  errorMessageAlign: KtFieldTextAlign
+  showError: boolean
+  showErrorMessage: boolean
+  scrollToError: boolean
+  validateTrigger: 'onChange' | 'onBlur' | 'onSubmit' | 'all'
+  validateFirst: boolean
+}
+
+const DEFAULT_FORM_PROPS: KtFormPropsResolved = {
+  disabled: false,
+  readonly: false,
+  required: false,
+  labelWidth: '87px',
+  labelAlign: 'left',
+  inputAlign: 'left',
+  errorMessageAlign: 'left',
+  showError: false,
+  showErrorMessage: true,
+  scrollToError: false,
+  validateTrigger: 'onChange',
+  validateFirst: false
+}
+
+const formCtx = inject<KtFormContext | null>('kt-form-context', null)
+
+const formProps = computed((): KtFormPropsResolved => {
+  return formCtx != null ? (formCtx.formProps.value as KtFormPropsResolved) : DEFAULT_FORM_PROPS
+})
+
+// ---- Reactivity / state -------------------------------------------------------
+const uid = nextKtFieldId()
+const elementId = 'kt-field-' + uid
+
+const slots = useSlots()
+const focused = ref(false)
+const status = ref<KtFieldValidateStatus>('unvalidated')
+const validateMessage = ref('')
+let validationSeq = 0
+
+const effectiveDisabled = computed((): boolean => props.disabled || formProps.value.disabled)
+const effectiveReadonly = computed((): boolean => props.readonly || formProps.value.readonly)
+
+const effectiveLabelAlign = computed((): KtFieldLabelAlign => {
+  const own = props.labelAlign
+  if (own != null && own != '') return own as KtFieldLabelAlign
+  return formProps.value.labelAlign
+})
+
+const effectiveInputAlign = computed((): KtFieldTextAlign => {
+  const own = props.inputAlign
+  if (own != null && own != '') return own as KtFieldTextAlign
+  return formProps.value.inputAlign
+})
+
+const effectiveErrorMessageAlign = computed((): KtFieldTextAlign => {
+  const own = props.errorMessageAlign
+  if (own != null && own != '') return own as KtFieldTextAlign
+  return formProps.value.errorMessageAlign
+})
+
+const effectiveLabelWidth = computed((): string | number => {
+  const own = props.labelWidth
+  if (own != null && own !== '') return own
+  return formProps.value.labelWidth
+})
+
+const showRequired = computed((): boolean => {
+  if (props.required || formProps.value.required) return true
+  const rules = props.rules != null ? props.rules : []
+  for (let i = 0; i < rules.length; i++) {
+    if (rules[i].required === true) return true
+  }
+  return false
+})
+
+const isTextarea = computed((): boolean => props.type == 'textarea')
+
+const isPassword = computed((): boolean => props.type == 'password')
+
+const hasLeftIcon = computed((): boolean => {
+  if (props.leftIcon != '') return true
+  return slots != null && (slots as any)['left-icon'] != null
+})
+
+const hasRightIcon = computed((): boolean => {
+  if (props.rightIcon != '') return true
+  return slots != null && (slots as any)['right-icon'] != null
+})
+
+const hasLabel = computed((): boolean => props.label != '' || (slots != null && (slots as any).label != null))
+
+const hasButton = computed((): boolean => slots != null && (slots as any).button != null)
+
+const hasExtra = computed((): boolean => slots != null && (slots as any).extra != null)
+
+// Native input type mapping; App/MP fall back to text for email/url/search.
+const nativeType = computed((): string => {
+  const t = props.type
+  if (t == 'number') return 'digit'
+  if (t == 'digit') return 'number'
+  if (t == 'tel') return 'tel'
+  return 'text'
+})
+
+const textareaRows = computed((): number => (props.rows > 0 ? props.rows : 3))
+
+// ---- Error state (§5) ---------------------------------------------------------
+const manualError = computed((): boolean => props.error === true)
+const validationFailed = computed((): boolean => status.value == 'failed')
+
+const formShowError = computed((): boolean => (formCtx != null ? formProps.value.showError : false))
+
+const showErrorState = computed((): boolean => {
+  if (effectiveDisabled.value || effectiveReadonly.value) return false
+  if (manualError.value) return true
+  return formShowError.value && validationFailed.value
+})
+
+const effectiveShowErrorMessage = computed((): boolean => {
+  if (effectiveDisabled.value || effectiveReadonly.value) return false
+  const formShow = formCtx != null ? formProps.value.showErrorMessage : true
+  return props.showErrorMessage && formShow
+})
+
+const errorText = computed((): string => {
+  if (props.errorMessage != '') return props.errorMessage
+  return validateMessage.value
+})
+
+const renderError = computed((): boolean => showErrorState.value && effectiveShowErrorMessage.value && errorText.value != '')
+
+// ---- Clear icon ---------------------------------------------------------------
+const showClear = computed((): boolean => {
+  if (!props.clearable) return false
+  if (effectiveDisabled.value || effectiveReadonly.value) return false
+  if (props.modelValue == '') return false
+  if (props.clearTrigger == 'always') return true
+  return focused.value
+})
+
+// ---- Width / alignment helpers ------------------------------------------------
+function normalizeWidth(w: string | number): string {
+  if (typeof w == 'number') return w + 'px'
+  const s = String(w).trim()
+  if (s.endsWith('em')) {
+    const n = parseFloat(s.substring(0, s.length - 2))
+    if (!isNaN(n)) return n * 14 + 'px'
+  }
+  return s
+}
+
+function alignToList(align: string): string {
+  if (align == 'center') return 'center'
+  if (align == 'right') return 'flex-end'
+  return 'flex-start'
+}
+
+function alignToText(align: string): string {
+  if (align == 'center') return 'center'
+  if (align == 'right') return 'right'
+  return 'left'
+}
+
+const labelStyle = computed((): string => {
+  const align = effectiveLabelAlign.value
+  if (align == 'top') return 'width:100%;margin-bottom:4px;justify-content:flex-start;'
+  return (
+    'width:' +
+    normalizeWidth(effectiveLabelWidth.value) +
+    ';justify-content:' +
+    alignToList(align) +
+    ';'
+  )
+})
+
+const labelTextStyle = computed((): string => 'text-align:' + alignToText(effectiveLabelAlign.value) + ';')
+
+const controlStyle = computed((): string => {
+  let s = 'text-align:' + effectiveInputAlign.value + ';'
+  if (props.size == 'large') s += 'font-size:16px;line-height:22px;'
+  if (showErrorState.value) s += 'color:var(--kt-danger-color);'
+  return s
+})
+
+const placeholderStyle = computed((): string => {
+  if (effectiveDisabled.value) return 'color:var(--kt-text-color-3);'
+  if (showErrorState.value) return 'color:var(--kt-danger-color);'
+  return ''
+})
+
+const textareaStyle = computed((): string => {
+  let s = controlStyle.value
+  const minH = props.autosizeMinHeight > 0 ? props.autosizeMinHeight : 60
+  s += 'min-height:' + minH + 'px;'
+  if (props.autosizeMaxHeight > 0) s += 'max-height:' + props.autosizeMaxHeight + 'px;'
+  return s
+})
+
+const errorTextStyle = computed((): string => 'text-align:' + alignToText(effectiveErrorMessageAlign.value) + ';')
+
+const wordCount = computed((): number => props.modelValue.length)
+
+// ---- Validation ---------------------------------------------------------------
+function formTrigger(): 'onChange' | 'onBlur' | 'onSubmit' | 'all' {
+  return formProps.value.validateTrigger
+}
+
+function ruleShouldRun(rule: KtFieldRule, event: string): boolean {
+  if (event == '') return true
+  const ft = formTrigger()
+  const rt = rule.trigger != null ? rule.trigger : ''
+  const eff = rt == '' ? ft : rt
+  if (eff == 'all') return event == 'onChange' || event == 'onBlur'
+  return eff == event
+}
+
+function customShouldRun(event: string): boolean {
+  if (event == '') return true
+  const ft = formTrigger()
+  if (ft == 'all') return event == 'onChange' || event == 'onBlur'
+  return ft == event
+}
+
+interface RuleEvalResult {
+  ran: boolean
+  failed: boolean
+  message: string
+}
+
+function evalRules(value: string, rules: KtFieldRule[], event: string): RuleEvalResult {
+  let ran = false
+  for (let i = 0; i < rules.length; i++) {
+    const rule = rules[i]
+    if (!ruleShouldRun(rule, event)) continue
+    ran = true
+    const isRequired = rule.required === true
+    if (value == '') {
+      if (isRequired) return { ran: true, failed: true, message: rule.message != null ? rule.message : '' }
+      if (rule.validateEmpty === false) continue
+    }
+    const pattern = rule.pattern
+    if (pattern != null && pattern != '') {
+      let re: RegExp | null = null
+      try {
+        re = new RegExp(pattern)
+      } catch (e) {
+        console.warn('[kt-field] invalid rule.pattern:', pattern)
+        return { ran: true, failed: true, message: rule.message != null ? rule.message : '' }
+      }
+      if (re != null && !re.test(value)) {
+        return { ran: true, failed: true, message: rule.message != null ? rule.message : '' }
+      }
+    }
+  }
+  return { ran: ran, failed: false, message: '' }
+}
+
+interface MessageResult {
+  ran: boolean
+  failed: boolean
+  message: string
+}
+
+async function computeMessage(value: string, event: string, rules: KtFieldRule[]): Promise<MessageResult> {
+  const r = evalRules(value, rules, event)
+  if (r.failed) return { ran: true, failed: true, message: r.message }
+  let ran = r.ran
+  if (customShouldRun(event)) {
+    if (props.validator != null) {
+      ran = true
+      try {
+        const m = props.validator(value)
+        if (m != null && m != '') return { ran: true, failed: true, message: m }
+      } catch (e) {
+        console.warn('[kt-field] validator threw:', e)
+        return { ran: true, failed: true, message: '' }
+      }
+    }
+    if (props.asyncValidator != null) {
+      ran = true
+      try {
+        const m = await props.asyncValidator(value)
+        if (m != null && m != '') return { ran: true, failed: true, message: m }
+      } catch (e) {
+        console.warn('[kt-field] asyncValidator threw:', e)
+        return { ran: true, failed: true, message: '' }
+      }
+    }
+  }
+  return { ran: ran, failed: false, message: '' }
+}
+
+function applyResult(result: MessageResult): void {
+  validateMessage.value = result.message
+  status.value = result.failed ? 'failed' : 'passed'
+}
+
+// Manual / submit validation: runs every rule + both validators regardless of trigger.
+async function validate(rulesArg?: KtFieldRule[]): Promise<string> {
+  if (effectiveDisabled.value || effectiveReadonly.value) {
+    resetValidation()
+    return ''
+  }
+  const seq = ++validationSeq
+  const rules = rulesArg != null ? rulesArg : props.rules != null ? props.rules : []
+  const result = await computeMessage(props.modelValue, '', rules)
+  if (seq == validationSeq) applyResult(result)
+  return result.message
+}
+
+function resetValidation(): void {
+  validationSeq++
+  status.value = 'unvalidated'
+  validateMessage.value = ''
+}
+
+function getValidationStatus(): KtFieldValidateStatus {
+  return status.value
+}
+
+function getValue(): string {
+  return props.modelValue
+}
+
+// Auto validation for a native event ('' event = manual). resetFirst clears stale errors.
+async function runAutoValidation(value: string, event: string, resetFirst: boolean): Promise<void> {
+  if (formCtx == null) return
+  if (effectiveDisabled.value || effectiveReadonly.value) return
+  if (resetFirst) resetValidation()
+  const seq = ++validationSeq
+  const rules = props.rules != null ? props.rules : []
+  const result = await computeMessage(value, event, rules)
+  if (seq != validationSeq) return
+  if (result.ran) applyResult(result)
+}
+
+// ---- Handlers -----------------------------------------------------------------
+function onInput(event: any): void {
+  const value = event != null && event.detail != null && event.detail.value != null ? String(event.detail.value) : ''
+  emit('update:modelValue', value)
+  runAutoValidation(value, 'onChange', true)
+}
+
+function onFocus(event: any): void {
+  focused.value = true
+  emit('focus', props.modelValue)
+}
+
+function onBlur(event: any): void {
+  focused.value = false
+  const value = event != null && event.detail != null && event.detail.value != null ? String(event.detail.value) : props.modelValue
+  emit('blur', value)
+  runAutoValidation(value, 'onBlur', false)
+}
+
+function onClear(): void {
+  emit('update:modelValue', '')
+  emit('clear')
+  runAutoValidation('', 'onChange', true)
+}
+
+function onClickLeftIcon(): void {
+  emit('clickLeftIcon', props.modelValue)
+}
+
+function onClickRightIcon(): void {
+  emit('clickRightIcon', props.modelValue)
+}
+
+// ---- Registration with kt-form ------------------------------------------------
+const handle: KtFieldHandle = {
+  id: uid,
+  getName: (): string => props.name,
+  validate: async (): Promise<KtFieldValidateError | undefined> => {
+    await validate()
+    if (status.value == 'failed') {
+      return { name: props.name, message: validateMessage.value } as KtFieldValidateError
+    }
+    return undefined
+  },
+  resetValidation: (): void => resetValidation(),
+  getValue: (): string => props.modelValue,
+  getStatus: (): KtFieldValidateStatus => status.value,
+  getElementId: (): string => elementId
+}
+
+onMounted(() => {
+  if (formCtx != null) formCtx.register(handle)
+})
+
+onUnmounted(() => {
+  if (formCtx != null) formCtx.unregister(uid)
+})
+
+defineExpose({
+  validate,
+  resetValidation,
+  getValidationStatus,
+  getValue
+})
+
+// ---- Classes ------------------------------------------------------------------
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.size == 'large') list.push('kt-field--large')
+  if (effectiveDisabled.value) list.push('kt-field--disabled')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const bodyClass = computed((): string[] => {
+  const list: string[] = []
+  if (effectiveLabelAlign.value == 'top') list.push('kt-field__body--label-top')
+  if (props.size == 'large') list.push('kt-field__body--large')
+  return list
+})
+</script>
+
+<template>
+  <view :id="elementId" class="kt-field" :class="rootClass" :style="customStyle">
+    <view class="kt-field__body" :class="bodyClass">
+      <view v-if="hasLabel" class="kt-field__label" :style="labelStyle">
+        <text v-if="showRequired" class="kt-field__required">*</text>
+        <text class="kt-field__label-text" :style="labelTextStyle"><slot name="label">{{ label }}</slot></text>
+      </view>
+      <view class="kt-field__value">
+        <view class="kt-field__control-row">
+          <view v-if="hasLeftIcon" class="kt-field__left-icon" @click="onClickLeftIcon">
+            <slot name="left-icon">
+              <kt-icon :name="leftIcon" :size="18" color="var(--kt-text-color)" />
+            </slot>
+          </view>
+          <view class="kt-field__input-wrap">
+            <slot name="input">
+              <textarea
+                v-if="isTextarea"
+                class="kt-field__control kt-field__textarea"
+                :style="textareaStyle"
+                :value="modelValue"
+                :placeholder="placeholder"
+                :placeholder-style="placeholderStyle"
+                :maxlength="maxlength"
+                :disabled="effectiveDisabled"
+                :readonly="effectiveReadonly"
+                :auto-height="autosize"
+                :rows="textareaRows"
+                @input="onInput"
+                @focus="onFocus"
+                @blur="onBlur"
+              />
+              <input
+                v-else
+                class="kt-field__control"
+                :class="[showErrorState ? 'kt-field__control--error' : '']"
+                :style="controlStyle"
+                :value="modelValue"
+                :type="nativeType"
+                :password="isPassword"
+                :placeholder="placeholder"
+                :placeholder-style="placeholderStyle"
+                :maxlength="maxlength"
+                :disabled="effectiveDisabled"
+                :readonly="effectiveReadonly"
+                :autocapitalize="autocapitalize"
+                @input="onInput"
+                @focus="onFocus"
+                @blur="onBlur"
+              />
+            </slot>
+          </view>
+          <view v-if="showClear" class="kt-field__clear" @click="onClear">
+            <kt-icon :name="clearIcon" :size="18" color="var(--kt-text-color-3)" />
+          </view>
+          <view v-if="hasRightIcon" class="kt-field__right-icon" @click="onClickRightIcon">
+            <slot name="right-icon">
+              <kt-icon :name="rightIcon" :size="18" color="var(--kt-text-color-2)" />
+            </slot>
+          </view>
+          <view v-if="hasButton" class="kt-field__button">
+            <slot name="button"></slot>
+          </view>
+        </view>
+        <view v-if="showWordLimit && maxlength > 0" class="kt-field__word-limit">
+          <text class="kt-field__word-limit-text">{{ wordCount }}/{{ maxlength }}</text>
+        </view>
+        <view v-if="renderError" class="kt-field__error">
+          <text class="kt-field__error-text" :style="errorTextStyle">{{ errorText }}</text>
+        </view>
+      </view>
+      <view v-if="hasExtra" class="kt-field__extra">
+        <slot name="extra"></slot>
+      </view>
+    </view>
+    <view v-if="border" class="kt-field__border"></view>
+  </view>
+</template>
+
+<style>
+  .kt-field {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--kt-background-2);
+  }
+
+  .kt-field__body {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: var(--kt-background-2);
+  }
+
+  .kt-field__body--large {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .kt-field__body--label-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kt-field__label {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    flex-shrink: 0;
+    margin-right: 12px;
+  }
+
+  .kt-field__body--label-top .kt-field__label {
+    margin-right: 0px;
+  }
+
+  .kt-field__required {
+    color: var(--kt-danger-color);
+    margin-right: 2px;
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .kt-field__label-text {
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--kt-text-color);
+  }
+
+  .kt-field--large .kt-field__label-text {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .kt-field__value {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .kt-field__control-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-height: 24px;
+  }
+
+  .kt-field__input-wrap {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .kt-field__control {
+    flex: 1;
+    min-width: 0;
+    padding: 0px;
+    border-width: 0px;
+    background-color: transparent;
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--kt-text-color);
+  }
+
+  .kt-field--large .kt-field__control {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .kt-field__control--error {
+    color: var(--kt-danger-color);
+  }
+
+  .kt-field__textarea {
+    width: 100%;
+  }
+
+  .kt-field__left-icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-right: 4px;
+    height: 24px;
+  }
+
+  .kt-field__clear {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    margin-left: 8px;
+    margin-right: -8px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .kt-field__right-icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    height: 24px;
+  }
+
+  .kt-field__button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 8px;
+  }
+
+  .kt-field__extra {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    align-self: center;
+    flex-shrink: 0;
+    margin-left: 8px;
+  }
+
+  .kt-field__word-limit {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+
+  .kt-field__word-limit-text {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--kt-gray-7);
+  }
+
+  .kt-field__error {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .kt-field__error-text {
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--kt-danger-color);
+  }
+
+  .kt-field--disabled .kt-field__label-text {
+    color: var(--kt-text-color-3);
+  }
+
+  .kt-field--disabled .kt-field__control {
+    color: var(--kt-text-color-3);
+  }
+
+  .kt-field__border {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0px;
+    height: 1px;
+    background-color: var(--kt-border-color);
+    transform: scaleY(0.5);
+  }
+</style>

@@ -1,0 +1,113 @@
+<script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
+import { computed, ref } from "vue";
+
+const formRef = ref<any>(null);
+
+const basic = ref("");
+const password = ref("");
+const remark = ref("");
+const email = ref("");
+const code = ref("");
+const keyword = ref("");
+const name = ref("");
+const phone = ref("");
+const hasResult = ref(false);
+const lastOk = ref(false);
+
+const nameRules = computed(() => [{ required: true, message: t("ui.313") }]);
+const phoneRules = computed(() => [{ pattern: "^1[3-9]\\d{9}$", message: t("ui.331") }]);
+
+function onSubmit(): void {
+  hasResult.value = true;
+  lastOk.value = true;
+}
+
+function onFailed(): void {
+  hasResult.value = true;
+  lastOk.value = false;
+}
+
+function submitForm(): void {
+  if (formRef.value != null) formRef.value.submit();
+}
+
+function resetForm(): void {
+  name.value = "";
+  phone.value = "";
+  hasResult.value = false;
+  if (formRef.value != null) formRef.value.resetValidation();
+}
+
+function sendCode(): void {
+  code.value = "";
+}
+</script>
+
+<template>
+  <demo-page title-key="page.form.title" desc-key="page.form.desc" note-key="page.form.note">
+    <demo-block title-key="block.form.basic.title" desc-key="block.form.basic.desc" block-id="basic">
+      <kt-field v-model="basic" :label="t('ui.312')" :placeholder="t('ui.313')" clearable />
+      <view class="demo-gap"></view>
+      <text class="demo-note">{{ t('ui.322') }}: {{ basic }}</text>
+    </demo-block>
+
+    <demo-block title-key="block.form.rules.title" desc-key="block.form.rules.desc" block-id="rules">
+      <kt-form ref="formRef" :show-error="true" @submit="onSubmit" @failed="onFailed">
+        <kt-field v-model="name" name="name" :label="t('ui.312')" :placeholder="t('ui.313')" :rules="nameRules" />
+        <kt-field v-model="phone" name="phone" :label="t('ui.323')" :placeholder="t('ui.324')" :rules="phoneRules" />
+      </kt-form>
+      <view class="demo-actions">
+        <kt-button type="primary" size="small" @click="submitForm">{{ t('ui.318') }}</kt-button>
+        <kt-button size="small" @click="resetForm">{{ t('ui.319') }}</kt-button>
+      </view>
+      <text class="demo-note">{{ t('ui.328') }}{{ hasResult ? (lastOk ? t('ui.329') : t('ui.330')) : t('ui.012') }}</text>
+    </demo-block>
+
+    <demo-block title-key="block.form.password.title" desc-key="block.form.password.desc" block-id="password">
+      <kt-field v-model="password" type="password" :label="t('ui.314')" :placeholder="t('ui.315')" clearable />
+    </demo-block>
+
+    <demo-block title-key="block.form.textarea.title" desc-key="block.form.textarea.desc" block-id="textarea">
+      <kt-field
+        v-model="remark"
+        type="textarea"
+        :label="t('ui.316')"
+        :placeholder="t('ui.317')"
+        :maxlength="50"
+        show-word-limit
+        :autosize="true"
+      />
+    </demo-block>
+
+    <demo-block title-key="block.form.error.title" desc-key="block.form.error.desc" block-id="error">
+      <kt-field v-model="email" :label="t('ui.326')" :placeholder="t('ui.313')" error :error-message="t('ui.332')" />
+    </demo-block>
+
+    <demo-block title-key="block.form.extra.title" desc-key="block.form.extra.desc" block-id="extra">
+      <kt-field v-model="code" :label="t('ui.320')" :placeholder="t('ui.321')">
+        <template v-slot:extra>
+          <kt-button type="primary" size="small" @click="sendCode">{{ t('ui.325') }}</kt-button>
+        </template>
+      </kt-field>
+    </demo-block>
+
+    <demo-block title-key="block.form.input.title" desc-key="block.form.input.desc" block-id="input">
+      <kt-input v-model="keyword" :placeholder="t('ui.327')" left-icon="search" clearable />
+    </demo-block>
+  </demo-page>
+</template>
+
+<style>
+  .demo-gap {
+    height: 8px;
+  }
+
+  .demo-actions {
+    display: flex;
+    flex-direction: row;
+    margin-top: 12px;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+</style>

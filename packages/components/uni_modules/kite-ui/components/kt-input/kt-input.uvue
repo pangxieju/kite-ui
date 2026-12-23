@@ -1,0 +1,101 @@
+<script setup lang="ts">
+import KtField from '../kt-field/kt-field.uvue'
+import type { KtInputProps } from './types'
+
+defineOptions({
+  name: 'kt-input'
+})
+
+const props = withDefaults(defineProps<KtInputProps>(), {
+  modelValue: '',
+  type: 'text',
+  placeholder: '',
+  maxlength: -1,
+  showWordLimit: false,
+  clearable: false,
+  clearTrigger: 'focus',
+  clearIcon: 'close',
+  leftIcon: '',
+  rightIcon: '',
+  border: true,
+  size: 'normal',
+  disabled: false,
+  readonly: false,
+  inputAlign: 'left',
+  autosize: false,
+  autosizeMinHeight: 0,
+  autosizeMaxHeight: 0,
+  rows: 0,
+  autocapitalize: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [value: string]
+  focus: [value: string]
+  blur: [value: string]
+  clear: []
+  clickLeftIcon: [value: string]
+  clickRightIcon: [value: string]
+}>()
+
+function onUpdate(value: string): void {
+  emit('update:modelValue', value)
+}
+
+function onFocus(value: string): void {
+  emit('focus', value)
+}
+
+function onBlur(value: string): void {
+  emit('blur', value)
+}
+
+function onClear(): void {
+  emit('clear')
+}
+
+function onClickLeftIcon(value: string): void {
+  emit('clickLeftIcon', value)
+}
+
+function onClickRightIcon(value: string): void {
+  emit('clickRightIcon', value)
+}
+</script>
+
+<template>
+  <kt-field
+    :model-value="modelValue"
+    :type="type"
+    :placeholder="placeholder"
+    :maxlength="maxlength"
+    :show-word-limit="showWordLimit"
+    :clearable="clearable"
+    :clear-trigger="clearTrigger"
+    :clear-icon="clearIcon"
+    :left-icon="leftIcon"
+    :right-icon="rightIcon"
+    :border="border"
+    :size="size"
+    :disabled="disabled"
+    :readonly="readonly"
+    :input-align="inputAlign"
+    :autosize="autosize"
+    :autosize-min-height="autosizeMinHeight"
+    :autosize-max-height="autosizeMaxHeight"
+    :rows="rows"
+    :autocapitalize="autocapitalize"
+    label=""
+    :show-error-message="false"
+    :custom-class="customClass"
+    :custom-style="customStyle"
+    @update:model-value="onUpdate"
+    @focus="onFocus"
+    @blur="onBlur"
+    @clear="onClear"
+    @click-left-icon="onClickLeftIcon"
+    @click-right-icon="onClickRightIcon"
+  />
+</template>

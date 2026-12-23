@@ -57,6 +57,14 @@ Phase 2 widgets:
 | `<kt-notify>` | `components/kt-notify` | `showNotify` / `closeNotify` / `setNotifyDefaultOptions` / `resetNotifyDefaultOptions` | top/bottom bar; functional API needs a page-mounted host like Toast |
 | `<kt-action-sheet>` | `components/kt-action-sheet` | — | bottom sheet built on `<kt-popup>`; options, description, cancel, overlay and bottom safe area |
 
+Form components (issues #7 / #8):
+
+| Tag | Folder | Notes |
+| --- | --- | --- |
+| `<kt-form>` | `components/kt-form` | provide context + field registration; `validate(name?)` / `resetValidation(name?)` / `submit()` / `getValues()` / `scrollToField(name)`; `submit` / `failed` events; inherited disabled/readonly/showError/validateTrigger |
+| `<kt-field>` | `components/kt-field` | native input/textarea with label / required / clear / word limit / error; pure-data `rules` plus separate `validator` / `asyncValidator` props; ref `validate` / `resetValidation`; `#extra` row-end slot |
+| `<kt-input>` | `components/kt-input` | thin `kt-field` wrapper: forwards input subset props + `update:modelValue` / `focus` / `blur` / `clear` / left-right icon clicks; no label / rules / validation / error |
+
 ## Usage
 
 1. Copy `packages/components/uni_modules/kite-ui` into your project's `uni_modules/` (or install `@kite-ui/uni` once the npm mirror is verified on your HBuilderX version).
@@ -138,6 +146,10 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 16 | ActionSheet 实现与属性 | 独立 Popup/Overlay，支持 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index` | 复用 `<kt-popup>` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集） | issue #4 要求复用 Popup/Overlay；uni-app X 无 teleport/全局滚动锁能力，页面内宿主更稳 | 保持；需要的属性通过 ConfigProvider / custom-style 兜底 |
 | 17 | SwipeCell 滑动单元格 | `left-width` / `right-width`、`before-close`、`name`、`open(position)` / `close()` 方法 | 面板宽度优先 `left-width` / `right-width`，未传时异步 `createSelectorQuery` 测量；纵向滚动由方向锁定避让 | 不依赖同步 DOM 测量，保证跨端 | 保持 |
 | 18 | PullRefresh 下拉刷新 | `loading` / `success` 事件、`success-text`、`success-duration` | 滚动位置经 `selectViewport` / `scrollOffset` 异步读取；无法读取的端降级为始终允许从顶部下拉 | 不依赖同步 DOM 测量 | 保持 |
+| 19 | Form 校验返回值与触发 | `validate(name?)` 返回 Promise，校验失败 reject errors 数组；支持 `name` 为 `string[]`、`colon`、`scrollToErrorPosition`、`submitOnEnter`、`required='auto'` | `validate(name?)` 返回 `Promise<{ valid, errors }>` 且不 reject；`name` 仅支持单字符串；无 `colon` / `scrollToErrorPosition` / `submitOnEnter`；`required` 仅 boolean（星号由 `rules.required` 推导）；`scrollToError` 固定顶部余量 12px | 避免 Promise reject 与 `string \| string[]` 联合类型在 uvue 的编译/运行时风险；固定余量避免 `ScrollLogicalPosition` 联合 | 保持；多字段批量校验用循环或全量 `validate()` |
+| 20 | Field rules 与自定义校验 | `rules` 可含函数 validator、RegExp、`string \| string[]`、`boolean \| string`；有 `formatter` / `format-trigger` | `rules` 为纯数据（`pattern` 字符串无 flags、`message` 仅字符串、`trigger` 单枚举或 `'all'`）；自定义校验拆为独立 `validator`（同步 string→string）与 `asyncValidator`（Promise<string>）props，返回 `''` 通过 / 非空错误；disabled/readonly 与 Form 取 OR，showErrorMessage 取 AND | 规避 props 内函数/RegExp/联合类型风险；自定义校验独立 props 更易逐端验证 | `asyncValidator` 需五端真机确认（Promise prop 参考 kt-dialog `beforeClose` 先例）；不支持端仅同步校验（B 级） |
+| 21 | Field modelValue / autosize / 事件 / clear 图标 | `modelValue` 为 `string \| number`；`autosize` 支持对象；`focus`/`blur` 传原生 Event；`clear-icon` 默认 `clear`（圆形×） | `modelValue` 固定 string；`autosize` 仅 boolean + `autosizeMinHeight` / `autosizeMaxHeight`；`focus`/`blur` 传当前 string 值；`clearIcon` 默认 `close`（Vant `clear` 为圆形×，Kite 图标集暂无 clear，首期用 close 可覆盖）；不实现 `keypress` / `startValidate` / `endValidate` / `clickInput` | 单值 string 更稳；autosize 对象形态避免联合；事件 payload 避免原生 Event 联合；图标集暂无圆形× | 保持；P1 补 `clear` 图标（圆形× 实心 18px）后切换默认并更新文档 |
+| 22 | Input 组件形态 | 独立 Input 组件（无 label / 校验） | `kt-input` 为 `kt-field` 薄封装：只转发 input 子集 props 与 `update:modelValue` / `focus` / `blur` / `clear` / 左右图标点击；无 label / rules / 校验 / 错误；不暴露 name / label / rules / error / validator | 避免第二套输入实现与行为分叉；#8 依赖 #7 设计 | 保持；表单内直接用 `kt-field` |
 
 ## Verification status (honest)
 
@@ -177,6 +189,9 @@ packages/components/uni_modules/kite-ui/
     kt-button/
     kt-cell/
     kt-cell-group/
+    kt-form/
+    kt-field/
+    kt-input/
     kt-icon/                    + glyphs.ts (generated)
     kt-popup/
     kt-toast/

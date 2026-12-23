@@ -476,6 +476,34 @@ export const DEMO_EN = {
     title: "Inside a scroll-view",
     desc: "Pass a `scroll-target` selector so the scroll offset can be read inside a scroll-view.",
   },
+  "form.basic": {
+    title: "Basic usage",
+    desc: "v-model two-way binding with label / placeholder / clearable.",
+  },
+  "form.rules": {
+    title: "Form validation",
+    desc: "kt-form + rules: required / pattern; a passing submit emits submit, a failing one emits failed.",
+  },
+  "form.password": {
+    title: "Password",
+    desc: "type=password with a right-side clear icon.",
+  },
+  "form.textarea": {
+    title: "Textarea and word limit",
+    desc: "type=textarea with maxlength=50, show-word-limit word count and autosize auto-height.",
+  },
+  "form.error": {
+    title: "Error state",
+    desc: "Controlled error state: the input turns red and shows error-message.",
+  },
+  "form.extra": {
+    title: "Extra slot",
+    desc: "The #extra slot appends an action (e.g. send code) at the row end without squeezing the input.",
+  },
+  "form.input": {
+    title: "kt-input",
+    desc: "kt-input is a thin kt-field wrapper with no label / validation / error.",
+  },
 };
 
 // English API tables + notes per component.
@@ -515,6 +543,119 @@ export const COMPONENT_EN = {
     cssVars: [],
     compat: {},
     diff: [],
+  },
+  form: {
+    summary:
+      "Form container: provides context, registers fields, and unifies validate / resetValidation / submit / getValues / scrollToField; emits submit / failed.",
+    events: [
+      [
+        "submit",
+        "(values: Record<string, string>) => void",
+        "Emitted after all fields pass; values only contains named fields",
+      ],
+      [
+        "failed",
+        "(payload: { values, errors }) => void",
+        "Emitted when validation fails; errors follow registration order",
+      ],
+    ],
+    slots: [["default", "Place kt-field and other children (Form renders no extra container)"]],
+    methods: [
+      [
+        "validate(name?): Promise<{ valid, errors }>",
+        "Validate all fields or the one matching name (never rejects)",
+      ],
+      [
+        "resetValidation(name?): void",
+        "Clear validation state and errors for the given / all fields",
+      ],
+      ["submit(): Promise<void>", "Collect values then validate and emit submit / failed"],
+      ["getValues(): Record<string, string>", "Current value of every named field"],
+      ["scrollToField(name): void", "Scroll to a field (async, no-op where unsupported)"],
+      ["getValidationStatus(): Record<string, string>", "Validation status keyed by name"],
+    ],
+    cssVars: [],
+    compat: {
+      all: "Async validation promises and scrollToField's selector query / pageScrollTo need per-platform device verification.",
+    },
+    diff: [
+      {
+        no: 19,
+        text: "validate(name?) returns Promise<{ valid, errors }> and never rejects; name accepts a single string only; no colon / scrollToErrorPosition / submitOnEnter; required is boolean only (asterisk derives from rules.required); scrollToError keeps a fixed 12px top margin.",
+      },
+    ],
+  },
+  field: {
+    summary:
+      "Form input row: native input/textarea with label / required / clear / word limit / error / rules validation; ref exposes validate / resetValidation; #extra slot at the row end.",
+    events: [
+      ["update:modelValue", "(value: string) => void", "Emitted on input change / clear"],
+      ["focus", "(value: string) => void", "Focus (passes the current value)"],
+      ["blur", "(value: string) => void", "Blur (passes the current value)"],
+      ["clear", "() => void", "Emitted after the clear icon is clicked"],
+      ["clickLeftIcon", "(value: string) => void", "Left icon clicked"],
+      ["clickRightIcon", "(value: string) => void", "Right icon clicked"],
+    ],
+    slots: [
+      ["label", "Replace the label content"],
+      [
+        "input",
+        "Replace the default input control (14/24 size and error color are the caller's responsibility)",
+      ],
+      ["left-icon", "Custom left icon area"],
+      ["right-icon", "Custom right icon area"],
+      ["button", "Button on the right of the input area (8px left padding)"],
+      ["extra", "Row-end area after the value column, vertically centered, 8px from it"],
+    ],
+    methods: [
+      [
+        "validate(rules?): Promise<string>",
+        "Run rules/validator/asyncValidator; returns the error message ('' passes)",
+      ],
+      ["resetValidation(): void", "Clear validation state and error"],
+      [
+        "getValidationStatus(): KtFieldValidateStatus",
+        "Current status: unvalidated / passed / failed",
+      ],
+      ["getValue(): string", "Current value"],
+    ],
+    cssVars: [],
+    compat: {
+      all: "Native input/textarea keyboard types, placeholder error color and asyncValidator (Promise prop) need per-platform device verification.",
+    },
+    diff: [
+      {
+        no: 20,
+        text: "rules are pure data: pattern is a string (no flags), message is a string only, trigger is a single enum or 'all', no formatter; custom validation uses separate validator (sync string→string) and asyncValidator (Promise<string>) props returning '' to pass / a non-empty message to fail; disabled/readonly OR with the Form, showErrorMessage ANDs.",
+      },
+      {
+        no: 21,
+        text: "modelValue is always a string; autosize is boolean only plus autosizeMinHeight / autosizeMaxHeight; focus/blur emit the current string value instead of a native Event; clearIcon defaults to close (Vant's clear is a round ×, close is overridable); no keypress / startValidate / endValidate / clickInput.",
+      },
+    ],
+  },
+  input: {
+    summary:
+      "Thin kt-field wrapper: forwards a subset of input props plus update:modelValue / focus / blur / clear / left-right icon clicks; no label / rules / validation / error.",
+    events: [
+      ["update:modelValue", "(value: string) => void", "Emitted on input change / clear"],
+      ["focus", "(value: string) => void", "Focus"],
+      ["blur", "(value: string) => void", "Blur"],
+      ["clear", "() => void", "Clear icon clicked"],
+      ["clickLeftIcon", "(value: string) => void", "Left icon clicked"],
+      ["clickRightIcon", "(value: string) => void", "Right icon clicked"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {
+      all: "Reuses the kt-field native input; keyboard types and the clear icon need per-platform device verification.",
+    },
+    diff: [
+      {
+        no: 22,
+        text: "Input is a thin kt-field wrapper (no label / rules / validation / error), forwarding only a subset of input props and update:modelValue / focus / blur / clear / left-right icon clicks; it exposes no name / label / rules / error / validator.",
+      },
+    ],
   },
   icon: {
     summary:
