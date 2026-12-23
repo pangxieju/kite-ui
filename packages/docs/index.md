@@ -26,7 +26,7 @@ features:
     details: 组件命名、Props/Events/Slots 与视觉 token 对齐 Vant 4 设计体系，迁移成本低。
   - title: 强类型 UTS
     details: 组件以 UTS 实现，提供类型产物与编辑器诊断，降低跨端运行时差异带来的隐患。
-  - title: 21 个组件文档页
+  - title: 25 个组件文档页
     details: 20 个基础组件 + ConfigProvider 均已实现，每个组件页含代码演示、API、样式变量与五端兼容性。
   - title: 内置 39 个语言包
     details: Locale.use / add 切换，按语言单独引入，默认仅打包 zh-CN。

@@ -26,7 +26,7 @@ features:
     details: Component naming, Props/Events/Slots and design tokens follow Vant 4, keeping migration cheap.
   - title: Typed UTS
     details: Components are written in UTS with type artifacts and editor diagnostics.
-  - title: 21 component pages
+  - title: 25 component pages
     details: 20 base components plus ConfigProvider, each with demos, API, CSS variables and five-platform compatibility.
   - title: 39 language packs
     details: Switch with Locale.use / add; import per language, only zh-CN is bundled by default.

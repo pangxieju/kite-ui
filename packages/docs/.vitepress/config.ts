@@ -84,20 +84,6 @@ function buildSidebar(key) {
         { text: ui.composable, link: `${prefix}/guide/i18n#api` },
       ],
     },
-    {
-      text: ui.reference,
-      items: [
-        {
-          text: GUIDE_PAGES[key].find((g) => g[2] === "compatibility")[0],
-          link: `${prefix}/compatibility`,
-        },
-        {
-          text: GUIDE_PAGES[key].find((g) => g[2] === "changelog")[0],
-          link: `${prefix}/changelog`,
-        },
-        { text: GUIDE_PAGES[key].find((g) => g[2] === "faq")[0], link: `${prefix}/faq` },
-      ],
-    },
   ];
   return guide;
 }
