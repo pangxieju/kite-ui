@@ -2,6 +2,7 @@
 // Validates the demo-app i18n dictionary and usage:
 //  - zh-CN / en-US key sets match, no empty values, no CJK in English copy
 //    (the intentional `locale.zh` language name excepted)
+//  - each dictionary has no duplicate keys (object literals silently overwrite)
 //  - every key referenced by a demo page, a shared demo component, the demo
 //    settings module, the demo platform list or App.uvue exists in both
 //    languages and has non-empty copy. Both `t("key")` and `demoT("key")` count
@@ -27,15 +28,20 @@ const pagesJsonFile = path.join(demoRoot, "pages.json");
 const appFile = path.join(demoRoot, "App.uvue");
 
 const src = fs.readFileSync(dictFile, "utf8");
+const duplicateKeys = [];
 function parseLang(name) {
   const start = src.indexOf(`"${name}": {`);
   if (start === -1) throw new Error(`dictionary block "${name}" not found`);
   const end = src.indexOf("\n  },", start);
   const body = src.slice(start, end);
   const out = {};
+  const seen = new Set();
   for (const line of body.split("\n")) {
     const m = /^\s{4}"([^"]+)": "(.*)",?$/.exec(line);
-    if (m) out[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+    if (!m) continue;
+    if (seen.has(m[1])) duplicateKeys.push(`${name}:${m[1]}`);
+    seen.add(m[1]);
+    out[m[1]] = m[2].replace(/\\"/g, '"').replace(/\\\\/g, "\\");
   }
   return out;
 }
@@ -44,6 +50,12 @@ const CJK = /[\u4e00-\u9fff]/;
 const errors = [];
 const zh = parseLang("zh-CN");
 const en = parseLang("en-US");
+for (const duplicateKey of duplicateKeys) {
+  const colon = duplicateKey.indexOf(":");
+  errors.push(
+    `duplicate key in ${duplicateKey.slice(0, colon)} dictionary: ${duplicateKey.slice(colon + 1)}`,
+  );
+}
 const zhKeys = Object.keys(zh).sort();
 const enKeys = Object.keys(en).sort();
 
