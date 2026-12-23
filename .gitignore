@@ -29,3 +29,7 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# transient build backups (scripts/build-demo.mjs)
+*.kite-bak
+
