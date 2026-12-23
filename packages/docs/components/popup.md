@@ -150,14 +150,14 @@ closeable 在右上角显示 22px 关闭图标，点击触发 close 并关闭弹
 
 ### Events {#events}
 
-| 事件名         | 回调参数                      | 说明                                          |
-| -------------- | ----------------------------- | --------------------------------------------- |
-| `update:show`  | `(value: boolean) =&gt; void` | v-model:show 更新                             |
-| `open`         | `() =&gt; void`               | 开始打开                                      |
-| `opened`       | `() =&gt; void`               | 打开动画结束                                  |
-| `close`        | `() =&gt; void`               | 开始关闭                                      |
-| `closed`       | `() =&gt; void`               | 关闭动画结束                                  |
-| `clickOverlay` | `() =&gt; void`               | 点击遮罩（close-on-click-overlay 为 true 时） |
+| 事件名         | 回调参数                   | 说明                                          |
+| -------------- | -------------------------- | --------------------------------------------- |
+| `update:show`  | `(value: boolean) => void` | v-model:show 更新                             |
+| `open`         | `() => void`               | 开始打开                                      |
+| `opened`       | `() => void`               | 打开动画结束                                  |
+| `close`        | `() => void`               | 开始关闭                                      |
+| `closed`       | `() => void`               | 关闭动画结束                                  |
+| `clickOverlay` | `() => void`               | 点击遮罩（close-on-click-overlay 为 true 时） |
 
 ### Slots {#slots}
 

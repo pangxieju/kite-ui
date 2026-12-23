@@ -132,11 +132,11 @@ radius 数值圆角；round 为 50% 圆形。
 
 ### Events {#events}
 
-| 事件名  | 回调参数             | 说明         |
-| ------- | -------------------- | ------------ |
-| `load`  | `(event) =&gt; void` | 图片加载完成 |
-| `error` | `(event) =&gt; void` | 图片加载失败 |
-| `click` | `(event) =&gt; void` | 点击图片     |
+| 事件名  | 回调参数          | 说明         |
+| ------- | ----------------- | ------------ |
+| `load`  | `(event) => void` | 图片加载完成 |
+| `error` | `(event) => void` | 图片加载失败 |
+| `click` | `(event) => void` | 点击图片     |
 
 ### Slots {#slots}
 

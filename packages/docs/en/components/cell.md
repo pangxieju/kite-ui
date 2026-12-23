@@ -155,9 +155,9 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Events {#events}
 
-| Event   | Callback params      | Description                                       |
-| ------- | -------------------- | ------------------------------------------------- |
-| `click` | `(event) =&gt; void` | kt-cell: emitted when a clickable cell is clicked |
+| Event   | Callback params   | Description                                       |
+| ------- | ----------------- | ------------------------------------------------- |
+| `click` | `(event) => void` | kt-cell: emitted when a clickable cell is clicked |
 
 ### Slots {#slots}
 

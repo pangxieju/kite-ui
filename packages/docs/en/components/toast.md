@@ -134,7 +134,7 @@ _None_
 | `showLoadingToast(options)`                          | Show a loading toast (does not auto close, blocks clicks) |
 | `showSuccessToast(options) / showFailToast(options)` | Show a success / fail toast                               |
 | `closeToast()`                                       | Close the current toast                                   |
-| `&lt;kt-toast&gt; instance show(options) / close()`  | Component methods equivalent to the functional API        |
+| `<kt-toast> instance show(options) / close()`        | Component methods equivalent to the functional API        |
 
 ### Type definitions {#types}
 

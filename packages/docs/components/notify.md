@@ -139,13 +139,13 @@ v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边�
 
 ### Events {#events}
 
-| 事件名           | 回调参数                      | 说明                                               |
-| ---------------- | ----------------------------- | -------------------------------------------------- |
-| `update:show`    | `(value: boolean) =&gt; void` | v-model:show 更新                                  |
-| `click`          | `(event: any) =&gt; void`     | 点击通知面板                                       |
-| `open / opened`  | `() =&gt; void`               | 打开开始 / 结束                                    |
-| `close / closed` | `() =&gt; void`               | 关闭开始 / 结束                                    |
-| `clickOverlay`   | `() =&gt; void`               | 点击遮罩（overlay=true 且 close-on-click-overlay） |
+| 事件名           | 回调参数                   | 说明                                               |
+| ---------------- | -------------------------- | -------------------------------------------------- |
+| `update:show`    | `(value: boolean) => void` | v-model:show 更新                                  |
+| `click`          | `(event: any) => void`     | 点击通知面板                                       |
+| `open / opened`  | `() => void`               | 打开开始 / 结束                                    |
+| `close / closed` | `() => void`               | 关闭开始 / 结束                                    |
+| `clickOverlay`   | `() => void`               | 点击遮罩（overlay=true 且 close-on-click-overlay） |
 
 ### Slots {#slots}
 
@@ -155,13 +155,13 @@ v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边�
 
 ### 方法 {#methods}
 
-| 方法名                                           | 类型                                                     | 说明 |
-| ------------------------------------------------ | -------------------------------------------------------- | ---- |
-| `showNotify(options \| string)`                  | 显示通知；字符串等价于 { message }，默认 3000ms 自动关闭 |
-| `closeNotify()`                                  | 关闭当前通知并清除计时                                   |
-| `setNotifyDefaultOptions(options)`               | 修改 showNotify 的默认配置                               |
-| `resetNotifyDefaultOptions()`                    | 重置 showNotify 默认配置                                 |
-| `&lt;kt-notify&gt; 实例 show(options) / close()` | 组件方法，等价于上述函数                                 |
+| 方法名                                     | 类型                                                     | 说明 |
+| ------------------------------------------ | -------------------------------------------------------- | ---- |
+| `showNotify(options \| string)`            | 显示通知；字符串等价于 { message }，默认 3000ms 自动关闭 |
+| `closeNotify()`                            | 关闭当前通知并清除计时                                   |
+| `setNotifyDefaultOptions(options)`         | 修改 showNotify 的默认配置                               |
+| `resetNotifyDefaultOptions()`              | 重置 showNotify 默认配置                                 |
+| `<kt-notify> 实例 show(options) / close()` | 组件方法，等价于上述函数                                 |
 
 ### 类型定义 {#types}
 
@@ -209,9 +209,9 @@ v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边�
 
 首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-| #   | 说明                                                                                                                                                                |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #15 | Notify 函数式 API 需页面挂载 `&lt;kt-notify&gt;&lt;/kt-notify&gt;` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index` |
+| #   | 说明                                                                                                                                                    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #15 | Notify 函数式 API 需页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index` |
 
 ## 常见问题 {#faq}
 

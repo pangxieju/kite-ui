@@ -138,10 +138,10 @@ fixed + placeholder 占位；safe-area-inset-top 适配状态栏（46px + 安全
 
 ### Events {#events}
 
-| 事件名       | 回调参数        | 说明         |
-| ------------ | --------------- | ------------ |
-| `clickLeft`  | `() =&gt; void` | 点击左侧区域 |
-| `clickRight` | `() =&gt; void` | 点击右侧区域 |
+| 事件名       | 回调参数     | 说明         |
+| ------------ | ------------ | ------------ |
+| `clickLeft`  | `() => void` | 点击左侧区域 |
+| `clickRight` | `() => void` | 点击右侧区域 |
 
 ### Slots {#slots}
 

@@ -126,10 +126,10 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Events {#events}
 
-| Event   | Callback params      | Description                                        |
-| ------- | -------------------- | -------------------------------------------------- |
-| `click` | `(event) =&gt; void` | Emitted on click when clickable is true            |
-| `close` | `(event) =&gt; void` | Emitted when the close icon is clicked (closeable) |
+| Event   | Callback params   | Description                                        |
+| ------- | ----------------- | -------------------------------------------------- |
+| `click` | `(event) => void` | Emitted on click when clickable is true            |
+| `close` | `(event) => void` | Emitted when the close icon is clicked (closeable) |
 
 ### Slots {#slots}
 

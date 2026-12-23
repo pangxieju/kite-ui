@@ -141,13 +141,13 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Events {#events}
 
-| Event            | Callback params               | Description                                               |
-| ---------------- | ----------------------------- | --------------------------------------------------------- |
-| `update:show`    | `(value: boolean) =&gt; void` | v-model:show update                                       |
-| `click`          | `(event: any) =&gt; void`     | Notify panel clicked                                      |
-| `open / opened`  | `() =&gt; void`               | Opening starts / finishes                                 |
-| `close / closed` | `() =&gt; void`               | Closing starts / finishes                                 |
-| `clickOverlay`   | `() =&gt; void`               | Overlay clicked (overlay=true and close-on-click-overlay) |
+| Event            | Callback params            | Description                                               |
+| ---------------- | -------------------------- | --------------------------------------------------------- |
+| `update:show`    | `(value: boolean) => void` | v-model:show update                                       |
+| `click`          | `(event: any) => void`     | Notify panel clicked                                      |
+| `open / opened`  | `() => void`               | Opening starts / finishes                                 |
+| `close / closed` | `() => void`               | Closing starts / finishes                                 |
+| `clickOverlay`   | `() => void`               | Overlay clicked (overlay=true and close-on-click-overlay) |
 
 ### Slots {#slots}
 
@@ -157,13 +157,13 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Methods {#methods}
 
-| Method                                               | Type                                                                             | Description |
-| ---------------------------------------------------- | -------------------------------------------------------------------------------- | ----------- |
-| `showNotify(options \| string)`                      | Show a notify; a string maps to { message }; auto closes after 3000ms by default |
-| `closeNotify()`                                      | Close the current notify and clear the timer                                     |
-| `setNotifyDefaultOptions(options)`                   | Modify the defaults used by showNotify                                           |
-| `resetNotifyDefaultOptions()`                        | Reset the defaults used by showNotify                                            |
-| `&lt;kt-notify&gt; instance show(options) / close()` | Component methods equivalent to the functional API                               |
+| Method                                         | Type                                                                             | Description |
+| ---------------------------------------------- | -------------------------------------------------------------------------------- | ----------- |
+| `showNotify(options \| string)`                | Show a notify; a string maps to { message }; auto closes after 3000ms by default |
+| `closeNotify()`                                | Close the current notify and clear the timer                                     |
+| `setNotifyDefaultOptions(options)`             | Modify the defaults used by showNotify                                           |
+| `resetNotifyDefaultOptions()`                  | Reset the defaults used by showNotify                                            |
+| `<kt-notify> instance show(options) / close()` | Component methods equivalent to the functional API                               |
 
 ### Type definitions {#types}
 

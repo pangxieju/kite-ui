@@ -141,10 +141,10 @@ color 覆盖主色；sticky + offset-top 吸顶。首期等宽均分、无横向
 
 ### Events {#events}
 
-| 事件名              | 回调参数                    | 说明         |
-| ------------------- | --------------------------- | ------------ |
-| `update:modelValue` | `(name: string) =&gt; void` | v-model 切换 |
-| `change`            | `(name: string) =&gt; void` | 标签切换     |
+| 事件名              | 回调参数                 | 说明         |
+| ------------------- | ------------------------ | ------------ |
+| `update:modelValue` | `(name: string) => void` | v-model 切换 |
+| `change`            | `(name: string) => void` | 标签切换     |
 
 ### Slots {#slots}
 

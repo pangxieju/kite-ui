@@ -110,31 +110,31 @@ fixed=false 随文档流排布（适合嵌入页面/弹层）。
 
 ### Props {#props}
 
-| 参数                     | 说明                                               | 类型                                                     | 默认值      |
-| ------------------------ | -------------------------------------------------- | -------------------------------------------------------- | ----------- |
-| `model-value`            | 当前项 name，支持 v-model（名称为字符串）          | `string`                                                 | `''`        |
-| `border`                 | 顶部 1px 边框，默认 true                           | `boolean`                                                | `true`      |
-| `fixed`                  | 固定到底部，默认 true                              | `boolean`                                                | `true`      |
-| `placeholder`            | fixed 时渲染等高清占位，默认 true                  | `boolean`                                                | `true`      |
-| `safe-area-inset-bottom` | 底部安全区内边距（padding-bottom），默认 true      | `boolean`                                                | `true`      |
-| `z-index`                | fixed 时层级，默认 200                             | `number`                                                 | `200`       |
-| `active-color`           | 选中图标/文字颜色，默认 --kt-primary-color         | `string`                                                 | `''`        |
-| `inactive-color`         | 未选中图标/文字颜色，默认 --kt-text-color          | `string`                                                 | `''`        |
-| `before-change`          | 切换前拦截：返回 false（或 resolve false）取消切换 | `(name: string) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
-| `name`                   | 项唯一名称（必填）                                 | `string`                                                 | `''`        |
-| `icon`                   | 图标名称（内置图标集）                             | `string`                                                 | `''`        |
-| `text`                   | 文字标签                                           | `string`                                                 | `''`        |
-| `dot`                    | 图标上红点                                         | `boolean`                                                | `false`     |
-| `badge`                  | 图标上角标内容                                     | `string`                                                 | `''`        |
+| 参数                     | 说明                                               | 类型                                            | 默认值      |
+| ------------------------ | -------------------------------------------------- | ----------------------------------------------- | ----------- |
+| `model-value`            | 当前项 name，支持 v-model（名称为字符串）          | `string`                                        | `''`        |
+| `border`                 | 顶部 1px 边框，默认 true                           | `boolean`                                       | `true`      |
+| `fixed`                  | 固定到底部，默认 true                              | `boolean`                                       | `true`      |
+| `placeholder`            | fixed 时渲染等高清占位，默认 true                  | `boolean`                                       | `true`      |
+| `safe-area-inset-bottom` | 底部安全区内边距（padding-bottom），默认 true      | `boolean`                                       | `true`      |
+| `z-index`                | fixed 时层级，默认 200                             | `number`                                        | `200`       |
+| `active-color`           | 选中图标/文字颜色，默认 --kt-primary-color         | `string`                                        | `''`        |
+| `inactive-color`         | 未选中图标/文字颜色，默认 --kt-text-color          | `string`                                        | `''`        |
+| `before-change`          | 切换前拦截：返回 false（或 resolve false）取消切换 | `(name: string) => boolean \| Promise<boolean>` | `undefined` |
+| `name`                   | 项唯一名称（必填）                                 | `string`                                        | `''`        |
+| `icon`                   | 图标名称（内置图标集）                             | `string`                                        | `''`        |
+| `text`                   | 文字标签                                           | `string`                                        | `''`        |
+| `dot`                    | 图标上红点                                         | `boolean`                                       | `false`     |
+| `badge`                  | 图标上角标内容                                     | `string`                                        | `''`        |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
 ### Events {#events}
 
-| 事件名              | 回调参数                    | 说明                            |
-| ------------------- | --------------------------- | ------------------------------- |
-| `update:modelValue` | `(name: string) =&gt; void` | v-model 切换                    |
-| `change`            | `(name: string) =&gt; void` | 标签切换（beforeChange 通过后） |
+| 事件名              | 回调参数                 | 说明                            |
+| ------------------- | ------------------------ | ------------------------------- |
+| `update:modelValue` | `(name: string) => void` | v-model 切换                    |
+| `change`            | `(name: string) => void` | 标签切换（beforeChange 通过后） |
 
 ### Slots {#slots}
 

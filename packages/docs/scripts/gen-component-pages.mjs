@@ -134,11 +134,17 @@ function extractTypeNames(typeFile) {
 }
 
 function escapeCell(text) {
-  return String(text)
-    .replace(/\|/g, "\\|")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\n/g, " ");
+  // Escape pipes (required in GFM tables, even inside code spans) and newlines.
+  // Escape `<` / `>` only OUTSIDE inline-code backticks: cells wrapped in
+  // backticks are rendered by markdown as code spans, which escape HTML once
+  // themselves. Pre-escaping them here would double-escape `=>` into `&amp;gt;`
+  // (P0-1). Plain text segments still need `&lt;` / `&gt;` so literal tags like
+  // `<kt-dialog>` don't become real HTML elements.
+  const s = String(text).replace(/\|/g, "\\|").replace(/\n/g, " ");
+  return s
+    .split("`")
+    .map((seg, i) => (i % 2 === 1 ? seg : seg.replace(/</g, "&lt;").replace(/>/g, "&gt;")))
+    .join("`");
 }
 
 function table(headers, rows) {

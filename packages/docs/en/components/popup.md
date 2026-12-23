@@ -150,14 +150,14 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Events {#events}
 
-| Event          | Callback params               | Description                                         |
-| -------------- | ----------------------------- | --------------------------------------------------- |
-| `update:show`  | `(value: boolean) =&gt; void` | v-model:show update                                 |
-| `open`         | `() =&gt; void`               | Opening starts                                      |
-| `opened`       | `() =&gt; void`               | Opening animation finished                          |
-| `close`        | `() =&gt; void`               | Closing starts                                      |
-| `closed`       | `() =&gt; void`               | Closing animation finished                          |
-| `clickOverlay` | `() =&gt; void`               | Overlay click (when close-on-click-overlay is true) |
+| Event          | Callback params            | Description                                         |
+| -------------- | -------------------------- | --------------------------------------------------- |
+| `update:show`  | `(value: boolean) => void` | v-model:show update                                 |
+| `open`         | `() => void`               | Opening starts                                      |
+| `opened`       | `() => void`               | Opening animation finished                          |
+| `close`        | `() => void`               | Closing starts                                      |
+| `closed`       | `() => void`               | Closing animation finished                          |
+| `clickOverlay` | `() => void`               | Overlay click (when close-on-click-overlay is true) |
 
 ### Slots {#slots}
 

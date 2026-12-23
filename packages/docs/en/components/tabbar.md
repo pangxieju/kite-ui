@@ -110,31 +110,31 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-| Prop                     | Description                                                                | Type                                                     | Default     |
-| ------------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------- | ----------- |
-| `model-value`            | Active item name, supports v-model. Names are strings.                     | `string`                                                 | `''`        |
-| `border`                 | Top 1px border. Default true.                                              | `boolean`                                                | `true`      |
-| `fixed`                  | Fix the bar to the bottom of the screen. Default true.                     | `boolean`                                                | `true`      |
-| `placeholder`            | When fixed, render a placeholder to keep layout height. Default true.      | `boolean`                                                | `true`      |
-| `safe-area-inset-bottom` | Add bottom safe-area inset padding. Default true.                          | `boolean`                                                | `true`      |
-| `z-index`                | z-index while fixed. Default 200.                                          | `number`                                                 | `200`       |
-| `active-color`           | Active icon/text color; defaults to --kt-primary-color.                    | `string`                                                 | `''`        |
-| `inactive-color`         | Inactive icon/text color; defaults to --kt-text-color.                     | `string`                                                 | `''`        |
-| `before-change`          | Intercept switching: return false (or resolve false) to cancel the change. | `(name: string) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
-| `name`                   | Unique item name (required).                                               | `string`                                                 | `''`        |
-| `icon`                   | Icon name from the Kite UI icon set.                                       | `string`                                                 | `''`        |
-| `text`                   | Label text.                                                                | `string`                                                 | `''`        |
-| `dot`                    | Red dot on the icon.                                                       | `boolean`                                                | `false`     |
-| `badge`                  | Badge content on the icon.                                                 | `string`                                                 | `''`        |
+| Prop                     | Description                                                                | Type                                            | Default     |
+| ------------------------ | -------------------------------------------------------------------------- | ----------------------------------------------- | ----------- |
+| `model-value`            | Active item name, supports v-model. Names are strings.                     | `string`                                        | `''`        |
+| `border`                 | Top 1px border. Default true.                                              | `boolean`                                       | `true`      |
+| `fixed`                  | Fix the bar to the bottom of the screen. Default true.                     | `boolean`                                       | `true`      |
+| `placeholder`            | When fixed, render a placeholder to keep layout height. Default true.      | `boolean`                                       | `true`      |
+| `safe-area-inset-bottom` | Add bottom safe-area inset padding. Default true.                          | `boolean`                                       | `true`      |
+| `z-index`                | z-index while fixed. Default 200.                                          | `number`                                        | `200`       |
+| `active-color`           | Active icon/text color; defaults to --kt-primary-color.                    | `string`                                        | `''`        |
+| `inactive-color`         | Inactive icon/text color; defaults to --kt-text-color.                     | `string`                                        | `''`        |
+| `before-change`          | Intercept switching: return false (or resolve false) to cancel the change. | `(name: string) => boolean \| Promise<boolean>` | `undefined` |
+| `name`                   | Unique item name (required).                                               | `string`                                        | `''`        |
+| `icon`                   | Icon name from the Kite UI icon set.                                       | `string`                                        | `''`        |
+| `text`                   | Label text.                                                                | `string`                                        | `''`        |
+| `dot`                    | Red dot on the icon.                                                       | `boolean`                                       | `false`     |
+| `badge`                  | Badge content on the icon.                                                 | `string`                                        | `''`        |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 
 ### Events {#events}
 
-| Event               | Callback params             | Description                             |
-| ------------------- | --------------------------- | --------------------------------------- |
-| `update:modelValue` | `(name: string) =&gt; void` | v-model switch                          |
-| `change`            | `(name: string) =&gt; void` | Tab changed (after beforeChange passes) |
+| Event               | Callback params          | Description                             |
+| ------------------- | ------------------------ | --------------------------------------- |
+| `update:modelValue` | `(name: string) => void` | v-model switch                          |
+| `change`            | `(name: string) => void` | Tab changed (after beforeChange passes) |
 
 ### Slots {#slots}
 

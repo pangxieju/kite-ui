@@ -141,10 +141,10 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Events {#events}
 
-| Event               | Callback params             | Description    |
-| ------------------- | --------------------------- | -------------- |
-| `update:modelValue` | `(name: string) =&gt; void` | v-model switch |
-| `change`            | `(name: string) =&gt; void` | Tab changed    |
+| Event               | Callback params          | Description    |
+| ------------------- | ------------------------ | -------------- |
+| `update:modelValue` | `(name: string) => void` | v-model switch |
+| `change`            | `(name: string) => void` | Tab changed    |
 
 ### Slots {#slots}
 
