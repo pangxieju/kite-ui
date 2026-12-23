@@ -2,7 +2,7 @@
 // Components are consumed with easycom: <kt-button>, <kt-cell>, <kt-icon>, <kt-popup>, <kt-toast>, <kt-dialog>, <kt-config-provider>,
 // <kt-row>, <kt-col>, <kt-space>, <kt-text>, <kt-divider>, <kt-tag>, <kt-badge>, <kt-image>, <kt-empty>,
 // <kt-grid>, <kt-grid-item>, <kt-collapse>, <kt-collapse-item>, <kt-sticky>, <kt-navbar>, <kt-tabs>, <kt-tab>, <kt-tabbar>, <kt-tabbar-item>,
-// <kt-loading>, <kt-skeleton>, <kt-notify>, <kt-action-sheet>.
+// <kt-loading>, <kt-skeleton>, <kt-notify>, <kt-action-sheet>, <kt-swipe-cell>, <kt-pull-refresh>.
 
 export { ktThemeStyle, KT_TOKENS_LIGHT, KT_TOKENS_DARK } from './theme/tokens'
 export type { KtTokenMap } from './theme/tokens'
@@ -84,6 +84,18 @@ export type { KtGridItemProps } from './components/kt-grid-item/types'
 export type { KtCollapseProps } from './components/kt-collapse/types'
 export type { KtCollapseItemProps } from './components/kt-collapse-item/types'
 export type { KtStickyProps } from './components/kt-sticky/types'
+export type {
+  KtSwipeCellProps,
+  KtSwipeCellPosition,
+  KtSwipeCellOpenPayload,
+  KtSwipeCellClickPayload,
+  KtSwipeCellExpose
+} from './components/kt-swipe-cell/types'
+export type {
+  KtPullRefreshProps,
+  KtPullRefreshStatus,
+  KtPullRefreshExpose
+} from './components/kt-pull-refresh/types'
 export type { KtNavBarProps } from './components/kt-navbar/types'
 export type { KtTabsProps, KtTabItemMeta } from './components/kt-tabs/types'
 export type { KtTabProps } from './components/kt-tab/types'

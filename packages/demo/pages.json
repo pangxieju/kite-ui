@@ -122,6 +122,18 @@
       "style": {
         "navigationBarTitleText": "Tabbar"
       }
+    },
+    {
+      "path": "pages/swipe-cell/index",
+      "style": {
+        "navigationBarTitleText": "SwipeCell"
+      }
+    },
+    {
+      "path": "pages/pull-refresh/index",
+      "style": {
+        "navigationBarTitleText": "PullRefresh"
+      }
     }
   ],
   "globalStyle": {

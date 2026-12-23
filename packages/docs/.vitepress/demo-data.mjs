@@ -958,4 +958,81 @@ closeNotify()`,
       ),
     ],
   },
+  "swipe-cell": {
+    route: "swipe-cell",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "左滑露出右侧操作按钮，点按触发 click 事件。",
+        `<kt-swipe-cell @click="onClick" @open="onOpen" @close="onClose">
+  <template v-slot:right>
+    <view class="action">删除</view>
+  </template>
+  <kt-cell title="滑动单元格" label="左滑显示操作按钮" />
+</kt-swipe-cell>`,
+      ),
+      d(
+        "left",
+        "左右双向操作",
+        "同时提供 left / right 具名插槽。",
+        `<kt-swipe-cell>
+  <template v-slot:left><view class="action">收藏</view></template>
+  <template v-slot:right><view class="action">删除</view></template>
+  <kt-cell title="左右滑动展开操作" />
+</kt-swipe-cell>`,
+      ),
+      d(
+        "before-close",
+        "before-close 拦截",
+        "before-close 返回 false 时阻止关闭并回弹。",
+        `<kt-swipe-cell :before-close="beforeClose">
+  <template v-slot:right><view class="action">删除</view></template>
+  <kt-cell title="before-close 拦截示例" />
+</kt-swipe-cell>`,
+      ),
+      d(
+        "methods",
+        "通过方法控制",
+        "ref 调用 open('right') / close() 并监听 open / close 事件。",
+        `<kt-swipe-cell ref="cellRef" @open="onOpen" @close="onClose">
+  <template v-slot:right><view class="action">删除</view></template>
+  <kt-cell title="滑动单元格" />
+</kt-swipe-cell>
+<kt-button @click="cellRef.open('right')">打开右侧</kt-button>`,
+      ),
+      d(
+        "disabled",
+        "禁用",
+        "disabled 时不可滑动，也不触发 click。",
+        `<kt-swipe-cell disabled>
+  <template v-slot:right><view class="action">删除</view></template>
+  <kt-cell title="禁用滑动" />
+</kt-swipe-cell>`,
+      ),
+    ],
+  },
+  "pull-refresh": {
+    route: "pull-refresh",
+    demos: [
+      d(
+        "basic",
+        "基础用法",
+        "v-model 控制加载态，松手触发 refresh，完成后回弹显示 success。",
+        `<kt-pull-refresh v-model="loading" @refresh="onRefresh" @success="onSuccess">
+  <view class="content">下拉刷新 (页面滚动)</view>
+</kt-pull-refresh>`,
+      ),
+      d(
+        "scroll-view",
+        "scroll-view 内使用",
+        "滚动容器为 scroll-view 时传入 scroll-target 选择器。",
+        `<scroll-view class="scroll" scroll-y style="height: 220px">
+  <kt-pull-refresh v-model="loading" scroll-target=".scroll" @refresh="onRefresh">
+    <view style="padding: 16px">列表项</view>
+  </kt-pull-refresh>
+</scroll-view>`,
+      ),
+    ],
+  },
 };

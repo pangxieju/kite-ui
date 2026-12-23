@@ -1,0 +1,169 @@
+<script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
+import { ref } from "vue";
+
+const logText = ref("");
+const basicRef = ref<any>(null);
+
+function onAction(payload: any): void {
+  logText.value = "click:" + payload.position;
+}
+
+function onOpen(payload: any): void {
+  logText.value = "open:" + payload.position;
+}
+
+function onClose(payload: any): void {
+  logText.value = "close:" + payload.position;
+}
+
+function beforeClose(): boolean {
+  // Intercept every close so the panel springs back open.
+  logText.value = "before-close:blocked";
+  return false;
+}
+
+function openRight(): void {
+  if (basicRef.value != null) basicRef.value.open("right");
+}
+
+function closeCell(): void {
+  if (basicRef.value != null) basicRef.value.close();
+}
+</script>
+
+<template>
+  <demo-page
+    title-key="page.swipe-cell.title"
+    desc-key="page.swipe-cell.desc"
+    note-key="page.swipe-cell.note"
+  >
+    <demo-block
+      title-key="block.swipe-cell.basic.title"
+      desc-key="block.swipe-cell.basic.desc"
+      block-id="basic"
+    >
+      <kt-swipe-cell name="basic" :right-width="72" @click="onAction" @open="onOpen" @close="onClose">
+        <template v-slot:right>
+          <view class="swipe-action swipe-action--danger">
+            <text class="swipe-action__text">{{ t("ui.273") }}</text>
+          </view>
+        </template>
+        <kt-cell :title="t('ui.275')" :label="t('ui.276')" />
+      </kt-swipe-cell>
+    </demo-block>
+
+    <demo-block
+      title-key="block.swipe-cell.left.title"
+      desc-key="block.swipe-cell.left.desc"
+      block-id="left"
+    >
+      <kt-swipe-cell name="left" :left-width="144" :right-width="72" @click="onAction">
+        <template v-slot:left>
+          <view class="swipe-action swipe-action--primary">
+            <text class="swipe-action__text">{{ t("ui.274") }}</text>
+          </view>
+          <view class="swipe-action swipe-action--warning">
+            <text class="swipe-action__text">{{ t("ui.278") }}</text>
+          </view>
+        </template>
+        <template v-slot:right>
+          <view class="swipe-action swipe-action--danger">
+            <text class="swipe-action__text">{{ t("ui.273") }}</text>
+          </view>
+        </template>
+        <kt-cell :title="t('ui.277')" :label="t('ui.276')" />
+      </kt-swipe-cell>
+    </demo-block>
+
+    <demo-block
+      title-key="block.swipe-cell.before-close.title"
+      desc-key="block.swipe-cell.before-close.desc"
+      block-id="before-close"
+    >
+      <kt-swipe-cell name="intercept" :right-width="72" :before-close="beforeClose" @close="onClose">
+        <template v-slot:right>
+          <view class="swipe-action swipe-action--danger">
+            <text class="swipe-action__text">{{ t("ui.273") }}</text>
+          </view>
+        </template>
+        <kt-cell :title="t('ui.279')" :label="t('ui.285')" />
+      </kt-swipe-cell>
+    </demo-block>
+
+    <demo-block
+      title-key="block.swipe-cell.methods.title"
+      desc-key="block.swipe-cell.methods.desc"
+      block-id="methods"
+    >
+      <kt-swipe-cell ref="basicRef" name="methods" :right-width="72" @open="onOpen" @close="onClose">
+        <template v-slot:right>
+          <view class="swipe-action swipe-action--danger">
+            <text class="swipe-action__text">{{ t("ui.273") }}</text>
+          </view>
+        </template>
+        <kt-cell :title="t('ui.275')" :label="t('ui.276')" />
+      </kt-swipe-cell>
+      <view class="swipe-row">
+        <kt-button type="primary" size="small" @click="openRight">{{ t("ui.280") }}</kt-button>
+        <kt-button size="small" @click="closeCell">{{ t("ui.281") }}</kt-button>
+      </view>
+      <text class="demo-note">{{ t("ui.282") }}{{ logText }}</text>
+    </demo-block>
+
+    <demo-block
+      title-key="block.swipe-cell.disabled.title"
+      desc-key="block.swipe-cell.disabled.desc"
+      block-id="disabled"
+    >
+      <kt-swipe-cell name="disabled" :right-width="72" disabled>
+        <template v-slot:right>
+          <view class="swipe-action swipe-action--danger">
+            <text class="swipe-action__text">{{ t("ui.273") }}</text>
+          </view>
+        </template>
+        <kt-cell :title="t('ui.283')" :label="t('ui.284')" />
+      </kt-swipe-cell>
+    </demo-block>
+  </demo-page>
+</template>
+
+<style>
+  .swipe-action {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  .swipe-action--danger {
+    background-color: var(--kt-danger-color);
+  }
+
+  .swipe-action--primary {
+    background-color: var(--kt-primary-color);
+  }
+
+  .swipe-action--warning {
+    background-color: var(--kt-warning-color);
+  }
+
+  .swipe-action__text {
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    color: var(--kt-white);
+  }
+
+  .swipe-row {
+    display: flex;
+    flex-direction: row;
+    margin-top: 12px;
+  }
+
+  .swipe-row .kt-button {
+    margin-right: 8px;
+  }
+</style>

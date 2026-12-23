@@ -136,6 +136,8 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 14 | Skeleton 子组件形态 | Title / Avatar / Paragraph / Image 为独立子组件，`row-width` 支持数组 | 合并为单个 `kt-skeleton` 的 props（title / avatar / image / paragraph / row-width 等）与具名插槽；`row-width` 仅单值；动画仅 opacity | uni-app X 无全局子组件注册机制，单组件接入成本低且避免数组/标量联合 props 风险；issue #2 要求 opacity 动效 | 保持；需要逐行不同宽度可用 `#row` 插槽 |
 | 15 | Notify 宿主与扩展属性 | 函数式全局挂载实例，`lock-scroll` / `teleport` / `z-index` 等属性 | 函数式 API 需当前页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay` / `close-on-click-overlay`；不提供 `lock-scroll` / `teleport` / `z-index` | uni-app X 无全局视图层，与 Toast/Dialog 统一采用页面宿主；issue #3 要求安全区适配 | 保持；安全区需真机实测后按端微调 |
 | 16 | ActionSheet 实现与属性 | 独立 Popup/Overlay，支持 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index` | 复用 `<kt-popup>` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集） | issue #4 要求复用 Popup/Overlay；uni-app X 无 teleport/全局滚动锁能力，页面内宿主更稳 | 保持；需要的属性通过 ConfigProvider / custom-style 兜底 |
+| 17 | SwipeCell 滑动单元格 | `left-width` / `right-width`、`before-close`、`name`、`open(position)` / `close()` 方法 | 面板宽度优先 `left-width` / `right-width`，未传时异步 `createSelectorQuery` 测量；纵向滚动由方向锁定避让 | 不依赖同步 DOM 测量，保证跨端 | 保持 |
+| 18 | PullRefresh 下拉刷新 | `loading` / `success` 事件、`success-text`、`success-duration` | 滚动位置经 `selectViewport` / `scrollOffset` 异步读取；无法读取的端降级为始终允许从顶部下拉 | 不依赖同步 DOM 测量 | 保持 |
 
 ## Verification status (honest)
 

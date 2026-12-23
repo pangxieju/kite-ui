@@ -432,6 +432,34 @@ export const DEMO_EN = {
     title: "Custom content and round",
     desc: "title + default slot customize the panel; round defaults to true and safe-area-inset-bottom adapts the bottom inset.",
   },
+  "swipe-cell.basic": {
+    title: "Basic usage",
+    desc: "Swipe left to reveal the right action button; tapping it emits `click`.",
+  },
+  "swipe-cell.left": {
+    title: "Left and right actions",
+    desc: "Provides both the `left` and `right` named slots.",
+  },
+  "swipe-cell.before-close": {
+    title: "before-close interception",
+    desc: "When `before-close` returns false the panel is kept open and springs back.",
+  },
+  "swipe-cell.methods": {
+    title: "Control via methods",
+    desc: "Call `open('right')` / `close()` through a ref and listen to the open / close events.",
+  },
+  "swipe-cell.disabled": {
+    title: "Disabled",
+    desc: "When disabled the cell cannot be swiped and does not emit click.",
+  },
+  "pull-refresh.basic": {
+    title: "Basic usage",
+    desc: "v-model controls loading; releasing emits `refresh` and rebounds with the success text.",
+  },
+  "pull-refresh.scroll-view": {
+    title: "Inside a scroll-view",
+    desc: "Pass a `scroll-target` selector so the scroll offset can be read inside a scroll-view.",
+  },
 };
 
 // English API tables + notes per component.
@@ -1109,6 +1137,71 @@ export const COMPONENT_EN = {
         "Why is the default close icon close instead of cross?",
         "The Kite icon set names the close glyph close; pass close-icon with any built-in icon name to replace it. See API differences #16.",
       ],
+    ],
+  },
+  "swipe-cell": {
+    summary:
+      "Swipeable cell with left/right action slots, damped drag and rebound, before-close interception, and open/close methods and events.",
+    events: [
+      ["open", "(payload: { position, name }) => void", "A side panel opened"],
+      ["close", "(payload: { position, name }) => void", "Panel closed (subject to before-close)"],
+      [
+        "click",
+        "(payload: { position, name, event }) => void",
+        "Left/right action or cell body clicked",
+      ],
+    ],
+    slots: [
+      ["default", "Cell content"],
+      ["left", "Left action panel"],
+      ["right", "Right action panel"],
+    ],
+    methods: [
+      ["open(position?)", "Open the given side (default right)"],
+      ["close()", "Close the current panel (subject to before-close)"],
+    ],
+    cssVars: [],
+    compat: {
+      all: "The gesture uses the @touchmove delta to lock direction; vertical gestures are left to page scrolling. Action widths use left-width / right-width when provided, otherwise measured asynchronously with createSelectorQuery.",
+      "HarmonyOS next":
+        "Touch coordinates use clientX/clientY with the same direction lock; pass left-width / right-width explicitly when async measurement is unavailable.",
+      "WeChat Mini Program":
+        "Cannot stop scroll chaining, so a locked horizontal drag may slightly nudge the page (grade B).",
+    },
+    diff: [
+      {
+        no: 17,
+        text: "SwipeCell avoids synchronous DOM measurement: action widths use left-width / right-width when provided, otherwise measured asynchronously with createSelectorQuery; vertical scrolling is left to direction locking",
+      },
+    ],
+  },
+  "pull-refresh": {
+    summary:
+      "Pull-to-refresh container; v-model controls loading, with pulling/loosing/loading/success text, pull displacement and rebound, and refresh / success events.",
+    events: [
+      ["update:modelValue", "(value: boolean) => void", "v-model loading state update"],
+      ["refresh", "() => void", "Released past the threshold, refresh starts"],
+      ["success", "() => void", "Success animation finished"],
+    ],
+    slots: [
+      ["default", "Pull-to-refresh content"],
+      ["head", "Custom head content"],
+    ],
+    methods: [["refresh()", "Programmatically trigger a refresh"]],
+    cssVars: [
+      ["--kt-pull-refresh-head-font-size", "var(--kt-font-size-sm)", "Head text font size"],
+      ["--kt-pull-refresh-head-text-color", "var(--kt-gray-6)", "Head text color"],
+    ],
+    compat: {
+      all: "Page scroll uses selectViewport().scrollOffset to check the top position asynchronously; inside a scroll-view pass scroll-target. Platforms that cannot report the scroll offset degrade to always allowing a pull from the top (grade B).",
+      "WeChat Mini Program":
+        "Page scroll offset is hard to read on mini programs; use a scroll-view + scroll-target to detect the top accurately (grade B).",
+    },
+    diff: [
+      {
+        no: 18,
+        text: "PullRefresh reads the scroll offset asynchronously via selectViewport / scrollOffset (page or scroll-view); platforms that cannot report it degrade to always allowing a pull from the top",
+      },
     ],
   },
 };

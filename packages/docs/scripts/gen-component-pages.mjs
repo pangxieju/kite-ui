@@ -409,7 +409,13 @@ function buildPage(comp, lang) {
   // Compatibility
   lines.push(`## ${T.compatTitle}`);
   lines.push("");
-  lines.push(T.compatIntro);
+  lines.push(
+    comp.webH5Accepted === false
+      ? lang === "zh"
+        ? "状态唯一来源为 `packages/components/COMPATIBILITY.md`。本组件为新增组件，五端均为「代码已实现，待真机验收」，真机验收前不得写“已通过”。"
+        : 'The single source of truth for status is `packages/components/COMPATIBILITY.md`. This is a newly added component; all five platforms are "implemented, pending device acceptance" and must not be marked accepted before device testing.'
+      : T.compatIntro,
+  );
   lines.push("");
   const notes = lang === "zh" ? comp.compatNotes || {} : (COMPONENT_EN[comp.id] || {}).compat || {};
   const platforms = lang === "zh" ? KITE_PLATFORMS : KITE_PLATFORMS_EN;
@@ -419,13 +425,15 @@ function buildPage(comp, lang) {
       [T.platform, T.status, T.notes],
       platforms.map((platform) => {
         const isWebH5 = platform === "Web / H5";
-        const status = isWebH5
-          ? comp.id === "space"
-            ? WEB_H5_STATUS_SPACE[lang]
-            : WEB_H5_STATUS[lang]
-          : PLATFORM_STATUS[lang];
+        const webAccepted = comp.webH5Accepted !== false;
+        const status =
+          isWebH5 && webAccepted
+            ? comp.id === "space"
+              ? WEB_H5_STATUS_SPACE[lang]
+              : WEB_H5_STATUS[lang]
+            : PLATFORM_STATUS[lang];
         let note = notes[platform] || allNote || "—";
-        if (isWebH5 && comp.id === "space" && note !== "—") {
+        if (isWebH5 && webAccepted && comp.id === "space" && note !== "—") {
           note = WEB_H5_P2_NOTE[lang] + note;
         }
         return [platform, status, note];

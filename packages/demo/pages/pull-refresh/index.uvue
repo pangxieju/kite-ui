@@ -1,0 +1,107 @@
+<script setup lang="ts">
+import { demoT as t } from "../../common/demo-settings";
+import { ref } from "vue";
+
+const loading = ref(false);
+const loadingScroll = ref(false);
+const count = ref(0);
+const items = [1, 2, 3, 4, 5, 6, 7, 8];
+
+function onRefresh(): void {
+  count.value = count.value + 1;
+  setTimeout(() => {
+    loading.value = false;
+  }, 1200);
+}
+
+function onRefreshScroll(): void {
+  setTimeout(() => {
+    loadingScroll.value = false;
+  }, 1200);
+}
+</script>
+
+<template>
+  <demo-page
+    title-key="page.pull-refresh.title"
+    desc-key="page.pull-refresh.desc"
+    note-key="page.pull-refresh.note"
+  >
+    <demo-block
+      title-key="block.pull-refresh.basic.title"
+      desc-key="block.pull-refresh.basic.desc"
+      block-id="basic"
+    >
+      <kt-pull-refresh
+        v-model="loading"
+        :pulling-text="t('ui.286')"
+        :loosing-text="t('ui.287')"
+        :loading-text="t('ui.288')"
+        :success-text="t('ui.289')"
+        @refresh="onRefresh"
+      >
+        <view class="pull-content">
+          <text class="pull-content__title">{{ t("ui.291") }}</text>
+          <text class="demo-note">{{ t("ui.290") }}{{ count }}</text>
+        </view>
+      </kt-pull-refresh>
+    </demo-block>
+
+    <demo-block
+      title-key="block.pull-refresh.scroll-view.title"
+      desc-key="block.pull-refresh.scroll-view.desc"
+      block-id="scroll-view"
+    >
+      <scroll-view class="pull-scroll" scroll-y>
+        <kt-pull-refresh
+          v-model="loadingScroll"
+          scroll-target=".pull-scroll"
+          :pulling-text="t('ui.286')"
+          :loosing-text="t('ui.287')"
+          :loading-text="t('ui.288')"
+          :success-text="t('ui.289')"
+          @refresh="onRefreshScroll"
+        >
+          <view class="pull-list">
+            <text v-for="n in items" :key="n" class="pull-list__item">{{ t("ui.293") }} {{ n }}</text>
+          </view>
+        </kt-pull-refresh>
+      </scroll-view>
+    </demo-block>
+  </demo-page>
+</template>
+
+<style>
+  .pull-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .pull-content__title {
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    color: var(--kt-gray-7);
+  }
+
+  .pull-scroll {
+    height: 220px;
+  }
+
+  .pull-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pull-list__item {
+    font-size: var(--kt-font-size-md);
+    line-height: 20px;
+    color: var(--kt-text-color);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--kt-border-color);
+  }
+</style>

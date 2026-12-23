@@ -726,6 +726,79 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
       全部: "复用 kt-popup 的 fixed 层级、transform 动画、遮罩与底部安全区；scroll-view 最大高度 80% 与按压态逐端真机验证",
     },
   },
+  {
+    id: "swipe-cell",
+    name: "SwipeCell",
+    zh: "滑动单元格",
+    tags: ["<kt-swipe-cell>"],
+    category: "feedback",
+    summary:
+      "滑动单元格，支持左右操作插槽、滑动阻尼与回弹、before-close 拦截与 open/close 方法/事件。",
+    apiTypes: ["kt-swipe-cell/types.ts"],
+    example: `<kt-swipe-cell name="demo" @click="onClick" @open="onOpen" @close="onClose">
+  <template v-slot:right>
+    <view class="action">删除</view>
+  </template>
+  <kt-cell title="滑动单元格" label="左滑显示操作按钮" />
+</kt-swipe-cell>`,
+    events: [
+      ["open", "(payload: { position, name }) => void", "展开某一侧面板"],
+      ["close", "(payload: { position, name }) => void", "关闭面板（受 before-close 约束）"],
+      ["click", "(payload: { position, name, event }) => void", "点击左侧/右侧按钮或单元格"],
+    ],
+    slots: [
+      ["default", "单元格内容"],
+      ["left", "左侧操作面板"],
+      ["right", "右侧操作面板"],
+    ],
+    methods: [
+      ["open(position?)", "展开指定侧（默认 right）"],
+      ["close()", "关闭当前面板（受 before-close 约束）"],
+    ],
+    cssVars: [],
+    demoPage: "/pages/swipe-cell/index",
+    webH5Accepted: false,
+    compatNotes: {
+      全部: "手势用 @touchmove 位移差值锁定方向，纵向手势交页面滚动；面板宽度优先 left-width/right-width，未传时异步 createSelectorQuery 测量",
+      "HarmonyOS next":
+        "触摸坐标以 clientX/clientY 为准，方向锁定一致；异步测量不可用时请显式传 left-width/right-width",
+      微信小程序: "无法阻止滚动穿透，横向锁定后可能轻微带动页面滚动（B 级）",
+    },
+  },
+  {
+    id: "pull-refresh",
+    name: "PullRefresh",
+    zh: "下拉刷新",
+    tags: ["<kt-pull-refresh>"],
+    category: "feedback",
+    summary:
+      "下拉刷新容器，v-model 控制加载态，支持拉下/松开/加载/成功文案、下拉位移与松手回弹、refresh 与 success 事件。",
+    apiTypes: ["kt-pull-refresh/types.ts"],
+    example: `<kt-pull-refresh v-model="loading" @refresh="onRefresh" @success="onSuccess">
+  <view>下拉刷新 (页面滚动)</view>
+</kt-pull-refresh>`,
+    events: [
+      ["update:modelValue", "(value: boolean) => void", "v-model 加载态更新"],
+      ["refresh", "() => void", "松手越过阈值，开始刷新"],
+      ["success", "() => void", "刷新成功动画结束"],
+    ],
+    slots: [
+      ["default", "可下拉刷新的内容"],
+      ["head", "自定义头部内容"],
+    ],
+    methods: [["refresh()", "以编程方式触发一次刷新"]],
+    cssVars: [
+      ["--kt-pull-refresh-head-font-size", "var(--kt-font-size-sm)", "头部文案字号"],
+      ["--kt-pull-refresh-head-text-color", "var(--kt-gray-6)", "头部文案颜色"],
+    ],
+    demoPage: "/pages/pull-refresh/index",
+    webH5Accepted: false,
+    compatNotes: {
+      全部: "页面滚动用 selectViewport().scrollOffset 异步判断是否在顶部；scroll-view 内需传 scroll-target；无法读取滚动位置的端降级为始终允许从顶部下拉（B 级）",
+      微信小程序:
+        "小程序页面滚动位置读取受限，需用 scroll-view + scroll-target 才能准确判断顶部（B 级）",
+    },
+  },
 ];
 
 // Demo route / group mapping (single source for KtDemo + KtPreviewDock + generated pages).
@@ -757,6 +830,8 @@ const DEMO_MAP = {
   tabs: ["tabs", "tabs"],
   tabbar: ["tabbar", "tabbar"],
   "config-provider": ["config-provider", "config-provider"],
+  "swipe-cell": ["swipe-cell", "swipe-cell"],
+  "pull-refresh": ["pull-refresh", "pull-refresh"],
 };
 for (const comp of KITE_COMPONENTS) {
   const m = DEMO_MAP[comp.id];
@@ -815,6 +890,8 @@ const KITE_ORDER = [
   "navbar",
   "tabs",
   "tabbar",
+  "swipe-cell",
+  "pull-refresh",
 ];
 KITE_COMPONENTS.sort((a, b) => KITE_ORDER.indexOf(a.id) - KITE_ORDER.indexOf(b.id));
 
@@ -864,6 +941,18 @@ export const KITE_DIFFS = {
     {
       no: 15,
       text: "复用 kt-popup；无 teleport/lock-scroll/close-on-popstate/beforeClose；close-icon 默认 close",
+    },
+  ],
+  "swipe-cell": [
+    {
+      no: 17,
+      text: "不依赖同步 DOM 测量：面板宽度优先 left-width/right-width，未传异步 createSelectorQuery 测量；纵向滚动由方向锁定避让",
+    },
+  ],
+  "pull-refresh": [
+    {
+      no: 18,
+      text: "页面/scroll-view 滚动位置异步读取（selectViewport/scrollOffset）；success 文案展示时长走 success-duration",
     },
   ],
 };
