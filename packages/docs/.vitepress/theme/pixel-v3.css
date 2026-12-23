@@ -187,6 +187,30 @@
 .kt-nav-subtitle {
   color: #999999;
 }
+
+/* Hamburger drawer toggle (P0). Below 960px the VitePress sidebar collapses to a
+   320px drawer, but VitePress only reveals the nav-bar hamburger below 768px, so
+   768–959px had the sidebar hidden with no top-bar menu button. Show the
+   hamburger across the whole <960 range, keep it hidden from 960px up, and force
+   the bars to white so the icon reads against the deep-navy header. */
+@media (max-width: 959px) {
+  .VPNavBarHamburger {
+    display: flex !important;
+    color: #ffffff !important;
+    width: 48px;
+    height: var(--vp-nav-height, 64px);
+  }
+  .VPNavBarHamburger .top,
+  .VPNavBarHamburger .middle,
+  .VPNavBarHamburger .bottom {
+    background-color: #ffffff !important;
+  }
+}
+@media (min-width: 960px) {
+  .VPNavBarHamburger {
+    display: none !important;
+  }
+}
 /* Nav menu text must beat VitePress scoped `.VPNavBarMenuLink[data-v-…]{color:var(--vp-c-text-1)}` */
 .VPNavBarMenu .VPNavBarMenuLink,
 .VPNav .VPNavBarMenuLink,
