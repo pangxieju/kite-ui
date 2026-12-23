@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, provide, reactive, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, provide, reactive, watch } from "vue";
 import { KT_TOKENS_DARK, KT_TOKENS_LIGHT, ktGlobalConfig } from "../../uni_modules/kite-ui/index";
 import {
   DEMO_PLATFORM_KEYS,
@@ -147,10 +147,49 @@ function syncFramePageChrome(active: boolean): void {
   // #endif
 }
 
+/** H5 only: non-embed `?block=<id>` scrolls to the matching demo block; unknown id goes to top. */
+function scrollToQueryBlock(): void {
+  // #ifdef WEB
+  try {
+    if (demoEmbed.embed) return;
+    const doc = (globalThis as any).document;
+    if (doc == null) return;
+    const wanted = demoEmbed.block;
+    const target =
+      wanted !== "" && typeof doc.querySelector === "function"
+        ? doc.querySelector("#block-" + wanted)
+        : null;
+    if (target != null && typeof target.scrollIntoView === "function") {
+      target.scrollIntoView({ block: "start" });
+      return;
+    }
+    if (wanted !== "") {
+      if (doc.documentElement != null) doc.documentElement.scrollTop = 0;
+      if (doc.body != null) doc.body.scrollTop = 0;
+    }
+  } catch (_e) {
+    // ignore DOM access failures
+  }
+  // #endif
+}
+
+function scheduleScrollToQueryBlock(): void {
+  // #ifdef WEB
+  nextTick(() => {
+    scrollToQueryBlock();
+    const g: any = globalThis as any;
+    if (g != null && typeof g.setTimeout === "function") {
+      g.setTimeout(() => scrollToQueryBlock(), 120);
+    }
+  });
+  // #endif
+}
+
 onMounted(() => {
   hideNavigationInEmbed();
   if (!isEmbed.value) syncNavigationTitle();
   syncFramePageChrome(isFrame.value);
+  scheduleScrollToQueryBlock();
 });
 
 onUnmounted(() => {
@@ -160,6 +199,13 @@ onUnmounted(() => {
 watch([isFrame, (): string => ktGlobalConfig.resolvedTheme], () => {
   syncFramePageChrome(isFrame.value);
 });
+
+watch(
+  () => [demoEmbed.block, demoEmbed.embed],
+  () => {
+    scheduleScrollToQueryBlock();
+  },
+);
 
 // Keep the native navigation title in sync with the demo locale.
 watch(
@@ -240,6 +286,9 @@ watch(
     margin-left: auto;
     margin-right: auto;
     min-height: 100vh;
+    /* 7px + 1px border = 8px inset, matching dock/embed; keeps .demo-block at 344px. */
+    padding-left: 7px;
+    padding-right: 7px;
     background-color: var(--kt-background-2);
     border-left-width: 1px;
     border-left-style: solid;
