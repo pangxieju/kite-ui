@@ -91,19 +91,19 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-| Prop                 | Description                                                                                                                      | Type      | Default             |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------- |
-| `model-value`        | Loading state, supports v-model. Set false from the parent to finish a refresh.                                                  | `boolean` | `false`             |
-| `pulling-text`       | Text shown while pulling but before the threshold is reached.                                                                    | `string`  | `'下拉即可刷新...'` |
-| `loosing-text`       | Text shown once the pull passes the threshold (release to refresh).                                                              | `string`  | `'释放即可刷新...'` |
-| `loading-text`       | Text shown while refreshing.                                                                                                     | `string`  | `'加载中...'`       |
-| `success-text`       | Text shown briefly after the refresh finished.                                                                                   | `string`  | `'刷新成功'`        |
-| `head-height`        | Height of the head area / resting offset in px. Default 50.                                                                      | `number`  | `50`                |
-| `threshold`          | Pull distance (px) required to trigger a refresh. Default 50.                                                                    | `number`  | `50`                |
-| `animation-duration` | Rebound animation duration in ms. Default 300.                                                                                   | `number`  | `300`               |
-| `success-duration`   | How long the success text stays visible in ms. Default 500.                                                                      | `number`  | `500`               |
-| `scroll-target`      | Selector of the scroll container when used inside a &lt;scroll-view&gt;; when omitted the page (viewport) scroll offset is used. | `string`  | `''`                |
-| `disabled`           | Disable pulling. Default false.                                                                                                  | `boolean` | `false`             |
+| Prop                 | Description                                                                                                                      | Type      | Default                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------- |
+| `model-value`        | Loading state, supports v-model. Set false from the parent to finish a refresh.                                                  | `boolean` | `false`                   |
+| `pulling-text`       | Text shown while pulling but before the threshold is reached.                                                                    | `string`  | `'Pull to refresh...'`    |
+| `loosing-text`       | Text shown once the pull passes the threshold (release to refresh).                                                              | `string`  | `'Release to refresh...'` |
+| `loading-text`       | Text shown while refreshing.                                                                                                     | `string`  | `'Loading...'`            |
+| `success-text`       | Text shown briefly after the refresh finished.                                                                                   | `string`  | `'Refresh success'`       |
+| `head-height`        | Height of the head area / resting offset in px. Default 50.                                                                      | `number`  | `50`                      |
+| `threshold`          | Pull distance (px) required to trigger a refresh. Default 50.                                                                    | `number`  | `50`                      |
+| `animation-duration` | Rebound animation duration in ms. Default 300.                                                                                   | `number`  | `300`                     |
+| `success-duration`   | How long the success text stays visible in ms. Default 500.                                                                      | `number`  | `500`                     |
+| `scroll-target`      | Selector of the scroll container when used inside a &lt;scroll-view&gt;; when omitted the page (viewport) scroll offset is used. | `string`  | `''`                      |
+| `disabled`           | Disable pulling. Default false.                                                                                                  | `boolean` | `false`                   |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 

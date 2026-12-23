@@ -113,6 +113,19 @@ body {
 .VPNavBar .content-body .social-links::before {
   display: none !important;
 }
+/* P2-2: VitePress paints a 1px `--vp-c-divider` (#ebedf0) separator via the
+   ::before pseudo on the actual VPNavBarAppearance / VPNavBarSocialLinks roots
+   (scoped attribute selectors beat the generic rule above). Remove the pseudo
+   outright and blank its background so the top bar has no light divider. */
+.VPNavBarAppearance::before,
+.VPNavBarSocialLinks::before {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
 .VPNavBar .content-body .social-links {
   margin-right: 0 !important;
 }
@@ -983,13 +996,6 @@ body {
   color: var(--kt-text-color-3);
 }
 
-@media (max-height: 900px) {
-  .kt-dock .kt-phone {
-    transform: scale(calc(min(1, (100vh - 140px) / 832)));
-    transform-origin: top center;
-  }
-}
-
 /* ---------- Narrow entry + modal (§8.3) ---------- */
 .kt-preview-entry {
   position: fixed;
@@ -1232,6 +1238,7 @@ body {
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: 640px;
   max-height: calc(100vh - 128px);
   background-color: var(--kt-background-2);
   border-radius: 20px;
@@ -1285,6 +1292,8 @@ body {
 .kt-dock__index {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 8px 0 12px;
   overflow-y: auto;
 }
@@ -1336,8 +1345,23 @@ body {
 .kt-dock__demo {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Fixed 640 card (batch 5): the 52px header + a 588px phone fill it exactly.
+   The iframe scrolls internally, so the whole dock is always 360x640 in both
+   the index and demo views. Overrides the global 360x640 phone screen size. */
+.kt-dock__demo .kt-phone {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  align-items: stretch;
 }
 
 .kt-dock__demo .kt-phone__screen {
+  width: 100%;
+  height: 100%;
   border-radius: 0 0 20px 20px;
 }
