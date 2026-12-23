@@ -420,6 +420,8 @@ watch(
   @media (max-width: 480px) {
     .demo-frame {
       width: 100%;
+      padding-left: 0px;
+      padding-right: 0px;
       border-left-width: 0px;
       border-right-width: 0px;
     }

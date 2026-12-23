@@ -124,13 +124,13 @@
 
 .dark,
 [data-theme="dark"] {
-  --kt-primary-color: #3b9bff;
+  --kt-primary-color: #1989fa;
   --kt-primary-color-active: #2a86e6;
   --kt-primary-color-light: #16273b;
-  --kt-success-color: #2bc17a;
-  --kt-danger-color: #ff4d55;
+  --kt-success-color: #07c160;
+  --kt-danger-color: #ee0a24;
   --kt-danger-color-light: #3a1a1c;
-  --kt-warning-color: #ffa57d;
+  --kt-warning-color: #ff976a;
   --kt-warning-color-light: #35251b;
   --kt-text-color: #f5f5f5;
   --kt-text-color-2: #707070;
@@ -143,7 +143,7 @@
   --kt-active-color: #3a3a3c;
   --kt-active-opacity: 0.6;
   --kt-disabled-opacity: 0.5;
-  --kt-overlay-color: rgba(0, 0, 0, 0.8);
+  --kt-overlay-color: rgba(0, 0, 0, 0.7);
   --kt-white: #ffffff;
   --kt-black: #000000;
   --kt-radius-sm: 2px;
