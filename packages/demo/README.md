@@ -32,6 +32,32 @@ Minimal uni-app X HBuilderX project that exercises the stage A components on all
 - GUI: `发行 → 网站-H5`. CLI (with a running HBuilderX instance, e.g. 5.39): `cli publish web --project <absolute path to packages/demo>` writes `packages/demo/unpackage/dist/build/web` (`index.html` + `assets/`; git-ignored).
 - Publish the build to the docs site with `pnpm playground:publish` from the repo root (pushes `docs-preview`; does not need an appid).
 
+## Reproducible build script (recommended, no manual file edits)
+
+`scripts/build-demo.mjs` builds the demo for H5 or mp-weixin from a clean checkout **without editing any tracked file by hand**. It temporarily replaces only the **root-level `appid`** in `packages/demo/manifest.json` with the value of the `KITE_DEMO_APPID` env var, then always restores it (success / failure / interrupt) and verifies `git diff -- packages/demo/manifest.json` is empty.
+
+Prerequisites:
+
+- HBuilderX >= 5.33. Windows uses `C:\Program Files\HBuilderX\cli.exe` by default (override with env `HBUILDERX_CLI`); macOS auto-detects `/Applications/HBuilderX.app/Contents/MacOS/cli`.
+- Run `pnpm sync:demo` first to refresh the git-ignored component mirror.
+- Start HBuilderX (the CLI connects to a running instance) and run the script with the same privilege level as HBuilderX (Windows needs sufficient rights / UAC).
+
+Usage — `KITE_DEMO_APPID` must be **your own DCloud appid** (e.g. `__UNI__4495495`); never hardcode or commit a personal appid:
+
+```bash
+# h5  -> packages/demo/unpackage/dist/build/web   (base path /kite-ui/playground/)
+KITE_DEMO_APPID=__UNI__4495495 node scripts/build-demo.mjs h5
+# or: pnpm demo:build:h5
+
+# mp-weixin -> packages/demo/unpackage/dist/build/mp-weixin
+KITE_DEMO_APPID=__UNI__4495495 node scripts/build-demo.mjs mp-weixin
+# or: pnpm demo:build:mp-weixin
+```
+
+Windows PowerShell: `$env:KITE_DEMO_APPID='__UNI__4495495'; node scripts/build-demo.mjs h5`; cmd: `set KITE_DEMO_APPID=__UNI__4495495 && node scripts/build-demo.mjs h5`.
+
+Notes: only the root `appid` is changed; **`mp-weixin.appid` is left untouched** (`touristappid` does not affect compilation, only running/preview in WeChat DevTools, which reports APPID_ERROR). If `KITE_DEMO_APPID` is missing the script prints a clear error and exits non-zero.
+
 ## Run (HBuilderX >= 5.33, 蒸汽模式)
 
 0. From the repo root run `pnpm sync:demo` first (creates/refreshes the git-ignored copy `packages/demo/uni_modules/kite-ui` from the source of truth `packages/components/uni_modules/kite-ui`; re-run it after every component change).

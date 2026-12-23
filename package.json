@@ -17,6 +17,8 @@
     "docs:build": "pnpm --filter @kite-ui/docs build",
     "docs:preview": "pnpm --filter @kite-ui/docs preview",
     "sync:demo": "node scripts/sync-demo.mjs",
+    "demo:build:h5": "node scripts/build-demo.mjs h5",
+    "demo:build:mp-weixin": "node scripts/build-demo.mjs mp-weixin",
     "playground:publish": "node scripts/publish-playground.mjs",
     "build:npm": "node scripts/build-npm.mjs",
     "tokens:build": "node scripts/build-tokens.mjs",
