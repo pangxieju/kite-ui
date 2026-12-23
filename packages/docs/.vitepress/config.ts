@@ -157,6 +157,13 @@ export default defineConfig({
     "面向 uni-app X 的移动端 UI 组件库：一套 UTS/Vue 代码覆盖 Android、iOS、鸿蒙 next、Web H5 与微信小程序，设计与命名对齐 Vant 4。",
   base: docsBase,
   cleanUrls: true,
+  vite: {
+    define: {
+      __DOCS_BUILD_ID__: JSON.stringify(
+        process.env.GITHUB_RUN_ID || process.env.GITHUB_SHA || process.env.BUILD_ID || "dev",
+      ),
+    },
+  },
   lastUpdated: true,
   appearance: true,
   head: [

@@ -27,6 +27,34 @@ const SIZE_TOKENS: Record<string, string> = {
   display: 'var(--kt-font-size-display)'
 }
 
+const SIZE_FONT_PX: Record<string, number> = {
+  xs: 10,
+  sm: 12,
+  md: 14,
+  lg: 16,
+  xl: 18,
+  xxl: 20,
+  xxxl: 24,
+  display: 28
+}
+
+const SIZE_LINE_TOKENS: Record<string, string> = {
+  xs: 'var(--kt-line-height-xs)',
+  sm: 'var(--kt-line-height-sm)',
+  md: 'var(--kt-line-height-md)',
+  lg: 'var(--kt-line-height-lg)'
+}
+
+const activeLineHeight = computed((): string => {
+  const s = props.size
+  if (typeof s == 'number') return Math.round(s * 1.5) + 'px'
+  const token = SIZE_LINE_TOKENS[s]
+  if (token != null) return token
+  const px = SIZE_FONT_PX[s]
+  if (px != null) return Math.round(px * 1.5) + 'px'
+  return 'var(--kt-line-height-md)'
+})
+
 const normalizedRows = computed((): number => {
   const raw = props.rows
   if (typeof raw != 'number' || isNaN(raw) || raw < 1) return 1
@@ -36,6 +64,26 @@ const normalizedRows = computed((): number => {
 const isSingleLineEllipsis = computed((): boolean => props.ellipsis && normalizedRows.value <= 1)
 
 const isMultiLineEllipsis = computed((): boolean => props.ellipsis && normalizedRows.value > 1)
+
+const multiLineWebStyle = computed((): string => {
+  let style = ''
+  // #ifdef WEB
+  if (isMultiLineEllipsis.value) {
+    style =
+      'display:-webkit-box;' +
+      '-webkit-box-orient:vertical;' +
+      '-webkit-line-clamp:' +
+      normalizedRows.value +
+      ';' +
+      'overflow:hidden;' +
+      'text-overflow:ellipsis;' +
+      'line-height:' +
+      activeLineHeight.value +
+      ';'
+  }
+  // #endif
+  return style
+})
 
 const rootClass = computed((): string[] => {
   const list: string[] = ['kt-text--' + props.type]
@@ -55,6 +103,7 @@ const rootStyle = computed((): string => {
     size = token != null ? token : 'var(--kt-font-size-md)'
   }
   let style = 'font-size:' + size + ';'
+  if (multiLineWebStyle.value != '') style += multiLineWebStyle.value
   if (props.customStyle != '') style += props.customStyle
   return style
 })
