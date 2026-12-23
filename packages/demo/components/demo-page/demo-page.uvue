@@ -97,7 +97,7 @@ function syncNavigationTitle(): void {
 
 let frameChromeApplied = false;
 
-/** H5 only: keep page/body chrome tokens in sync with the ConfigProvider theme while frame=1 is active. */
+/** H5 only: keep page/body chrome tokens in sync with the ConfigProvider theme for non-embed pages. */
 function syncFramePageChrome(active: boolean): void {
   // #ifdef WEB
   try {
@@ -111,6 +111,10 @@ function syncFramePageChrome(active: boolean): void {
       const pageBodies: any = doc.querySelectorAll("uni-page-body");
       if (pageBodies != null) {
         for (let i = 0; i < pageBodies.length; i++) targets.push(pageBodies[i]);
+      }
+      const pageNodes: any = doc.querySelectorAll("uni-page");
+      if (pageNodes != null) {
+        for (let i = 0; i < pageNodes.length; i++) targets.push(pageNodes[i]);
       }
     }
     const keys = [
@@ -188,7 +192,7 @@ function scheduleScrollToQueryBlock(): void {
 onMounted(() => {
   hideNavigationInEmbed();
   if (!isEmbed.value) syncNavigationTitle();
-  syncFramePageChrome(isFrame.value);
+  syncFramePageChrome(!isEmbed.value);
   scheduleScrollToQueryBlock();
 });
 
@@ -196,8 +200,8 @@ onUnmounted(() => {
   syncFramePageChrome(false);
 });
 
-watch([isFrame, (): string => ktGlobalConfig.resolvedTheme], () => {
-  syncFramePageChrome(isFrame.value);
+watch([isEmbed, (): string => ktGlobalConfig.resolvedTheme], () => {
+  syncFramePageChrome(!isEmbed.value);
 });
 
 watch(
@@ -217,7 +221,7 @@ watch(
 </script>
 
 <template>
-  <kt-config-provider :theme="demoState.theme" :locale="demoState.locale">
+  <kt-config-provider :key="demoState.theme" :theme="demoState.theme" :locale="demoState.locale">
     <view class="demo-root" :class="[isEmbed ? 'demo-root--embed' : '', isFrame ? 'demo-frame' : '']">
       <view v-if="!isEmbed" class="demo-header">
         <text class="demo-header__title">{{ titleText }}</text>

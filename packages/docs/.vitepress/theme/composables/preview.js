@@ -18,9 +18,49 @@ const siteBase =
     : "/";
 export const baseWithSlash = siteBase.endsWith("/") ? siteBase : siteBase + "/";
 
-// {base}playground/index.html — probe with HEAD; the directory form is used for iframes.
-export const playgroundEntry = baseWithSlash + "playground/index.html";
-export const playgroundDir = baseWithSlash + "playground/";
+// Cache-busting: GitHub Pages sends index.html with max-age; after each hash build old
+// cached index can point at deleted JS/CSS. Version every playground entry URL.
+/* global __DOCS_BUILD_ID__ */
+const definedBuildId =
+  typeof __DOCS_BUILD_ID__ !== "undefined" && __DOCS_BUILD_ID__ ? String(__DOCS_BUILD_ID__) : "";
+
+export const playgroundVersion = ref(definedBuildId != "" ? definedBuildId : "dev");
+export const playgroundEntryBase = baseWithSlash + "playground/index.html";
+export const playgroundDirBase = baseWithSlash + "playground/";
+const playgroundJsonUrl = baseWithSlash + "playground/playground.json";
+
+function versionedPlaygroundUrl(url) {
+  return url + "?v=" + encodeURIComponent(playgroundVersion.value);
+}
+
+export function playgroundEntryUrl() {
+  return versionedPlaygroundUrl(playgroundEntryBase);
+}
+
+export function playgroundDirUrl() {
+  return versionedPlaygroundUrl(playgroundDirBase);
+}
+
+let versionPromise = null;
+
+/** Resolve a stable build id once per page load: build define first, then playground metadata. */
+export function resolvePlaygroundVersion() {
+  if (playgroundVersion.value != "dev") return Promise.resolve(playgroundVersion.value);
+  if (versionPromise != null) return versionPromise;
+  versionPromise = (async () => {
+    try {
+      const res = await fetch(playgroundJsonUrl, { cache: "no-store" });
+      if (res && res.ok) {
+        const data = await res.json();
+        const value = data && (data.sourceCommit || data.publishedAt);
+        if (value) playgroundVersion.value = String(value);
+      }
+    } catch {
+      // keep the stable 'dev' fallback
+    }
+  })();
+  return versionPromise;
+}
 
 export const previewReady = ref(false);
 export const previewProbed = ref(false);
@@ -29,8 +69,9 @@ let probePromise = null;
 export function probePlayground() {
   if (probePromise != null) return probePromise;
   probePromise = (async () => {
+    await resolvePlaygroundVersion();
     try {
-      const res = await fetch(playgroundEntry, { method: "HEAD" });
+      const res = await fetch(playgroundEntryUrl(), { method: "HEAD", cache: "no-store" });
       previewReady.value = !!res && res.ok;
     } catch {
       previewReady.value = false;
@@ -70,19 +111,19 @@ export function buildPreviewUrl({ route, group, block, theme, locale }) {
   if (block) parts.push("block=" + block);
   parts.push("theme=" + (theme === "dark" ? "dark" : "light"));
   parts.push("locale=" + (String(locale || "zh-CN").startsWith("zh") ? "zh-CN" : "en-US"));
-  return playgroundDir + "#" + pagePathFor(route) + "?" + parts.join("&");
+  return playgroundDirUrl() + "#" + pagePathFor(route) + "?" + parts.join("&");
 }
 
 /** Full demo page (no embed): open in a new window and keep theme/locale/group/block. */
 export function buildFullUrl({ route, group, block, theme, locale }) {
-  if (!route) return playgroundEntry;
+  if (!route) return playgroundEntryUrl();
   const parts = [];
   if (group) parts.push("group=" + group);
   if (block) parts.push("block=" + block);
   parts.push("theme=" + (theme === "dark" ? "dark" : "light"));
   parts.push("locale=" + (String(locale || "zh-CN").startsWith("zh") ? "zh-CN" : "en-US"));
   parts.push("frame=1");
-  return playgroundEntry + "#" + pagePathFor(route) + "?" + parts.join("&");
+  return playgroundEntryUrl() + "#" + pagePathFor(route) + "?" + parts.join("&");
 }
 
 export function usePreviewThemeLocale(isDark, lang) {
