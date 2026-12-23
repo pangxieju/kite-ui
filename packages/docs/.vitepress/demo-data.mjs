@@ -13,6 +13,65 @@
 // display uses text-*, divider-*, tag-*, badge-*; media uses image-*, empty-*; nav uses navbar-*, sticky-*.
 const d = (block, title, desc, code, lang) => ({ block, title, desc, code, lang: lang || "vue" });
 
+// Form / Field / Input share the packages/demo form page (route "form"): its
+// seven demo blocks feed the three component docs pages. `form` (kt-form)
+// shows the whole page, `field` (kt-field) every block that uses kt-field, and
+// `input` (kt-input, a thin field wrapper) only the kt-input block.
+const formDemoBlocks = [
+  d(
+    "basic",
+    "基础用法",
+    "原生输入框，支持 v-model 双向绑定与 clear 清除",
+    `<kt-field v-model="basic" label="Username" placeholder="Enter your username" clearable />
+<text>Current input: {{ basic }}</text>`,
+  ),
+  d(
+    "rules",
+    "表单校验",
+    "kt-form + rules 校验：required / pattern；submit 通过派发 submit，失败派发 failed",
+    `<kt-form ref="formRef" :show-error="true" @submit="onSubmit" @failed="onFailed">
+  <kt-field v-model="name" name="name" label="Username" placeholder="Enter your username" :rules="nameRules" />
+  <kt-field v-model="phone" name="phone" label="Phone" placeholder="Enter phone number" :rules="phoneRules" />
+  <kt-button type="primary" size="small" @click="submitForm">Submit</kt-button>
+  <kt-button size="small" @click="resetForm">Reset</kt-button>
+</kt-form>`,
+  ),
+  d(
+    "password",
+    "密码输入",
+    "type=password，右侧 clear 清除",
+    `<kt-field v-model="password" type="password" label="Password" placeholder="Enter your password" clearable />`,
+  ),
+  d(
+    "textarea",
+    "文本域与字数",
+    "type=textarea，maxlength=50 与 show-word-limit 字数统计",
+    `<kt-field v-model="remark" type="textarea" label="Remark" placeholder="Enter a remark" :maxlength="50" show-word-limit :autosize="true" />`,
+  ),
+  d(
+    "error",
+    "错误态",
+    "error 受控错误态：输入变红并显示 error-message",
+    `<kt-field v-model="email" label="Email" placeholder="Enter your email" error error-message="Invalid email address" />`,
+  ),
+  d(
+    "extra",
+    "行尾插槽",
+    "#extra 插槽在行尾追加操作（如发送验证码），不挤压输入区",
+    `<kt-field v-model="code" label="Code" placeholder="Enter the code">
+  <template v-slot:extra>
+    <kt-button type="primary" size="small" @click="sendCode">Send</kt-button>
+  </template>
+</kt-field>`,
+  ),
+  d(
+    "input",
+    "kt-input 输入框",
+    "kt-input 为 kt-field 的薄封装，无 label / 校验 / 错误",
+    `<kt-input v-model="keyword" placeholder="Search content" left-icon="search" clearable />`,
+  ),
+];
+
 export const KITE_DEMOS = {
   button: {
     route: "button",
@@ -1075,4 +1134,7 @@ closeNotify()`,
       ),
     ],
   },
+  form: { route: "form", demos: formDemoBlocks },
+  field: { route: "form", demos: formDemoBlocks.filter((item) => item.block !== "input") },
+  input: { route: "form", demos: formDemoBlocks.filter((item) => item.block === "input") },
 };

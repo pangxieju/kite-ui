@@ -63,18 +63,102 @@ pnpm add @kite-ui/uni
 
 ### 基础用法 {#demo-basic}
 
+原生输入框，支持 v-model 双向绑定与 clear 清除
+
 <KtDemo title="基础用法" route="form" group="field" block="basic">
 
 ```vue
-<kt-field v-model="username" label="用户名" placeholder="请输入用户名" clearable />
+<kt-field v-model="basic" label="Username" placeholder="Enter your username" clearable />
+<text>Current input: {{ basic }}</text>
+```
+
+</KtDemo>
+
+### 表单校验 {#demo-rules}
+
+kt-form + rules 校验：required / pattern；submit 通过派发 submit，失败派发 failed
+
+<KtDemo title="表单校验" route="form" group="field" block="rules">
+
+```vue
+<kt-form ref="formRef" :show-error="true" @submit="onSubmit" @failed="onFailed">
+  <kt-field v-model="name" name="name" label="Username" placeholder="Enter your username" :rules="nameRules" />
+  <kt-field v-model="phone" name="phone" label="Phone" placeholder="Enter phone number" :rules="phoneRules" />
+  <kt-button type="primary" size="small" @click="submitForm">Submit</kt-button>
+  <kt-button size="small" @click="resetForm">Reset</kt-button>
+</kt-form>
+```
+
+</KtDemo>
+
+### 密码输入 {#demo-password}
+
+type=password，右侧 clear 清除
+
+<KtDemo title="密码输入" route="form" group="field" block="password">
+
+```vue
+<kt-field
+  v-model="password"
+  type="password"
+  label="Password"
+  placeholder="Enter your password"
+  clearable
+/>
+```
+
+</KtDemo>
+
+### 文本域与字数 {#demo-textarea}
+
+type=textarea，maxlength=50 与 show-word-limit 字数统计
+
+<KtDemo title="文本域与字数" route="form" group="field" block="textarea">
+
+```vue
 <kt-field
   v-model="remark"
   type="textarea"
-  label="备注"
+  label="Remark"
+  placeholder="Enter a remark"
   :maxlength="50"
   show-word-limit
   :autosize="true"
 />
+```
+
+</KtDemo>
+
+### 错误态 {#demo-error}
+
+error 受控错误态：输入变红并显示 error-message
+
+<KtDemo title="错误态" route="form" group="field" block="error">
+
+```vue
+<kt-field
+  v-model="email"
+  label="Email"
+  placeholder="Enter your email"
+  error
+  error-message="Invalid email address"
+/>
+```
+
+</KtDemo>
+
+### 行尾插槽 {#demo-extra}
+
+\#extra 插槽在行尾追加操作（如发送验证码），不挤压输入区
+
+<KtDemo title="行尾插槽" route="form" group="field" block="extra">
+
+```vue
+<kt-field v-model="code" label="Code" placeholder="Enter the code">
+  <template v-slot:extra>
+    <kt-button type="primary" size="small" @click="sendCode">Send</kt-button>
+  </template>
+</kt-field>
 ```
 
 </KtDemo>

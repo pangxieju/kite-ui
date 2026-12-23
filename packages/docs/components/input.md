@@ -53,12 +53,14 @@ pnpm add @kite-ui/uni
 
 ## 代码演示 {#demos}
 
-### 基础用法 {#demo-basic}
+### kt-input 输入框 {#demo-input}
 
-<KtDemo title="基础用法" route="form" group="input" block="basic">
+kt-input 为 kt-field 的薄封装，无 label / 校验 / 错误
+
+<KtDemo title="kt-input 输入框" route="form" group="input" block="input">
 
 ```vue
-<kt-input v-model="keyword" placeholder="搜索内容" left-icon="search" clearable />
+<kt-input v-model="keyword" placeholder="Search content" left-icon="search" clearable />
 ```
 
 </KtDemo>
