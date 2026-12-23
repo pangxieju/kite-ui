@@ -234,9 +234,9 @@ Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
 Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
 
-| #   | Description                                                                                                                                                                       |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #15 | Reuses `&lt;kt-popup&gt;`; no `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`; `close-icon` defaults to `close` (Kite icon set) instead of `cross`. |
+| #   | Description |
+| --- | ----------- |
+| #16 |             |
 
 ## FAQ {#faq}
 
@@ -246,7 +246,7 @@ Like Vant 4, the cancel button only renders when cancel-text or the #cancel slot
 
 ### Why is the default close icon close instead of cross? {#faq-2}
 
-The Kite icon set names the close glyph close; pass close-icon with any built-in icon name to replace it. See API differences #15.
+The Kite icon set names the close glyph close; pass close-icon with any built-in icon name to replace it. See API differences #16.
 
 ## Related {#related}
 

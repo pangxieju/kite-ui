@@ -236,7 +236,7 @@ _None_
 
 | #   | 说明                                                                                                                                                                                         |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #15 | ActionSheet 复用 `&lt;kt-popup&gt;` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集）而非 `cross` |
+| #16 | ActionSheet 复用 `&lt;kt-popup&gt;` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集）而非 `cross` |
 
 ## 常见问题 {#faq}
 
@@ -246,7 +246,7 @@ _None_
 
 ### 关闭图标为什么默认是 close 而不是 cross？ {#faq-2}
 
-Kite 内置图标集使用 close 作为关闭图标名称；可通过 close-icon 传入任意内置图标名称替换，差异见 API 差异 #15。
+Kite 内置图标集使用 close 作为关闭图标名称；可通过 close-icon 传入任意内置图标名称替换，差异见 API 差异 #16。
 
 ## 相关 {#related}
 

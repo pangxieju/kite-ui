@@ -25,12 +25,15 @@ export interface DemoEmbedState {
   embed: boolean;
   block: string;
   group: string;
+  /** H5 only: frame=1 renders the non-embed full demo page as a centered 360px column. */
+  frame: boolean;
 }
 
 export const demoEmbed = reactive<DemoEmbedState>({
   embed: false,
   block: "",
   group: "",
+  frame: false,
 });
 
 const THEME_STORAGE_KEY = "kite-demo-theme";
@@ -142,7 +145,7 @@ export const DEMO_PLATFORM_KEYS: string[] = [
 ];
 
 /**
- * Parse preview query params: `embed=1&block=<id>&group=<id>&theme=light|dark|auto&locale=zh-CN|en-US`.
+ * Parse preview query params: `embed=1&block=<id>&group=<id>&theme=light|dark|auto&locale=zh-CN|en-US&frame=1`.
  * Unknown values are ignored; unknown block ids fall back to showing all blocks (handled by demo-page).
  * Theme/locale set through the URL win over storage for this page load, but are not written back:
  * a docs preview link (docs language/theme) must not overwrite the user's standalone choice.
@@ -160,6 +163,7 @@ export function applyDemoQueryString(raw: string): void {
     const key = pair[0];
     const value = pair.length > 1 ? decodeURIComponent(pair[1]) : "";
     if (key === "embed") demoEmbed.embed = value === "1" || value === "true";
+    else if (key === "frame") demoEmbed.frame = value === "1";
     else if (key === "block") demoEmbed.block = value;
     else if (key === "group") demoEmbed.group = value;
     else if (key === "theme") {
@@ -188,6 +192,7 @@ export function initDemoFromWebLocation(): void {
       const hashIndex = href.indexOf("#");
       const base = hashIndex >= 0 ? href.substring(0, hashIndex) : href;
       const baseQuery = base.indexOf("?");
+      demoEmbed.frame = false;
       if (baseQuery >= 0) applyDemoQueryString(base.substring(baseQuery + 1));
       const qi = hashIndex >= 0 ? href.indexOf("?", hashIndex) : -1;
       if (qi >= 0) applyDemoQueryString(href.substring(qi + 1));
@@ -196,6 +201,7 @@ export function initDemoFromWebLocation(): void {
         g.addEventListener("hashchange", () => {
           const h: string = String((globalThis as any).location.href);
           const hi = h.indexOf("#");
+          demoEmbed.frame = false;
           const bq = hi >= 0 ? h.indexOf("?") : -1;
           if (bq >= 0) applyDemoQueryString(h.substring(bq + 1, hi));
           const q = hi >= 0 ? h.indexOf("?", hi) : -1;

@@ -117,16 +117,16 @@ gutter 为 item 左右 padding。
 
 ### 方形宫格 {#demo-square}
 
-square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）。
+square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）；窄列宽下建议 icon-only，避免文字纵向溢出。
 
 <KtDemo title="方形宫格" route="grid" group="grid" block="square">
 
 ```vue
 <kt-grid :column-num="4" :square="true" :border="false">
-  <kt-grid-item icon="home" text="首页" />
-  <kt-grid-item icon="cart" text="购物车" />
-  <kt-grid-item icon="user" text="我的" />
-  <kt-grid-item icon="setting" text="设置" />
+  <kt-grid-item icon="home" />
+  <kt-grid-item icon="cart" />
+  <kt-grid-item icon="user" />
+  <kt-grid-item icon="setting" />
 </kt-grid>
 ```
 
@@ -188,13 +188,13 @@ _None_
 
 状态唯一来源为 `packages/components/COMPATIBILITY.md`；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
 
-| 端             | 状态                   | 差异 / 说明                                                                                                  |
-| -------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Android        | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
-| iOS            | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
-| HarmonyOS next | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
-| Web / H5       | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
-| 微信小程序     | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接 |
+| 端             | 状态                   | 差异 / 说明                                                                                                                                                                                                          |
+| -------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android        | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
+| iOS            | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
+| HarmonyOS next | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
+| Web / H5       | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
+| 微信小程序     | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
@@ -202,9 +202,15 @@ _None_
 
 首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-| #   | 说明                                                                                        |
-| --- | ------------------------------------------------------------------------------------------- |
-| #7  | Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接 |
+| #   | 说明                                                                                                                                                                                     |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #7  | Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接；square 固定 1:1，窄列宽下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
+
+## 常见问题 {#faq}
+
+### square 模式下图标文字为什么会溢出？ {#faq-1}
+
+square 固定 1:1，窄列宽（约 70px）下 icon + text 的纵向内容可能超出方格（与 Vant 相同）。建议改用 icon-only，或精简文案。
 
 ## 相关 {#related}
 

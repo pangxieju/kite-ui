@@ -39,7 +39,7 @@ export const KITE_DEMOS = {
       d(
         "sizes",
         "按钮尺寸",
-        "large 56 / default 44 / small 32 / mini 24。",
+        "large 50 / default 44 / small 32 / mini 24。",
         `<kt-button type="primary" size="large">Large</kt-button>
 <kt-button type="primary">Default</kt-button>
 <kt-button type="primary" size="small">Small</kt-button>
@@ -127,7 +127,7 @@ export const KITE_DEMOS = {
       d(
         "basic",
         "全部图标",
-        "首期 30 个语义图标，默认 16px，颜色 --kt-text-color-3。",
+        "首期 30 个语义图标，默认 16px，颜色继承正文文本色。",
         `<kt-icon name="star-filled" :size="22" color="var(--kt-warning-color)" />
 <kt-icon name="success" :size="22" color="var(--kt-success-color)" />
 <kt-icon name="loading" :size="22" />`,
@@ -188,6 +188,15 @@ export const KITE_DEMOS = {
         "动效时长",
         "duration 单位秒，0 为立即显隐。",
         `<kt-popup v-model:show="show" :duration="0">立即显示</kt-popup>`,
+      ),
+      d(
+        "closeable",
+        "可关闭",
+        "closeable 在右上角显示 22px 关闭图标，点击触发 close 并关闭弹层。",
+        `<kt-popup v-model:show="show" position="center" :round="true" closeable
+  @close="onClose">
+  <view>可关闭弹层</view>
+</kt-popup>`,
       ),
     ],
   },
@@ -550,12 +559,12 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       d(
         "square",
         "方形宫格",
-        "square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）。",
+        "square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）；窄列宽下建议 icon-only，避免文字纵向溢出。",
         `<kt-grid :column-num="4" :square="true" :border="false">
-  <kt-grid-item icon="home" text="首页" />
-  <kt-grid-item icon="cart" text="购物车" />
-  <kt-grid-item icon="user" text="我的" />
-  <kt-grid-item icon="setting" text="设置" />
+  <kt-grid-item icon="home" />
+  <kt-grid-item icon="cart" />
+  <kt-grid-item icon="user" />
+  <kt-grid-item icon="setting" />
 </kt-grid>`,
       ),
     ],

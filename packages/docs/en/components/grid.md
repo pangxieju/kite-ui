@@ -117,16 +117,16 @@ pnpm add @kite-ui/uni
 
 ### Square grid {#demo-square}
 
-`square` makes height equal to width (padding-top: 100%, min-height: 88px fallback).
+`square` keeps a fixed 1:1 cell (padding-top: 100%, min-height: 88px fallback); at narrow widths prefer icon-only to avoid vertical text overflow.
 
 <KtDemo title="Square grid" route="grid" group="grid" block="square">
 
 ```vue
 <kt-grid :column-num="4" :square="true" :border="false">
-  <kt-grid-item icon="home" text="首页" />
-  <kt-grid-item icon="cart" text="购物车" />
-  <kt-grid-item icon="user" text="我的" />
-  <kt-grid-item icon="setting" text="设置" />
+  <kt-grid-item icon="home" />
+  <kt-grid-item icon="cart" />
+  <kt-grid-item icon="user" />
+  <kt-grid-item icon="setting" />
 </kt-grid>
 ```
 
@@ -188,13 +188,13 @@ See [Theming](/en/guide/theming) for the complete token table.
 
 The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".
 
-| Platform            | Status                                 | Differences / Notes                                                                                                                 |
-| ------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Android             | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. |
-| iOS                 | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. |
-| HarmonyOS next      | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. |
-| Web / H5            | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. |
-| WeChat Mini Program | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. |
+| Platform            | Status                                 | Differences / Notes                                                                                                                                                                                                                                                                                 |
+| ------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android             | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. Square cells stay 1:1; at narrow column widths (about 70px) icon + label content can overflow vertically, same as Vant — prefer icon-only or shorten the label. |
+| iOS                 | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. Square cells stay 1:1; at narrow column widths (about 70px) icon + label content can overflow vertically, same as Vant — prefer icon-only or shorten the label. |
+| HarmonyOS next      | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. Square cells stay 1:1; at narrow column widths (about 70px) icon + label content can overflow vertically, same as Vant — prefer icon-only or shorten the label. |
+| Web / H5            | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. Square cells stay 1:1; at narrow column widths (about 70px) icon + label content can overflow vertically, same as Vant — prefer icon-only or shorten the label. |
+| WeChat Mini Program | Implemented, pending device acceptance | square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. Square cells stay 1:1; at narrow column widths (about 70px) icon + label content can overflow vertically, same as Vant — prefer icon-only or shorten the label. |
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
@@ -202,9 +202,15 @@ Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
 Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
 
-| #   | Description |
-| --- | ----------- |
-| #7  |             |
+| #   | Description                                                                                                                                                                                                                                         |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #7  | Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths (same as Vant) — prefer icon-only or a shorter label. |
+
+## FAQ {#faq}
+
+### Why can icon + text overflow in square mode? {#faq-1}
+
+Square cells are fixed 1:1; at narrow widths (about 70px) the vertical icon + label content can overflow the cell, same as Vant. Use icon-only items or shorten the label.
 
 ## Related {#related}
 

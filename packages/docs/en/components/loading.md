@@ -187,9 +187,9 @@ Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
 Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
 
-| #   | Description                                                                                               |
-| --- | --------------------------------------------------------------------------------------------------------- |
-| #12 | Adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG). |
+| #   | Description |
+| --- | ----------- |
+| #13 |             |
 
 ## FAQ {#faq}
 

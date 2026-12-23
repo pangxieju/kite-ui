@@ -445,7 +445,7 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
     cssVars: [],
     demoPage: "/pages/grid/index",
     compatNotes: {
-      全部: "square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接",
+      全部: "square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案",
     },
   },
   {

@@ -209,9 +209,9 @@ Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
 Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
 
-| #   | Description                                                                                                                                                                              |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #14 | Notify's functional API needs a `&lt;kt-notify&gt;&lt;/kt-notify&gt;` host on the page; adds `safe-area-inset-top` and an optional `overlay`; no `lock-scroll` / `teleport` / `z-index`. |
+| #   | Description |
+| --- | ----------- |
+| #15 |             |
 
 ## FAQ {#faq}
 

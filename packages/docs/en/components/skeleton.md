@@ -199,15 +199,15 @@ Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
 Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
 
-| #   | Description                                                                                                       |
-| --- | ----------------------------------------------------------------------------------------------------------------- |
-| #13 | Merges Title/Avatar/Paragraph/Image into one component; `row-width` is a single value; animation is opacity only. |
+| #   | Description |
+| --- | ----------- |
+| #14 |             |
 
 ## FAQ {#faq}
 
 ### Why are Title / Avatar / Paragraph / Image merged into one component? {#faq-1}
 
-uni-app X does not have a global subcomponent registration mechanism; one kt-skeleton composes title / avatar / image / row / row-width and named slots with less setup. The difference from Vant's split components is documented in API differences #13.
+uni-app X does not have a global subcomponent registration mechanism; one kt-skeleton composes title / avatar / image / row / row-width and named slots with less setup. The difference from Vant's split components is documented in API differences #14.
 
 ### Can row-width be an array? {#faq-2}
 

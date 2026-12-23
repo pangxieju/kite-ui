@@ -19,10 +19,11 @@
 | 9   | Typography 省略                       | 仅单行 `ellipsis`；多行按原样换行不截断；`type` 为单值枚举                                                       |
 | 10  | Empty 默认插画                        | 自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）；`image` / `#image` 替换                        |
 | 11  | Tabs 手势切换（swipeable / animated） | 首期不做，仅点击切换                                                                                             |
-| 12  | Loading 类型与实现                    | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）                           |
-| 13  | Skeleton 子组件形态                   | Title/Avatar/Paragraph/Image 合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity                       |
-| 14  | Notify 宿主与扩展属性                 | 函数式 API 需页面挂载宿主；新增 `safe-area-inset-top` 与可选 `overlay`；无 `lock-scroll`/`teleport`/`z-index`    |
-| 15  | ActionSheet 实现与属性                | 复用 kt-popup；无 `teleport`/`lock-scroll`/`close-on-popstate`/`before-close`/`z-index`；`close-icon` 默认 close |
+| 12  | Popup 关闭图标位置                    | 支持 closeable / close-icon；关闭图标固定右上角，不提供 close-icon-position                                      |
+| 13  | Loading 类型与实现                    | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）                           |
+| 14  | Skeleton 子组件形态                   | Title/Avatar/Paragraph/Image 合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity                       |
+| 15  | Notify 宿主与扩展属性                 | 函数式 API 需页面挂载宿主；新增 `safe-area-inset-top` 与可选 `overlay`；无 `lock-scroll`/`teleport`/`z-index`    |
+| 16  | ActionSheet 实现与属性                | 复用 kt-popup；无 `teleport`/`lock-scroll`/`close-on-popstate`/`before-close`/`z-index`；`close-icon` 默认 close |
 
 > 对某条差异有异议或希望二期支持：欢迎在 [GitHub Issues](https://github.com/pangxieju/kite-ui/issues) 提出（首期差异的二期跟进项见 issue #17–#22）。
 

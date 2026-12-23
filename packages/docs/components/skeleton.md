@@ -201,13 +201,13 @@ _None_
 
 | #   | 说明                                                                                                                 |
 | --- | -------------------------------------------------------------------------------------------------------------------- |
-| #13 | Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity |
+| #14 | Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity |
 
 ## 常见问题 {#faq}
 
 ### 为什么把 Title / Avatar / Paragraph / Image 合并到一个组件？ {#faq-1}
 
-uni-app X 没有独立子组件的全局注册机制，合并后在 kt-skeleton 内通过 title / avatar / image / row / row-width 与具名插槽组合，接入成本更低；与 Vant 分包组件形态的差异见 API 差异 #13。
+uni-app X 没有独立子组件的全局注册机制，合并后在 kt-skeleton 内通过 title / avatar / image / row / row-width 与具名插槽组合，接入成本更低；与 Vant 分包组件形态的差异见 API 差异 #14。
 
 ### row-width 可以传数组吗？ {#faq-2}
 

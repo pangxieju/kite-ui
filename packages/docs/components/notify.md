@@ -211,7 +211,7 @@ v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边�
 
 | #   | 说明                                                                                                                                                                |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #14 | Notify 函数式 API 需页面挂载 `&lt;kt-notify&gt;&lt;/kt-notify&gt;` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index` |
+| #15 | Notify 函数式 API 需页面挂载 `&lt;kt-notify&gt;&lt;/kt-notify&gt;` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index` |
 
 ## 常见问题 {#faq}
 

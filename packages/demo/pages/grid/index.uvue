@@ -55,10 +55,10 @@ function onItem(name: string): void {
 
     <demo-block title-key="block.grid.square.title" desc-key="block.grid.square.desc" block-id="square">
       <kt-grid :column-num="4" :square="true" :border="false">
-        <kt-grid-item icon="home" :text="t('ui.086')" />
-        <kt-grid-item icon="cart" :text="t('ui.082')" />
-        <kt-grid-item icon="user" :text="t('ui.083')" />
-        <kt-grid-item icon="setting" :text="t('ui.085')" />
+        <kt-grid-item icon="home" />
+        <kt-grid-item icon="cart" />
+        <kt-grid-item icon="user" />
+        <kt-grid-item icon="setting" />
       </kt-grid>
     </demo-block>
   </demo-page>
