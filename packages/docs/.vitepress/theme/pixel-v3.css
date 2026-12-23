@@ -452,6 +452,11 @@ html.dark .kt-nav-appearance .kt-moon {
     background: #ffffff;
     padding-top: 8px;
     padding-bottom: 8px;
+    /* Override VitePress >=1440 %-based padding (resolves against viewport,
+       e.g. 134px at 1644px) that squeezed the 220px sidebar and truncated
+       group titles like "4.0 更新介绍". Keep the Vant 32px inset. */
+    padding-left: 32px !important;
+    padding-right: 8px !important;
   }
   .VPSidebarItem.level-0 > .item > .text {
     font-size: 16px;
@@ -570,5 +575,25 @@ html.dark .vp-doc .vp-adaptive-theme code span {
   .vp-doc h2 {
     font-size: 20px;
     line-height: 1.4;
+  }
+}
+
+/* P0 (owner 1644 screenshot): VitePress >=1440 adds viewport-relative
+   padding-left to .VPSidebar (134px @1644) which squeezed the 220px sidebar
+   and truncated group/item labels. Pin Vant metrics at every desktop width:
+   sidebar 220, padding 64 32 96, no viewport-relative inset. Drawer (<960)
+   keeps its own width/padding. */
+@media (min-width: 960px) {
+  :root {
+    --vp-sidebar-width: 220px;
+  }
+  .VPSidebar {
+    width: 220px !important;
+    box-sizing: border-box;
+    padding: 64px 32px 96px !important;
+    background: #ffffff;
+  }
+  .VPSidebarItem.level-0 > .item > .text {
+    padding-left: 0 !important;
   }
 }
