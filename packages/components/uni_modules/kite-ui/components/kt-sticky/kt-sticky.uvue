@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { KtStickyProps } from './types'
+import { computed, getCurrentInstance, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import type { KtStickyProps, KtStickyScrollPayload } from './types'
 
 defineOptions({
   name: 'kt-sticky'
@@ -14,6 +14,16 @@ const props = withDefaults(defineProps<KtStickyProps>(), {
   customStyle: ''
 })
 
+const emit = defineEmits<{
+  scroll: [payload: KtStickyScrollPayload]
+}>()
+
+const instance = getCurrentInstance()
+const isFixed = ref(false)
+const scrollTop = ref(0)
+let observer: any = null
+let timer: any = null
+
 const rootStyle = computed((): string => {
   const top = props.offsetTop != null && props.offsetTop > 0 ? props.offsetTop : 0
   const z = props.zIndex != null ? props.zIndex : 99
@@ -25,13 +35,115 @@ const rootStyle = computed((): string => {
 
 const rootClass = computed((): string[] => {
   const list: string[] = ['kt-sticky']
+  if (isFixed.value) list.push('kt-sticky--fixed')
   if (props.customClass != '') list.push(props.customClass)
   return list
+})
+
+function emitScroll(): void {
+  emit('scroll', { scrollTop: scrollTop.value, isFixed: isFixed.value })
+}
+
+// Read the page scroll offset through the async selectorQuery API (never a synchronous DOM read).
+function readScrollTop(): void {
+  if (typeof uni === 'undefined' || typeof uni.createSelectorQuery !== 'function') return
+  try {
+    uni
+      .createSelectorQuery()
+      .selectViewport()
+      .scrollOffset((res: any) => {
+        const top = res != null && typeof res.scrollTop === 'number' ? res.scrollTop : 0
+        if (top != scrollTop.value) {
+          scrollTop.value = top
+          emitScroll()
+        }
+      })
+      .exec()
+  } catch (e) {
+    // selectorQuery is unavailable on this platform: scrollTop stays at its last value.
+  }
+}
+
+// Compute `isFixed` with an IntersectionObserver on a 1px sentinel pinned to the bar top.
+// `relativeToViewport` margins are negative to shrink the reference area into a ~2px
+// horizontal band around `offsetTop`, so the observer fires when the bar reaches the
+// sticky offset (and again when its scroll container pushes it away). Never a sync read.
+function setupObserver(): void {
+  if (typeof uni === 'undefined' || typeof uni.createIntersectionObserver !== 'function') return
+  const proxy = instance != null ? instance.proxy : null
+  if (proxy == null) return
+  const offset = props.offsetTop != null && props.offsetTop > 0 ? props.offsetTop : 0
+
+  let winHeight = 0
+  try {
+    const info = typeof uni.getWindowInfo === 'function' ? uni.getWindowInfo() : null
+    if (info != null && info.windowHeight != null) winHeight = info.windowHeight
+  } catch (e) {
+    winHeight = 0
+  }
+
+  try {
+    observer = uni.createIntersectionObserver(proxy, { thresholds: [0, 0.01, 0.99, 1] })
+    if (winHeight > offset + 2) {
+      // Negative root margins shrink the viewport to [offset - 1, offset + 1].
+      observer.relativeToViewport({
+        top: -(offset - 1),
+        bottom: -(winHeight - offset - 1)
+      })
+    } else {
+      observer.relativeToViewport()
+    }
+    observer.observe('.kt-sticky__sentinel', (res: any) => {
+      const ratio = res != null && typeof res.intersectionRatio === 'number' ? res.intersectionRatio : 0
+      const rect = res != null ? res.intersectionRect : null
+      const height = rect != null && typeof rect.height === 'number' ? rect.height : 0
+      const fixed = ratio > 0 || height > 0
+      if (fixed != isFixed.value) {
+        isFixed.value = fixed
+        emitScroll()
+      }
+    })
+  } catch (e) {
+    observer = null
+  }
+}
+
+const SCROLL_POLL_MS = 200
+
+onMounted(() => {
+  nextTick(() => {
+    setupObserver()
+    readScrollTop()
+    // Emit the initial state so listeners do not have to guess it.
+    emitScroll()
+  })
+  // uni-app X exposes no portable component-level scroll hook, so the payload's
+  // `scrollTop` is refreshed through a throttled async selectorQuery poll. isFixed
+  // still comes only from the IntersectionObserver above.
+  timer = setInterval(() => {
+    readScrollTop()
+  }, SCROLL_POLL_MS)
+})
+
+onUnmounted(() => {
+  if (observer != null) {
+    try {
+      observer.disconnect()
+    } catch (e) {
+      // ignore
+    }
+    observer = null
+  }
+  if (timer != null) {
+    clearInterval(timer)
+    timer = null
+  }
 })
 </script>
 
 <template>
   <view class="kt-sticky" :class="rootClass" :style="rootStyle">
+    <view class="kt-sticky__sentinel"></view>
     <slot></slot>
   </view>
 </template>
@@ -39,5 +151,16 @@ const rootClass = computed((): string[] => {
 <style>
   .kt-sticky {
     position: sticky;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .kt-sticky__sentinel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    opacity: 0;
   }
 </style>

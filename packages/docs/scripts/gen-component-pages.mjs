@@ -428,9 +428,11 @@ function buildPage(comp, lang) {
         const webAccepted = comp.webH5Accepted !== false;
         const status =
           isWebH5 && webAccepted
-            ? comp.id === "space"
-              ? WEB_H5_STATUS_SPACE[lang]
-              : WEB_H5_STATUS[lang]
+            ? comp.compatStatus != null
+              ? comp.compatStatus[lang]
+              : comp.id === "space"
+                ? WEB_H5_STATUS_SPACE[lang]
+                : WEB_H5_STATUS[lang]
             : PLATFORM_STATUS[lang];
         let note = notes[platform] || allNote || "—";
         if (isWebH5 && webAccepted && comp.id === "space" && note !== "—") {

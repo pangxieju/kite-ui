@@ -6,6 +6,7 @@ const active0 = ref<string[]>([]);
 const activeDefault = ref<string[]>(["1"]);
 const active2 = ref<string[]>([]);
 const active3 = ref<string[]>(["a", "b"]);
+const activeSingle = ref("b");
 const lastEvent = ref("");
 
 function onChange(name: string, active: boolean): void {
@@ -57,6 +58,21 @@ function onChange(name: string, active: boolean): void {
           <text class="collapse-content">{{ t('ui.032') }}</text>
         </kt-collapse-item>
       </kt-collapse>
+    </demo-block>
+
+    <demo-block title-key="block.collapse.accordion-active.title" desc-key="block.collapse.accordion-active.desc" block-id="accordion-active">
+      <kt-collapse v-model:active="activeSingle" accordion @change="onChange">
+        <kt-collapse-item name="a" :title="t('ui.041')">
+          <text class="collapse-content">{{ t('ui.030') }}</text>
+        </kt-collapse-item>
+        <kt-collapse-item name="b" :title="t('ui.042')">
+          <text class="collapse-content">{{ t('ui.031') }}</text>
+        </kt-collapse-item>
+        <kt-collapse-item name="c" :title="t('ui.043')">
+          <text class="collapse-content">{{ t('ui.032') }}</text>
+        </kt-collapse-item>
+      </kt-collapse>
+      <text class="demo-note">{{ t('ui.035') }}{{ activeSingle === "" ? t('ui.012') : activeSingle }}</text>
     </demo-block>
 
     <demo-block title-key="block.collapse.multi.title" desc-key="block.collapse.multi.desc" block-id="multi">

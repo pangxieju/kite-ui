@@ -7,7 +7,7 @@ demoGroup: collapse
 
 标签：`<kt-collapse>` · `<kt-collapse-item>` · 分组：展示组件
 
-折叠面板，支持手风琴、多开、禁用与自定义标题插槽。
+折叠面板，支持手风琴（数组 v-model 或单值 v-model:active）、多开、禁用与自定义标题插槽。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
@@ -100,12 +100,27 @@ disabled 项不透明度 0.5 且不响应点击。
 
 ### 手风琴模式 {#demo-accordion}
 
-accordion：同时只展开一项（v-model 仍为数组）。
+accordion：同时只展开一项（v-model 仍为 string[]）。
 
 <KtDemo title="手风琴模式" route="collapse" group="collapse" block="accordion">
 
 ```vue
 <kt-collapse v-model="active2" accordion>
+  <kt-collapse-item name="a" title="手风琴 1">内容</kt-collapse-item>
+  <kt-collapse-item name="b" title="手风琴 2">内容</kt-collapse-item>
+</kt-collapse>
+```
+
+</KtDemo>
+
+### 手风琴单值 v-model:active {#demo-accordion-active}
+
+accordion 场景可用 `active` / `update:active`（`v-model:active`）直接绑定单个 string；原数组 v-model 保留且同步，空字符串表示全部收起，不依赖 DOM 测量。
+
+<KtDemo title="手风琴单值 v-model:active" route="collapse" group="collapse" block="accordion-active">
+
+```vue
+<kt-collapse v-model:active="activeName" accordion>
   <kt-collapse-item name="a" title="手风琴 1">内容</kt-collapse-item>
   <kt-collapse-item name="b" title="手风琴 2">内容</kt-collapse-item>
 </kt-collapse>
@@ -134,30 +149,32 @@ border=false，左侧 icon。
 
 ### Props {#props}
 
-| 参数          | 说明                                                              | 类型       | 默认值                 |
-| ------------- | ----------------------------------------------------------------- | ---------- | ---------------------- |
-| `model-value` | 展开项名称数组（v-model）；始终为数组，accordion 模式下只保留一项 | `string[]` | `() => [] as string[]` |
-| `accordion`   | 手风琴模式：同时只展开一项，默认 false                            | `boolean`  | `false`                |
-| `border`      | 绘制分隔线（容器顶边 + 每项底边），默认 true                      | `boolean`  | `true`                 |
-| `name`        | 该项唯一名称（必填）                                              | `string`   | `''`                   |
-| `title`       | 标题文字                                                          | `string`   | `''`                   |
-| `label`       | 标题下方描述文字                                                  | `string`   | `''`                   |
-| `value`       | 右侧内容文字                                                      | `string`   | `''`                   |
-| `icon`        | 左侧图标名称                                                      | `string`   | `''`                   |
-| `is-link`     | 显示展开箭头，默认 true                                           | `boolean`  | `true`                 |
-| `disabled`    | 禁用切换：不透明度 0.5，不触发事件                                | `boolean`  | `false`                |
+| 参数          | 说明                                                                                             | 类型       | 默认值                 |
+| ------------- | ------------------------------------------------------------------------------------------------ | ---------- | ---------------------- |
+| `model-value` | 展开项名称数组（v-model）；始终为数组，accordion 模式下只保留一项                                | `string[]` | `() => [] as string[]` |
+| `active`      | accordion 模式下的单值激活项，支持 v-model:active；非空时优先于 modelValue，空字符串表示全部收起 | `string`   | `''`                   |
+| `accordion`   | 手风琴模式：同时只展开一项，默认 false                                                           | `boolean`  | `false`                |
+| `border`      | 绘制分隔线（容器顶边 + 每项底边），默认 true                                                     | `boolean`  | `true`                 |
+| `name`        | 该项唯一名称（必填）                                                                             | `string`   | `''`                   |
+| `title`       | 标题文字                                                                                         | `string`   | `''`                   |
+| `label`       | 标题下方描述文字                                                                                 | `string`   | `''`                   |
+| `value`       | 右侧内容文字                                                                                     | `string`   | `''`                   |
+| `icon`        | 左侧图标名称                                                                                     | `string`   | `''`                   |
+| `is-link`     | 显示展开箭头，默认 true                                                                          | `boolean`  | `true`                 |
+| `disabled`    | 禁用切换：不透明度 0.5，不触发事件                                                               | `boolean`  | `false`                |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
 ### Events {#events}
 
-| 事件名              | 回调参数                                  | 说明                               |
-| ------------------- | ----------------------------------------- | ---------------------------------- |
-| `update:modelValue` | `(value: string[]) => void`               | kt-collapse：v-model（始终为数组） |
-| `change`            | `(name: string, active: boolean) => void` | kt-collapse：展开状态变化          |
-| `open`              | `(name: string) => void`                  | kt-collapse：某项展开              |
-| `close`             | `(name: string) => void`                  | kt-collapse：某项收起              |
-| `clickTitle`        | `(name: string) => void`                  | kt-collapse-item：点击标题         |
+| 事件名              | 回调参数                                  | 说明                                                               |
+| ------------------- | ----------------------------------------- | ------------------------------------------------------------------ |
+| `update:modelValue` | `(value: string[]) => void`               | kt-collapse：v-model（始终为数组）                                 |
+| `update:active`     | `(name: string) => void`                  | kt-collapse：accordion 单值 v-model:active（空字符串表示全部收起） |
+| `change`            | `(name: string, active: boolean) => void` | kt-collapse：展开状态变化                                          |
+| `open`              | `(name: string) => void`                  | kt-collapse：某项展开                                              |
+| `close`             | `(name: string) => void`                  | kt-collapse：某项收起                                              |
+| `clickTitle`        | `(name: string) => void`                  | kt-collapse-item：点击标题                                         |
 
 ### Slots {#slots}
 
@@ -190,13 +207,13 @@ _None_
 
 状态唯一来源为 `packages/components/COMPATIBILITY.md`。Web/H5 已按构建 `87fcdb4` 验收（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）：16 项用例 15 A + 1 P2、无 FAIL（0 P0/0 P1）；Android / iOS / 鸿蒙 next / 微信小程序仍为「代码已实现，待真机验收」，真机验收前不得写“已通过”。
 
-| 端             | 状态                   | 差异 / 说明                                                        |
-| -------------- | ---------------------- | ------------------------------------------------------------------ |
-| Android        | 代码已实现，待真机验收 | 箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；无高度动画 |
-| iOS            | 代码已实现，待真机验收 | 箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；无高度动画 |
-| HarmonyOS next | 代码已实现，待真机验收 | 箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；无高度动画 |
-| Web / H5       | 已验收 A（87fcdb4）    | 箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；无高度动画 |
-| 微信小程序     | 代码已实现，待真机验收 | 箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；无高度动画 |
+| 端             | 状态                                    | 差异 / 说明                                                                                                                                                |
+| -------------- | --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android        | 代码已实现，待真机验收                  | 无高度动画：箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；accordion 单值 v-model:active 与数组 v-model 并存（非空 active 优先），不依赖 DOM 测量 |
+| iOS            | 代码已实现，待真机验收                  | 无高度动画：箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；accordion 单值 v-model:active 与数组 v-model 并存（非空 active 优先），不依赖 DOM 测量 |
+| HarmonyOS next | 代码已实现，待真机验收                  | 无高度动画：箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；accordion 单值 v-model:active 与数组 v-model 并存（非空 active 优先），不依赖 DOM 测量 |
+| Web / H5       | 已验收 A（87fcdb4 基线）；P2 新增待验收 | P2 新增（#22）accordion 单值 v-model:active 未随 87fcdb4 基线重新验收，按代码已实现待验收；其余差异同上                                                    |
+| 微信小程序     | 代码已实现，待真机验收                  | 无高度动画：箭头 rotate(180deg) 与内容 0.2s 透明度渐显逐端真机验证；accordion 单值 v-model:active 与数组 v-model 并存（非空 active 优先），不依赖 DOM 测量 |
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
@@ -204,9 +221,15 @@ _None_
 
 首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-| #   | 说明                                                                     |
-| --- | ------------------------------------------------------------------------ |
-| #1  | Collapse `v-model` 固定为 `string[]`（accordion 也只保留一项，仍传数组） |
+| #   | 说明                                                                                                                                             |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| #1  | Collapse 数组 `v-model` 固定为 `string[]`（accordion 也只保留一项，仍传数组）；accordion 额外提供单值 `v-model:active`，两者并存，不引入联合类型 |
+
+## 常见问题 {#faq}
+
+### accordion 场景如何绑定单个值？ {#faq-1}
+
+使用 `v-model:active`（`active` / `update:active`）直接绑定单个 string；原数组 `v-model` 仍保留并同步，二者不会合并为联合类型。空字符串表示全部收起。
 
 ## 相关 {#related}
 

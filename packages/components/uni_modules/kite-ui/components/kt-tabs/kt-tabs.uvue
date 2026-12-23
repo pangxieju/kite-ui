@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import { computed, provide, reactive, type ComputedRef } from 'vue'
+import {
+  computed,
+  getCurrentInstance,
+  nextTick,
+  onMounted,
+  onUnmounted,
+  provide,
+  reactive,
+  ref,
+  watch
+} from 'vue'
 import type { KtTabItemMeta, KtTabsProps } from './types'
 
 defineOptions({
@@ -8,6 +18,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<KtTabsProps>(), {
   modelValue: '',
+  type: 'line',
   border: true,
   sticky: false,
   offsetTop: 0,
@@ -73,6 +84,13 @@ const navClass = computed((): string[] => {
   return list
 })
 
+const rootClass = computed((): string[] => {
+  const list: string[] = []
+  if (props.type == 'card') list.push('kt-tabs--card')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
 const navStyle = computed((): string => {
   let style = ''
   if (props.background != '') style += 'background-color:' + props.background + ';'
@@ -83,37 +101,173 @@ const navStyle = computed((): string => {
   return style
 })
 
-const lineStyle = computed((): string => {
-  const color = props.color != '' ? props.color : 'var(--kt-primary-color)'
-  return 'background-color:' + color + ';'
-})
-
 function onTabClick(item: KtTabItemMeta): void {
   if (item.disabled) return
   select(item.name)
 }
+
+// --- Sliding indicator + auto scroll (async measurement, no synchronous DOM access) ---
+
+const instance = getCurrentInstance()
+const componentId = 'kt-tabs-' + (instance != null ? instance.uid : 0)
+
+function itemId(index: number): string {
+  return componentId + '-item-' + index
+}
+
+const scrollTarget = ref('')
+const lineLeft = ref(0)
+const lineWidth = ref(0)
+const lineReady = ref(false)
+
+function activeIndex(): number {
+  for (let i = 0; i < items.length; i++) {
+    if (items[i].name == props.modelValue) return i
+  }
+  return -1
+}
+
+function syncScrollTarget(): void {
+  const index = activeIndex()
+  scrollTarget.value = index >= 0 ? itemId(index) : ''
+}
+
+function measureLine(): void {
+  if (props.type == 'card') {
+    lineReady.value = false
+    return
+  }
+  if (typeof uni === 'undefined' || typeof uni.createSelectorQuery !== 'function') {
+    lineReady.value = false
+    return
+  }
+  try {
+    const proxy = instance != null ? instance.proxy : null
+    const query = proxy != null ? uni.createSelectorQuery().in(proxy) : uni.createSelectorQuery()
+    query.select('.kt-tabs__nav-wrap').boundingClientRect()
+    query.select('.kt-tabs__item--active .kt-tabs__text').boundingClientRect()
+    query.exec((res: Array<any>) => {
+      const wrap = res != null ? res[0] : null
+      const text = res != null ? res[1] : null
+      if (wrap == null || text == null) {
+        lineReady.value = false
+        return
+      }
+      const width = text.width
+      if (width > 0) {
+        lineLeft.value = text.left - wrap.left
+        lineWidth.value = width
+        lineReady.value = true
+      } else {
+        lineReady.value = false
+      }
+    })
+  } catch (e) {
+    lineReady.value = false
+  }
+}
+
+const activeColor = computed((): string =>
+  props.color != '' ? props.color : 'var(--kt-primary-color)'
+)
+
+function itemStyle(item: KtTabItemMeta): string {
+  // Card style: an explicit `color` tints the active segment as well.
+  if (props.type == 'card' && item.name == props.modelValue && props.color != '') {
+    return 'background-color:' + props.color + ';'
+  }
+  return ''
+}
+
+const lineStyle = computed((): string => {
+  if (!lineReady.value) return 'width:0px;opacity:0;'
+  return (
+    'width:' +
+    lineWidth.value +
+    'px;transform:translateX(' +
+    lineLeft.value +
+    'px);opacity:1;background-color:' +
+    activeColor.value +
+    ';'
+  )
+})
+
+// Platforms without an async boundingClientRect fall back to a static underline
+// inside the active item (no sliding, B-level degradation).
+const fallbackLineStyle = computed((): string => 'background-color:' + activeColor.value + ';')
+
+function refresh(): void {
+  nextTick(() => {
+    syncScrollTarget()
+    measureLine()
+  })
+}
+
+watch(
+  () => [props.modelValue, props.type, items.length],
+  () => {
+    refresh()
+  }
+)
+
+let mountedTimer: ReturnType<typeof setTimeout> | undefined = undefined
+
+onMounted(() => {
+  refresh()
+  mountedTimer = setTimeout(() => {
+    measureLine()
+  }, 0)
+})
+
+onUnmounted(() => {
+  if (mountedTimer != null) {
+    clearTimeout(mountedTimer)
+    mountedTimer = undefined
+  }
+})
 </script>
 
 <template>
-  <view class="kt-tabs" :class="[customClass]" :style="customStyle">
+  <view class="kt-tabs" :class="rootClass" :style="customStyle">
     <view class="kt-tabs__nav" :class="navClass" :style="navStyle">
-      <view
-        v-for="item in items"
-        :key="item.name"
-        class="kt-tabs__item"
-        :class="[item.disabled ? 'kt-tabs__item--disabled' : '', item.name == modelValue ? 'kt-tabs__item--active' : '']"
-        @click="onTabClick(item)"
+      <scroll-view
+        class="kt-tabs__scroll"
+        :scroll-x="true"
+        :show-scrollbar="false"
+        :scroll-into-view="scrollTarget"
+        :scroll-with-animation="true"
       >
-        <view class="kt-tabs__item-inner">
-          <text
-            class="kt-tabs__text"
-            :class="[item.name == modelValue ? 'kt-tabs__text--active' : '']"
-            :style="item.name == modelValue && color != '' ? 'color:' + color + ';' : ''"
-          >{{ item.title }}</text>
-          <view v-if="item.dot" class="kt-tabs__dot"></view>
+        <view class="kt-tabs__nav-wrap">
+          <view
+            v-for="(item, index) in items"
+            :key="item.name"
+            :id="itemId(index)"
+            class="kt-tabs__item"
+            :class="[
+              item.disabled ? 'kt-tabs__item--disabled' : '',
+              item.name == modelValue ? 'kt-tabs__item--active' : ''
+            ]"
+            :style="itemStyle(item)"
+            @click="onTabClick(item)"
+          >
+            <view class="kt-tabs__item-inner">
+              <text
+                class="kt-tabs__text"
+                :class="[item.name == modelValue ? 'kt-tabs__text--active' : '']"
+                :style="item.name == modelValue && color != '' ? 'color:' + color + ';' : ''"
+                >{{ item.title }}</text
+              >
+              <view v-if="item.dot" class="kt-tabs__dot"></view>
+            </view>
+            <view
+              v-if="type == 'line' && item.name == modelValue && !lineReady"
+              class="kt-tabs__line-fallback"
+              :style="fallbackLineStyle"
+            ></view>
+          </view>
+          <view v-if="type == 'line'" class="kt-tabs__line" :style="lineStyle"></view>
         </view>
-        <view v-if="item.name == modelValue" class="kt-tabs__line" :style="lineStyle"></view>
-      </view>
+      </scroll-view>
     </view>
     <view class="kt-tabs__content">
       <slot></slot>
@@ -130,8 +284,7 @@ function onTabClick(item: KtTabItemMeta): void {
 
   .kt-tabs__nav {
     display: flex;
-    flex-direction: row;
-    align-items: stretch;
+    flex-direction: column;
     height: 44px;
     background-color: var(--kt-background-2);
   }
@@ -147,18 +300,30 @@ function onTabClick(item: KtTabItemMeta): void {
     z-index: 99;
   }
 
+  .kt-tabs__scroll {
+    width: 100%;
+    height: 44px;
+  }
+
+  .kt-tabs__nav-wrap {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-width: 100%;
+    height: 44px;
+    position: relative;
+  }
+
   .kt-tabs__item {
-    flex: 1;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     height: 44px;
+    padding-left: 12px;
+    padding-right: 12px;
     position: relative;
-  }
-
-  .kt-tabs__item--disabled {
-    opacity: 1;
   }
 
   .kt-tabs__item--disabled .kt-tabs__text {
@@ -177,6 +342,7 @@ function onTabClick(item: KtTabItemMeta): void {
     line-height: 20px;
     color: var(--kt-gray-7);
     text-align: center;
+    white-space: nowrap;
   }
 
   .kt-tabs__text--active {
@@ -195,19 +361,47 @@ function onTabClick(item: KtTabItemMeta): void {
   .kt-tabs__line {
     position: absolute;
     bottom: 0px;
-    width: 40px;
+    left: 0px;
     height: 3px;
     border-radius: var(--kt-radius-max);
-    animation: kt-tabs-line-in 0.2s ease;
+    transition-property: transform, width, opacity;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
   }
 
-  @keyframes kt-tabs-line-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+  .kt-tabs__line-fallback {
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    width: 40px;
+    height: 3px;
+    margin-left: -20px;
+    border-radius: var(--kt-radius-max);
+  }
+
+  .kt-tabs--card .kt-tabs__nav-wrap {
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--kt-primary-color);
+    border-radius: var(--kt-radius-md);
+    overflow: hidden;
+  }
+
+  .kt-tabs--card .kt-tabs__item {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .kt-tabs--card .kt-tabs__item--active {
+    background-color: var(--kt-primary-color);
+  }
+
+  .kt-tabs--card .kt-tabs__item--active .kt-tabs__text {
+    color: var(--kt-white);
+  }
+
+  .kt-tabs--card .kt-tabs__item--disabled .kt-tabs__text {
+    color: var(--kt-text-color-3);
   }
 
   .kt-tabs__content {

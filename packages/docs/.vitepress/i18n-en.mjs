@@ -306,6 +306,10 @@ export const DEMO_EN = {
     title: "Accordion",
     desc: "`accordion` keeps a single item open (v-model stays an array).",
   },
+  "collapse.accordion-active": {
+    title: "Accordion single value",
+    desc: "`v-model:active` binds a single string directly; the array v-model still works (empty string closes all).",
+  },
   "collapse.multi": {
     title: "Multiple, borderless, icon",
     desc: "border=false, with a leading icon per item.",
@@ -317,6 +321,10 @@ export const DEMO_EN = {
   "sticky.sticky-offset": {
     title: "Top offset",
     desc: "`offset-top` sets the sticky distance from the top in px.",
+  },
+  "sticky.sticky-event": {
+    title: "Sticky state event",
+    desc: "The throttled `scroll` event (~200ms) carries `{ scrollTop, isFixed }`; `isFixed` is computed only by an async `uni.createIntersectionObserver` sentinel (1px + relativeToViewport), while `scrollTop` comes from a throttled async selectorQuery poll. Platforms without these APIs keep `isFixed=false` and emit nothing (grade B).",
   },
   "navbar.navbar-basic": {
     title: "Basic usage",
@@ -342,7 +350,15 @@ export const DEMO_EN = {
   },
   "tabs.custom": {
     title: "Custom color and sticky",
-    desc: "color overrides the primary color; sticky + offset-top pins the tab bar. Phase 1 uses equal widths, no horizontal scrolling and no sliding indicator (B-level difference).",
+    desc: "color overrides the primary color; sticky + offset-top pins the tab bar.",
+  },
+  "tabs.card": {
+    title: "Card tabs",
+    desc: '`type="card"` renders a segmented card tab bar that also scrolls horizontally when items overflow.',
+  },
+  "tabs.scroll": {
+    title: "Long titles in a scroll-view",
+    desc: "The tab bar scrolls horizontally inside a scroll-view, removing the per-screen tab limit. The active tab scrolls into view via `scroll-into-view`; the line indicator is measured asynchronously with `createSelectorQuery` and animated with transform. Where measurement is unavailable it falls back to a static indicator inside the active item (grade B); scroll-into-view alignment may be edge-aligned rather than centered on some platforms; no swipeable gesture.",
   },
   "tabbar.basic": {
     title: "Basic usage (fixed)",
@@ -676,9 +692,14 @@ export const COMPONENT_EN = {
   },
   collapse: {
     summary:
-      "Collapse panels with accordion, multiple-open, disabled items and custom title slots.",
+      "Collapse panels with accordion (array v-model or single-value v-model:active), multiple-open, disabled items and custom title slots.",
     events: [
       ["update:modelValue", "(value: string[]) => void", "kt-collapse: v-model (always an array)"],
+      [
+        "update:active",
+        "(name: string) => void",
+        "kt-collapse: accordion single-value v-model:active (empty string closes all)",
+      ],
       ["change", "(name: string, active: boolean) => void", "kt-collapse: expand state changed"],
       ["open", "(name: string) => void", "kt-collapse: an item opened"],
       ["close", "(name: string) => void", "kt-collapse: an item closed"],
@@ -692,9 +713,17 @@ export const COMPONENT_EN = {
     methods: [],
     cssVars: [],
     compat: {
-      all: "Arrow rotate(180deg) and a 0.2s content fade; verify on each platform (no height animation).",
+      all: "No height animation: arrow rotate(180deg) and a 0.2s content fade need device verification; accordion single-value v-model:active coexists with the array v-model (non-empty active wins) and needs no DOM measurement.",
+      "Web / H5":
+        "P2 addition (#22) accordion single-value v-model:active was not re-accepted with the 87fcdb4 baseline; treated as implemented pending acceptance; other differences as above.",
     },
     diff: [],
+    faq: [
+      [
+        "How do I bind a single value in accordion mode?",
+        "Use `v-model:active` (`active` / `update:active`) to bind a single string; the array `v-model` remains supported and stays in sync. The two are never combined into a union type. An empty string closes all items.",
+      ],
+    ],
   },
   toast: {
     summary:
@@ -791,24 +820,36 @@ export const COMPONENT_EN = {
   },
   sticky: {
     summary:
-      "Sticky container based on position: sticky with top offset, z-index and background color.",
-    events: [],
+      "Sticky container based on position: sticky with top offset, z-index and background color, plus an async IntersectionObserver fixed state and a throttled scroll event.",
+    events: [
+      [
+        "scroll",
+        "(payload: { scrollTop: number; isFixed: boolean }) => void",
+        "Throttled scroll event (~200ms) with { scrollTop, isFixed }",
+      ],
+    ],
     slots: [["default", "Sticky content"]],
     methods: [],
     cssVars: [],
     compat: {
-      all: "Depends on position: sticky; platforms without support degrade to normal flow (B level).",
+      all: "Depends on position: sticky; platforms without support degrade to normal flow. isFixed is computed only by an async createIntersectionObserver (1px sentinel + relativeToViewport); scrollTop is read through a ~200ms throttled async selectorQuery.scrollOffset poll; platforms without these APIs keep isFixed=false and emit no scroll (grade B, verify per platform).",
+      "Web / H5":
+        "P2 addition (#22) isFixed / scroll event was not re-accepted with the 87fcdb4 baseline; treated as implemented pending acceptance; other differences as above.",
     },
     diff: [
       {
         no: 6,
-        text: "Sticky uses `position: sticky`; unsupported platforms degrade to normal flow.",
+        text: "Sticky uses `position: sticky` and degrades to normal flow where unsupported; adds an `isFixed` state and a throttled `scroll` event (isFixed only from async createIntersectionObserver; scrollTop from a ~200ms throttled selectViewport.scrollOffset poll; not emitted where the APIs are unavailable, grade B).",
       },
     ],
     faq: [
       [
         "The sticky container does not stick — why?",
         "The parent scroll container clips it or the platform lacks `position: sticky`. Kite UI falls back to normal flow; use a fixed NavBar instead.",
+      ],
+      [
+        "What are the cross-platform risks of the isFixed / scroll event?",
+        "`isFixed` comes only from the async `uni.createIntersectionObserver` (1px sentinel + `relativeToViewport`); `scrollTop` comes from a ~200ms throttled async `selectorQuery.scrollOffset` poll that is cleaned up on unmount. Platforms without these APIs keep `isFixed=false` and emit no `scroll` (grade B); rely on the visual stickiness rather than the event for critical logic.",
       ],
     ],
   },
@@ -837,7 +878,8 @@ export const COMPONENT_EN = {
     ],
   },
   tabs: {
-    summary: "Tabs with equal-width labels, lazy rendering, disabled/dot, custom color and sticky.",
+    summary:
+      "Tabs with a scroll-view horizontal tab bar, line / card styles, sliding indicator, lazy rendering, disabled/dot, custom color and sticky.",
     events: [
       ["update:modelValue", "(name: string) => void", "v-model switch"],
       ["change", "(name: string) => void", "Tab changed"],
@@ -846,20 +888,22 @@ export const COMPONENT_EN = {
     methods: [],
     cssVars: [],
     compat: {
-      all: "Phase 1 uses equal widths, no horizontal scrolling and no sliding indicator (0.2s opacity fade), no swipeable gesture (B level); keep <= 5 tabs on one screen.",
+      all: "The tab bar scrolls horizontally in a scroll-view (active tab scrolled into view via scroll-into-view) with no per-screen tab limit; the line indicator position is measured asynchronously with createSelectorQuery and animated with transform, falling back to a static indicator inside the active item where measurement is unavailable (grade B); card style highlights segments; no swipeable gesture; scroll-view / scroll-into-view behaviour needs per-platform device verification.",
+      "Web / H5":
+        "P2 addition (#17) scroll-view horizontal scrolling, card style and sliding indicator were not re-accepted with the 87fcdb4 baseline; treated as implemented pending acceptance; other differences as above.",
     },
     diff: [
       { no: 2, text: "`v-model` is a string name (Vant accepts number | string)." },
       {
         no: 3,
-        text: "Equal-width layout, no horizontal scrolling, no sliding indicator; line style only.",
+        text: "The tab bar is a horizontally scrollable scroll-view (no per-screen tab limit) and supports type=card plus a transform sliding indicator; indicator placement relies on async measurement and falls back to a static indicator where unavailable (grade B); no swipe-threshold centering or swipeable gesture.",
       },
       { no: 11, text: "No swipeable / animated gesture switching in phase 1." },
     ],
     faq: [
       [
         "Can I scroll many tabs horizontally?",
-        "No. Phase 1 divides the available width equally and does not scroll; keep the tab count small or use a Grid entry.",
+        "Yes. The tab bar scrolls horizontally in a `scroll-view` and the active tab scrolls into view via `scroll-into-view`, so there is no per-screen tab limit. The line indicator is measured asynchronously with `createSelectorQuery` and animated with transform; where measurement is unavailable it falls back to a static indicator inside the active item (grade B); `scroll-into-view` alignment may be edge-aligned rather than centered on some platforms; no swipeable gesture.",
       ],
     ],
   },
