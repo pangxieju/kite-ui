@@ -134,7 +134,7 @@ _None_
 | `showLoadingToast(options)`                          | 显示加载提示（默认不自动关闭、拦截点击） |
 | `showSuccessToast(options) / showFailToast(options)` | 显示成功 / 失败提示                      |
 | `closeToast()`                                       | 关闭当前提示                             |
-| `&lt;kt-toast&gt; 实例 show(options) / close()`      | 组件方法，等价于上述函数                 |
+| `<kt-toast> 实例 show(options) / close()`            | 组件方法，等价于上述函数                 |
 
 ### 类型定义 {#types}
 

@@ -133,35 +133,35 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-| Prop                     | Description                                                     | Type                    | Default                                |
-| ------------------------ | --------------------------------------------------------------- | ----------------------- | -------------------------------------- |
-| `show`                   | Visibility, supports v-model:show.                              | `boolean`               | `false`                                |
-| `title`                  | Header title; when empty the header (and close icon) is hidden. | `string`                | `''`                                   |
-| `description`            | Description shown above the options.                            | `string`                | `''`                                   |
-| `actions`                | Option list.                                                    | `KtActionSheetAction[]` | `() =&gt; [] as KtActionSheetAction[]` |
-| `cancel-text`            | Cancel button text; when empty the cancel button is hidden.     | `string`                | `''`                                   |
-| `closeable`              | Show the close icon in the header. Default true.                | `boolean`               | `true`                                 |
-| `close-icon`             | Close icon name from the Kite icon set. Default 'close'.        | `string`                | `'close'`                              |
-| `round`                  | Rounded top corners. Default true.                              | `boolean`               | `true`                                 |
-| `overlay`                | Render the overlay behind the sheet. Default true.              | `boolean`               | `true`                                 |
-| `close-on-click-overlay` | Close when the overlay is clicked. Default true.                | `boolean`               | `true`                                 |
-| `close-on-click-action`  | Close the sheet after an option is clicked. Default false.      | `boolean`               | `false`                                |
-| `safe-area-inset-bottom` | Add bottom safe-area padding. Default true.                     | `boolean`               | `true`                                 |
-| `duration`               | Transition duration in seconds. Default 0.3.                    | `number`                | `0.3`                                  |
-| `overlay-style`          | Custom overlay style.                                           | `string`                | `''`                                   |
+| Prop                     | Description                                                     | Type                    | Default                             |
+| ------------------------ | --------------------------------------------------------------- | ----------------------- | ----------------------------------- |
+| `show`                   | Visibility, supports v-model:show.                              | `boolean`               | `false`                             |
+| `title`                  | Header title; when empty the header (and close icon) is hidden. | `string`                | `''`                                |
+| `description`            | Description shown above the options.                            | `string`                | `''`                                |
+| `actions`                | Option list.                                                    | `KtActionSheetAction[]` | `() => [] as KtActionSheetAction[]` |
+| `cancel-text`            | Cancel button text; when empty the cancel button is hidden.     | `string`                | `''`                                |
+| `closeable`              | Show the close icon in the header. Default true.                | `boolean`               | `true`                              |
+| `close-icon`             | Close icon name from the Kite icon set. Default 'close'.        | `string`                | `'close'`                           |
+| `round`                  | Rounded top corners. Default true.                              | `boolean`               | `true`                              |
+| `overlay`                | Render the overlay behind the sheet. Default true.              | `boolean`               | `true`                              |
+| `close-on-click-overlay` | Close when the overlay is clicked. Default true.                | `boolean`               | `true`                              |
+| `close-on-click-action`  | Close the sheet after an option is clicked. Default false.      | `boolean`               | `false`                             |
+| `safe-area-inset-bottom` | Add bottom safe-area padding. Default true.                     | `boolean`               | `true`                              |
+| `duration`               | Transition duration in seconds. Default 0.3.                    | `number`                | `0.3`                               |
+| `overlay-style`          | Custom overlay style.                                           | `string`                | `''`                                |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 
 ### Events {#events}
 
-| Event            | Callback params                                           | Description                              |
-| ---------------- | --------------------------------------------------------- | ---------------------------------------- |
-| `update:show`    | `(value: boolean) =&gt; void`                             | v-model:show update                      |
-| `select`         | `(action: KtActionSheetAction, index: number) =&gt; void` | Option clicked                           |
-| `cancel`         | `() =&gt; void`                                           | Cancel button or close icon clicked      |
-| `open / opened`  | `() =&gt; void`                                           | Opening starts / finishes                |
-| `close / closed` | `() =&gt; void`                                           | Closing starts / finishes                |
-| `clickOverlay`   | `() =&gt; void`                                           | Overlay clicked (close-on-click-overlay) |
+| Event            | Callback params                                        | Description                              |
+| ---------------- | ------------------------------------------------------ | ---------------------------------------- |
+| `update:show`    | `(value: boolean) => void`                             | v-model:show update                      |
+| `select`         | `(action: KtActionSheetAction, index: number) => void` | Option clicked                           |
+| `cancel`         | `() => void`                                           | Cancel button or close icon clicked      |
+| `open / opened`  | `() => void`                                           | Opening starts / finishes                |
+| `close / closed` | `() => void`                                           | Closing starts / finishes                |
+| `clickOverlay`   | `() => void`                                           | Overlay clicked (close-on-click-overlay) |
 
 ### Slots {#slots}
 

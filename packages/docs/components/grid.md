@@ -154,9 +154,9 @@ square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）；
 
 ### Events {#events}
 
-| 事件名  | 回调参数             | 说明                                                       |
-| ------- | -------------------- | ---------------------------------------------------------- |
-| `click` | `(event) =&gt; void` | kt-grid-item：点击宫格项（grid 或 item clickable 为 true） |
+| 事件名  | 回调参数          | 说明                                                       |
+| ------- | ----------------- | ---------------------------------------------------------- |
+| `click` | `(event) => void` | kt-grid-item：点击宫格项（grid 或 item clickable 为 true） |
 
 ### Slots {#slots}
 

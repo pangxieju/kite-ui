@@ -134,30 +134,30 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-| Prop          | Description                                                                                    | Type       | Default                   |
-| ------------- | ---------------------------------------------------------------------------------------------- | ---------- | ------------------------- |
-| `model-value` | Active item names, supports v-model. Always an array; in accordion mode only one name is kept. | `string[]` | `() =&gt; [] as string[]` |
-| `accordion`   | Accordion mode: only one item open at a time. Default false.                                   | `boolean`  | `false`                   |
-| `border`      | Draw separators (top border on the container, bottom border on each item). Default true.       | `boolean`  | `true`                    |
-| `name`        | Unique name of this item (required).                                                           | `string`   | `''`                      |
-| `title`       | Title text.                                                                                    | `string`   | `''`                      |
-| `label`       | Secondary label under the title.                                                               | `string`   | `''`                      |
-| `value`       | Right-side value text.                                                                         | `string`   | `''`                      |
-| `icon`        | Left icon name.                                                                                | `string`   | `''`                      |
-| `is-link`     | Show the expand arrow. Default true.                                                           | `boolean`  | `true`                    |
-| `disabled`    | Disable toggling: opacity 0.5, no events.                                                      | `boolean`  | `false`                   |
+| Prop          | Description                                                                                    | Type       | Default                |
+| ------------- | ---------------------------------------------------------------------------------------------- | ---------- | ---------------------- |
+| `model-value` | Active item names, supports v-model. Always an array; in accordion mode only one name is kept. | `string[]` | `() => [] as string[]` |
+| `accordion`   | Accordion mode: only one item open at a time. Default false.                                   | `boolean`  | `false`                |
+| `border`      | Draw separators (top border on the container, bottom border on each item). Default true.       | `boolean`  | `true`                 |
+| `name`        | Unique name of this item (required).                                                           | `string`   | `''`                   |
+| `title`       | Title text.                                                                                    | `string`   | `''`                   |
+| `label`       | Secondary label under the title.                                                               | `string`   | `''`                   |
+| `value`       | Right-side value text.                                                                         | `string`   | `''`                   |
+| `icon`        | Left icon name.                                                                                | `string`   | `''`                   |
+| `is-link`     | Show the expand arrow. Default true.                                                           | `boolean`  | `true`                 |
+| `disabled`    | Disable toggling: opacity 0.5, no events.                                                      | `boolean`  | `false`                |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 
 ### Events {#events}
 
-| Event               | Callback params                              | Description                            |
-| ------------------- | -------------------------------------------- | -------------------------------------- |
-| `update:modelValue` | `(value: string[]) =&gt; void`               | kt-collapse: v-model (always an array) |
-| `change`            | `(name: string, active: boolean) =&gt; void` | kt-collapse: expand state changed      |
-| `open`              | `(name: string) =&gt; void`                  | kt-collapse: an item opened            |
-| `close`             | `(name: string) =&gt; void`                  | kt-collapse: an item closed            |
-| `clickTitle`        | `(name: string) =&gt; void`                  | kt-collapse-item: title clicked        |
+| Event               | Callback params                           | Description                            |
+| ------------------- | ----------------------------------------- | -------------------------------------- |
+| `update:modelValue` | `(value: string[]) => void`               | kt-collapse: v-model (always an array) |
+| `change`            | `(name: string, active: boolean) => void` | kt-collapse: expand state changed      |
+| `open`              | `(name: string) => void`                  | kt-collapse: an item opened            |
+| `close`             | `(name: string) => void`                  | kt-collapse: an item closed            |
+| `clickTitle`        | `(name: string) => void`                  | kt-collapse-item: title clicked        |
 
 ### Slots {#slots}
 

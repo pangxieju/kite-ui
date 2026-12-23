@@ -126,10 +126,10 @@ closeable 显示 12px 关闭图标并触发 close 事件。
 
 ### Events {#events}
 
-| 事件名  | 回调参数             | 说明                         |
-| ------- | -------------------- | ---------------------------- |
-| `click` | `(event) =&gt; void` | clickable 为 true 时点击标签 |
-| `close` | `(event) =&gt; void` | 点击关闭图标（closeable）    |
+| 事件名  | 回调参数          | 说明                         |
+| ------- | ----------------- | ---------------------------- |
+| `click` | `(event) => void` | clickable 为 true 时点击标签 |
+| `close` | `(event) => void` | 点击关闭图标（closeable）    |
 
 ### Slots {#slots}
 

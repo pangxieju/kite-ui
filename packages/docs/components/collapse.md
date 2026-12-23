@@ -134,30 +134,30 @@ border=false，左侧 icon。
 
 ### Props {#props}
 
-| 参数          | 说明                                                              | 类型       | 默认值                    |
-| ------------- | ----------------------------------------------------------------- | ---------- | ------------------------- |
-| `model-value` | 展开项名称数组（v-model）；始终为数组，accordion 模式下只保留一项 | `string[]` | `() =&gt; [] as string[]` |
-| `accordion`   | 手风琴模式：同时只展开一项，默认 false                            | `boolean`  | `false`                   |
-| `border`      | 绘制分隔线（容器顶边 + 每项底边），默认 true                      | `boolean`  | `true`                    |
-| `name`        | 该项唯一名称（必填）                                              | `string`   | `''`                      |
-| `title`       | 标题文字                                                          | `string`   | `''`                      |
-| `label`       | 标题下方描述文字                                                  | `string`   | `''`                      |
-| `value`       | 右侧内容文字                                                      | `string`   | `''`                      |
-| `icon`        | 左侧图标名称                                                      | `string`   | `''`                      |
-| `is-link`     | 显示展开箭头，默认 true                                           | `boolean`  | `true`                    |
-| `disabled`    | 禁用切换：不透明度 0.5，不触发事件                                | `boolean`  | `false`                   |
+| 参数          | 说明                                                              | 类型       | 默认值                 |
+| ------------- | ----------------------------------------------------------------- | ---------- | ---------------------- |
+| `model-value` | 展开项名称数组（v-model）；始终为数组，accordion 模式下只保留一项 | `string[]` | `() => [] as string[]` |
+| `accordion`   | 手风琴模式：同时只展开一项，默认 false                            | `boolean`  | `false`                |
+| `border`      | 绘制分隔线（容器顶边 + 每项底边），默认 true                      | `boolean`  | `true`                 |
+| `name`        | 该项唯一名称（必填）                                              | `string`   | `''`                   |
+| `title`       | 标题文字                                                          | `string`   | `''`                   |
+| `label`       | 标题下方描述文字                                                  | `string`   | `''`                   |
+| `value`       | 右侧内容文字                                                      | `string`   | `''`                   |
+| `icon`        | 左侧图标名称                                                      | `string`   | `''`                   |
+| `is-link`     | 显示展开箭头，默认 true                                           | `boolean`  | `true`                 |
+| `disabled`    | 禁用切换：不透明度 0.5，不触发事件                                | `boolean`  | `false`                |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
 ### Events {#events}
 
-| 事件名              | 回调参数                                     | 说明                               |
-| ------------------- | -------------------------------------------- | ---------------------------------- |
-| `update:modelValue` | `(value: string[]) =&gt; void`               | kt-collapse：v-model（始终为数组） |
-| `change`            | `(name: string, active: boolean) =&gt; void` | kt-collapse：展开状态变化          |
-| `open`              | `(name: string) =&gt; void`                  | kt-collapse：某项展开              |
-| `close`             | `(name: string) =&gt; void`                  | kt-collapse：某项收起              |
-| `clickTitle`        | `(name: string) =&gt; void`                  | kt-collapse-item：点击标题         |
+| 事件名              | 回调参数                                  | 说明                               |
+| ------------------- | ----------------------------------------- | ---------------------------------- |
+| `update:modelValue` | `(value: string[]) => void`               | kt-collapse：v-model（始终为数组） |
+| `change`            | `(name: string, active: boolean) => void` | kt-collapse：展开状态变化          |
+| `open`              | `(name: string) => void`                  | kt-collapse：某项展开              |
+| `close`             | `(name: string) => void`                  | kt-collapse：某项收起              |
+| `clickTitle`        | `(name: string) => void`                  | kt-collapse-item：点击标题         |
 
 ### Slots {#slots}
 

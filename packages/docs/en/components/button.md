@@ -182,9 +182,9 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Events {#events}
 
-| Event   | Callback params      | Description                                               |
-| ------- | -------------------- | --------------------------------------------------------- |
-| `click` | `(event) =&gt; void` | Emitted on click; disabled or loading buttons do not emit |
+| Event   | Callback params   | Description                                               |
+| ------- | ----------------- | --------------------------------------------------------- |
+| `click` | `(event) => void` | Emitted on click; disabled or loading buttons do not emit |
 
 ### Slots {#slots}
 

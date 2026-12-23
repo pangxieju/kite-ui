@@ -107,32 +107,32 @@ v-model:show 控制显隐，支持 title / message / show-cancel-button 与 conf
 
 ### Props {#props}
 
-| 参数                     | 说明                                                                                | 类型                                                               | 默认值      |
-| ------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------- |
-| `show`                   | 是否显示，支持 v-model:show                                                         | `boolean`                                                          | `false`     |
-| `title`                  | 标题文字；为空时不显示标题区                                                        | `string`                                                           | `''`        |
-| `message`                | 正文内容；为空时渲染默认插槽                                                        | `string`                                                           | `''`        |
-| `message-align`          | 正文对齐：left / center / right，默认 center                                        | `'left' \| 'center' \| 'right'`                                    | `'center'`  |
-| `show-cancel-button`     | 显示取消按钮，默认 false（showConfirmDialog 下默认 true）                           | `boolean`                                                          | `false`     |
-| `show-confirm-button`    | 显示确认按钮，默认 true                                                             | `boolean`                                                          | `true`      |
-| `confirm-button-text`    | 确认按钮文案，默认取语言包 confirm                                                  | `string`                                                           | `''`        |
-| `cancel-button-text`     | 取消按钮文案，默认取语言包 cancel                                                   | `string`                                                           | `''`        |
-| `confirm-button-color`   | 确认按钮文字颜色，默认 --kt-primary-color                                           | `string`                                                           | `''`        |
-| `cancel-button-color`    | 取消按钮文字颜色，默认 --kt-text-color-2                                            | `string`                                                           | `''`        |
-| `close-on-click-overlay` | 点击遮罩是否可关闭，默认 false                                                      | `boolean`                                                          | `false`     |
-| `before-close`           | 关闭前拦截：返回 false（或 resolve false）保持打开，支持返回 Promise 进入确认加载态 | `(action: KtDialogAction) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
+| 参数                     | 说明                                                                                | 类型                                                      | 默认值      |
+| ------------------------ | ----------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- |
+| `show`                   | 是否显示，支持 v-model:show                                                         | `boolean`                                                 | `false`     |
+| `title`                  | 标题文字；为空时不显示标题区                                                        | `string`                                                  | `''`        |
+| `message`                | 正文内容；为空时渲染默认插槽                                                        | `string`                                                  | `''`        |
+| `message-align`          | 正文对齐：left / center / right，默认 center                                        | `'left' \| 'center' \| 'right'`                           | `'center'`  |
+| `show-cancel-button`     | 显示取消按钮，默认 false（showConfirmDialog 下默认 true）                           | `boolean`                                                 | `false`     |
+| `show-confirm-button`    | 显示确认按钮，默认 true                                                             | `boolean`                                                 | `true`      |
+| `confirm-button-text`    | 确认按钮文案，默认取语言包 confirm                                                  | `string`                                                  | `''`        |
+| `cancel-button-text`     | 取消按钮文案，默认取语言包 cancel                                                   | `string`                                                  | `''`        |
+| `confirm-button-color`   | 确认按钮文字颜色，默认 --kt-primary-color                                           | `string`                                                  | `''`        |
+| `cancel-button-color`    | 取消按钮文字颜色，默认 --kt-text-color-2                                            | `string`                                                  | `''`        |
+| `close-on-click-overlay` | 点击遮罩是否可关闭，默认 false                                                      | `boolean`                                                 | `false`     |
+| `before-close`           | 关闭前拦截：返回 false（或 resolve false）保持打开，支持返回 Promise 进入确认加载态 | `(action: KtDialogAction) => boolean \| Promise<boolean>` | `undefined` |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
 ### Events {#events}
 
-| 事件名           | 回调参数                         | 说明                   |
-| ---------------- | -------------------------------- | ---------------------- |
-| `update:show`    | `(value: boolean) =&gt; void`    | v-model:show 更新      |
-| `confirm`        | `(action: 'confirm') =&gt; void` | 确认                   |
-| `cancel`         | `(action: 'cancel') =&gt; void`  | 取消（取消按钮或遮罩） |
-| `open / opened`  | `() =&gt; void`                  | 打开开始 / 结束        |
-| `close / closed` | `() =&gt; void`                  | 关闭开始 / 结束        |
+| 事件名           | 回调参数                      | 说明                   |
+| ---------------- | ----------------------------- | ---------------------- |
+| `update:show`    | `(value: boolean) => void`    | v-model:show 更新      |
+| `confirm`        | `(action: 'confirm') => void` | 确认                   |
+| `cancel`         | `(action: 'cancel') => void`  | 取消（取消按钮或遮罩） |
+| `open / opened`  | `() => void`                  | 打开开始 / 结束        |
+| `close / closed` | `() => void`                  | 关闭开始 / 结束        |
 
 ### Slots {#slots}
 

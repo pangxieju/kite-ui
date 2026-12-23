@@ -108,32 +108,32 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-| Prop                     | Description                                                               | Type                                                               | Default     |
-| ------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------- |
-| `show`                   | Visibility, supports v-model:show.                                        | `boolean`                                                          | `false`     |
-| `title`                  | —                                                                         | `string`                                                           | `''`        |
-| `message`                | —                                                                         | `string`                                                           | `''`        |
-| `message-align`          | Message text alignment: left \| center \| right. Default center.          | `'left' \| 'center' \| 'right'`                                    | `'center'`  |
-| `show-cancel-button`     | —                                                                         | `boolean`                                                          | `false`     |
-| `show-confirm-button`    | —                                                                         | `boolean`                                                          | `true`      |
-| `confirm-button-text`    | —                                                                         | `string`                                                           | `''`        |
-| `cancel-button-text`     | —                                                                         | `string`                                                           | `''`        |
-| `confirm-button-color`   | —                                                                         | `string`                                                           | `''`        |
-| `cancel-button-color`    | —                                                                         | `string`                                                           | `''`        |
-| `close-on-click-overlay` | Close when the overlay is clicked. Default false.                         | `boolean`                                                          | `false`     |
-| `before-close`           | Intercept close: return false (or resolve false) to keep the dialog open. | `(action: KtDialogAction) =&gt; boolean \| Promise&lt;boolean&gt;` | `undefined` |
+| Prop                     | Description                                                               | Type                                                      | Default     |
+| ------------------------ | ------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- |
+| `show`                   | Visibility, supports v-model:show.                                        | `boolean`                                                 | `false`     |
+| `title`                  | —                                                                         | `string`                                                  | `''`        |
+| `message`                | —                                                                         | `string`                                                  | `''`        |
+| `message-align`          | Message text alignment: left \| center \| right. Default center.          | `'left' \| 'center' \| 'right'`                           | `'center'`  |
+| `show-cancel-button`     | —                                                                         | `boolean`                                                 | `false`     |
+| `show-confirm-button`    | —                                                                         | `boolean`                                                 | `true`      |
+| `confirm-button-text`    | —                                                                         | `string`                                                  | `''`        |
+| `cancel-button-text`     | —                                                                         | `string`                                                  | `''`        |
+| `confirm-button-color`   | —                                                                         | `string`                                                  | `''`        |
+| `cancel-button-color`    | —                                                                         | `string`                                                  | `''`        |
+| `close-on-click-overlay` | Close when the overlay is clicked. Default false.                         | `boolean`                                                 | `false`     |
+| `before-close`           | Intercept close: return false (or resolve false) to keep the dialog open. | `(action: KtDialogAction) => boolean \| Promise<boolean>` | `undefined` |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 
 ### Events {#events}
 
-| Event            | Callback params                  | Description                          |
-| ---------------- | -------------------------------- | ------------------------------------ |
-| `update:show`    | `(value: boolean) =&gt; void`    | v-model:show update                  |
-| `confirm`        | `(action: 'confirm') =&gt; void` | Confirmed                            |
-| `cancel`         | `(action: 'cancel') =&gt; void`  | Cancelled (cancel button or overlay) |
-| `open / opened`  | `() =&gt; void`                  | Opening starts / finishes            |
-| `close / closed` | `() =&gt; void`                  | Closing starts / finishes            |
+| Event            | Callback params               | Description                          |
+| ---------------- | ----------------------------- | ------------------------------------ |
+| `update:show`    | `(value: boolean) => void`    | v-model:show update                  |
+| `confirm`        | `(action: 'confirm') => void` | Confirmed                            |
+| `cancel`         | `(action: 'cancel') => void`  | Cancelled (cancel button or overlay) |
+| `open / opened`  | `() => void`                  | Opening starts / finishes            |
+| `close / closed` | `() => void`                  | Closing starts / finishes            |
 
 ### Slots {#slots}
 

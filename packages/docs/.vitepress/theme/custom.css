@@ -101,10 +101,47 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Top bar control spacing (P0-2 / P1-2) ---------- */
+/* Unify control gaps to ~10px, right-aligned. Hide the light 1px separators
+   (VPNavBarAppearance/SocialLinks::before) that show against the dark navy
+   bar; reset social-links' -8px margin that made the GitHub icon overlap the
+   version pill. */
+.VPNavBar .content-body {
+  column-gap: 10px;
+}
+.VPNavBar .content-body .appearance::before,
+.VPNavBar .content-body .social-links::before {
+  display: none !important;
+}
+.VPNavBar .content-body .social-links {
+  margin-right: 0 !important;
+}
+.VPNavBar .content-body .kt-nav-version {
+  margin-right: 0;
+}
+.VPNavBar .content-body .kt-lang-switch {
+  margin-left: 0;
+}
+
 /* ---------- Sidebar (§5) ---------- */
 .VPSidebar {
   background-color: var(--kt-background);
   border-right: 1px solid var(--kt-border-color);
+}
+
+/* Defensive desktop sidebar sizing (P0-3): never collapse below the token
+   width or 200px, and keep item labels on one line (ellipsis instead of
+   per-character wrapping). */
+@media (min-width: 960px) {
+  .VPSidebar {
+    width: var(--vp-sidebar-width, 220px);
+    min-width: 200px;
+  }
+}
+.VPSidebarItem .text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .VPSidebarItem.level-0 > .item > .text {

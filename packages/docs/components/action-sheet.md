@@ -133,35 +133,35 @@ title + 默认插槽可自定义面板内容；round 默认 true，safe-area-ins
 
 ### Props {#props}
 
-| 参数                     | 说明                                   | 类型                    | 默认值                                 |
-| ------------------------ | -------------------------------------- | ----------------------- | -------------------------------------- |
-| `show`                   | 是否显示，支持 v-model:show            | `boolean`               | `false`                                |
-| `title`                  | 标题；为空时不显示标题区与关闭图标     | `string`                | `''`                                   |
-| `description`            | 选项上方的描述文字                     | `string`                | `''`                                   |
-| `actions`                | 选项列表                               | `KtActionSheetAction[]` | `() =&gt; [] as KtActionSheetAction[]` |
-| `cancel-text`            | 取消按钮文案；为空时不显示取消按钮     | `string`                | `''`                                   |
-| `closeable`              | 显示标题栏关闭图标，默认 true          | `boolean`               | `true`                                 |
-| `close-icon`             | 关闭图标名称（内置图标集），默认 close | `string`                | `'close'`                              |
-| `round`                  | 顶部圆角，默认 true                    | `boolean`               | `true`                                 |
-| `overlay`                | 显示遮罩，默认 true                    | `boolean`               | `true`                                 |
-| `close-on-click-overlay` | 点击遮罩是否关闭，默认 true            | `boolean`               | `true`                                 |
-| `close-on-click-action`  | 点击选项后是否关闭，默认 false         | `boolean`               | `false`                                |
-| `safe-area-inset-bottom` | 底部安全区内边距，默认 true            | `boolean`               | `true`                                 |
-| `duration`               | 动效时长（秒），默认 0.3               | `number`                | `0.3`                                  |
-| `overlay-style`          | 遮罩自定义样式                         | `string`                | `''`                                   |
+| 参数                     | 说明                                   | 类型                    | 默认值                              |
+| ------------------------ | -------------------------------------- | ----------------------- | ----------------------------------- |
+| `show`                   | 是否显示，支持 v-model:show            | `boolean`               | `false`                             |
+| `title`                  | 标题；为空时不显示标题区与关闭图标     | `string`                | `''`                                |
+| `description`            | 选项上方的描述文字                     | `string`                | `''`                                |
+| `actions`                | 选项列表                               | `KtActionSheetAction[]` | `() => [] as KtActionSheetAction[]` |
+| `cancel-text`            | 取消按钮文案；为空时不显示取消按钮     | `string`                | `''`                                |
+| `closeable`              | 显示标题栏关闭图标，默认 true          | `boolean`               | `true`                              |
+| `close-icon`             | 关闭图标名称（内置图标集），默认 close | `string`                | `'close'`                           |
+| `round`                  | 顶部圆角，默认 true                    | `boolean`               | `true`                              |
+| `overlay`                | 显示遮罩，默认 true                    | `boolean`               | `true`                              |
+| `close-on-click-overlay` | 点击遮罩是否关闭，默认 true            | `boolean`               | `true`                              |
+| `close-on-click-action`  | 点击选项后是否关闭，默认 false         | `boolean`               | `false`                             |
+| `safe-area-inset-bottom` | 底部安全区内边距，默认 true            | `boolean`               | `true`                              |
+| `duration`               | 动效时长（秒），默认 0.3               | `number`                | `0.3`                               |
+| `overlay-style`          | 遮罩自定义样式                         | `string`                | `''`                                |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 
 ### Events {#events}
 
-| 事件名           | 回调参数                                                  | 说明                               |
-| ---------------- | --------------------------------------------------------- | ---------------------------------- |
-| `update:show`    | `(value: boolean) =&gt; void`                             | v-model:show 更新                  |
-| `select`         | `(action: KtActionSheetAction, index: number) =&gt; void` | 点击选项                           |
-| `cancel`         | `() =&gt; void`                                           | 点击取消按钮或关闭图标             |
-| `open / opened`  | `() =&gt; void`                                           | 打开开始 / 结束                    |
-| `close / closed` | `() =&gt; void`                                           | 关闭开始 / 结束                    |
-| `clickOverlay`   | `() =&gt; void`                                           | 点击遮罩（close-on-click-overlay） |
+| 事件名           | 回调参数                                               | 说明                               |
+| ---------------- | ------------------------------------------------------ | ---------------------------------- |
+| `update:show`    | `(value: boolean) => void`                             | v-model:show 更新                  |
+| `select`         | `(action: KtActionSheetAction, index: number) => void` | 点击选项                           |
+| `cancel`         | `() => void`                                           | 点击取消按钮或关闭图标             |
+| `open / opened`  | `() => void`                                           | 打开开始 / 结束                    |
+| `close / closed` | `() => void`                                           | 关闭开始 / 结束                    |
+| `clickOverlay`   | `() => void`                                           | 点击遮罩（close-on-click-overlay） |
 
 ### Slots {#slots}
 
@@ -234,9 +234,9 @@ _None_
 
 首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-| #   | 说明                                                                                                                                                                                         |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #16 | ActionSheet 复用 `&lt;kt-popup&gt;` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集）而非 `cross` |
+| #   | 说明                                                                                                                                                                                   |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #16 | ActionSheet 复用 `<kt-popup>` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集）而非 `cross` |
 
 ## 常见问题 {#faq}
 

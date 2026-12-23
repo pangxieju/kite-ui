@@ -154,9 +154,9 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Events {#events}
 
-| Event   | Callback params      | Description                                                             |
-| ------- | -------------------- | ----------------------------------------------------------------------- |
-| `click` | `(event) =&gt; void` | kt-grid-item: emitted when the item is clicked (grid or item clickable) |
+| Event   | Callback params   | Description                                                             |
+| ------- | ----------------- | ----------------------------------------------------------------------- |
+| `click` | `(event) => void` | kt-grid-item: emitted when the item is clicked (grid or item clickable) |
 
 ### Slots {#slots}
 

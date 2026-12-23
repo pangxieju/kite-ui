@@ -140,8 +140,8 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 | Event        | Callback params | Description        |
 | ------------ | --------------- | ------------------ |
-| `clickLeft`  | `() =&gt; void` | Left area clicked  |
-| `clickRight` | `() =&gt; void` | Right area clicked |
+| `clickLeft`  | `() => void`    | Left area clicked  |
+| `clickRight` | `() => void`    | Right area clicked |
 
 ### Slots {#slots}
 

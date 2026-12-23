@@ -132,11 +132,11 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Events {#events}
 
-| Event   | Callback params      | Description          |
-| ------- | -------------------- | -------------------- |
-| `load`  | `(event) =&gt; void` | Image loaded         |
-| `error` | `(event) =&gt; void` | Image failed to load |
-| `click` | `(event) =&gt; void` | Image clicked        |
+| Event   | Callback params   | Description          |
+| ------- | ----------------- | -------------------- |
+| `load`  | `(event) => void` | Image loaded         |
+| `error` | `(event) => void` | Image failed to load |
+| `click` | `(event) => void` | Image clicked        |
 
 ### Slots {#slots}
 
