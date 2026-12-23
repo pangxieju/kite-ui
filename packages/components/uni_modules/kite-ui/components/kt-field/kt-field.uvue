@@ -306,7 +306,9 @@ function evalRules(value: string, rules: KtFieldRule[], event: string): RuleEval
     const isRequired = rule.required === true
     if (value == '') {
       if (isRequired) return { ran: true, failed: true, message: rule.message != null ? rule.message : '' }
-      if (rule.validateEmpty === false) continue
+      // Vant behaviour: a non-required rule skips validation on empty values
+      // (pattern / validator) unless `validateEmpty: true` explicitly opts in.
+      if (rule.validateEmpty !== true) continue
     }
     const pattern = rule.pattern
     if (pattern != null && pattern != '') {
@@ -429,6 +431,22 @@ function onClear(): void {
   runAutoValidation('', 'onChange', true)
 }
 
+// Clear runs on pointer-down (before the input blurs). With the default
+// `clearTrigger="focus"`, a plain @click click blurs the input first, which flips
+// `showClear` to false and unmounts the button before the click handler fires, so
+// the value is never cleared. Handling touchstart/mousedown (and preventing the
+// default focus change) keeps the icon mounted and clears immediately.
+let clearing = false
+function onClearPress(event: any): void {
+  if (event != null && typeof event.preventDefault === 'function') event.preventDefault()
+  if (clearing) return
+  clearing = true
+  onClear()
+  setTimeout(() => {
+    clearing = false
+  }, 350)
+}
+
 function onClickLeftIcon(): void {
   emit('clickLeftIcon', props.modelValue)
 }
@@ -538,7 +556,7 @@ const bodyClass = computed((): string[] => {
               />
             </slot>
           </view>
-          <view v-if="showClear" class="kt-field__clear" @click="onClear">
+          <view v-if="showClear" class="kt-field__clear" @touchstart="onClearPress" @mousedown="onClearPress">
             <kt-icon :name="clearIcon" :size="18" color="var(--kt-text-color-3)" />
           </view>
           <view v-if="hasRightIcon" class="kt-field__right-icon" @click="onClickRightIcon">

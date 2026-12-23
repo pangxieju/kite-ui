@@ -69,6 +69,10 @@ const visible = computed((): boolean => {
     margin-bottom: 12px;
     background-color: var(--kt-background);
     border-radius: var(--kt-radius-lg);
+    /* uni-app H5 sets `uni-view { overflow: hidden }`, which turns every demo card
+       into a clipping box and breaks page-level `position: sticky` demos (the Sticky
+       demo never sticks). Keep the rounded look via border-radius only; do not clip. */
+    overflow: visible;
   }
 
   .demo-block__title {
@@ -89,5 +93,6 @@ const visible = computed((): boolean => {
     display: flex;
     flex-direction: column;
     margin-top: 12px;
+    overflow: visible;
   }
 </style>

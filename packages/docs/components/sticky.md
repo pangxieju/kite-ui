@@ -146,13 +146,13 @@ _None_
 
 状态唯一来源为 `packages/components/COMPATIBILITY.md`。Web/H5 已按构建 `87fcdb4` 验收（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）：16 项用例 15 A + 1 P2、无 FAIL（0 P0/0 P1）；Android / iOS / 鸿蒙 next / 微信小程序仍为「代码已实现，待真机验收」，真机验收前不得写“已通过”。
 
-| 端             | 状态                                    | 差异 / 说明                                                                                                                                                                                                                                                              |
-| -------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Android        | 代码已实现，待真机验收                  | 依赖 position: sticky，不支持端降级为普通流式；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证） |
-| iOS            | 代码已实现，待真机验收                  | 依赖 position: sticky，不支持端降级为普通流式；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证） |
-| HarmonyOS next | 代码已实现，待真机验收                  | 依赖 position: sticky，不支持端降级为普通流式；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证） |
-| Web / H5       | 已验收 A（87fcdb4 基线）；P2 新增待验收 | P2 新增（#22）isFixed / scroll 事件未随 87fcdb4 基线重新验收，按代码已实现待验收；其余差异同上                                                                                                                                                                           |
-| 微信小程序     | 代码已实现，待真机验收                  | 依赖 position: sticky，不支持端降级为普通流式；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证） |
+| 端             | 状态                                    | 差异 / 说明                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Android        | 代码已实现，待真机验收                  | 依赖 position: sticky，不支持端降级为普通流式；祖先链上任意 `overflow: hidden/auto/scroll` 会破坏 position: sticky（需滚动容器不裁剪）；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证） |
+| iOS            | 代码已实现，待真机验收                  | 依赖 position: sticky，不支持端降级为普通流式；祖先链上任意 `overflow: hidden/auto/scroll` 会破坏 position: sticky（需滚动容器不裁剪）；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证） |
+| HarmonyOS next | 代码已实现，待真机验收                  | 依赖 position: sticky，不支持端降级为普通流式；祖先链上任意 `overflow: hidden/auto/scroll` 会破坏 position: sticky（需滚动容器不裁剪）；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证） |
+| Web / H5       | 已验收 A（87fcdb4 基线）；P2 新增待验收 | P2 新增（#22）isFixed / scroll 事件未随 87fcdb4 基线重新验收，按代码已实现待验收；页面/祖先 overflow:hidden 会破坏 position:sticky，需滚动容器不裁剪；其余差异同上                                                                                                                                                                                                |
+| 微信小程序     | 代码已实现，待真机验收                  | 依赖 position: sticky，不支持端降级为普通流式；祖先链上任意 `overflow: hidden/auto/scroll` 会破坏 position: sticky（需滚动容器不裁剪）；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证） |
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
@@ -168,7 +168,7 @@ _None_
 
 ### 吸顶容器不吸顶怎么办？ {#faq-1}
 
-滚动容器裁剪或该端不支持 `position: sticky`。Kite UI 会降级为普通流式，可改用 fixed NavBar。
+滚动容器裁剪或该端不支持 `position: sticky`。`position: sticky` 只有在其与滚动容器之间的所有祖先都没有 `overflow: hidden/auto/scroll`（未被裁剪）时才会生效；页面或任一祖先设了 `overflow: hidden/auto`（uni-app H5 的基础样式默认给 `uni-view` 设 `overflow: hidden`）都会让 sticky 失效。请让滚动路径上的容器保持 `overflow: visible`（或改用页面级滚动 + 不裁剪的容器）；不支持 sticky 的端会降级为普通流式，可改用 fixed NavBar。
 
 ### isFixed / scroll 事件有哪些跨端风险？ {#faq-2}
 

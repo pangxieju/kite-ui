@@ -232,6 +232,7 @@ onUnmounted(() => {
     <view class="kt-tabs__nav" :class="navClass" :style="navStyle">
       <scroll-view
         class="kt-tabs__scroll"
+        direction="horizontal"
         :scroll-x="true"
         :show-scrollbar="false"
         :scroll-into-view="scrollTarget"
@@ -309,7 +310,11 @@ onUnmounted(() => {
     display: inline-flex;
     flex-direction: row;
     align-items: stretch;
+    /* Size the nav strip to its content so the scroll-view gets horizontal overflow
+       (uni-app X H5 otherwise shrink-to-fits it to the viewport width and clips it). */
+    width: max-content;
     min-width: 100%;
+    overflow: visible;
     height: 44px;
     position: relative;
   }

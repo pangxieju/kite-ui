@@ -973,9 +973,9 @@ export const COMPONENT_EN = {
     methods: [],
     cssVars: [],
     compat: {
-      all: "Depends on position: sticky; platforms without support degrade to normal flow. isFixed is computed only by an async createIntersectionObserver (1px sentinel + relativeToViewport); scrollTop is read through a ~200ms throttled async selectorQuery.scrollOffset poll; platforms without these APIs keep isFixed=false and emit no scroll (grade B, verify per platform).",
+      all: "Depends on position: sticky; platforms without support degrade to normal flow. Any `overflow: hidden/auto/scroll` on the page or an ancestor breaks `position: sticky` (the scroll container must not clip it). isFixed is computed only by an async createIntersectionObserver (1px sentinel + relativeToViewport); scrollTop is read through a ~200ms throttled async selectorQuery.scrollOffset poll; platforms without these APIs keep isFixed=false and emit no scroll (grade B, verify per platform).",
       "Web / H5":
-        "P2 addition (#22) isFixed / scroll event was not re-accepted with the 87fcdb4 baseline; treated as implemented pending acceptance; other differences as above.",
+        "P2 addition (#22) isFixed / scroll event was not re-accepted with the 87fcdb4 baseline; treated as implemented pending acceptance; page/ancestor overflow:hidden breaks position:sticky (the scroll container must not clip); other differences as above.",
     },
     diff: [
       {
@@ -986,7 +986,7 @@ export const COMPONENT_EN = {
     faq: [
       [
         "The sticky container does not stick — why?",
-        "The parent scroll container clips it or the platform lacks `position: sticky`. Kite UI falls back to normal flow; use a fixed NavBar instead.",
+        "The scroll container clips it or the platform lacks `position: sticky`. `position: sticky` only works when every ancestor between it and the scroll container has `overflow: visible`; setting `overflow: hidden/auto/scroll` on the page or any ancestor (uni-app H5's base style gives every `uni-view` `overflow: hidden`) disables it. Keep containers on the scroll path at `overflow: visible`, or use page-level scrolling with a non-clipping container. On platforms without sticky support Kite UI degrades to normal flow; use a fixed NavBar instead.",
       ],
       [
         "What are the cross-platform risks of the isFixed / scroll event?",

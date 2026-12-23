@@ -603,9 +603,9 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
     cssVars: [],
     demoPage: "/pages/nav/index",
     compatNotes: {
-      全部: "依赖 position: sticky，不支持端降级为普通流式；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证）",
+      全部: "依赖 position: sticky，不支持端降级为普通流式；祖先链上任意 `overflow: hidden/auto/scroll` 会破坏 position: sticky（需滚动容器不裁剪）；isFixed 仅由异步 createIntersectionObserver（1px 哨兵 + relativeToViewport）计算，scrollTop 通过约 200ms 节流的异步 selectorQuery.scrollOffset 读取；API 不可用端保持 isFixed=false 且不触发 scroll（B 级，逐端真机验证）",
       "Web / H5":
-        "P2 新增（#22）isFixed / scroll 事件未随 87fcdb4 基线重新验收，按代码已实现待验收；其余差异同上",
+        "P2 新增（#22）isFixed / scroll 事件未随 87fcdb4 基线重新验收，按代码已实现待验收；页面/祖先 overflow:hidden 会破坏 position:sticky，需滚动容器不裁剪；其余差异同上",
     },
     compatStatus: {
       zh: "已验收 A（87fcdb4 基线）；P2 新增待验收",
