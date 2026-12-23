@@ -5,9 +5,9 @@ demoGroup: button
 
 # Button
 
-Buttons trigger actions; supports type, size, plain, round, loading and disabled.
-
 Tags: `<kt-button>` · Group: Basic
+
+Buttons trigger actions; supports type, size, plain, round, loading and disabled.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -48,9 +48,9 @@ pnpm add @kite-ui/uni
 ### Usage {#import-usage}
 
 ```vue
-<kt-button type="primary" @click="onClick">主要按钮</kt-button>
-<kt-button type="primary" plain round>朴素圆角</kt-button>
-<kt-button type="primary" :loading="loading" loading-text="提交中">提交</kt-button>
+<kt-button type="primary" @click="onClick">Primary button</kt-button>
+<kt-button type="primary" plain round>Plain rounded</kt-button>
+<kt-button type="primary" :loading="loading" loading-text="Submitting">Submit</kt-button>
 ```
 
 ## Demos {#demos}
@@ -111,7 +111,7 @@ large 50 / default 44 / small 32 / mini 24.
 <kt-button type="primary" round>Round</kt-button>
 <kt-button type="primary" square>Square</kt-button>
 <kt-button type="primary" icon-only icon="search" />
-<kt-button type="primary" block>通栏按钮</kt-button>
+<kt-button type="primary" block>Block button</kt-button>
 ```
 
 </KtDemo>
@@ -123,8 +123,8 @@ large 50 / default 44 / small 32 / mini 24.
 <KtDemo title="Icon and loading" route="button" group="button" block="icon-loading">
 
 ```vue
-<kt-button type="primary" icon="search">搜索</kt-button>
-<kt-button type="primary" :loading="loading" loading-text="提交中">提交</kt-button>
+<kt-button type="primary" icon="search">Search</kt-button>
+<kt-button type="primary" :loading="loading" loading-text="Submitting">Submit</kt-button>
 ```
 
 </KtDemo>
@@ -152,7 +152,7 @@ Phase 1 has no `color` prop; override the background with `custom-style` (see th
 <kt-button
   type="primary"
   custom-style="background-color: var(--kt-warning-color);"
->Warning 背景</kt-button>
+>Warning Background</kt-button>
 ```
 
 </KtDemo>

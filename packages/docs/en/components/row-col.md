@@ -5,9 +5,9 @@ demoGroup: row-col
 
 # Layout Row / Col
 
-Flex-based 24-column grid with gutter, justify, align, offset and wrapping.
-
 Tags: `<kt-row>` · `<kt-col>` · Group: Basic
+
+Flex-based 24-column grid with gutter, justify, align, offset and wrapping.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 

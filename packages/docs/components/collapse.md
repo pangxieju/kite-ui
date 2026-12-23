@@ -5,9 +5,9 @@ demoGroup: collapse
 
 # Collapse 折叠面板
 
-折叠面板，支持手风琴、多开、禁用与自定义标题插槽。
-
 标签：`<kt-collapse>` · `<kt-collapse-item>` · 分组：展示组件
+
+折叠面板，支持手风琴、多开、禁用与自定义标题插槽。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 

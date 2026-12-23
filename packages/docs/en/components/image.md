@@ -5,9 +5,9 @@ demoGroup: image
 
 # Image
 
-Image component with fit modes, radius/circle, lazy loading and loading/error placeholders.
-
 Tags: `<kt-image>` · Group: Basic
+
+Image component with fit modes, radius/circle, lazy loading and loading/error placeholders.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -103,7 +103,7 @@ Shows a loading placeholder, a failure placeholder and emits error; `lazy-load` 
 
 ```vue
 <kt-image src="/static/not-exists.png" :width="100" :height="100">
-  <template v-slot:error><text>加载失败</text></template>
+  <template v-slot:error><text>Load failed</text></template>
 </kt-image>
 ```
 

@@ -5,9 +5,9 @@ demoGroup: loading
 
 # Loading 加载
 
-加载提示，支持 circular / spinner / dots 三种样式、尺寸颜色、文案与垂直排列，适配暗黑模式。
-
 标签：`<kt-loading>` · 分组：反馈组件
+
+加载提示，支持 circular / spinner / dots 三种样式、尺寸颜色、文案与垂直排列，适配暗黑模式。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 

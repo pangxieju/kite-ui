@@ -5,9 +5,9 @@ demoGroup: dialog
 
 # Dialog
 
-Modal dialog with component v-model:show, functional showDialog / showConfirmDialog and async beforeClose loading.
-
 Tags: `<kt-dialog>` · Group: Feedback
+
+Modal dialog with component v-model:show, functional showDialog / showConfirmDialog and async beforeClose loading.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -48,9 +48,9 @@ pnpm add @kite-ui/uni
 ### Usage {#import-usage}
 
 ```vue
-<kt-dialog v-model:show="show" title="标题" message="内容" show-cancel-button />
-// 函数式 import { showConfirmDialog } from '@/uni_modules/kite-ui/index' showConfirmDialog({ title:
-'确认操作', message: '确定要执行该操作吗？' }).then((action) => {})
+<kt-dialog v-model:show="show" title="Title" message="Content" show-cancel-button />
+// Functional import { showConfirmDialog } from '@/uni_modules/kite-ui/index' showConfirmDialog({
+title: 'Confirm action', message: 'Are you sure you want to proceed?' }).then((action) => {})
 ```
 
 ## Demos {#demos}
@@ -63,8 +63,8 @@ showDialog shows an alert; showConfirmDialog shows cancel + confirm and resolves
 
 ```vue
 import { showDialog, showConfirmDialog } from '@/uni_modules/kite-ui/index' showDialog({ title:
-'标题', message: '这是一段弹窗内容' }) showConfirmDialog({ title: '确认操作', message:
-'确定要执行该操作吗？' }).then((action) => {})
+'Title', message: 'This is dialog content' }) showConfirmDialog({ title: 'Confirm action', message:
+'Are you sure you want to proceed?' }).then((action) => {})
 ```
 
 </KtDemo>
@@ -76,8 +76,9 @@ Returning a Promise puts the confirm button into a loading state and prevents do
 <KtDemo title="Async beforeClose" route="dialog" group="dialog" block="before-close">
 
 ```vue
-showConfirmDialog({ title: '异步拦截', message: '点击确认后 1 秒才关闭', beforeClose: (action) =>
-new Promise((resolve) => setTimeout(() => resolve(true), 1000)), })
+showConfirmDialog({ title: 'Async intercept', message: 'After clicking confirm 1 seconds before
+closing', beforeClose: (action) => new Promise((resolve) => setTimeout(() => resolve(true), 1000)),
+})
 ```
 
 </KtDemo>
@@ -91,8 +92,8 @@ Control visibility with v-model:show; supports title / message / show-cancel-but
 ```vue
 <kt-dialog
   v-model:show="show"
-  title="组件式 Dialog"
-  message="通过 props 与事件控制"
+  title="Component-based Dialog"
+  message="via props and event control"
   show-cancel-button
   @confirm="onConfirm"
   @cancel="onCancel"

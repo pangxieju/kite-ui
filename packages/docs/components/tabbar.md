@@ -5,9 +5,9 @@ demoGroup: tabbar
 
 # Tabbar 标签栏
 
-自定义底部标签栏，支持受控切换、固定底部与占位、底部安全区、角标与 beforeChange。
-
 标签：`<kt-tabbar>` · `<kt-tabbar-item>` · 分组：导航组件
+
+自定义底部标签栏，支持受控切换、固定底部与占位、底部安全区、角标与 beforeChange。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 

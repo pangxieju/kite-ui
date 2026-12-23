@@ -5,9 +5,9 @@ demoGroup: cell
 
 # Cell
 
-List item and group container with title, label, value, icon, arrow and pressed state.
-
 Tags: `<kt-cell>` · `<kt-cell-group>` · Group: Basic
+
+List item and group container with title, label, value, icon, arrow and pressed state.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -48,9 +48,9 @@ pnpm add @kite-ui/uni
 ### Usage {#import-usage}
 
 ```vue
-<kt-cell-group title="分组标题">
-  <kt-cell title="单元格" value="内容" />
-  <kt-cell title="可点击" label="描述信息" clickable @click="onClick" />
+<kt-cell-group title="Group title">
+  <kt-cell title="Cell" value="Content" />
+  <kt-cell title="Clickable" label="Description" clickable @click="onClick" />
 </kt-cell-group>
 ```
 
@@ -63,10 +63,10 @@ CellGroup provides the group title and borders; Cell supports title / label / va
 <KtDemo title="Basic usage" route="cell" group="cell" block="basic">
 
 ```vue
-<kt-cell-group title="基础用法">
-  <kt-cell title="单元格" value="内容" />
-  <kt-cell title="单元格" value="内容" label="描述信息" />
-  <kt-cell title="单元格" value="内容" icon="setting" is-link />
+<kt-cell-group title="Basic usage">
+  <kt-cell title="Cell" value="Content" />
+  <kt-cell title="Cell" value="Content" label="Description" />
+  <kt-cell title="Cell" value="Content" icon="setting" is-link />
 </kt-cell-group>
 ```
 
@@ -79,8 +79,13 @@ CellGroup provides the group title and borders; Cell supports title / label / va
 <KtDemo title="Clickable and arrow" route="cell" group="cell" block="clickable">
 
 ```vue
-<kt-cell title="可点击单元格" label="点击整行触发 click" clickable @click="onClick" />
-<kt-cell title="垂直居中" value="center" icon="user" center clickable />
+<kt-cell
+  title="Clickable cell"
+  label="click to trigger on the whole row click"
+  clickable
+  @click="onClick"
+/>
+<kt-cell title="Vertically centered" value="center" icon="user" center clickable />
 ```
 
 </KtDemo>
@@ -92,7 +97,7 @@ CellGroup provides the group title and borders; Cell supports title / label / va
 <KtDemo title="Disabled" route="cell" group="cell" block="disabled">
 
 ```vue
-<kt-cell title="禁用单元格" value="disabled" clickable disabled />
+<kt-cell title="Disabled cell" value="disabled" clickable disabled />
 ```
 
 </KtDemo>
@@ -104,9 +109,9 @@ CellGroup provides the group title and borders; Cell supports title / label / va
 <KtDemo title="Inset group and slots" route="cell" group="cell" block="inset">
 
 ```vue
-<kt-cell-group inset title="分组标题">
-  <kt-cell title="大尺寸单元格" value="large" size="large" />
-  <kt-cell title="右侧默认插槽"><kt-button type="primary" size="mini">操作</kt-button></kt-cell>
+<kt-cell-group inset title="Group title">
+  <kt-cell title="Large cell" value="large" size="large" />
+  <kt-cell title="Right default slot"><kt-button type="primary" size="mini">Action</kt-button></kt-cell>
 </kt-cell-group>
 ```
 
@@ -119,8 +124,8 @@ The #value slot takes precedence over the value prop.
 <KtDemo title="Custom value slot" route="cell" group="cell" block="value-slot">
 
 ```vue
-<kt-cell title="右侧值插槽">
-  <template v-slot:value><text>值插槽</text></template>
+<kt-cell title="Right value slot">
+  <template v-slot:value><text>Value slot</text></template>
 </kt-cell>
 ```
 

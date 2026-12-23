@@ -5,9 +5,9 @@ demoGroup: tag
 
 # Tag
 
-Tags for marking and classification; supports type, plain, round, large and closeable.
-
 Tags: `<kt-tag>` · Group: Display
+
+Tags for marking and classification; supports type, plain, round, large and closeable.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 

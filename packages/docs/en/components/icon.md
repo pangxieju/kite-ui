@@ -5,9 +5,9 @@ demoGroup: icon
 
 # Icon
 
-Icon font based (30 icons in phase 1), colorable, with loading ring and image fallback.
-
 Tags: `<kt-icon>` · Group: Basic
+
+Icon font based (30 icons in phase 1), colorable, with loading ring and image fallback.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 

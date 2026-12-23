@@ -5,9 +5,9 @@ demoGroup: dialog
 
 # Dialog 弹出框
 
-模态对话框，支持组件式 v-model:show 与函数式 showDialog / showConfirmDialog、异步 beforeClose 加载态。
-
 标签：`<kt-dialog>` · 分组：反馈组件
+
+模态对话框，支持组件式 v-model:show 与函数式 showDialog / showConfirmDialog、异步 beforeClose 加载态。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 

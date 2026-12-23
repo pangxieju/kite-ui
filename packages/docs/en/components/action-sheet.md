@@ -5,9 +5,9 @@ demoGroup: action-sheet
 
 # ActionSheet
 
-Bottom action sheet with option icon/subname/disabled/loading, title/description, cancel button, overlay close and bottom safe area, built on kt-popup.
-
 Tags: `<kt-action-sheet>` · Group: Feedback
+
+Bottom action sheet with option icon/subname/disabled/loading, title/description, cancel button, overlay close and bottom safe area, built on kt-popup.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -51,8 +51,8 @@ pnpm add @kite-ui/uni
 <kt-action-sheet
   v-model:show="show"
   :actions="actions"
-  description="选择操作"
-  cancel-text="取消"
+  description="Choose action"
+  cancel-text="Cancel"
   close-on-click-action
   @select="onSelect"
 />
@@ -82,8 +82,8 @@ description appears above the options with a divider; cancel-text shows the canc
 <kt-action-sheet
   v-model:show="show"
   :actions="actions"
-  description="描述文字"
-  cancel-text="取消"
+  description="Description text"
+  cancel-text="Cancel"
   close-on-click-action
   @select="onSelect"
   @cancel="onCancel"
@@ -102,12 +102,12 @@ Supports icon, subname, color, disabled and loading; disabled or loading options
 <kt-action-sheet
   v-model:show="show"
   :actions="[
-    { name: '分享', icon: 'star', subname: '描述文字' },
-    { name: '收藏', icon: 'delete', color: 'var(--kt-danger-color)' },
-    { name: '禁用选项', disabled: true },
-    { name: '加载中选项', loading: true },
+    { name: 'Share', icon: 'star', subname: 'Description text' },
+    { name: 'Favorite', icon: 'delete', color: 'var(--kt-danger-color)' },
+    { name: 'Disabled option', disabled: true },
+    { name: 'Loading option', loading: true },
   ]"
-  cancel-text="取消"
+  cancel-text="Cancel"
 />
 ```
 
@@ -120,8 +120,8 @@ title + default slot customize the panel; round defaults to true and safe-area-i
 <KtDemo title="Custom content and round" route="action-sheet" group="action-sheet" block="component">
 
 ```vue
-<kt-action-sheet v-model:show="show" title="自定义内容" cancel-text="取消">
-  <view style="padding: 16px">面板内容</view>
+<kt-action-sheet v-model:show="show" title="Custom content" cancel-text="Cancel">
+  <view style="padding: 16px">Panel content</view>
 </kt-action-sheet>
 ```
 

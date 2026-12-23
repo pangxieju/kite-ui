@@ -5,9 +5,9 @@ demoGroup: empty
 
 # Empty
 
-Empty state with built-in 120×120 light/dark illustrations that follow the theme; image and bottom action slots.
-
 Tags: `<kt-empty>` · Group: Display
+
+Empty state with built-in 120×120 light/dark illustrations that follow the theme; image and bottom action slots.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,8 +49,8 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-empty />
-<kt-empty description="没有搜索结果" :image-size="120">
-  <kt-button type="primary" size="small">刷新重试</kt-button>
+<kt-empty description="No search results" :image-size="120">
+  <kt-button type="primary" size="small">Refresh / retry</kt-button>
 </kt-empty>
 <kt-empty image="/static/custom-empty.png" />
 ```
@@ -76,7 +76,7 @@ The `image` prop or #image slot fully replaces the default illustration.
 <KtDemo title="Custom image" route="media" group="empty" block="empty-custom-image">
 
 ```vue
-<kt-empty image="/static/demo-image.png" description="使用 image 属性替换" />
+<kt-empty image="/static/demo-image.png" description="Use image property replacement" />
 ```
 
 </KtDemo>
@@ -88,8 +88,8 @@ The `image` prop or #image slot fully replaces the default illustration.
 <KtDemo title="Bottom action" route="media" group="empty" block="empty-action">
 
 ```vue
-<kt-empty description="没有搜索结果">
-  <kt-button type="primary" size="small">刷新重试</kt-button>
+<kt-empty description="No search results">
+  <kt-button type="primary" size="small">Refresh / retry</kt-button>
 </kt-empty>
 ```
 

@@ -5,9 +5,9 @@ demoGroup: popup
 
 # Popup
 
-Overlay and popup panel with center / bottom / top / left / right positions and enter/leave transitions.
-
 Tags: `<kt-popup>` · Group: Basic
+
+Overlay and popup panel with center / bottom / top / left / right positions and enter/leave transitions.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,7 +49,7 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-popup v-model:show="show" position="bottom">
-  <view>弹层内容</view>
+  <view>Popup content</view>
 </kt-popup>
 ```
 
@@ -62,9 +62,9 @@ center / bottom / top / left / right; radius and safe area are handled automatic
 <KtDemo title="Position" route="popup" group="popup" block="position">
 
 ```vue
-<kt-popup v-model:show="centerShow" position="center">居中内容</kt-popup>
-<kt-popup v-model:show="bottomShow" position="bottom">底部内容</kt-popup>
-<kt-popup v-model:show="topShow" position="top">顶部内容</kt-popup>
+<kt-popup v-model:show="centerShow" position="center">Centered content</kt-popup>
+<kt-popup v-model:show="bottomShow" position="bottom">Bottom content</kt-popup>
+<kt-popup v-model:show="topShow" position="top">Top content</kt-popup>
 ```
 
 </KtDemo>
@@ -77,7 +77,7 @@ center / bottom / top / left / right; radius and safe area are handled automatic
 
 ```vue
 <kt-popup v-model:show="show" position="center" :round="true">
-  <view>圆角弹层</view>
+  <view>Rounded popup</view>
 </kt-popup>
 ```
 
@@ -109,7 +109,7 @@ With `close-on-click-overlay=false` only the button closes it; open / closed / c
 <KtDemo title="Transition duration" route="popup" group="popup" block="options">
 
 ```vue
-<kt-popup v-model:show="show" :duration="0">立即显示</kt-popup>
+<kt-popup v-model:show="show" :duration="0">Show immediately</kt-popup>
 ```
 
 </KtDemo>
@@ -122,7 +122,7 @@ With `close-on-click-overlay=false` only the button closes it; open / closed / c
 
 ```vue
 <kt-popup v-model:show="show" position="center" :round="true" closeable @close="onClose">
-  <view>可关闭弹层</view>
+  <view>Closable popup</view>
 </kt-popup>
 ```
 

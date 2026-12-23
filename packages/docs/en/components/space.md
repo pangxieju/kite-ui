@@ -5,9 +5,9 @@ demoGroup: space
 
 # Space
 
-Flex container controlling child spacing, with row/column direction, three sizes and alignment.
-
 Tags: `<kt-space>` · Group: Basic
+
+Flex container controlling child spacing, with row/column direction, three sizes and alignment.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,8 +49,8 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-space size="large">
-  <kt-button size="small">一</kt-button>
-  <kt-button size="small">二</kt-button>
+  <kt-button size="small">1</kt-button>
+  <kt-button size="small">2</kt-button>
 </kt-space>
 ```
 
@@ -78,8 +78,8 @@ small 4 / default 8 / large 12.
 
 ```vue
 <kt-space direction="column" align="start">
-  <kt-tag type="primary">纵向 A</kt-tag>
-  <kt-tag type="success">纵向 B</kt-tag>
+  <kt-tag type="primary">Vertical A</kt-tag>
+  <kt-tag type="success">Vertical B</kt-tag>
 </kt-space>
 <kt-space :size="8" wrap align="center">...</kt-space>
 ```

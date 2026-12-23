@@ -5,9 +5,9 @@ demoGroup: grid
 
 # Grid
 
-Grid entries with column count, gutter, borders, pressed state, square mode and icon badges.
-
 Tags: `<kt-grid>` · `<kt-grid-item>` · Group: Navigation
+
+Grid entries with column count, gutter, borders, pressed state, square mode and icon badges.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,8 +49,8 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-grid :column-num="4" clickable>
-  <kt-grid-item icon="home" text="首页" badge="3" />
-  <kt-grid-item icon="cart" text="购物车" />
+  <kt-grid-item icon="home" text="Home" badge="3" />
+  <kt-grid-item icon="cart" text="Cart" />
 </kt-grid>
 ```
 
@@ -64,10 +64,10 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-grid :column-num="4">
-  <kt-grid-item icon="home" text="首页" />
-  <kt-grid-item icon="cart" text="购物车" />
-  <kt-grid-item icon="user" text="我的" />
-  <kt-grid-item icon="setting" text="设置" />
+  <kt-grid-item icon="home" text="Home" />
+  <kt-grid-item icon="cart" text="Cart" />
+  <kt-grid-item icon="user" text="Mine" />
+  <kt-grid-item icon="setting" text="Settings" />
 </kt-grid>
 ```
 
@@ -81,10 +81,10 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-grid :column-num="4" clickable>
-  <kt-grid-item icon="cart" text="购物车" badge="3" />
-  <kt-grid-item icon="user" text="我的" dot />
-  <kt-grid-item icon="star" text="收藏" badge="99+" />
-  <kt-grid-item icon="setting" text="设置" />
+  <kt-grid-item icon="cart" text="Cart" badge="3" />
+  <kt-grid-item icon="user" text="Mine" dot />
+  <kt-grid-item icon="star" text="Favorite" badge="99+" />
+  <kt-grid-item icon="setting" text="Settings" />
 </kt-grid>
 ```
 

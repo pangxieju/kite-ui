@@ -5,9 +5,9 @@ demoGroup: notify
 
 # Notify
 
-Top/bottom notification bar with types, color, background, duration and functional API; mounted with a page host like Toast.
-
 Tags: `<kt-notify>` · Group: Feedback
+
+Top/bottom notification bar with types, color, background, duration and functional API; mounted with a page host like Toast.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -50,8 +50,8 @@ pnpm add @kite-ui/uni
 ```vue
 <kt-notify></kt-notify>
 import { showNotify, closeNotify } from '@/uni_modules/kite-ui/index' showNotify({ type: 'success',
-message: '保存成功' }) showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
-})
+message: 'Saved successfully' }) showNotify({ message: 'Custom color', color: '#ad0000', background:
+'#ffe1e1' })
 ```
 
 ## Demos {#demos}
@@ -65,8 +65,9 @@ primary / success / danger (default) / warning; showNotify accepts a string or a
 ```vue
 <kt-notify></kt-notify>
 import { showNotify } from '@/uni_modules/kite-ui/index' showNotify({ type: 'primary', message:
-'通知消息示例' }) showNotify({ type: 'success', message: '通知消息示例' }) showNotify({ type:
-'danger', message: '通知消息示例' }) showNotify({ type: 'warning', message: '通知消息示例' })
+'Notification message example' }) showNotify({ type: 'success', message: 'Notification message
+example' }) showNotify({ type: 'danger', message: 'Notification message example' }) showNotify({
+type: 'warning', message: 'Notification message example' })
 ```
 
 </KtDemo>
@@ -79,8 +80,8 @@ position=bottom slides in from the bottom; duration sets auto-close ms, 0 stays 
 
 ```vue
 <kt-notify></kt-notify>
-showNotify({ position: 'bottom', message: '通知消息示例', duration: 2000 }) showNotify({ type:
-'success', message: '通知消息示例', duration: 0 }) closeNotify()
+showNotify({ position: 'bottom', message: 'Notification message example', duration: 2000 })
+showNotify({ type: 'success', message: 'Notification message example', duration: 0 }) closeNotify()
 ```
 
 </KtDemo>
@@ -92,7 +93,8 @@ color sets the text color; background overrides the type background.
 <KtDemo title="Custom color" route="notify" group="notify" block="custom">
 
 ```vue
-showNotify({ message: '通知消息示例', color: '#ad0000', background: '#ffe1e1', duration: 2000 })
+showNotify({ message: 'Notification message example', color: '#ad0000', background: '#ffe1e1',
+duration: 2000 })
 ```
 
 </KtDemo>
@@ -107,7 +109,7 @@ v-model:show controls visibility; safe-area-inset-top adds top safe-area padding
 <kt-notify
   v-model:show="show"
   type="primary"
-  message="通知消息示例"
+  message="Notification message example"
   :duration="0"
   :safe-area-inset-top="true"
   :overlay="true"
@@ -155,13 +157,13 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Methods {#methods}
 
-| Method                                           | Type                                                                             | Description |
-| ------------------------------------------------ | -------------------------------------------------------------------------------- | ----------- |
-| `showNotify(options \| string)`                  | Show a notify; a string maps to { message }; auto closes after 3000ms by default |
-| `closeNotify()`                                  | Close the current notify and clear the timer                                     |
-| `setNotifyDefaultOptions(options)`               | Modify the defaults used by showNotify                                           |
-| `resetNotifyDefaultOptions()`                    | Reset the defaults used by showNotify                                            |
-| `&lt;kt-notify&gt; 实例 show(options) / close()` | Component methods equivalent to the functional API                               |
+| Method                                               | Type                                                                             | Description |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------- | ----------- |
+| `showNotify(options \| string)`                      | Show a notify; a string maps to { message }; auto closes after 3000ms by default |
+| `closeNotify()`                                      | Close the current notify and clear the timer                                     |
+| `setNotifyDefaultOptions(options)`                   | Modify the defaults used by showNotify                                           |
+| `resetNotifyDefaultOptions()`                        | Reset the defaults used by showNotify                                            |
+| `&lt;kt-notify&gt; instance show(options) / close()` | Component methods equivalent to the functional API                               |
 
 ### Type definitions {#types}
 

@@ -5,9 +5,9 @@ demoGroup: skeleton
 
 # Skeleton
 
-Skeleton placeholder with title, avatar, image, paragraph rows, round corners and opacity blink; loading reveals real content.
-
 Tags: `<kt-skeleton>` · Group: Display
+
+Skeleton placeholder with title, avatar, image, paragraph rows, round corners and opacity blink; loading reveals real content.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -50,7 +50,7 @@ pnpm add @kite-ui/uni
 ```vue
 <kt-skeleton title :row="3"></kt-skeleton>
 <kt-skeleton avatar title :row="2" round></kt-skeleton>
-<kt-skeleton :loading="false"><view>真实内容</view></kt-skeleton>
+<kt-skeleton :loading="false"><view>Real content</view></kt-skeleton>
 ```
 
 ## Demos {#demos}
@@ -102,9 +102,9 @@ loading=true shows the skeleton, loading=false renders the default slot; animate
 
 ```vue
 <kt-skeleton :loading="loading" title :row="3">
-  <text>真实内容：列表项标题</text>
+  <text>Real content: list item title</text>
 </kt-skeleton>
-<kt-button type="primary" @click="loading = !loading">切换加载状态</kt-button>
+<kt-button type="primary" @click="loading = !loading">Toggle loading state</kt-button>
 ```
 
 </KtDemo>

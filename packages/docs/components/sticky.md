@@ -5,9 +5,9 @@ demoGroup: sticky
 
 # Sticky 吸顶
 
-吸顶容器，基于 position: sticky 提供顶部偏移、层级与背景色。
-
 标签：`<kt-sticky>` · 分组：展示组件
+
+吸顶容器，基于 position: sticky 提供顶部偏移、层级与背景色。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 

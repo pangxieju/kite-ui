@@ -24,6 +24,7 @@ import {
   VANT_DIFF_BY_COMPONENT,
 } from "../.vitepress/i18n-api.mjs";
 import { TEMPLATE_EN, DEMO_EN, COMPONENT_EN } from "../.vitepress/i18n-en.mjs";
+import { localizeCode } from "../.vitepress/i18n-code.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsRoot = path.resolve(__dirname, "..");
@@ -167,7 +168,7 @@ function apiRows(comp, rows, lang, kind) {
   if (kind === "methods") {
     const enRows = en.methods || [];
     return (rows || []).map((r, i) => [
-      `\`${r[0]}\``,
+      `\`${lang === "zh" || enRows[i] == null ? r[0] : enRows[i][0]}\``,
       lang === "zh" ? r[1] : enRows[i] != null ? enRows[i][1] : r[1],
     ]);
   }
@@ -228,8 +229,9 @@ function buildPage(comp, lang) {
   lines.push("");
   lines.push(lang === "zh" ? `# ${comp.name} ${comp.zh}` : `# ${comp.name}`);
   lines.push("");
-  lines.push(lang === "zh" ? comp.summary : en.summary || comp.summary);
-  lines.push("");
+  // The tag / group meta line stays in the page header (outside the first
+  // section card) right under the H1, so the first .van-doc-card starts at the
+  // intro description — matching Vant where the H1 sits outside the cards.
   if (lang === "zh") {
     lines.push(
       `标签：${comp.tags.map((t) => "`" + t + "`").join(" · ")} · 分组：${category ? category.title : comp.category}`,
@@ -239,6 +241,8 @@ function buildPage(comp, lang) {
       `${T.tagsLabel}: ${comp.tags.map((t) => "`" + t + "`").join(" · ")} · ${T.groupLabel}: ${category ? category.titleEn : comp.category}`,
     );
   }
+  lines.push("");
+  lines.push(lang === "zh" ? comp.summary : en.summary || comp.summary);
   lines.push("");
   lines.push(`> ${T.statusCallout(status)}`);
   lines.push("");
@@ -281,7 +285,7 @@ function buildPage(comp, lang) {
   lines.push(`### ${lang === "zh" ? "使用" : "Usage"} {#import-usage}`);
   lines.push("");
   lines.push("```vue");
-  lines.push(comp.example);
+  lines.push(localizeCode(comp.example, lang));
   lines.push("```");
   lines.push("");
 
@@ -298,7 +302,7 @@ function buildPage(comp, lang) {
             desc: "",
             block: "basic",
             route: comp.route,
-            code: comp.example,
+            code: localizeCode(comp.example, lang),
           },
         ];
   for (const demo of demos) {
@@ -325,7 +329,7 @@ function buildPage(comp, lang) {
     lines.push(`<KtDemo ${attrs.join(" ")}>`);
     lines.push("");
     lines.push("```vue");
-    lines.push(demo.code);
+    lines.push(localizeCode(demo.code, lang));
     lines.push("```");
     lines.push("");
     lines.push("</KtDemo>");

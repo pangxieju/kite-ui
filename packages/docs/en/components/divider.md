@@ -5,9 +5,9 @@ demoGroup: divider
 
 # Divider
 
-Divider with content, content position, dashed and vertical variants.
-
 Tags: `<kt-divider>` · Group: Display
+
+Divider with content, content position, dashed and vertical variants.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -48,8 +48,8 @@ pnpm add @kite-ui/uni
 ### Usage {#import-usage}
 
 ```vue
-<kt-divider content="居中文字" />
-<kt-divider content="左侧文字" content-position="left" dashed />
+<kt-divider content="Centered text" />
+<kt-divider content="Left text" content-position="left" dashed />
 <kt-divider vertical />
 ```
 
@@ -74,9 +74,9 @@ Horizontal divider with 16px horizontal margins.
 <KtDemo title="Content position" route="display" group="divider" block="divider-content">
 
 ```vue
-<kt-divider content="居中文字" />
-<kt-divider content="左侧文字" content-position="left" />
-<kt-divider content="右侧文字" content-position="right" />
+<kt-divider content="Centered text" />
+<kt-divider content="Left text" content-position="left" />
+<kt-divider content="Right text" content-position="right" />
 ```
 
 </KtDemo>
@@ -88,7 +88,7 @@ Horizontal divider with 16px horizontal margins.
 <KtDemo title="Dashed" route="display" group="divider" block="divider-dashed">
 
 ```vue
-<kt-divider dashed content="虚线分割线" />
+<kt-divider dashed content="Dashed divider" />
 ```
 
 </KtDemo>
