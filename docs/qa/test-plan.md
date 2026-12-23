@@ -79,7 +79,7 @@
 
 **缺陷记录格式（规范 §1.3）**
 
-```
+```text
 [P0] Button · 大号按钮高度
 参考：50px（--van-button-large-height，vant@4.10.2）
 实际：56px（kt-button.uvue:172）
