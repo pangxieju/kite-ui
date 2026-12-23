@@ -126,6 +126,15 @@ if (!existsSync(manifestPath)) {
   fail(`找不到 manifest.json：${manifestPath}`);
 }
 
+// Clean up a leftover backup from a previously interrupted run (must never pollute git status).
+if (existsSync(backupPath)) {
+  try {
+    unlinkSync(backupPath);
+  } catch {
+    // best-effort: ignore if it cannot be removed
+  }
+}
+
 // ---- backup + temporary appid ----
 const originalRaw = readFileSync(manifestPath, "utf8");
 writeFileSync(backupPath, originalRaw);
