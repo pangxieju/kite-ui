@@ -57,7 +57,7 @@ pnpm add @kite-ui/uni
 
 ### 全部图标 {#demo-basic}
 
-首期 30 个语义图标，默认 16px，颜色 --kt-text-color-3。
+首期 30 个语义图标，默认 16px，颜色继承正文文本色。
 
 <KtDemo title="全部图标" route="icon" group="icon" block="basic">
 
@@ -116,13 +116,13 @@ color 任意 CSS 颜色；dot 显示 8px 红点。
 
 ### Props {#props}
 
-| 参数    | 说明                                                            | 类型               | 默认值                     |
-| ------- | --------------------------------------------------------------- | ------------------ | -------------------------- |
-| `name`  | 图标名称（30 个首期图标之一，如 arrow-right）                   | `KtIconName`       | `'arrow-right'`            |
-| `color` | 任意 CSS 颜色，默认 var(--kt-text-color-3)                      | `string`           | `'var(--kt-text-color-3)'` |
-| `size`  | 数字（px）或 CSS 长度，默认 16；设计档位 12 / 16 / 22 / 28 / 32 | `string \| number` | `16`                       |
-| `dot`   | 右上角显示红点                                                  | `boolean`          | `false`                    |
-| `src`   | 图片回退：图标字体不可用或图标名未知时渲染该图片                | `string`           | `''`                       |
+| 参数    | 说明                                                            | 类型               | 默认值          |
+| ------- | --------------------------------------------------------------- | ------------------ | --------------- |
+| `name`  | 图标名称（30 个首期图标之一，如 arrow-right）                   | `KtIconName`       | `'arrow-right'` |
+| `color` | 任意 CSS 颜色，默认继承当前文字颜色                             | `string`           | `''`            |
+| `size`  | 数字（px）或 CSS 长度，默认 16；设计档位 12 / 16 / 22 / 28 / 32 | `string \| number` | `16`            |
+| `dot`   | 右上角显示红点                                                  | `boolean`          | `false`         |
+| `src`   | 图片回退：图标字体不可用或图标名未知时渲染该图片                | `string`           | `''`            |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
 

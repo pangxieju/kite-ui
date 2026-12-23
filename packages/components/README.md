@@ -122,6 +122,7 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 9 | Typography 省略 | `line-clamp` 多行省略，type 支持数组（primary + strong 组合） | 仅单行 `ellipsis`（overflow + nowrap + text-overflow）；多行按原样换行不截断；`type` 为单值枚举（default/primary/success/warning/danger/secondary/plain/disabled/strong/italic） | App 端 `-webkit-line-clamp` 未验证且 ucss 对多行截断支持有限；type 数组在 uvue 模板绑定风险高 | 二期 issue：多行省略（按端实测结果决定是否提供）；`type` 保持单值，可叠加 custom-style |
 | 10 | Empty 默认插画 | 内置 Vant 空态插画 | 内置自绘默认插画 120×120（`static/empty/empty-light/dark@3x.png`），按 ConfigProvider 解析后的亮/暗主题切换，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换 | 产品/设计要求自有默认插画，不沿用 Vant 空态图；暗色需换图而非滤镜（filter 跨端不可靠） | 保持；新增插画走 issue |
 | 11 | Tabs 手势切换（swipeable） | 支持左右滑动手势切换标签与内容 | 首期不做，仅点击切换；`animated` 过渡未实现 | 手势冲突与跨端事件差异大，首期保证点击切换稳定 | 二期 issue：swipeable + animated（配合 scroll-view 标题栏一起评估） |
+| 12 | Popup 关闭图标位置 | 支持 `closeable` / `close-icon` / `close-icon-position` | 支持 `closeable` / `close-icon`（默认 `close`）；关闭图标固定右上角，不提供 `close-icon-position` | 首个 UI 验收版本按设计固定右上角，减少跨端绝对定位差异 | 二期如需自定义关闭图标位置再评估 |
 
 ## Verification status (honest)
 

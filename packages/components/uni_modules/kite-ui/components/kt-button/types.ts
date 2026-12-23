@@ -4,7 +4,7 @@ export type KtButtonSize = 'mini' | 'small' | 'default' | 'large'
 export interface KtButtonProps {
   /** Button style type. Default "default". */
   type?: KtButtonType
-  /** Height/typography bucket: mini 24px, small 32px, default 44px, large 56px. */
+  /** Height/typography bucket: mini 24px, small 32px, default 44px, large 50px. */
   size?: KtButtonSize
   /** Outline style: transparent background with a colored 1px border. */
   plain?: boolean

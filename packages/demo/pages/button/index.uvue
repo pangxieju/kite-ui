@@ -40,7 +40,7 @@ function toggleLoading(): void {
 
     <demo-block title-key="block.button.sizes.title" desc-key="block.button.sizes.desc" block-id="sizes">
       <view class="demo-row">
-        <view class="demo-item"><kt-button type="primary" size="large">Large</kt-button></view>
+        <view class="demo-item demo-item--full"><kt-button type="primary" size="large">Large</kt-button></view>
         <view class="demo-item"><kt-button type="primary" size="default">Default</kt-button></view>
       </view>
       <view class="demo-row">

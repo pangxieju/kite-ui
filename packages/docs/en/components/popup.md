@@ -114,6 +114,20 @@ With `close-on-click-overlay=false` only the button closes it; open / closed / c
 
 </KtDemo>
 
+### Closeable {#demo-closeable}
+
+`closeable` shows a 22px close icon in the top-right corner; clicking it emits close and hides the popup.
+
+<KtDemo title="Closeable" route="popup" group="popup" block="closeable">
+
+```vue
+<kt-popup v-model:show="show" position="center" :round="true" closeable @close="onClose">
+  <view>可关闭弹层</view>
+</kt-popup>
+```
+
+</KtDemo>
+
 Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no live preview in the browser; screenshots and acceptance results are filled in after device testing.
 
 ## API {#api}
@@ -127,6 +141,8 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `round`                  | Rounded panel corners. Default false.                              | `boolean`         | `false`    |
 | `overlay`                | Render the overlay behind the panel. Default true.                 | `boolean`         | `true`     |
 | `close-on-click-overlay` | Close when the overlay is clicked. Default true.                   | `boolean`         | `true`     |
+| `closeable`              | Show a close icon in the top-right corner. Default false.          | `boolean`         | `false`    |
+| `close-icon`             | Close icon name from the Kite UI icon set. Default "close".        | `string`          | `'close'`  |
 | `duration`               | Transition duration in seconds. 0 disables animation. Default 0.3. | `number`          | `0.3`      |
 | `overlay-style`          | Overlay color; defaults to --kt-overlay-color.                     | `string`          | `''`       |
 
@@ -191,7 +207,9 @@ Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
 Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
 
-This component has no component-specific differences beyond the shared phase-1 list; see [API differences vs Vant 4](/en/guide/api-differences).
+| #   | Description                                                                                                                 |
+| --- | --------------------------------------------------------------------------------------------------------------------------- |
+| #12 | Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon match Vant). |
 
 ## Related {#related}
 

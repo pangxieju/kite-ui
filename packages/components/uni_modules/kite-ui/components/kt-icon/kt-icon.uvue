@@ -9,7 +9,7 @@ defineOptions({
 
 const props = withDefaults(defineProps<KtIconProps>(), {
   name: 'arrow-right',
-  color: 'var(--kt-text-color-3)',
+  color: '',
   size: 16,
   dot: false,
   src: '',
@@ -37,20 +37,26 @@ const isSpinner = computed((): boolean => props.name == 'loading')
 const showImage = computed((): boolean => props.src != '' && glyph.value == '' && !isSpinner.value)
 
 const rootStyle = computed((): string => {
-  let style = 'width:' + sizeValue.value + ';height:' + sizeValue.value + ';color:' + props.color + ';'
+  let style = 'width:' + sizeValue.value + ';height:' + sizeValue.value + ';'
+  if (props.color != '') style += 'color:' + props.color + ';'
   if (props.customStyle != '') style += props.customStyle
   return style
 })
 
 const glyphStyle = computed((): string => {
-  return "font-family:'kt-icon';font-size:" + sizeValue.value + ';line-height:1;color:' + props.color + ';'
+  let style = "font-family:'kt-icon';font-size:" + sizeValue.value + ';line-height:1;'
+  if (props.color != '') style += 'color:' + props.color + ';'
+  return style
 })
 
 const spinnerStyle = computed((): string => {
   const px = props.size
   const n = typeof px == 'number' ? px : parseFloat(String(px))
   const stroke = n >= 24 ? 2 : 1.5
-  return 'border-width:' + stroke + 'px;border-color:' + props.color + ';border-top-color:transparent;'
+  let style = 'border-width:' + stroke + 'px;'
+  if (props.color != '') style += 'border-color:' + props.color + ';'
+  style += 'border-top-color:transparent;'
+  return style
 })
 </script>
 

@@ -57,7 +57,7 @@ pnpm add @kite-ui/uni
 
 ### All icons {#demo-basic}
 
-30 semantic icons in phase 1, 16px by default, color defaults to --kt-text-color-3.
+30 semantic icons in phase 1, 16px by default; color inherits the surrounding text color.
 
 <KtDemo title="All icons" route="icon" group="icon" block="basic">
 
@@ -116,13 +116,13 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-| Prop    | Description                                                                    | Type               | Default                    |
-| ------- | ------------------------------------------------------------------------------ | ------------------ | -------------------------- |
-| `name`  | One of the 30 first-stage icon names, e.g. "arrow-right".                      | `KtIconName`       | `'arrow-right'`            |
-| `color` | Any CSS color; defaults to var(--kt-text-color-3).                             | `string`           | `'var(--kt-text-color-3)'` |
-| `size`  | Number (px) or CSS length; default 16. Design buckets: 12 / 16 / 22 / 28 / 32. | `string \| number` | `16`                       |
-| `dot`   | Show a red dot on the top-right corner.                                        | `boolean`          | `false`                    |
-| `src`   | Image fallback used when the icon font is unavailable or the name is unknown.  | `string`           | `''`                       |
+| Prop    | Description                                                                    | Type               | Default         |
+| ------- | ------------------------------------------------------------------------------ | ------------------ | --------------- |
+| `name`  | One of the 30 first-stage icon names, e.g. "arrow-right".                      | `KtIconName`       | `'arrow-right'` |
+| `color` | Any CSS color; defaults to inheriting the current text color.                  | `string`           | `''`            |
+| `size`  | Number (px) or CSS length; default 16. Design buckets: 12 / 16 / 22 / 28 / 32. | `string \| number` | `16`            |
+| `dot`   | Show a red dot on the top-right corner.                                        | `boolean`          | `false`         |
+| `src`   | Image fallback used when the icon font is unavailable or the name is unknown.  | `string`           | `''`            |
 
 All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
 

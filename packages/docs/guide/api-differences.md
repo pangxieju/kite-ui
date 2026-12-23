@@ -19,6 +19,7 @@
 | 9   | Typography 省略                       | 仅单行 `ellipsis`；多行按原样换行不截断；`type` 为单值枚举                                    |
 | 10  | Empty 默认插画                        | 自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）；`image` / `#image` 替换     |
 | 11  | Tabs 手势切换（swipeable / animated） | 首期不做，仅点击切换                                                                          |
+| 12  | Popup 关闭图标位置                    | 支持 closeable / close-icon；关闭图标固定右上角，不提供 close-icon-position                   |
 
 > 对某条差异有异议或希望二期支持：欢迎在 [GitHub Issues](https://github.com/pangxieju/kite-ui/issues) 提出（首期差异的二期跟进项见 issue #17–#22）。
 

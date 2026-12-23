@@ -11,6 +11,7 @@ const rightShow = ref(false);
 const plainShow = ref(false);
 const lockedShow = ref(false);
 const immediateShow = ref(false);
+const closeableShow = ref(false);
 const events = ref("");
 
 function open(position: KtPopupPosition): void {
@@ -55,6 +56,18 @@ function logEvent(name: string): void {
         <view class="demo-item"><kt-button @click="immediateShow = true">{{ t('ui.162') }}</kt-button></view>
       </view>
       <text class="demo-note">{{ t('ui.035') }}{{ events === "" ? t('ui.012') : events }}</text>
+    </demo-block>
+
+    <demo-block title-key="block.popup.closeable.title" desc-key="block.popup.closeable.desc" block-id="closeable">
+      <view class="demo-row">
+        <view class="demo-item"><kt-button @click="closeableShow = true">{{ t('ui.224') }}</kt-button></view>
+      </view>
+      <kt-popup v-model:show="closeableShow" position="center" :round="true" closeable @close="logEvent('closeable close')">
+        <view class="popup-panel">
+          <text class="popup-panel-title">{{ t('ui.224') }}</text>
+          <text class="demo-note">{{ t('ui.225') }}</text>
+        </view>
+      </kt-popup>
     </demo-block>
 
     <kt-popup v-model:show="centerShow" position="center" @open="logEvent('center open')" @closed="logEvent('center closed')">

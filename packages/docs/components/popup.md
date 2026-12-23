@@ -114,6 +114,20 @@ duration 单位秒，0 为立即显隐。
 
 </KtDemo>
 
+### 可关闭 {#demo-closeable}
+
+closeable 在右上角显示 22px 关闭图标，点击触发 close 并关闭弹层。
+
+<KtDemo title="可关闭" route="popup" group="popup" block="closeable">
+
+```vue
+<kt-popup v-model:show="show" position="center" :round="true" closeable @close="onClose">
+  <view>可关闭弹层</view>
+</kt-popup>
+```
+
+</KtDemo>
+
 非 H5 端（Android / iOS / HarmonyOS next / 微信小程序）不提供浏览器实时预览，真机截图与验收结论待五端验收后回填。
 
 ## API {#api}
@@ -127,6 +141,8 @@ duration 单位秒，0 为立即显隐。
 | `round`                  | 面板圆角，默认 false                                        | `boolean`         | `false`    |
 | `overlay`                | 是否渲染遮罩，默认 true                                     | `boolean`         | `true`     |
 | `close-on-click-overlay` | 点击遮罩是否关闭，默认 true                                 | `boolean`         | `true`     |
+| `closeable`              | 右上角是否显示关闭图标，默认 false                          | `boolean`         | `false`    |
+| `close-icon`             | 关闭图标名称（内置图标集），默认 close                      | `string`          | `'close'`  |
 | `duration`               | 动效时长（秒），0 为立即显隐，默认 0.3                      | `number`          | `0.3`      |
 | `overlay-style`          | 遮罩自定义样式（如背景色），默认使用 --kt-overlay-color     | `string`          | `''`       |
 
@@ -191,7 +207,9 @@ duration 单位秒，0 为立即显隐。
 
 首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-本组件与 Vant 4 的差异均在首期通用差异清单内，详见 [与 Vant 4 的 API 差异](/guide/api-differences)。
+| #   | 说明                                                                                            |
+| --- | ----------------------------------------------------------------------------------------------- |
+| #12 | Popup 关闭图标位置固定右上角，不提供 close-icon-position（closeable / close-icon 与 Vant 一致） |
 
 ## 相关 {#related}
 

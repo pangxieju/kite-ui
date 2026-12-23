@@ -66,6 +66,7 @@
   --kt-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
   --kt-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
   --kt-gray-7: #646566;
+  --kt-gray-6: #969799;
   --kt-line-height-xs: 14px;
   --kt-line-height-sm: 18px;
   --kt-line-height-md: 20px;
@@ -142,6 +143,7 @@
   --kt-shadow-sm: none;
   --kt-shadow-md: none;
   --kt-gray-7: #646566;
+  --kt-gray-6: #969799;
   --kt-line-height-xs: 14px;
   --kt-line-height-sm: 18px;
   --kt-line-height-md: 20px;
