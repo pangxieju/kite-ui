@@ -315,6 +315,7 @@ body {
 
 /* ---------- Home (§9 intro card) ---------- */
 .VPHome .VPHero {
+  margin-top: 0;
   padding: 0;
 }
 
@@ -346,6 +347,7 @@ body {
 .VPHome .VPHero .image-container {
   width: 72px;
   height: 72px;
+  transform: none;
 }
 
 .VPHome .VPHero .image-bg {
@@ -856,6 +858,10 @@ body {
 /* legacy .kt-phone--fit removed in favour of JS scale prop */
 
 @media (max-width: 767px) {
+  .VPDoc.VPDoc {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
   .kt-preview-modal {
     align-items: flex-end;
     padding: 0;
