@@ -208,17 +208,20 @@ export const KITE_COMPONENTS = [
     zh: "文本",
     tags: ["<kt-text>"],
     category: "display",
-    summary: "语义色与字重的文本呈现组件，支持字号档位与单行省略。",
+    summary: "语义色与字重的文本呈现组件，支持字号档位、单行/多行省略（rows=2/3）。",
     apiTypes: ["kt-text/types.ts"],
     example: `<kt-text type="secondary" text="次要文本" />
 <kt-text type="strong" size="xl" text="强调标题" />
-<kt-text ellipsis text="很长很长的一段单行省略文本" />`,
+<kt-text ellipsis text="很长很长的一段单行省略文本" />
+<kt-text ellipsis :rows="2" text="很长很长的一段两行省略文本" />`,
     events: [],
     slots: [["default", "文本内容（优先于 text 属性）"]],
     methods: [],
     cssVars: [],
     demoPage: "/pages/display/index",
-    compatNotes: { 全部: "首期仅单行省略，多行按原样换行；italic 斜体待真机验证" },
+    compatNotes: {
+      全部: "多行省略依赖文本 max-lines 原生属性；不生效端降级为单行省略（B 级）；italic 斜体待真机验证",
+    },
   },
   {
     id: "divider",
@@ -820,7 +823,12 @@ export const KITE_COMPONENT_MAP = Object.fromEntries(KITE_COMPONENTS.map((c) => 
 // 首期与 Vant 4 的 API 差异（条目号见 packages/components/README.md「与 Vant 4 的 API 差异（首期）」）。
 export const KITE_DIFFS = {
   space: [{ no: 8, text: "使用 CSS gap，App 蒸汽模式需 HBuilderX >= 5.33 基线；低版本间距为 0" }],
-  text: [{ no: 9, text: "仅单行 ellipsis；多行按原样换行不截断；type 为单值枚举" }],
+  text: [
+    {
+      no: 9,
+      text: "支持单行 ellipsis 与 rows>1 多行省略（原生 max-lines）；不支持端降级单行；type 为单值枚举",
+    },
+  ],
   empty: [
     { no: 10, text: "默认自绘 120×120 亮/暗插画，按主题切图不用 CSS filter；image/#image 可替换" },
   ],

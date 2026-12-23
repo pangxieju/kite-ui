@@ -10,6 +10,7 @@ const props = withDefaults(defineProps<KtTextProps>(), {
   type: 'default',
   size: 'md',
   ellipsis: false,
+  rows: 1,
   text: '',
   customClass: '',
   customStyle: ''
@@ -26,9 +27,20 @@ const SIZE_TOKENS: Record<string, string> = {
   display: 'var(--kt-font-size-display)'
 }
 
+const normalizedRows = computed((): number => {
+  const raw = props.rows
+  if (typeof raw != 'number' || isNaN(raw) || raw < 1) return 1
+  return Math.max(1, Math.floor(raw))
+})
+
+const isSingleLineEllipsis = computed((): boolean => props.ellipsis && normalizedRows.value <= 1)
+
+const isMultiLineEllipsis = computed((): boolean => props.ellipsis && normalizedRows.value > 1)
+
 const rootClass = computed((): string[] => {
   const list: string[] = ['kt-text--' + props.type]
-  if (props.ellipsis) list.push('kt-text--ellipsis')
+  if (isSingleLineEllipsis.value) list.push('kt-text--ellipsis')
+  if (isMultiLineEllipsis.value) list.push('kt-text--ellipsis-multiline')
   if (props.customClass != '') list.push(props.customClass)
   return list
 })
@@ -49,7 +61,12 @@ const rootStyle = computed((): string => {
 </script>
 
 <template>
-  <text class="kt-text" :class="rootClass" :style="rootStyle"><slot>{{ text }}</slot></text>
+  <text
+    class="kt-text"
+    :class="rootClass"
+    :style="rootStyle"
+    :max-lines="ellipsis && rows > 1 ? Math.max(1, Math.floor(rows)) : -1"
+  ><slot>{{ text }}</slot></text>
 </template>
 
 <style>
@@ -103,5 +120,11 @@ const rootStyle = computed((): string => {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+  }
+
+  .kt-text--ellipsis-multiline {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: var(--kt-line-height-md);
   }
 </style>

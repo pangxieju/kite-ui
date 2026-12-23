@@ -355,8 +355,20 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       d(
         "text-clamp",
         "单行省略",
-        "ellipsis 单行省略；多行按原样换行不截断。",
+        "ellipsis + rows 默认 1：单行省略。",
         `<kt-text ellipsis text="这是一段很长很长很长很长很长很长的文本，用于验证单行省略号效果" />`,
+      ),
+      d(
+        "text-clamp-2",
+        "两行省略",
+        "ellipsis + rows=2；超过两行显示省略号（不支持 max-lines 的端降级单行）。",
+        `<kt-text ellipsis :rows="2" text="两行省略：这是一段很长很长很长很长很长很长很长很长很长的文本，用于验证两行省略号效果" />`,
+      ),
+      d(
+        "text-clamp-3",
+        "三行省略",
+        "ellipsis + rows=3；超过三行显示省略号（不支持 max-lines 的端降级单行）。",
+        `<kt-text ellipsis :rows="3" text="三行省略：这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证三行省略号效果" />`,
       ),
       d(
         "text-disabled",

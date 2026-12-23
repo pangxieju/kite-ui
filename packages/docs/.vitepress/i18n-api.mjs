@@ -62,7 +62,8 @@ export const PROP_ZH = {
   "text.type":
     "语义色/字重：default / primary / success / warning / danger / secondary / plain / disabled / strong / italic，默认 default",
   "text.size": "字号档位（xs~display）或数字 px，默认 md（14px）",
-  "text.ellipsis": "单行省略（首期不支持多行 line-clamp）",
+  "text.ellipsis": "单行省略（默认）；配合 rows>1 可多行省略",
+  "text.rows": "省略行数；ellipsis=true 时生效，默认 1；非法值归一为 1",
   "text.text": "文本内容（默认插槽的替代写法）",
 
   "divider.vertical": "竖向分割线（1px 宽、1em 高、左右 8px 间距），默认 false",
@@ -301,8 +302,8 @@ export const FAQ_ZH = {
   ],
   text: [
     [
-      "`kt-text` 支持多行 line-clamp 吗？",
-      "不支持。首期仅单行 `ellipsis`，多行文本按原样换行（Vant TextEllipsis 在 Kite 中没有直接对应组件）。",
+      "`kt-text` 支持多行省略吗？",
+      '支持。设置 `ellipsis` 并传入 `rows`（如 `:rows="2"`）即可按行省略；若某端/设备不支持原生 `max-lines`，会降级为单行省略（B 级差异），不会完整展开全部文本。',
     ],
   ],
   image: [
@@ -404,7 +405,7 @@ export const VANT_DIFF_ZH = {
   6: "Sticky 基于 `position: sticky`，不支持端降级普通流式（B 级）",
   7: "Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接；square 固定 1:1，窄列宽下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案",
   8: "Space 间距用 flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33",
-  9: "Typography 省略仅单行 `ellipsis`；多行按原样换行；`type` 为单值枚举",
+  9: "Typography 支持单行 `ellipsis` 与 `rows>1` 多行省略（原生 `max-lines`）；不支持端降级为单行省略（B 级）；`type` 为单值枚举",
   10: "Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）",
   11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
   12: "Popup 关闭图标位置固定右上角，不提供 close-icon-position（closeable / close-icon 与 Vant 一致）",
@@ -423,7 +424,7 @@ export const VANT_DIFF_EN = {
   6: "Sticky uses `position: sticky`; unsupported platforms degrade to normal flow (B level)",
   7: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths (same as Vant) — prefer icon-only or a shorter label",
   8: "Space uses flex + CSS `gap`; App steam mode requires HBuilderX >= 5.33",
-  9: "Typography supports single-line `ellipsis` only; multiple lines wrap as-is; `type` is a single value",
+  9: "Typography supports single-line `ellipsis` and rows>1 multi-line ellipsis via native `max-lines`; unsupported platforms degrade to single-line (B level); `type` is a single value",
   10: "Empty ships a 120×120 illustration that switches light/dark assets with the theme (no CSS filter)",
   11: "No swipeable / animated gesture switching for Tabs in phase 1",
   12: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon match Vant)",

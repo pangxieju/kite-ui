@@ -194,7 +194,15 @@ export const DEMO_EN = {
   "text.text-sizes": { title: "Sizes", desc: "xs..display scale or a numeric px value." },
   "text.text-clamp": {
     title: "Single-line ellipsis",
-    desc: "`ellipsis` truncates one line; multiple lines wrap as-is.",
+    desc: "`ellipsis` with rows=1 (default): single-line ellipsis.",
+  },
+  "text.text-clamp-2": {
+    title: "Two-line ellipsis",
+    desc: "`ellipsis` + rows=2 truncates after two lines (degrades to single-line where max-lines is unsupported).",
+  },
+  "text.text-clamp-3": {
+    title: "Three-line ellipsis",
+    desc: "`ellipsis` + rows=3 truncates after three lines (degrades to single-line where max-lines is unsupported).",
   },
   "text.text-disabled": { title: "Disabled", desc: "`type=disabled` uses --kt-text-color-4." },
   "divider.divider-basic": {
@@ -535,19 +543,25 @@ export const COMPONENT_EN = {
     diff: [],
   },
   text: {
-    summary: "Text component with semantic colors, weights, size scale and single-line ellipsis.",
+    summary:
+      "Text component with semantic colors, weights, size scale and single/multi-line ellipsis.",
     events: [],
     slots: [["default", "Text content (takes precedence over the text prop)"]],
     methods: [],
     cssVars: [],
     compat: {
-      all: "Only single-line ellipsis in phase 1; multiple lines wrap as-is; italic needs device verification.",
+      all: "Multi-line ellipsis relies on the native text max-lines attribute; platforms where it is unavailable degrade to single-line ellipsis (B level); italic needs device verification.",
     },
-    diff: [],
+    diff: [
+      {
+        no: 9,
+        text: "Supports single-line `ellipsis` and rows>1 multi-line ellipsis via native `max-lines`; unsupported platforms degrade to single-line (B level); `type` is a single value.",
+      },
+    ],
     faq: [
       [
-        "Does `kt-text` support multi-line line-clamp?",
-        "No. Phase 1 only supports single-line `ellipsis`; multi-line text wraps as-is (Vant TextEllipsis has no direct Kite equivalent).",
+        "Does `kt-text` support multi-line ellipsis?",
+        'Yes. Set `ellipsis` with `rows` (e.g. `:rows="2"`). If a platform/device does not support native `max-lines`, it degrades to single-line ellipsis (B-level difference) and never expands the full text.',
       ],
     ],
   },

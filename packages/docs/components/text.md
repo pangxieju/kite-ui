@@ -5,7 +5,7 @@ demoGroup: text
 
 # Typography Text 文本
 
-语义色与字重的文本呈现组件，支持字号档位与单行省略。
+语义色与字重的文本呈现组件，支持字号档位、单行/多行省略（rows=2/3）。
 
 标签：`<kt-text>` · 分组：展示组件
 
@@ -51,6 +51,7 @@ pnpm add @kite-ui/uni
 <kt-text type="secondary" text="次要文本" />
 <kt-text type="strong" size="xl" text="强调标题" />
 <kt-text ellipsis text="很长很长的一段单行省略文本" />
+<kt-text ellipsis :rows="2" text="很长很长的一段两行省略文本" />
 ```
 
 ## 代码演示 {#demos}
@@ -86,12 +87,44 @@ xs~display 档位或数字 px。
 
 ### 单行省略 {#demo-text-clamp}
 
-ellipsis 单行省略；多行按原样换行不截断。
+ellipsis + rows 默认 1：单行省略。
 
 <KtDemo title="单行省略" route="display" group="text" block="text-clamp">
 
 ```vue
 <kt-text ellipsis text="这是一段很长很长很长很长很长很长的文本，用于验证单行省略号效果" />
+```
+
+</KtDemo>
+
+### 两行省略 {#demo-text-clamp-2}
+
+ellipsis + rows=2；超过两行显示省略号（不支持 max-lines 的端降级单行）。
+
+<KtDemo title="两行省略" route="display" group="text" block="text-clamp-2">
+
+```vue
+<kt-text
+  ellipsis
+  :rows="2"
+  text="两行省略：这是一段很长很长很长很长很长很长很长很长很长的文本，用于验证两行省略号效果"
+/>
+```
+
+</KtDemo>
+
+### 三行省略 {#demo-text-clamp-3}
+
+ellipsis + rows=3；超过三行显示省略号（不支持 max-lines 的端降级单行）。
+
+<KtDemo title="三行省略" route="display" group="text" block="text-clamp-3">
+
+```vue
+<kt-text
+  ellipsis
+  :rows="3"
+  text="三行省略：这是一段很长很长很长很长很长很长很长很长很长很长很长很长很长的文本，用于验证三行省略号效果"
+/>
 ```
 
 </KtDemo>
@@ -118,7 +151,8 @@ type=disabled 使用 --kt-text-color-4。
 | ---------- | -------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------- |
 | `type`     | 语义色/字重：default / primary / success / warning / danger / secondary / plain / disabled / strong / italic，默认 default | `KtTextType` | `'default'` |
 | `size`     | 字号档位（xs~display）或数字 px，默认 md（14px）                                                                           | `KtTextSize` | `'md'`      |
-| `ellipsis` | 单行省略（首期不支持多行 line-clamp）                                                                                      | `boolean`    | `false`     |
+| `ellipsis` | 单行省略（默认）；配合 rows&gt;1 可多行省略                                                                                | `boolean`    | `false`     |
+| `rows`     | 省略行数；ellipsis=true 时生效，默认 1；非法值归一为 1                                                                     | `number`     | `1`         |
 | `text`     | 文本内容（默认插槽的替代写法）                                                                                             | `string`     | `''`        |
 
 所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
@@ -157,13 +191,13 @@ _None_
 
 状态唯一来源为 `packages/components/COMPATIBILITY.md`；真机验收前统一标记「代码已实现，待真机验收」，不得写“已通过”。
 
-| 端             | 状态                   | 差异 / 说明                                           |
-| -------------- | ---------------------- | ----------------------------------------------------- |
-| Android        | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
-| iOS            | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
-| HarmonyOS next | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
-| Web / H5       | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
-| 微信小程序     | 代码已实现，待真机验收 | 首期仅单行省略，多行按原样换行；italic 斜体待真机验证 |
+| 端             | 状态                   | 差异 / 说明                                                                                |
+| -------------- | ---------------------- | ------------------------------------------------------------------------------------------ |
+| Android        | 代码已实现，待真机验收 | 多行省略依赖文本 max-lines 原生属性；不生效端降级为单行省略（B 级）；italic 斜体待真机验证 |
+| iOS            | 代码已实现，待真机验收 | 多行省略依赖文本 max-lines 原生属性；不生效端降级为单行省略（B 级）；italic 斜体待真机验证 |
+| HarmonyOS next | 代码已实现，待真机验收 | 多行省略依赖文本 max-lines 原生属性；不生效端降级为单行省略（B 级）；italic 斜体待真机验证 |
+| Web / H5       | 代码已实现，待真机验收 | 多行省略依赖文本 max-lines 原生属性；不生效端降级为单行省略（B 级）；italic 斜体待真机验证 |
+| 微信小程序     | 代码已实现，待真机验收 | 多行省略依赖文本 max-lines 原生属性；不生效端降级为单行省略（B 级）；italic 斜体待真机验证 |
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
@@ -171,15 +205,15 @@ _None_
 
 首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
 
-| #   | 说明                                                                |
-| --- | ------------------------------------------------------------------- |
-| #9  | Typography 省略仅单行 `ellipsis`；多行按原样换行；`type` 为单值枚举 |
+| #   | 说明                                                                                                                          |
+| --- | ----------------------------------------------------------------------------------------------------------------------------- |
+| #9  | Typography 支持单行 `ellipsis` 与 `rows&gt;1` 多行省略（原生 `max-lines`）；不支持端降级为单行省略（B 级）；`type` 为单值枚举 |
 
 ## 常见问题 {#faq}
 
-### `kt-text` 支持多行 line-clamp 吗？ {#faq-1}
+### `kt-text` 支持多行省略吗？ {#faq-1}
 
-不支持。首期仅单行 `ellipsis`，多行文本按原样换行（Vant TextEllipsis 在 Kite 中没有直接对应组件）。
+支持。设置 `ellipsis` 并传入 `rows`（如 `:rows="2"`）即可按行省略；若某端/设备不支持原生 `max-lines`，会降级为单行省略（B 级差异），不会完整展开全部文本。
 
 ## 相关 {#related}
 

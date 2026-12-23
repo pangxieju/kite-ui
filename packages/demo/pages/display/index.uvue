@@ -44,6 +44,14 @@ function onTagClose(): void {
       <kt-text ellipsis :text="t('ui.077')" />
     </demo-block>
 
+    <demo-block title-key="block.display.text-clamp-2.title" desc-key="block.display.text-clamp-2.desc" block-id="text-clamp-2" group="text">
+      <kt-text ellipsis :rows="2" :text="t('ui.269')" />
+    </demo-block>
+
+    <demo-block title-key="block.display.text-clamp-3.title" desc-key="block.display.text-clamp-3.desc" block-id="text-clamp-3" group="text">
+      <kt-text ellipsis :rows="3" :text="t('ui.270')" />
+    </demo-block>
+
     <demo-block title-key="block.display.text-disabled.title" desc-key="block.display.text-disabled.desc" block-id="text-disabled" group="text">
       <kt-text type="disabled" :text="t('ui.078')" />
     </demo-block>

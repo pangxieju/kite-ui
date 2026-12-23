@@ -17,8 +17,10 @@ export interface KtTextProps {
   type?: KtTextType
   /** Size token bucket (xs..display) or a number in px. Default "md" (14px). */
   size?: KtTextSize
-  /** Single-line ellipsis. Multi-line line-clamp is not supported in v1. */
+  /** Single-line ellipsis by default. When true and rows > 1, truncate after rows lines. */
   ellipsis?: boolean
+  /** Number of lines before the ellipsis when ellipsis is true. Default 1. Invalid values fall back to 1. */
+  rows?: number
   /** Text content (alternative to the default slot). */
   text?: string
   customClass?: string
