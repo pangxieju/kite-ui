@@ -131,12 +131,27 @@ pnpm docs:build       # 构建文档站（prebuild 先生成 token 产物）
 pnpm format:check     # Prettier 格式检查
 pnpm lint             # Prettier + ESLint
 pnpm sync:demo        # 同步 uni_modules/kite-ui -> packages/demo/uni_modules/kite-ui
+pnpm demo:build:h5        # 构建 demo H5（需先设置 KITE_DEMO_APPID，见下文）
+pnpm demo:build:mp-weixin # 构建 demo 微信小程序（需 KITE_DEMO_APPID）
 pnpm build:npm        # 校验 @kite-ui/uni 包清单并执行 npm pack --dry-run
 pnpm tokens:build     # tokens.json -> theme/vars.scss + theme/tokens.ts + docs kt-tokens.css
 pnpm changeset        # 添加变更记录
 ```
 
 CI 实测结论（哪些能自动跑、哪些必须本地 HBuilderX）见 [`docs/architecture/ci.md`](./docs/architecture/ci.md)。
+
+### Demo 构建（HBuilderX）
+
+`packages/demo` 的 H5 / mp-weixin 产物可用可复现脚本构建，无需手改 manifest：
+
+```bash
+pnpm sync:demo
+# 用你本人的 DCloud appid 设置环境变量（切勿提交个人 appid）
+KITE_DEMO_APPID=__UNI__4495495 pnpm demo:build:h5
+KITE_DEMO_APPID=__UNI__4495495 pnpm demo:build:mp-weixin
+```
+
+`scripts/build-demo.mjs` 会临时把 `packages/demo/manifest.json` 的根级 `appid` 换成 `KITE_DEMO_APPID`，构建后（无论成功/失败/中断）自动还原并校验 `git diff` 为空；H5 基路径 `/kite-ui/playground/`；`mp-weixin.appid=touristappid` 仅影响运行/预览不影响编译。要求 HBuilderX ≥5.33（Windows 默认 `C:\Program Files\HBuilderX\cli.exe`，可用 env `HBUILDERX_CLI` 覆盖；Windows 需足够权限/UAC，且 HBuilderX 已启动）。
 
 ## 贡献
 
