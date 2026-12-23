@@ -28,3 +28,6 @@ packages/docs/.vitepress/theme/kt-tokens.css
 
 # version-control
 .git/
+
+# QA case data (machine-readable, not prettier-formatted)
+docs/qa/*.csv
