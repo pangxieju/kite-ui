@@ -39,6 +39,21 @@ const PLATFORM_STATUS = {
   en: "Implemented, pending device acceptance",
 };
 
+// Web/H5 is the only platform accepted so far (build 87fcdb4, 2026-12-23).
+// Other platforms remain "implemented, pending device acceptance".
+const WEB_H5_STATUS = {
+  zh: "已验收 A（87fcdb4）",
+  en: "Accepted A (87fcdb4)",
+};
+const WEB_H5_STATUS_SPACE = {
+  zh: "已验收 B（87fcdb4；P2 已知差异）",
+  en: "Accepted B (87fcdb4; P2 known difference)",
+};
+const WEB_H5_P2_NOTE = {
+  zh: "P2 已知差异：容器 computed=flex（源码 CSS 为 inline-flex，父 flex 块化，H5 视觉等价，历史遗留，待跟进）；",
+  en: "P2 known difference: container computes to flex (source CSS is inline-flex; parent flex block-sifies it; visually equivalent on H5; historical, tracked); ",
+};
+
 /** Parse every `export interface Kt*Props { ... }` in a types file. */
 function extractProps(typeFile) {
   const src = fs.readFileSync(typeFile, "utf8");
@@ -392,11 +407,19 @@ function buildPage(comp, lang) {
   lines.push(
     table(
       [T.platform, T.status, T.notes],
-      platforms.map((platform) => [
-        platform,
-        PLATFORM_STATUS[lang],
-        notes[platform] || allNote || "—",
-      ]),
+      platforms.map((platform) => {
+        const isWebH5 = platform === "Web / H5";
+        const status = isWebH5
+          ? comp.id === "space"
+            ? WEB_H5_STATUS_SPACE[lang]
+            : WEB_H5_STATUS[lang]
+          : PLATFORM_STATUS[lang];
+        let note = notes[platform] || allNote || "—";
+        if (isWebH5 && comp.id === "space" && note !== "—") {
+          note = WEB_H5_P2_NOTE[lang] + note;
+        }
+        return [platform, status, note];
+      }),
     ),
   );
   lines.push("");

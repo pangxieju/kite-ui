@@ -33,7 +33,7 @@ export const TEMPLATE_EN = {
   themingLink: "See [Theming](/en/guide/theming) for the complete token table.",
   compatTitle: "Five-platform compatibility {#compatibility}",
   compatIntro:
-    'The single source of truth for status is `packages/components/COMPATIBILITY.md`. Before device acceptance every platform uses the same status label; never write "passed".',
+    'The single source of truth for status is `packages/components/COMPATIBILITY.md`. Web / H5 is accepted against build `87fcdb4` (2026-12-23, Chromium 153 headless 360×900 DPR1, sampling 320/390/520): 16 cases, 15 A + 1 P2, no FAIL (0 P0/P1). Android / iOS / HarmonyOS next / WeChat Mini Program remain "implemented, pending device acceptance" and must not be marked "passed" before device testing.',
   compatLink: "Status definitions and acceptance criteria: [Compatibility](/en/compatibility).",
   diffTitle: "API differences from Vant 4 {#vant-diff}",
   diffIntro:
