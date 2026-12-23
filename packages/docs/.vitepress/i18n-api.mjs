@@ -255,7 +255,7 @@ export const TEMPLATE_ZH = {
   themingLink: "完整变量表见 [主题定制](/guide/theming)。",
   compatTitle: "五端兼容性 {#compatibility}",
   compatIntro:
-    "状态唯一来源为 `packages/components/COMPATIBILITY.md`。Web/H5 已按构建 `06ed65c` 验收（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）：15 项用例 14 A + 1 P2、无 FAIL；Android / iOS / 鸿蒙 next / 微信小程序仍为「代码已实现，待真机验收」，真机验收前不得写“已通过”。",
+    "状态唯一来源为 `packages/components/COMPATIBILITY.md`。Web/H5 已按构建 `87fcdb4` 验收（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）：16 项用例 15 A + 1 P2、无 FAIL（0 P0/0 P1）；Android / iOS / 鸿蒙 next / 微信小程序仍为「代码已实现，待真机验收」，真机验收前不得写“已通过”。",
   compatLink: "级别定义与验收口径见 [兼容性表格](/compatibility)。",
   diffTitle: "与 Vant 4 的 API 差异 {#vant-diff}",
   diffIntro:

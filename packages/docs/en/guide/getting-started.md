@@ -1,6 +1,6 @@
 # Getting Started
 
-This page shows how to use Kite UI in a uni-app X project. The component source of truth is `packages/components/uni_modules/kite-ui`. All 21 phase-1 components (including ConfigProvider) are implemented and pass the static checks; **Web / H5 is accepted against build `06ed65c` (2026-12-23), while Android / iOS / HarmonyOS next / WeChat Mini Program still need device acceptance**, so every page uses the same status label: **implemented, pending device acceptance (documentation verified · device testing pending)**. See the [component overview](/en/components/) and the single status source `packages/components/COMPATIBILITY.md`.
+This page shows how to use Kite UI in a uni-app X project. The component source of truth is `packages/components/uni_modules/kite-ui`. All 21 phase-1 components (including ConfigProvider) are implemented and pass the static checks; **Web / H5 is accepted against build `87fcdb4` (2026-12-23), while Android / iOS / HarmonyOS next / WeChat Mini Program still need device acceptance**, so every page uses the same status label: **implemented, pending device acceptance (documentation verified · device testing pending)**. See the [component overview](/en/components/) and the single status source `packages/components/COMPATIBILITY.md`.
 
 ## Requirements {#requirements}
 

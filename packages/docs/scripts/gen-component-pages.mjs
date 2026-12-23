@@ -39,15 +39,15 @@ const PLATFORM_STATUS = {
   en: "Implemented, pending device acceptance",
 };
 
-// Web/H5 is the only platform accepted so far (build 06ed65c, 2026-12-23).
+// Web/H5 is the only platform accepted so far (build 87fcdb4, 2026-12-23).
 // Other platforms remain "implemented, pending device acceptance".
 const WEB_H5_STATUS = {
-  zh: "已验收 A（06ed65c）",
-  en: "Accepted A (06ed65c)",
+  zh: "已验收 A（87fcdb4）",
+  en: "Accepted A (87fcdb4)",
 };
 const WEB_H5_STATUS_SPACE = {
-  zh: "已验收 B（06ed65c；P2 已知差异）",
-  en: "Accepted B (06ed65c; P2 known difference)",
+  zh: "已验收 B（87fcdb4；P2 已知差异）",
+  en: "Accepted B (87fcdb4; P2 known difference)",
 };
 const WEB_H5_P2_NOTE = {
   zh: "P2 已知差异：容器 computed=flex（源码 CSS 为 inline-flex，父 flex 块化，H5 视觉等价，历史遗留，待跟进）；",

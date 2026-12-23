@@ -186,14 +186,14 @@ _None_
 
 ## 五端兼容性 {#compatibility}
 
-状态唯一来源为 `packages/components/COMPATIBILITY.md`。Web/H5 已按构建 `06ed65c` 验收（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）：15 项用例 14 A + 1 P2、无 FAIL；Android / iOS / 鸿蒙 next / 微信小程序仍为「代码已实现，待真机验收」，真机验收前不得写“已通过”。
+状态唯一来源为 `packages/components/COMPATIBILITY.md`。Web/H5 已按构建 `87fcdb4` 验收（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）：16 项用例 15 A + 1 P2、无 FAIL（0 P0/0 P1）；Android / iOS / 鸿蒙 next / 微信小程序仍为「代码已实现，待真机验收」，真机验收前不得写“已通过”。
 
 | 端             | 状态                   | 差异 / 说明                                                                                                                                                                                                          |
 | -------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Android        | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
 | iOS            | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
 | HarmonyOS next | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
-| Web / H5       | 已验收 A（06ed65c）    | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
+| Web / H5       | 已验收 A（87fcdb4）    | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
 | 微信小程序     | 代码已实现，待真机验收 | square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案 |
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
