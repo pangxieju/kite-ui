@@ -134,6 +134,17 @@ const CODE_EN = {
   一: "1",
   二: "2",
   项: "item",
+  删除: "Delete",
+  滑动单元格: "Swipe cell",
+  左滑显示操作按钮: "Swipe left to reveal actions",
+  左右滑动展开操作: "Swipe either way to reveal actions",
+  拦截示例: "intercept example",
+  打开右侧: "Open right",
+  禁用滑动: "Disabled swipe",
+  下拉刷新: "Pull to refresh",
+  页面滚动: "page scroll",
+  刷新成功: "Refresh success",
+  列表项: "List item",
 };
 
 const ENTRIES = Object.entries(CODE_EN).sort((a, b) => b[0].length - a[0].length);

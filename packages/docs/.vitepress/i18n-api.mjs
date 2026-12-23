@@ -225,6 +225,22 @@ export const PROP_ZH = {
   "action-sheet.safe-area-inset-bottom": "底部安全区内边距，默认 true",
   "action-sheet.duration": "动效时长（秒），默认 0.3",
   "action-sheet.overlay-style": "遮罩自定义样式",
+  "swipe-cell.name": "标识符，通过 open / close / click 载荷回传",
+  "swipe-cell.disabled": "禁用滑动与操作按钮点击，默认 false",
+  "swipe-cell.left-width": "左侧操作面板宽度（px）；未传时异步 createSelectorQuery 测量",
+  "swipe-cell.right-width": "右侧操作面板宽度（px）；未传时异步 createSelectorQuery 测量",
+  "swipe-cell.before-close": "关闭前回调，返回 false（或 resolve false）可阻止关闭",
+  "pull-refresh.model-value": "加载态，支持 v-model；父级置为 false 结束刷新",
+  "pull-refresh.pulling-text": "下拉但未达阈值时展示的文案",
+  "pull-refresh.loosing-text": "越过阈值、可松手刷新时展示的文案",
+  "pull-refresh.loading-text": "刷新中展示的文案",
+  "pull-refresh.success-text": "刷新完成后短暂展示的文案",
+  "pull-refresh.head-height": "头部高度与停留位移（px），默认 50",
+  "pull-refresh.threshold": "触发刷新所需的下拉距离（px），默认 50",
+  "pull-refresh.animation-duration": "回弹动画时长（ms），默认 300",
+  "pull-refresh.success-duration": "success 文案展示时长（ms），默认 500",
+  "pull-refresh.scroll-target": "scroll-view 内使用时滚动容器的选择器；不传则读页面滚动",
+  "pull-refresh.disabled": "禁用下拉，默认 false",
 };
 
 // --- v2 additions: template strings, FAQ and Vant-diff rows (zh) ---
@@ -413,6 +429,8 @@ export const VANT_DIFF_ZH = {
   14: "Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity",
   15: "Notify 函数式 API 需页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index`",
   16: "ActionSheet 复用 `<kt-popup>` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集）而非 `cross`",
+  17: "SwipeCell 不依赖同步 DOM 测量：面板宽度优先 left-width/right-width，未传异步 createSelectorQuery 测量；纵向滚动由方向锁定避让",
+  18: "PullRefresh 通过 selectViewport/scrollOffset 异步读取滚动位置（页面或 scroll-view）；无法读取的端降级为始终允许从顶部下拉",
 };
 
 export const VANT_DIFF_EN = {
@@ -432,6 +450,8 @@ export const VANT_DIFF_EN = {
   14: "Skeleton merges Vant's Title/Avatar/Paragraph/Image subcomponents into one component's props and slots; `row-width` is a single value; animation is opacity only",
   15: "Notify's functional API needs a `<kt-notify></kt-notify>` host mounted on the page; adds `safe-area-inset-top` and an optional `overlay`; no `lock-scroll` / `teleport` / `z-index`",
   16: "ActionSheet reuses `<kt-popup>` for the bottom sheet; no `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`; `close-icon` defaults to `close` (Kite icon set) instead of `cross`",
+  17: "SwipeCell avoids synchronous DOM measurement: action widths use left-width / right-width when provided, otherwise measured asynchronously with createSelectorQuery; vertical scrolling is left to direction locking",
+  18: "PullRefresh reads the scroll offset asynchronously via selectViewport / scrollOffset (page or scroll-view); platforms that cannot report it degrade to always allowing a pull from the top",
 };
 
 export const VANT_DIFF_BY_COMPONENT = {
@@ -449,4 +469,6 @@ export const VANT_DIFF_BY_COMPONENT = {
   skeleton: [14],
   notify: [15],
   "action-sheet": [16],
+  "swipe-cell": [17],
+  "pull-refresh": [18],
 };

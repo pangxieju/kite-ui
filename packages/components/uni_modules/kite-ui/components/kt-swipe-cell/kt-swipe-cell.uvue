@@ -1,0 +1,349 @@
+<script setup lang="ts">
+import { computed, getCurrentInstance, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import type {
+  KtSwipeCellClickPayload,
+  KtSwipeCellOpenPayload,
+  KtSwipeCellPosition,
+  KtSwipeCellProps
+} from './types'
+
+defineOptions({
+  name: 'kt-swipe-cell'
+})
+
+const props = withDefaults(defineProps<KtSwipeCellProps>(), {
+  name: '',
+  disabled: false,
+  leftWidth: 0,
+  rightWidth: 0,
+  beforeClose: undefined,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  open: [payload: KtSwipeCellOpenPayload]
+  close: [payload: KtSwipeCellOpenPayload]
+  click: [payload: KtSwipeCellClickPayload]
+}>()
+
+const instance = getCurrentInstance()
+
+// Current horizontal translation of the content. Negative reveals the right
+// panel, positive reveals the left panel.
+const offset = ref(0)
+// Settled open side: '' (closed) | 'left' | 'right'.
+const openSide = ref('')
+// When true the content animates to its target instead of following the finger.
+const animating = ref(false)
+// Measured / provided action panel widths.
+const leftW = ref(0)
+const rightW = ref(0)
+
+const DAMP = 0.35
+const CLOSE_DURATION = 300
+
+let startX = 0
+let startY = 0
+let startOffset = 0
+// '' (undecided) | 'horizontal' | 'vertical'
+let direction = ''
+let busy = false
+let animTimer: ReturnType<typeof setTimeout> | undefined = undefined
+
+function addUnit(value: number): string {
+  return value + 'px'
+}
+
+function clearAnimTimer(): void {
+  if (animTimer != null) {
+    clearTimeout(animTimer)
+    animTimer = undefined
+  }
+}
+
+function targetFor(side: string): number {
+  if (side == 'left') return leftW.value
+  if (side == 'right') return -rightW.value
+  return 0
+}
+
+function animateTo(value: number, side: string): void {
+  clearAnimTimer()
+  animating.value = true
+  offset.value = value
+  openSide.value = side
+  animTimer = setTimeout(() => {
+    animTimer = undefined
+    animating.value = false
+  }, CLOSE_DURATION)
+}
+
+// Measure the action panels asynchronously. uni-app X forbids synchronous DOM
+// measurement, so this runs after mount (and falls back to explicit widths).
+function measure(): void {
+  if (props.leftWidth > 0) leftW.value = props.leftWidth
+  if (props.rightWidth > 0) rightW.value = props.rightWidth
+  if (props.leftWidth > 0 && props.rightWidth > 0) return
+  try {
+    if (typeof uni == 'undefined' || uni == null) return
+    const query = uni.createSelectorQuery()
+    const scoped = instance != null && instance.proxy != null ? query.in(instance.proxy) : query
+    scoped.select('.kt-swipe-cell__left').boundingClientRect()
+    scoped.select('.kt-swipe-cell__right').boundingClientRect()
+    scoped.exec((res: any) => {
+      const leftRes = res != null ? res[0] : null
+      const rightRes = res != null ? res[1] : null
+      if (props.leftWidth <= 0 && leftRes != null && leftRes.width > 0) leftW.value = leftRes.width
+      if (props.rightWidth <= 0 && rightRes != null && rightRes.width > 0)
+        rightW.value = rightRes.width
+    })
+  } catch (_e) {
+    // Measurement unavailable: rely on explicit left-width / right-width props.
+  }
+}
+
+onMounted(() => {
+  nextTick(() => {
+    measure()
+  })
+})
+
+onUnmounted(() => {
+  clearAnimTimer()
+})
+
+function dampen(value: number, min: number, max: number): number {
+  if (value > max) return max + (value - max) * DAMP
+  if (value < min) return min + (value - min) * DAMP
+  return value
+}
+
+function canDragHorizontal(dx: number): boolean {
+  // Only start a horizontal drag when there is a panel to reveal in that
+  // direction, or a panel is currently open (drag to close).
+  if (openSide.value != '') return true
+  if (dx > 0) return leftW.value > 0
+  if (dx < 0) return rightW.value > 0
+  return false
+}
+
+function onTouchStart(e: any): void {
+  if (props.disabled || busy) return
+  const touch = e != null && e.touches != null ? e.touches[0] : null
+  if (touch == null) return
+  startX = touch.clientX
+  startY = touch.clientY
+  startOffset = offset.value
+  direction = ''
+  clearAnimTimer()
+  animating.value = false
+}
+
+function onTouchMove(e: any): void {
+  if (props.disabled || busy) return
+  const touch = e != null && e.touches != null ? e.touches[0] : null
+  if (touch == null) return
+  const dx = touch.clientX - startX
+  const dy = touch.clientY - startY
+  if (direction == '') {
+    const absX = dx < 0 ? -dx : dx
+    const absY = dy < 0 ? -dy : dy
+    if (absX > 4 && absX > absY && canDragHorizontal(dx)) {
+      direction = 'horizontal'
+    } else if (absY > 4 && absY > absX) {
+      // Vertical gesture: leave it to the page / scroll-view.
+      direction = 'vertical'
+      return
+    } else {
+      return
+    }
+  }
+  if (direction != 'horizontal') return
+  const max = leftW.value
+  const min = -rightW.value
+  offset.value = dampen(startOffset + dx, min, max)
+}
+
+function finishSettle(): void {
+  const current = offset.value
+  let side = ''
+  if (current > leftW.value / 2 && leftW.value > 0) side = 'left'
+  else if (current < -rightW.value / 2 && rightW.value > 0) side = 'right'
+
+  if (side == openSide.value) {
+    animateTo(targetFor(side), side)
+    return
+  }
+  if (side == '') {
+    if (openSide.value != '') {
+      void requestClose(openSide.value as KtSwipeCellPosition)
+    } else {
+      animateTo(0, '')
+    }
+    return
+  }
+  openTo(side as KtSwipeCellPosition)
+}
+
+function onTouchEnd(): void {
+  if (props.disabled || busy) return
+  if (direction != 'horizontal') {
+    direction = ''
+    return
+  }
+  direction = ''
+  finishSettle()
+}
+
+function openTo(side: KtSwipeCellPosition): void {
+  const value = targetFor(side)
+  const already = openSide.value == side && offset.value == value
+  animateTo(value, side)
+  if (!already) emit('open', { position: side, name: props.name })
+}
+
+async function requestClose(side: KtSwipeCellPosition): Promise<void> {
+  if (busy) return
+  const bc = props.beforeClose
+  if (bc != null) {
+    busy = true
+    let allowed = false
+    try {
+      const res = bc(side)
+      allowed = typeof res == 'boolean' ? res : await res
+    } catch (_e) {
+      allowed = false
+    }
+    busy = false
+    if (!allowed) {
+      // Intercepted: spring back open.
+      animateTo(targetFor(side), side)
+      return
+    }
+  }
+  animateTo(0, '')
+  emit('close', { position: side, name: props.name })
+}
+
+function open(position?: KtSwipeCellPosition): void {
+  const side: KtSwipeCellPosition = position != null ? position : 'right'
+  if (side != 'left' && side != 'right') return
+  openTo(side)
+}
+
+function close(): void {
+  if (openSide.value == '') return
+  void requestClose(openSide.value as KtSwipeCellPosition)
+}
+
+defineExpose({
+  open,
+  close
+})
+
+function emitClick(position: KtSwipeCellPosition | 'cell', event: any): void {
+  if (props.disabled) return
+  const payload: KtSwipeCellClickPayload = { position, name: props.name, event }
+  emit('click', payload)
+}
+
+function onLeftClick(event: any): void {
+  emitClick('left', event)
+}
+
+function onRightClick(event: any): void {
+  emitClick('right', event)
+}
+
+function onContentClick(event: any): void {
+  if (props.disabled) return
+  if (openSide.value != '') {
+    // Tapping the body closes an open panel instead of emitting a cell click.
+    close()
+    return
+  }
+  emitClick('cell', event)
+}
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-swipe-cell']
+  if (props.disabled) list.push('kt-swipe-cell--disabled')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const contentStyle = computed((): string => {
+  let style = 'transform: translate3d(' + addUnit(offset.value) + ', 0, 0);'
+  if (animating.value) style += 'transition: transform ' + CLOSE_DURATION + 'ms ease;'
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+</script>
+
+<template>
+  <view
+    class="kt-swipe-cell"
+    :class="rootClass"
+    @touchstart="onTouchStart"
+    @touchmove="onTouchMove"
+    @touchend="onTouchEnd"
+    @touchcancel="onTouchEnd"
+  >
+    <view class="kt-swipe-cell__left" @click="onLeftClick">
+      <slot name="left"></slot>
+    </view>
+    <view class="kt-swipe-cell__right" @click="onRightClick">
+      <slot name="right"></slot>
+    </view>
+    <view class="kt-swipe-cell__content" :style="contentStyle" @click="onContentClick">
+      <slot></slot>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-swipe-cell {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--kt-background-2);
+  }
+
+  .kt-swipe-cell--disabled {
+    opacity: var(--kt-disabled-opacity);
+  }
+
+  .kt-swipe-cell__left {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    z-index: 0;
+  }
+
+  .kt-swipe-cell__right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    z-index: 0;
+  }
+
+  .kt-swipe-cell__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--kt-background-2);
+    transition-property: transform;
+    transition-timing-function: ease;
+  }
+</style>

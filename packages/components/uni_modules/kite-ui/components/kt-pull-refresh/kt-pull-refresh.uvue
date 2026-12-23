@@ -1,0 +1,310 @@
+<script setup lang="ts">
+import { computed, onUnmounted, ref, watch } from 'vue'
+import KtLoading from '../kt-loading/kt-loading.uvue'
+import type { KtPullRefreshProps, KtPullRefreshStatus } from './types'
+
+defineOptions({
+  name: 'kt-pull-refresh'
+})
+
+const props = withDefaults(defineProps<KtPullRefreshProps>(), {
+  modelValue: false,
+  pullingText: '下拉即可刷新...',
+  loosingText: '释放即可刷新...',
+  loadingText: '加载中...',
+  successText: '刷新成功',
+  headHeight: 50,
+  threshold: 50,
+  animationDuration: 300,
+  successDuration: 500,
+  scrollTarget: '',
+  disabled: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [value: boolean]
+  refresh: []
+  success: []
+}>()
+
+const status = ref<KtPullRefreshStatus>('normal')
+const distance = ref(0)
+const animating = ref(false)
+
+// Whether the scroll container is at the top when the gesture starts. Measured
+// asynchronously (uni-app X forbids synchronous DOM measurement); defaults to
+// true so pulling still works if the platform cannot report a scroll offset.
+let atTop = true
+let startX = 0
+let startY = 0
+let dragging = false
+let successTimer: ReturnType<typeof setTimeout> | undefined = undefined
+let settleTimer: ReturnType<typeof setTimeout> | undefined = undefined
+
+const DAMP = 0.3
+
+function clearTimers(): void {
+  if (successTimer != null) {
+    clearTimeout(successTimer)
+    successTimer = undefined
+  }
+  if (settleTimer != null) {
+    clearTimeout(settleTimer)
+    settleTimer = undefined
+  }
+}
+
+onUnmounted(() => {
+  clearTimers()
+})
+
+function checkAtTop(): void {
+  try {
+    if (typeof uni == 'undefined' || uni == null) {
+      atTop = true
+      return
+    }
+    // A scroll-view lives outside this component, so query it globally by selector.
+    // The page (viewport) scroll offset is read the same way.
+    if (props.scrollTarget != '') {
+      uni
+        .createSelectorQuery()
+        .select(props.scrollTarget)
+        .scrollOffset((res: any) => {
+          if (res != null) atTop = !(res.scrollTop > 0)
+        })
+        .exec()
+    } else {
+      uni
+        .createSelectorQuery()
+        .selectViewport()
+        .scrollOffset((res: any) => {
+          if (res != null) atTop = !(res.scrollTop > 0)
+        })
+        .exec()
+    }
+  } catch (_e) {
+    // Measurement unavailable: assume top so pull-to-refresh still works.
+    atTop = true
+  }
+}
+
+const busy = computed((): boolean => status.value == 'loading' || status.value == 'success')
+
+const statusText = computed((): string => {
+  if (status.value == 'pulling') return props.pullingText
+  if (status.value == 'loosing') return props.loosingText
+  if (status.value == 'loading') return props.loadingText
+  if (status.value == 'success') return props.successText
+  return ''
+})
+
+const trackStyle = computed((): string => {
+  let style = 'transform: translate3d(0, ' + distance.value + 'px, 0);'
+  if (animating.value) {
+    style +=
+      'transition: transform ' +
+      props.animationDuration +
+      'ms cubic-bezier(0.2, 0, 0.2, 1);'
+  }
+  if (props.customStyle != '') style += props.customStyle
+  return style
+})
+
+const headStyle = computed((): string => 'height: ' + props.headHeight + 'px;')
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-pull-refresh']
+  if (props.disabled) list.push('kt-pull-refresh--disabled')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+function onTouchStart(e: any): void {
+  if (props.disabled || busy.value) return
+  const touch = e != null && e.touches != null ? e.touches[0] : null
+  if (touch == null) return
+  startX = touch.clientX
+  startY = touch.clientY
+  dragging = true
+  clearTimers()
+  checkAtTop()
+}
+
+function onTouchMove(e: any): void {
+  if (props.disabled || busy.value || !dragging) return
+  const touch = e != null && e.touches != null ? e.touches[0] : null
+  if (touch == null) return
+  const dy = touch.clientY - startY
+  const dx = touch.clientX - startX
+  if (dy <= 0) {
+    // Upward gesture: cancel any pull and let the page scroll.
+    if (distance.value != 0) {
+      animating.value = false
+      distance.value = 0
+      status.value = 'normal'
+    }
+    return
+  }
+  if (!atTop) return
+  const absX = dx < 0 ? -dx : dx
+  const absY = dy < 0 ? -dy : dy
+  if (absX > absY) return // Horizontal gesture: ignore.
+  const max = props.threshold
+  const next = dy <= max ? dy : max + (dy - max) * DAMP
+  animating.value = false
+  distance.value = next
+  status.value = next >= max ? 'loosing' : 'pulling'
+}
+
+function triggerRefresh(): void {
+  clearTimers()
+  animating.value = true
+  status.value = 'loading'
+  distance.value = props.headHeight
+  emit('update:modelValue', true)
+  emit('refresh')
+}
+
+function playSuccess(): void {
+  clearTimers()
+  animating.value = true
+  status.value = 'success'
+  distance.value = props.headHeight
+  successTimer = setTimeout(() => {
+    successTimer = undefined
+    animating.value = true
+    distance.value = 0
+    settleTimer = setTimeout(() => {
+      settleTimer = undefined
+      animating.value = false
+      status.value = 'normal'
+      emit('success')
+    }, props.animationDuration)
+  }, props.successDuration)
+}
+
+function resetToNormal(): void {
+  clearTimers()
+  animating.value = true
+  distance.value = 0
+  status.value = 'normal'
+  settleTimer = setTimeout(() => {
+    settleTimer = undefined
+    animating.value = false
+  }, props.animationDuration)
+}
+
+function onTouchEnd(): void {
+  if (props.disabled || !dragging) return
+  dragging = false
+  if (busy.value) return
+  if (status.value == 'loosing') {
+    triggerRefresh()
+  } else {
+    resetToNormal()
+  }
+}
+
+watch(
+  () => props.modelValue,
+  (value: boolean) => {
+    if (value) {
+      // External controller started a refresh.
+      if (status.value != 'loading' && status.value != 'success') {
+        animating.value = true
+        status.value = 'loading'
+        distance.value = props.headHeight
+      }
+    } else if (status.value == 'loading') {
+      // Parent finished loading: show the success state, then rebound.
+      playSuccess()
+    }
+  }
+)
+
+function refresh(): void {
+  if (busy.value || props.disabled) return
+  triggerRefresh()
+}
+
+defineExpose({
+  refresh
+})
+</script>
+
+<template>
+  <view
+    class="kt-pull-refresh"
+    :class="rootClass"
+    @touchstart="onTouchStart"
+    @touchmove="onTouchMove"
+    @touchend="onTouchEnd"
+    @touchcancel="onTouchEnd"
+  >
+    <view class="kt-pull-refresh__track" :style="trackStyle">
+      <view class="kt-pull-refresh__head" :style="headStyle">
+        <slot name="head">
+          <kt-loading
+            v-if="status === 'loading'"
+            type="circular"
+            :size="16"
+            text=""
+            class="kt-pull-refresh__spinner"
+          />
+          <text v-if="statusText !== ''" class="kt-pull-refresh__text">{{ statusText }}</text>
+        </slot>
+      </view>
+      <view class="kt-pull-refresh__content">
+        <slot></slot>
+      </view>
+    </view>
+  </view>
+</template>
+
+<style>
+  .kt-pull-refresh {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    --kt-pull-refresh-head-font-size: var(--kt-font-size-sm);
+    --kt-pull-refresh-head-text-color: var(--kt-gray-6);
+  }
+
+  .kt-pull-refresh--disabled {
+    opacity: var(--kt-disabled-opacity);
+  }
+
+  .kt-pull-refresh__track {
+    position: relative;
+  }
+
+  .kt-pull-refresh__head {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-100%);
+    color: var(--kt-pull-refresh-head-text-color);
+  }
+
+  .kt-pull-refresh__text {
+    font-size: var(--kt-pull-refresh-head-font-size);
+    line-height: var(--kt-line-height-sm);
+    color: var(--kt-pull-refresh-head-text-color);
+  }
+
+  .kt-pull-refresh__spinner {
+    margin-right: 6px;
+  }
+
+  .kt-pull-refresh__content {
+    width: 100%;
+  }
+</style>

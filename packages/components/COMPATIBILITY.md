@@ -2,7 +2,7 @@
 
 配套文档：`docs/compatibility/acceptance.md`（验收流程与记录表）、`packages/docs/compatibility.md`（文档站兼容性矩阵）、`packages/components/README.md`「与 Vant 4 的 API 差异（首期）」。
 
-当前状态：首期 20 个组件代码已全部实现；`pnpm check:components` 81 源文件 0 错；demo 的微信小程序编译已通过（HBuilderX 5.39，2026-12）。**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（16 项 15 A + 1 P2、无 FAIL，0 P0/0 P1）**；**Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**，这些端在文档矩阵统一写「待真机验证（代码已实现）」，不得写「已通过」。H5 验收的基线、机型与证据要点见 `docs/compatibility/acceptance.md` 第 5 节与 `packages/docs/compatibility.md`。
+当前状态：首期 22 个组件代码已全部实现；`pnpm check:components` 81 源文件 0 错；demo 的微信小程序编译已通过（HBuilderX 5.39，2026-12）。**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（16 项 15 A + 1 P2、无 FAIL，0 P0/0 P1）**；**Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**，这些端在文档矩阵统一写「待真机验证（代码已实现）」，不得写「已通过」。H5 验收的基线、机型与证据要点见 `docs/compatibility/acceptance.md` 第 5 节与 `packages/docs/compatibility.md`。
 
 ## 1. 回填口径（谁、往哪填、填什么）
 
@@ -50,28 +50,30 @@
 
 ## 3. 逐组件必测项（demo 页面 → 关键步骤）
 
-| #   | 组件                    | demo 页                | 必测交互步骤                                                                            | 重点能力                 | 已知 B 级候选                            |
-| --- | ----------------------- | ---------------------- | --------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------- |
-| 1   | Button                  | `pages/button/index`   | 点各类型/尺寸/plain/round/square/iconOnly/block；切换 loading 时点不动；disabled 不触发 | C2 C4 C7 C8              | loading 旋转（不支持 rotate 时静态圆环） |
-| 2   | Cell / CellGroup        | `pages/cell/index`     | 点 clickable（箭头自动出现）、disabled 无事件、inset 圆角裁剪、slot 渲染、label 换行    | C2 C4 C9                 | inset `overflow: hidden` 圆角            |
-| 3   | Icon                    | `pages/icon/index`     | 30 个图标、5 档尺寸、4 种颜色、dot、loading 圆环                                        | C2 C7 C8                 | 字体加载失败端回退 `src`                 |
-| 4   | Popup                   | `pages/popup/index`    | 五个方向打开/关闭、点遮罩关闭、圆角、底部安全区                                         | C2 C5 C6 C8 C17          | 遮罩层级/安全区差异                      |
-| 5   | Toast                   | `pages/toast/index`    | 文字/顶部/底部/加载中/成功/失败/3 秒/手动关闭；连续调用替换                             | C2 C5 C8 C19             | 后台 `setTimeout` 计时                   |
-| 6   | Dialog                  | `pages/dialog/index`   | 函数式基础/确认/异步 beforeClose（loading）、组件式 v-model:show、点遮罩不关闭          | C2 C5 C8 C16 C17 C18 C19 | 弹层层级差异                             |
-| 7   | Layout Row/Col          | `pages/layout/index`   | 24/12/8 栅格、gutter=16、justify/offset                                                 | C2 C13                   | gutter 负边距                            |
-| 8   | Space                   | `pages/layout/index`   | 行/列间距、size=large                                                                   | C2 C11                   | App < 5.33 无间距（基线外）              |
-| 9   | Typography              | `pages/display/index`  | 10 种 type、size、单行 ellipsis                                                         | C2 C9                    | italic 斜体、ellipsis 支持               |
-| 10  | Divider                 | `pages/display/index`  | 默认/带文字左中右/dashed/vertical                                                       | C2                       | dashed 与竖线渲染                        |
-| 11  | Tag                     | `pages/display/index`  | 5 种 type、plain、round、large、closeable 点关闭计数                                    | C2 C4 C7                 | —                                        |
-| 12  | Badge                   | `pages/display/index`  | 数字/120 截断 99+/dot/自定义色/0 隐藏/容器角标定位                                      | C2 C7                    | 角标 absolute+translate 定位             |
-| 13  | Image                   | `pages/media/index`    | 基础/圆角/圆形、fill/contain/cover、坏图占位与 error 计数                               | C2 C7 C14 C15            | mode 映射、错误态                        |
-| 14  | Empty                   | `pages/media/index`    | 默认插画（切换亮/暗看两套图）、自定义 description、底部按钮 slot                        | C2 C3 C14 C16            | 静态资源路径、清晰度                     |
-| 15  | Grid / GridItem         | `pages/grid/index`     | 4/3/5 列、边框、clickable 点击反馈、badge/dot、gutter=12                                | C2 C4 C7 C12             | square 百分比 padding；边框拼接          |
-| 16  | Collapse / CollapseItem | `pages/collapse/index` | 展开/收起、手风琴、禁用项、border=false、箭头旋转                                       | C2 C4 C7 C8 C17          | 箭头 rotate；无高度动画（0.2s 渐显）     |
-| 17  | Sticky                  | `pages/nav/index`      | 滚动列表看吸顶栏是否固定在顶部                                                          | C2 C10                   | `position: sticky` 不支持端降级          |
-| 18  | NavBar                  | `pages/nav/index`      | 基础/左右文本/右图标/事件计数、固定顶部+placeholder+安全区开关                          | C2 C5 C6 C9              | 安全区取值、fixed 层级                   |
-| 19  | Tabs / Tab              | `pages/tabs/index`     | 切换标签、懒渲染（首次激活才渲染）、dot、禁用项不可点、自定义主色、sticky               | C2 C8 C10 C17            | 等宽布局、无滚动/无位移指示条（B 级）    |
-| 20  | Tabbar / TabbarItem     | `pages/tabbar/index`   | 固定底部切换、非固定切换、badge/dot、placeholder 占位、安全区                           | C2 C4 C5 C6 C7 C17       | 角标定位；无 route 模式                  |
+| #   | 组件                    | demo 页                    | 必测交互步骤                                                                                | 重点能力                 | 已知 B 级候选                            |
+| --- | ----------------------- | -------------------------- | ------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------- |
+| 1   | Button                  | `pages/button/index`       | 点各类型/尺寸/plain/round/square/iconOnly/block；切换 loading 时点不动；disabled 不触发     | C2 C4 C7 C8              | loading 旋转（不支持 rotate 时静态圆环） |
+| 2   | Cell / CellGroup        | `pages/cell/index`         | 点 clickable（箭头自动出现）、disabled 无事件、inset 圆角裁剪、slot 渲染、label 换行        | C2 C4 C9                 | inset `overflow: hidden` 圆角            |
+| 3   | Icon                    | `pages/icon/index`         | 30 个图标、5 档尺寸、4 种颜色、dot、loading 圆环                                            | C2 C7 C8                 | 字体加载失败端回退 `src`                 |
+| 4   | Popup                   | `pages/popup/index`        | 五个方向打开/关闭、点遮罩关闭、圆角、底部安全区                                             | C2 C5 C6 C8 C17          | 遮罩层级/安全区差异                      |
+| 5   | Toast                   | `pages/toast/index`        | 文字/顶部/底部/加载中/成功/失败/3 秒/手动关闭；连续调用替换                                 | C2 C5 C8 C19             | 后台 `setTimeout` 计时                   |
+| 6   | Dialog                  | `pages/dialog/index`       | 函数式基础/确认/异步 beforeClose（loading）、组件式 v-model:show、点遮罩不关闭              | C2 C5 C8 C16 C17 C18 C19 | 弹层层级差异                             |
+| 7   | Layout Row/Col          | `pages/layout/index`       | 24/12/8 栅格、gutter=16、justify/offset                                                     | C2 C13                   | gutter 负边距                            |
+| 8   | Space                   | `pages/layout/index`       | 行/列间距、size=large                                                                       | C2 C11                   | App < 5.33 无间距（基线外）              |
+| 9   | Typography              | `pages/display/index`      | 10 种 type、size、单行 ellipsis                                                             | C2 C9                    | italic 斜体、ellipsis 支持               |
+| 10  | Divider                 | `pages/display/index`      | 默认/带文字左中右/dashed/vertical                                                           | C2                       | dashed 与竖线渲染                        |
+| 11  | Tag                     | `pages/display/index`      | 5 种 type、plain、round、large、closeable 点关闭计数                                        | C2 C4 C7                 | —                                        |
+| 12  | Badge                   | `pages/display/index`      | 数字/120 截断 99+/dot/自定义色/0 隐藏/容器角标定位                                          | C2 C7                    | 角标 absolute+translate 定位             |
+| 13  | Image                   | `pages/media/index`        | 基础/圆角/圆形、fill/contain/cover、坏图占位与 error 计数                                   | C2 C7 C14 C15            | mode 映射、错误态                        |
+| 14  | Empty                   | `pages/media/index`        | 默认插画（切换亮/暗看两套图）、自定义 description、底部按钮 slot                            | C2 C3 C14 C16            | 静态资源路径、清晰度                     |
+| 15  | Grid / GridItem         | `pages/grid/index`         | 4/3/5 列、边框、clickable 点击反馈、badge/dot、gutter=12                                    | C2 C4 C7 C12             | square 百分比 padding；边框拼接          |
+| 16  | Collapse / CollapseItem | `pages/collapse/index`     | 展开/收起、手风琴、禁用项、border=false、箭头旋转                                           | C2 C4 C7 C8 C17          | 箭头 rotate；无高度动画（0.2s 渐显）     |
+| 17  | Sticky                  | `pages/nav/index`          | 滚动列表看吸顶栏是否固定在顶部                                                              | C2 C10                   | `position: sticky` 不支持端降级          |
+| 18  | NavBar                  | `pages/nav/index`          | 基础/左右文本/右图标/事件计数、固定顶部+placeholder+安全区开关                              | C2 C5 C6 C9              | 安全区取值、fixed 层级                   |
+| 19  | Tabs / Tab              | `pages/tabs/index`         | 切换标签、懒渲染（首次激活才渲染）、dot、禁用项不可点、自定义主色、sticky                   | C2 C8 C10 C17            | 等宽布局、无滚动/无位移指示条（B 级）    |
+| 20  | Tabbar / TabbarItem     | `pages/tabbar/index`       | 固定底部切换、非固定切换、badge/dot、placeholder 占位、安全区                               | C2 C4 C5 C6 C7 C17       | 角标定位；无 route 模式                  |
+| 21  | SwipeCell               | `pages/swipe-cell/index`   | 左滑/右滑展开、点按钮触发 click、before-close 拦截（实例不关闭）、open/close 方法、disabled | C4 C8 C17 C18            | 横向手势方向锁定、面板宽度测量           |
+| 22  | PullRefresh             | `pages/pull-refresh/index` | 下拉位移/阻尼、松手 refresh、v-model 结束后 success 文案、scroll-view 内 scroll-target      | C8 C17 C19               | 滚动位置异步读取（页面 / scroll-view）   |
 
 ## 4. 实测结果回贴模板（owner 贴给开发用）
 
