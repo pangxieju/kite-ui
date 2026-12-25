@@ -134,21 +134,21 @@ color 覆盖背景色（默认 --kt-danger-color）。
 | `show-zero` | content 为 0 时是否显示，默认 true                        | `boolean` | `true`  |
 | `visible`   | 显隐开关，默认 true                                       | `boolean` | `true`  |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                               | 说明 |
-| --------- | ---------------------------------------- | ---- |
-| `default` | 被包裹的子元素（传入后角标定位到右上角） |
+| 名称      | 作用域参数 | 说明                                     |
+| --------- | ---------- | ---------------------------------------- |
+| `default` | -          | 被包裹的子元素（传入后角标定位到右上角） |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

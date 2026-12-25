@@ -204,7 +204,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `error-message-align` | Error message alignment; '' inherits the Form (default left).                                           | `KtFieldTextAlign \| ''`  | `''`       |
 | `show-error-message`  | AND-ed with Form.showErrorMessage; false hides this field's error message.                              | `boolean`                 | `true`     |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -219,23 +219,23 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name         | Scope                                                                                          | Description |
-| ------------ | ---------------------------------------------------------------------------------------------- | ----------- |
-| `label`      | Replace the label content                                                                      |
-| `input`      | Replace the default input control (14/24 size and error color are the caller's responsibility) |
-| `left-icon`  | Custom left icon area                                                                          |
-| `right-icon` | Custom right icon area                                                                         |
-| `button`     | Button on the right of the input area (8px left padding)                                       |
-| `extra`      | Row-end area after the value column, vertically centered, 8px from it                          |
+| Name         | Scope | Description                                                                                    |
+| ------------ | ----- | ---------------------------------------------------------------------------------------------- |
+| `label`      | -     | Replace the label content                                                                      |
+| `input`      | -     | Replace the default input control (14/24 size and error color are the caller's responsibility) |
+| `left-icon`  | -     | Custom left icon area                                                                          |
+| `right-icon` | -     | Custom right icon area                                                                         |
+| `button`     | -     | Button on the right of the input area (8px left padding)                                       |
+| `extra`      | -     | Row-end area after the value column, vertically centered, 8px from it                          |
 
 ### Methods {#methods}
 
-| Method                                         | Type                                                                      | Description |
-| ---------------------------------------------- | ------------------------------------------------------------------------- | ----------- |
-| `validate(rules?): Promise<string>`            | Run rules/validator/asyncValidator; returns the error message ('' passes) |
-| `resetValidation(): void`                      | Clear validation state and error                                          |
-| `getValidationStatus(): KtFieldValidateStatus` | Current status: unvalidated / passed / failed                             |
-| `getValue(): string`                           | Current value                                                             |
+| Method                                         | Type | Description                                                               |
+| ---------------------------------------------- | ---- | ------------------------------------------------------------------------- |
+| `validate(rules?): Promise<string>`            | -    | Run rules/validator/asyncValidator; returns the error message ('' passes) |
+| `resetValidation(): void`                      | -    | Clear validation state and error                                          |
+| `getValidationStatus(): KtFieldValidateStatus` | -    | Current status: unvalidated / passed / failed                             |
+| `getValue(): string`                           | -    | Current value                                                             |
 
 ### Type definitions {#types}
 

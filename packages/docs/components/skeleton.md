@@ -132,27 +132,27 @@ loading=true 显示骨架屏，loading=false 渲染默认插槽真实内容；�
 | `loading`      | 显示骨架屏；false 时渲染默认插槽内容，默认 true              | `boolean`               | `true`     |
 | `animate`      | 透明度闪烁动画，默认 true                                    | `boolean`               | `true`     |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-| 名称       | 作用域参数                        | 说明 |
-| ---------- | --------------------------------- | ---- |
-| `default`  | loading=false 时渲染的真实内容    |
-| `loading`  | loading=true 时完全替换默认骨架屏 |
-| `template` | 替换头像 + 内容骨架模板           |
-| `avatar`   | 自定义头像占位                    |
-| `title`    | 自定义标题占位                    |
-| `image`    | 自定义图片占位                    |
-| `row`      | 自定义段落行（作用域 index）      |
+| 名称       | 作用域参数 | 说明                              |
+| ---------- | ---------- | --------------------------------- |
+| `default`  | -          | loading=false 时渲染的真实内容    |
+| `loading`  | -          | loading=true 时完全替换默认骨架屏 |
+| `template` | -          | 替换头像 + 内容骨架模板           |
+| `avatar`   | -          | 自定义头像占位                    |
+| `title`    | -          | 自定义标题占位                    |
+| `image`    | -          | 自定义图片占位                    |
+| `row`      | -          | 自定义段落行（作用域 index）      |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

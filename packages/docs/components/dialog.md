@@ -122,7 +122,7 @@ v-model:show 控制显隐，支持 title / message / show-cancel-button 与 conf
 | `close-on-click-overlay` | 点击遮罩是否可关闭，默认 false                                                      | `boolean`                                                 | `false`     |
 | `before-close`           | 关闭前拦截：返回 false（或 resolve false）保持打开，支持返回 Promise 进入确认加载态 | `(action: KtDialogAction) => boolean \| Promise<boolean>` | `undefined` |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -136,18 +136,18 @@ v-model:show 控制显隐，支持 title / message / show-cancel-button 与 conf
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                     | 说明 |
-| --------- | ------------------------------ | ---- |
-| `default` | 正文内容（message 为空时渲染） |
-| `title`   | 标题插槽                       |
+| 名称      | 作用域参数 | 说明                           |
+| --------- | ---------- | ------------------------------ |
+| `default` | -          | 正文内容（message 为空时渲染） |
+| `title`   | -          | 标题插槽                       |
 
 ### 方法 {#methods}
 
-| 方法名                                             | 类型                                                  | 说明 |
-| -------------------------------------------------- | ----------------------------------------------------- | ---- |
-| `confirm() / cancel()`                             | 组件实例方法，等价点击确认/取消                       |
-| `showDialog(options) / showConfirmDialog(options)` | 函数式 API，返回 Promise&lt;'confirm' \| 'cancel'&gt; |
-| `closeDialog(action?)`                             | 函数式模式下主动关闭                                  |
+| 方法名                                             | 类型 | 说明                                                  |
+| -------------------------------------------------- | ---- | ----------------------------------------------------- |
+| `confirm() / cancel()`                             | -    | 组件实例方法，等价点击确认/取消                       |
+| `showDialog(options) / showConfirmDialog(options)` | -    | 函数式 API，返回 Promise&lt;'confirm' \| 'cancel'&gt; |
+| `closeDialog(action?)`                             | -    | 函数式模式下主动关闭                                  |
 
 ### 类型定义 {#types}
 

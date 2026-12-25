@@ -150,7 +150,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `duration`               | Transition duration in seconds. Default 0.3.                    | `number`                | `0.3`                               |
 | `overlay-style`          | Custom overlay style.                                           | `string`                | `''`                                |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -165,17 +165,17 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name          | Scope                                         | Description |
-| ------------- | --------------------------------------------- | ----------- |
-| `default`     | Extra panel content after the option list     |
-| `title`       | Custom title                                  |
-| `description` | Custom description                            |
-| `action`      | Custom option content (scope: action / index) |
-| `cancel`      | Custom cancel button content                  |
+| Name          | Scope | Description                                   |
+| ------------- | ----- | --------------------------------------------- |
+| `default`     | -     | Extra panel content after the option list     |
+| `title`       | -     | Custom title                                  |
+| `description` | -     | Custom description                            |
+| `action`      | -     | Custom option content (scope: action / index) |
+| `cancel`      | -     | Custom cancel button content                  |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

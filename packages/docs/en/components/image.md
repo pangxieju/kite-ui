@@ -128,7 +128,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `show-error`   | Show the error state when loading fails. Default true.                                                             | `boolean`          | `true`    |
 | `alt`          | Accessibility text (used as alt where supported).                                                                  | `string`           | `''`      |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -140,13 +140,13 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name    | Scope                                       | Description |
-| ------- | ------------------------------------------- | ----------- |
-| `error` | Custom placeholder shown when loading fails |
+| Name    | Scope | Description                                 |
+| ------- | ----- | ------------------------------------------- |
+| `error` | -     | Custom placeholder shown when loading fails |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

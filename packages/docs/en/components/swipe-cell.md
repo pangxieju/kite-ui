@@ -151,7 +151,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `right-width`  | Right action panel width in px. Auto-measured asynchronously when omitted.                                                             | `number`                                                         | `0`         |
 | `before-close` | Intercept closing: return false (or resolve false) to keep the panel open. Called with the side that is about to close (left / right). | `(position: KtSwipeCellPosition) => boolean \| Promise<boolean>` | `undefined` |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -163,18 +163,18 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name      | Scope              | Description |
-| --------- | ------------------ | ----------- |
-| `default` | Cell content       |
-| `left`    | Left action panel  |
-| `right`   | Right action panel |
+| Name      | Scope | Description        |
+| --------- | ----- | ------------------ |
+| `default` | -     | Cell content       |
+| `left`    | -     | Left action panel  |
+| `right`   | -     | Right action panel |
 
 ### Methods {#methods}
 
-| Method            | Type                                              | Description |
-| ----------------- | ------------------------------------------------- | ----------- |
-| `open(position?)` | Open the given side (default right)               |
-| `close()`         | Close the current panel (subject to before-close) |
+| Method            | Type | Description                                       |
+| ----------------- | ---- | ------------------------------------------------- |
+| `open(position?)` | -    | Open the given side (default right)               |
+| `close()`         | -    | Close the current panel (subject to before-close) |
 
 ### Type definitions {#types}
 

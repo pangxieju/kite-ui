@@ -150,7 +150,7 @@ title + 默认插槽可自定义面板内容；round 默认 true，safe-area-ins
 | `duration`               | 动效时长（秒），默认 0.3               | `number`                | `0.3`                               |
 | `overlay-style`          | 遮罩自定义样式                         | `string`                | `''`                                |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -165,17 +165,17 @@ title + 默认插槽可自定义面板内容；round 默认 true，safe-area-ins
 
 ### Slots {#slots}
 
-| 名称          | 作用域参数                              | 说明 |
-| ------------- | --------------------------------------- | ---- |
-| `default`     | 选项列表之后的额外面板内容              |
-| `title`       | 自定义标题                              |
-| `description` | 自定义描述                              |
-| `action`      | 自定义选项内容（作用域 action / index） |
-| `cancel`      | 自定义取消按钮内容                      |
+| 名称          | 作用域参数 | 说明                                    |
+| ------------- | ---------- | --------------------------------------- |
+| `default`     | -          | 选项列表之后的额外面板内容              |
+| `title`       | -          | 自定义标题                              |
+| `description` | -          | 自定义描述                              |
+| `action`      | -          | 自定义选项内容（作用域 action / index） |
+| `cancel`      | -          | 自定义取消按钮内容                      |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

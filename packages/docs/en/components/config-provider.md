@@ -116,21 +116,21 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `theme-vars`   | Override any --kt-* token, e.g. { "--kt-primary-color": "#0f766e" } or { "primary-color": "#0f766e" }.                                            | `Record<string, string>` | `() => ({} as Record<string, string>)` |
 | `z-index-base` | Base offset added to every Kite UI layer z-index. Default 0.                                                                                      | `number`                 | `0`                                    |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
-_None_
+None
 
 ### Slots {#slots}
 
-| Name      | Scope        | Description |
-| --------- | ------------ | ----------- |
-| `default` | Page content |
+| Name      | Scope | Description  |
+| --------- | ----- | ------------ |
+| `default` | -     | Page content |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 
