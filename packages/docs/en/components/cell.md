@@ -151,7 +151,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `disabled`  | Disable interaction: opacity 0.5, no click event.                           | `boolean`             | `false`    |
 | `inset`     | Inset card style: 16px side margin, 8px radius, clipped content.            | `boolean`             | `—`        |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -161,16 +161,16 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name      | Scope                                                                   | Description |
-| --------- | ----------------------------------------------------------------------- | ----------- |
-| `default` | kt-cell: value slot on the right (takes precedence over the value prop) |
-| `title`   | kt-cell: title slot                                                     |
-| `default` | kt-cell-group: cells                                                    |
-| `title`   | kt-cell-group: group title slot                                         |
+| Name      | Scope | Description                                                             |
+| --------- | ----- | ----------------------------------------------------------------------- |
+| `default` | -     | kt-cell: value slot on the right (takes precedence over the value prop) |
+| `title`   | -     | kt-cell: title slot                                                     |
+| `default` | -     | kt-cell-group: cells                                                    |
+| `title`   | -     | kt-cell-group: group title slot                                         |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

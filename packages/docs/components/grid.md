@@ -150,7 +150,7 @@ square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）；
 | `dot`        | 图标右上角红点                                                       | `boolean` | `false` |
 | `badge`      | 图标右上角角标内容                                                   | `string`  | `''`    |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -160,14 +160,14 @@ square 让高度等于宽度（padding-top: 100%，min-height: 88px 兜底）；
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数             | 说明 |
-| --------- | ---------------------- | ---- |
-| `icon`    | kt-grid-item：图标插槽 |
-| `default` | kt-grid-item：附加内容 |
+| 名称      | 作用域参数 | 说明                   |
+| --------- | ---------- | ---------------------- |
+| `icon`    | -          | kt-grid-item：图标插槽 |
+| `default` | -          | kt-grid-item：附加内容 |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

@@ -1,8 +1,8 @@
 # Compatibility
 
-Kite UI lets you see **five-platform support** before choosing a component. This page defines the acceptance levels, the phase-1 component matrix and known platform risks.
+Kite UI lets you see **five-platform support** before choosing a component. This page defines the acceptance levels, the component matrix and known platform risks.
 
-> Status: all 20 phase-1 components are **implemented**, pass the static checks (`pnpm check:components`) and the demo compiles for WeChat Mini Program. **Web / H5 is accepted against build `87fcdb4` (2026-12-23)**; **Android / iOS / HarmonyOS next / WeChat Mini Program remain implemented, pending device acceptance (documentation verified · device testing pending)** and must never say "passed". The single source for acceptance criteria and per-component items is `packages/components/COMPATIBILITY.md`.
+> Status: all 30 components (`KITE_COMPONENTS`) are **implemented**, pass the static checks (`pnpm check:components`) and the demo compiles for WeChat Mini Program. **Web / H5 is accepted against build `87fcdb4` (2026-12-23)**; **Android / iOS / HarmonyOS next / WeChat Mini Program remain implemented, pending device acceptance (documentation verified · device testing pending)** and must never say "passed". The single source for acceptance criteria and per-component items is `packages/components/COMPATIBILITY.md`.
 
 ## Platforms {#platforms}
 
@@ -10,13 +10,13 @@ Android · iOS · HarmonyOS next · Web / H5 · WeChat Mini Program
 
 ## Acceptance levels {#levels}
 
-| Level | Criteria                                                                                      | Allowed                                             |
-| ----- | --------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| A     | Compiles on all five platforms and core interactions pass on device with no known differences | Phase-1 target                                      |
-| B     | Usable on all five platforms, with documented differences and mitigations on some platforms   | Phase-1 target                                      |
-| C     | Unusable on a platform or blocked by a defect                                                 | Not allowed unlabelled in phase 1; needs a fallback |
+| Level | Criteria                                                                                      | Allowed                                  |
+| ----- | --------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| A     | Compiles on all five platforms and core interactions pass on device with no known differences | Phase-1 target                           |
+| B     | Usable on all five platforms, with documented differences and mitigations on some platforms   | Phase-1 target                           |
+| C     | Unusable on a platform or blocked by a defect                                                 | Not allowed unlabelled; needs a fallback |
 
-**Phase-1 requirement**: all 20 phase-1 components (plus the 4 phase-2 widgets in this PR) reach A or B; any unlabelled C or difference fails acceptance.
+**Acceptance requirement**: all components reach A or B; any unlabelled C or difference fails acceptance.
 
 ## Component matrix {#matrix}
 
@@ -58,7 +58,7 @@ Android · iOS · HarmonyOS next · Web / H5 · WeChat Mini Program
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | WeChat Mini Program                                           | Platform requires HBuilderX 4.41+ but the Kite UI baseline is >= 5.33; only WeChat/Alipay supported; Skyline experimental; logic/view layers separated                                                                                                    | No synchronous DOM measurement; Skyline not the default acceptance path                                                                                |
 | Toolchain / HBuilderX                                         | Baseline >= 5.33 (steam mode); 5.26 and below unsupported; `kt-space` CSS `gap` on App requires 5.33+                                                                                                                                                     | Upgrade to 5.33+ and record the version in PRs                                                                                                         |
-| kt-empty illustration                                         | Custom 120×120 illustration (`static/empty/empty-{light,dark}@3x.png`, theme-aware, no CSS filter), not Vant artwork                                                                                                                                      | Verify rendering, dark switching and `image` / `#image` replacement                                                                                    |
+| kt-empty illustration                                         | Custom 160×160 illustration (`static/empty/empty-{light,dark}@3x.png`, theme-aware, no CSS filter), not Vant artwork                                                                                                                                      | Verify rendering, dark switching and `image` / `#image` replacement                                                                                    |
 | HarmonyOS next                                                | Separate platform track; some components/APIs are still being aligned                                                                                                                                                                                     | Verify per component; mark B or provide a fallback                                                                                                     |
 | App (Android/iOS)                                             | Native rendering, **ucss is a CSS subset**, default flex; no browser-only selectors                                                                                                                                                                       | Use the supported ucss subset and `--kt-*` variables; use `externalClass`                                                                              |
 | Web / H5                                                      | Full browser capability; risk of using DOM/Web APIs that break other platforms                                                                                                                                                                            | No browser-only DOM APIs in components; CI and review enforce this                                                                                     |

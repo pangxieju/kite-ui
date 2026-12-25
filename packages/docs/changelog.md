@@ -10,7 +10,7 @@
 - `<kt-config-provider>` 统一主题（`light | dark | auto`）、`theme-vars`、`locale` 与 `z-index-base`。
 - 图标集 `@kite-ui/icons` + 内置图标字体加载 `loadKtIconFont()`；国际化内置 `zh-CN` / `en-US`。
 - 首期 20 个组件全部实现：阶段 A `kt-button`、`kt-cell` / `kt-cell-group`、`kt-icon`、`kt-popup`、`kt-toast`、`kt-dialog`（含 `showToast` / `showDialog` / `showConfirmDialog` 等命令式 API）；阶段 B `kt-row` / `kt-col`、`kt-space`、`kt-text`、`kt-divider`、`kt-tag`、`kt-badge`、`kt-image`、`kt-empty`；阶段 C `kt-grid` / `kt-grid-item`、`kt-collapse` / `kt-collapse-item`、`kt-sticky`、`kt-navbar`、`kt-tabs` / `kt-tab`、`kt-tabbar` / `kt-tabbar-item`。
-- `kt-empty` 默认自绘插画 120×120（light/dark 两套，按解析后的主题切图，不用 CSS filter），不使用 Vant 空态图。
+- `kt-empty` 默认自绘插画 160×160（light/dark 两套，按解析后的主题切图，不用 CSS filter），不使用 Vant 空态图。
 - 状态：代码已实现并通过 `pnpm check:components` 静态检查（81 源文件 0 错），demo 微信小程序编译通过；五端真机验收进行中，统一口径 **代码已实现，待真机验收（文档核实 · 真机待测）**，不得写“已通过”。与 Vant 4 的 11 条首期 API 取舍见 `packages/components/README.md`。
 - HBuilderX 基线统一为 **>= 5.33（蒸汽模式）**；低于 5.33（含 5.26）不在支持范围（`kt-space` CSS `gap` 在 App 端需 5.33+）。
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generates the 21 component documentation pages (zh + en) under
+// Generates the 30 component documentation pages (zh + en) under
 // packages/docs/components/<id>.md and packages/docs/en/components/<id>.md
 // from packages/docs/.vitepress/component-data.mjs + the component source types (props tables).
 // Run: pnpm docs:gen
@@ -147,8 +147,8 @@ function escapeCell(text) {
     .join("`");
 }
 
-function table(headers, rows) {
-  if (!rows || rows.length === 0) return "_None_";
+function table(headers, rows, empty = "_None_") {
+  if (!rows || rows.length === 0) return empty;
   const head = `| ${headers.join(" | ")} |`;
   const sep = `| ${headers.map(() => "---").join(" | ")} |`;
   const body = rows.map((r) => `| ${r.map(escapeCell).join(" | ")} |`).join("\n");
@@ -166,15 +166,21 @@ function apiRows(comp, rows, lang, kind) {
   }
   if (kind === "slots") {
     const enRows = en.slots || [];
+    // slots rows are 2-tuples [name, desc]; the table has a scope column that the
+    // data source does not populate yet, so render `-` to keep columns aligned.
     return (rows || []).map((r, i) => [
       `\`${r[0]}\``,
+      "-",
       lang === "zh" ? r[1] : enRows[i] != null ? enRows[i][1] : r[1],
     ]);
   }
   if (kind === "methods") {
     const enRows = en.methods || [];
+    // methods rows are 2-tuples [signature, desc]; the signature already carries
+    // params/return type, so the separate type column renders `-`.
     return (rows || []).map((r, i) => [
       `\`${lang === "zh" || enRows[i] == null ? r[0] : enRows[i][0]}\``,
+      "-",
       lang === "zh" ? r[1] : enRows[i] != null ? enRows[i][1] : r[1],
     ]);
   }
@@ -189,6 +195,7 @@ function apiRows(comp, rows, lang, kind) {
 function buildPage(comp, lang) {
   const category = KITE_CATEGORIES.find((c) => c.key === comp.category);
   const T = lang === "zh" ? TEMPLATE_ZH : TEMPLATE_EN;
+  const tbl = (headers, rows) => table(headers, rows, T.none);
   const status = lang === "zh" ? KITE_STATUS : KITE_STATUS_EN;
   const en = COMPONENT_EN[comp.id] || {};
   const props = [];
@@ -350,7 +357,7 @@ function buildPage(comp, lang) {
   lines.push(`### ${T.propsTitle}`);
   lines.push("");
   lines.push(
-    table(
+    tbl(
       [T.param, T.description, T.type, T.default],
       propsDeduped.map((p) => [
         `\`${p.name}\``,
@@ -365,24 +372,20 @@ function buildPage(comp, lang) {
   lines.push("");
   lines.push(`### ${T.eventsTitle}`);
   lines.push("");
-  lines.push(
-    table([T.event, T.callback, T.description], apiRows(comp, comp.events, lang, "events")),
-  );
+  lines.push(tbl([T.event, T.callback, T.description], apiRows(comp, comp.events, lang, "events")));
   lines.push("");
   lines.push(`### ${T.slotsTitle}`);
   lines.push("");
-  lines.push(table([T.slotName, T.scope, T.description], apiRows(comp, comp.slots, lang, "slots")));
+  lines.push(tbl([T.slotName, T.scope, T.description], apiRows(comp, comp.slots, lang, "slots")));
   lines.push("");
   lines.push(`### ${T.methodsTitle}`);
   lines.push("");
-  lines.push(
-    table([T.method, T.type, T.description], apiRows(comp, comp.methods, lang, "methods")),
-  );
+  lines.push(tbl([T.method, T.type, T.description], apiRows(comp, comp.methods, lang, "methods")));
   lines.push("");
   lines.push(`### ${T.typesTitle}`);
   lines.push("");
   lines.push(
-    table(
+    tbl(
       [lang === "zh" ? "类型" : "Type", lang === "zh" ? "来源文件" : "Source file"],
       typeFiles.flatMap((t) => t.names.map((n) => [`\`${n}\``, `\`${t.rel}\``])),
     ),
@@ -396,7 +399,7 @@ function buildPage(comp, lang) {
   lines.push("");
   lines.push(
     comp.cssVars && comp.cssVars.length > 0
-      ? table(
+      ? tbl(
           [lang === "zh" ? "名称" : "Name", T.default, T.description],
           apiRows(comp, comp.cssVars, lang, "cssVars"),
         )
@@ -421,7 +424,7 @@ function buildPage(comp, lang) {
   const platforms = lang === "zh" ? KITE_PLATFORMS : KITE_PLATFORMS_EN;
   const allNote = notes["全部"] || notes.all || "";
   lines.push(
-    table(
+    tbl(
       [T.platform, T.status, T.notes],
       platforms.map((platform) => {
         const isWebH5 = platform === "Web / H5";
@@ -458,7 +461,7 @@ function buildPage(comp, lang) {
     return [`#${no}`, text];
   });
   if (diffRows.length > 0) {
-    lines.push(table(["#", T.description], diffRows));
+    lines.push(tbl(["#", T.description], diffRows));
   } else {
     lines.push(
       lang === "zh"

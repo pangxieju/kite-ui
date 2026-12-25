@@ -94,7 +94,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `rows`                | Textarea initial rows; 0 uses the component default.                        | `number`              | `0`        |
 | `autocapitalize`      | Pass-through H5 native autocapitalize; ignored elsewhere.                   | `string`              | `''`       |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -109,11 +109,11 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-_None_
+None
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

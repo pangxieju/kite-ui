@@ -7,7 +7,7 @@ demoGroup: empty
 
 Tags: `<kt-empty>` · Group: Display
 
-Empty state with built-in 120×120 light/dark illustrations that follow the theme; image and bottom action slots.
+Empty state with built-in 160×160 light/dark illustrations that follow the theme; image and bottom action slots.
 
 > Five platforms: Implemented, pending device acceptance (documentation verified · device testing pending). [Acceptance criteria](/en/compatibility)
 
@@ -49,7 +49,7 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-empty />
-<kt-empty description="No search results" :image-size="120">
+<kt-empty description="No search results" :image-size="160">
   <kt-button type="primary" size="small">Refresh / retry</kt-button>
 </kt-empty>
 <kt-empty image="/static/custom-empty.png" />
@@ -59,7 +59,7 @@ pnpm add @kite-ui/uni
 
 ### Default illustration {#demo-empty-basic}
 
-Default 120×120 illustration that switches light/dark assets with the resolved ConfigProvider theme.
+Default 160×160 illustration that switches light/dark assets with the resolved ConfigProvider theme.
 
 <KtDemo title="Default illustration" route="media" group="empty" block="empty-basic">
 
@@ -105,24 +105,24 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | ------------- | ------------------------------------------------------------------------------------------- | ------------------ | ------- |
 | `description` | Description text under the illustration. Empty falls back to the localized "empty" message. | `string`           | `''`    |
 | `image`       | Custom illustration image URL; replaces the built-in light/dark illustration completely.    | `string`           | `''`    |
-| `image-size`  | Illustration box size: number (px) or CSS length. Default 120.                              | `string \| number` | `160`   |
+| `image-size`  | Illustration box size: number (px) or CSS length. Default 160.                              | `string \| number` | `160`   |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
-_None_
+None
 
 ### Slots {#slots}
 
-| Name      | Scope                                                                                   | Description |
-| --------- | --------------------------------------------------------------------------------------- | ----------- |
-| `image`   | Custom illustration (takes precedence over the image prop and the default illustration) |
-| `default` | Bottom action area (e.g. a button)                                                      |
+| Name      | Scope | Description                                                                             |
+| --------- | ----- | --------------------------------------------------------------------------------------- |
+| `image`   | -     | Custom illustration (takes precedence over the image prop and the default illustration) |
+| `default` | -     | Bottom action area (e.g. a button)                                                      |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 
@@ -164,7 +164,7 @@ Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`pa
 
 ### Why does Empty not use Vant artwork? {#faq-1}
 
-Kite UI ships its own 120×120 illustrations (light/dark) for brand consistency. Pass `image` or the #image slot to replace them.
+Kite UI ships its own 160×160 illustrations (light/dark) for brand consistency. Pass `image` or the #image slot to replace them.
 
 ## Related {#related}
 

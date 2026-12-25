@@ -105,7 +105,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `scroll-target`      | Selector of the scroll container when used inside a &lt;scroll-view&gt;; when omitted the page (viewport) scroll offset is used. | `string`  | `''`                      |
 | `disabled`           | Disable pulling. Default false.                                                                                                  | `boolean` | `false`                   |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -117,16 +117,16 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name      | Scope                   | Description |
-| --------- | ----------------------- | ----------- |
-| `default` | Pull-to-refresh content |
-| `head`    | Custom head content     |
+| Name      | Scope | Description             |
+| --------- | ----- | ----------------------- |
+| `default` | -     | Pull-to-refresh content |
+| `head`    | -     | Custom head content     |
 
 ### Methods {#methods}
 
-| Method      | Type                               | Description |
-| ----------- | ---------------------------------- | ----------- |
-| `refresh()` | Programmatically trigger a refresh |
+| Method      | Type | Description                        |
+| ----------- | ---- | ---------------------------------- |
+| `refresh()` | -    | Programmatically trigger a refresh |
 
 ### Type definitions {#types}
 

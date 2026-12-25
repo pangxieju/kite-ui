@@ -155,21 +155,21 @@ type=disabled 使用 --kt-text-color-4。
 | `rows`     | 省略行数；ellipsis=true 时生效，默认 1；非法值归一为 1                                                                     | `number`     | `1`         |
 | `text`     | 文本内容（默认插槽的替代写法）                                                                                             | `string`     | `''`        |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                   | 说明 |
-| --------- | ---------------------------- | ---- |
-| `default` | 文本内容（优先于 text 属性） |
+| 名称      | 作用域参数 | 说明                         |
+| --------- | ---------- | ---------------------------- |
+| `default` | -          | 文本内容（优先于 text 属性） |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

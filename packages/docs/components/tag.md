@@ -122,7 +122,7 @@ closeable 显示 12px 关闭图标并触发 close 事件。
 | `clickable` | 可按压（透明度反馈）并派发 click 事件，默认 false                      | `boolean`   | `false`     |
 | `text`      | 标签文字（默认插槽的替代写法）                                         | `string`    | `''`        |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -133,13 +133,13 @@ closeable 显示 12px 关闭图标并触发 close 事件。
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                   | 说明 |
-| --------- | ---------------------------- | ---- |
-| `default` | 标签文本（优先于 text 属性） |
+| 名称      | 作用域参数 | 说明                         |
+| --------- | ---------- | ---------------------------- |
+| `default` | -          | 标签文本（优先于 text 属性） |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

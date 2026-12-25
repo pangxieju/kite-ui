@@ -248,16 +248,16 @@
 - 多端注意：object-fit 支持情况逐端验证；不支持时降级为等比缩放。
 
 **14. Empty `kt-empty`**
-- 居中，纵向排列：插画（默认空态插画，展示 120×120，`image-size` 可调）→ 间距 8 → 描述文字 14 `--kt-text-color-3`（默认「暂无数据」）→ 间距 16 → 底部插槽（默认按钮由使用方提供）。最小上下 padding 32。`image` 可替换图片/插画，`description` 文案可改。
-- **默认空态插画（v1 已交付 2026-12-22；产品侧定：不用灰底占位、不沿用 Vant 空态图）**：透明底 PNG，画板 120×120，亮/暗各一套 2x/3x：
-  - `packages/components/uni_modules/kite-ui/static/empty/empty-light@2x.png`（240）、`empty-light@3x.png`（360）
-  - `packages/components/uni_modules/kite-ui/static/empty/empty-dark@2x.png`（240）、`empty-dark@3x.png`（360）
+- 居中，纵向排列：插画（默认空态插画，展示 160×160，`image-size` 可调）→ 间距 8 → 描述文字 14 `--kt-text-color-3`（默认「暂无数据」）→ 间距 16 → 底部插槽（默认按钮由使用方提供）。最小上下 padding 32。`image` 可替换图片/插画，`description` 文案可改。
+- **默认空态插画（v1 已交付 2026-12-22；产品侧定：不用灰底占位、不沿用 Vant 空态图）**：透明底 PNG，画板 160×160，亮/暗各一套 2x/3x：
+  - `packages/components/uni_modules/kite-ui/static/empty/empty-light@2x.png`（320）、`empty-light@3x.png`（480）
+  - `packages/components/uni_modules/kite-ui/static/empty/empty-dark@2x.png`（320）、`empty-dark@3x.png`（480）
   - 设计源：`docs/design/tools/gen-empty-illustration.py`（改图先改脚本再重新生成，不手改 PNG）。
   - 构图：开口托盘内插一张倾斜 8° 的内容卡片 + 浮动圆点；主色仅两处点缀（卡片圆点 + 右上浮点）。中性、克制，贴合 Vant 4 语境。
   - 插画调色板（仅资源生成色，不进组件 token）：亮 — 阴影 #f0f2f5、盒体 #f7f8fa、描边 #e3e6ec、内壁 #e9ecf1、卡片 #ffffff、卡片线 #e3e6ec、主色点 #1989fa、软点 #d9dde4；暗 — 阴影 #1c1c1e、盒体 #2c2c2e、描边 #3a3a3c、内壁 #1c1c1e、卡片 #333336、卡片线 #48484a、主色点 #3b9bff、软点 #48484a。
-  - 主题切换：Empty 按当前主题自动选择 light / dark 资源（由 ConfigProvider 主题驱动，不用 CSS filter/着色）；用户传 `image` 或 `#image` 时完全替换默认插画（仍按 `image-size` 默认 120 展示）。
-  - 资源选型：默认引用 `@3x`（360 文件显示 120，~16KB）；`@2x` 供低倍率/体积敏感场景；透明 PNG 经 `<image>` 加载，无 SVG/字体依赖。
-  - 验收：白底页面（#fff）与暗底（#000 页面底 / #1c1c1e 卡片）下轮廓清晰；120×120 展示不糊；暗色不出现白底方块。
+  - 主题切换：Empty 按当前主题自动选择 light / dark 资源（由 ConfigProvider 主题驱动，不用 CSS filter/着色）；用户传 `image` 或 `#image` 时完全替换默认插画（仍按 `image-size` 默认 160 展示）。
+  - 资源选型：默认引用 `@3x`（480 文件显示 160，~22KB）；`@2x` 供低倍率/体积敏感场景；透明 PNG 经 `<image>` 加载，无 SVG/字体依赖。
+  - 验收：白底页面（#fff）与暗底（#000 页面底 / #1c1c1e 卡片）下轮廓清晰；160×160 展示不糊；暗色不出现白底方块。
 - 暗色：描述文字用 `--kt-text-color-3`（暗色自动取值 `#6c6c70`）。
 
 ### 阶段 C（导航与容器，6）
@@ -315,11 +315,11 @@
 阶段 B 回填（2026-12-22，8 个组件已提交 main 4a7bdac，未新增 token）：
 - **Space `gap`**：官方兼容表 gap = Web 全版本、App 蒸汽模式 HBuilderX 5.33+，VDOM 不支持；本机 5.26 → 实现在 App 5.26 及以下间距为 0。定稿：接受 flex + `gap`，不做子项包裹（uni-app x 无 render 函数/JSX）；文档标 **B 级差异**（App 5.26 及以下 / VDOM 间距为 0），替代方案 Row/Col gutter 或自加 margin；工具链基线推荐 HBuilderX 5.33+。
 - **Tag 色彩**：按 Vant 4 两态实现（实心 / 空心，见第 5 节 Tag）；`--kt-primary-color-light` / `--kt-danger-color-light` / `--kt-warning-color-light` 阶段 B 无组件消费，**保留**给后续 Alert/Notice 等，不在 Tag 加第三态 light。
-- **Empty 默认插画（2026-12-22 产品侧定）**：不用灰底占位；已交付透明底 PNG 亮/暗各一套（120×120 展示，2x=240 / 3x=360）至 `static/empty/`，设计源 `docs/design/tools/gen-empty-illustration.py`；Empty 按主题切换 light/dark 资源，默认展示 120（`image-size`），`image` / `#image` 可替换。已接入（01ef8d0，见阶段 C 回填）。
+- **Empty 默认插画（2026-12-22 产品侧定）**：不用灰底占位；已交付透明底 PNG 亮/暗各一套（160×160 展示，2x=320 / 3x=480）至 `static/empty/`，设计源 `docs/design/tools/gen-empty-illustration.py`；Empty 按主题切换 light/dark 资源，默认展示 160（`image-size`），`image` / `#image` 可替换。已接入（01ef8d0，见阶段 C 回填；bc5cc7b 调整为 160）。
 - 待真机项（文档核实 · 真机待测）：Text italic 斜体、Divider `dashed`（border dashed 在 ucss）、Badge absolute + translate(50%,-50%)、Image `@load`/`@error`/mode 映射/lazy-load、Row/Col 负边距 gutter；真机跑通后回填。
 
 阶段 C 交付回填（2026-12-22，6 组已提交 0071119，未新增 token；Empty 插画接入 01ef8d0）：
-- **Empty 插画接入（01ef8d0）**：默认 120×120（`image-size` 默认 120、可调），默认引用 `/uni_modules/kite-ui/static/empty/empty-{light,dark}@3x.png`（@2x 随资源备用）；`ktGlobalConfig.resolvedTheme` 由 ConfigProvider 写入解析后的 light/dark（含 auto 跟随系统结果），Empty 据此切换 light/dark 资源，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换默认插画（插槽优先）；原灰底占位与图标已删。待真机：uni_modules 下 static 路径（App / 微信小程序）解析、120 展示清晰度（像素/渲染）。
+- **Empty 插画接入（01ef8d0）**：默认 160×160（`image-size` 默认 160、可调，bc5cc7b 由 120 调整为 160），默认引用 `/uni_modules/kite-ui/static/empty/empty-{light,dark}@3x.png`（@2x 随资源备用）；`ktGlobalConfig.resolvedTheme` 由 ConfigProvider 写入解析后的 light/dark（含 auto 跟随系统结果），Empty 据此切换 light/dark 资源，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换默认插画（插槽优先）；原灰底占位与图标已删。待真机：uni_modules 下 static 路径（App / 微信小程序）解析、160 展示清晰度（像素/渲染）。
 - **Space / Tag / Text**：Space 按 owner 基线 HBuilderX ≥ 5.33 写为「支持（需 5.33+ 基线）」，旧版给 Row/Col gutter 或 margin 替代；Tag 保持两态；Text 单行 ellipsis、多行不截断、italic 待真机验证。
 - **兼容性说明统一口径**：各组件页写「代码已实现，待真机验收 / 文档核实 · 真机待测」。
 - **API 差异唯一清单**：`packages/components/README.md`「与 Vant 4 的 API 差异（首期）」（11 条，commit c21f653，架构师已接受）是 API 行为差异的唯一维护处，本规范不重复维护；组件兼容性表与组件页只引用条目编号与现象（如 #3 Tabs 标 B 级、#6 Sticky 不支持端降级 B 级、#7 Grid 百分比 padding 待实测、#8 Space 需 HBuilderX ≥ 5.33 基线、#10 Empty 默认自绘插画与 image/slot 替换），细节以该节为准。
@@ -357,6 +357,6 @@
 - [ ] 真机验收复测五端上述项并回填，不符处改 B 级标注
 - [x] 阶段 B 回填（Space gap B 级、Tag 两态、Empty 默认插画）
 - [x] kt-empty 默认空态插画：透明 PNG light/dark 2x+3x（static/empty/）+ 设计源脚本 gen-empty-illustration.py
-- [ ] 高级开发接入 Empty 默认插画后真机确认亮/暗切换与 120 展示清晰度
+- [ ] 高级开发接入 Empty 默认插画后真机确认亮/暗切换与 160 展示清晰度
 - [x] 阶段 C 回填（Empty 接入 01ef8d0、Space 基线口径、Tabs 首期静态指示条/无横向滚动、Grid square 兜底、待真机项清单）
 - [ ] 阶段 B/C 真机实测项（sticky、Grid square 百分比 padding、NavBar/Tabbar fixed+安全区、Collapse 箭头与高度展开、Tabbar 角标、Tabs 等宽、line-clamp 多行）回填

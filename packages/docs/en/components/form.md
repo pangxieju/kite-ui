@@ -192,7 +192,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `validate-trigger`    | Auto-validation timing; `all` = onChange + onBlur (submit / manual validate always run everything). | `KtFieldValidateTrigger` | `'onChange'` |
 | `validate-first`      | When true, validate fields serially in registration order and stop at the first failure.            | `boolean`                | `false`      |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -203,20 +203,20 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name      | Scope                                                               | Description |
-| --------- | ------------------------------------------------------------------- | ----------- |
-| `default` | Place kt-field and other children (Form renders no extra container) |
+| Name      | Scope | Description                                                         |
+| --------- | ----- | ------------------------------------------------------------------- |
+| `default` | -     | Place kt-field and other children (Form renders no extra container) |
 
 ### Methods {#methods}
 
-| Method                                          | Type                                                         | Description |
-| ----------------------------------------------- | ------------------------------------------------------------ | ----------- |
-| `validate(name?): Promise<{ valid, errors }>`   | Validate all fields or the one matching name (never rejects) |
-| `resetValidation(name?): void`                  | Clear validation state and errors for the given / all fields |
-| `submit(): Promise<void>`                       | Collect values then validate and emit submit / failed        |
-| `getValues(): Record<string, string>`           | Current value of every named field                           |
-| `scrollToField(name): void`                     | Scroll to a field (async, no-op where unsupported)           |
-| `getValidationStatus(): Record<string, string>` | Validation status keyed by name                              |
+| Method                                          | Type | Description                                                  |
+| ----------------------------------------------- | ---- | ------------------------------------------------------------ |
+| `validate(name?): Promise<{ valid, errors }>`   | -    | Validate all fields or the one matching name (never rejects) |
+| `resetValidation(name?): void`                  | -    | Clear validation state and errors for the given / all fields |
+| `submit(): Promise<void>`                       | -    | Collect values then validate and emit submit / failed        |
+| `getValues(): Record<string, string>`           | -    | Current value of every named field                           |
+| `scrollToField(name): void`                     | -    | Scroll to a field (async, no-op where unsupported)           |
+| `getValidationStatus(): Record<string, string>` | -    | Validation status keyed by name                              |
 
 ### Type definitions {#types}
 

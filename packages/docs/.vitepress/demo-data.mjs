@@ -570,7 +570,7 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
       d(
         "empty-basic",
         "默认插画",
-        "默认 120×120 自绘插画，按 ConfigProvider 解析后的主题切换 light/dark 资源。",
+        "默认 160×160 自绘插画，按 ConfigProvider 解析后的主题切换 light/dark 资源。",
         `<kt-empty />`,
       ),
       d(

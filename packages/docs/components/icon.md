@@ -124,19 +124,19 @@ color 任意 CSS 颜色；dot 显示 8px 红点。
 | `dot`   | 右上角显示红点                                                  | `boolean`          | `false`         |
 | `src`   | 图片回退：图标字体不可用或图标名未知时渲染该图片                | `string`           | `''`            |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-_None_
+_无_
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

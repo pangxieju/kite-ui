@@ -103,21 +103,23 @@
 
 - 不提供实时预览；不在组件页放空白截图框。五端状态由页头状态条 + 五端兼容性表表达；真机截图待验收 #7/#9 回填后由产品/测试统一提供。
 
-## 4. 组件页模板（21 页统一）
+## 4. 组件页模板（30 页统一）
+
+> 版式以 `packages/docs/.vitepress/theme/pixel-v3.css` 与 `docs/design/vant-pixel-parity-spec.md` 为准（本节已按实现更新）：H1 34/51/400，H2 26/39/400，H3 20/32/600，正文 15/26。
 
 ```
-# <组件名> <中文名>              ← H1 28/600；英文页 <Name>
-<一句话介绍>                     ← 15/1.7 次级色，max 680
-<标签行>                         ← <kt-xxx> / Vant: Xxx / 分组 / 状态；右侧「手机预览」按钮（<1440 入口）
+# <组件名> <中文名>              ← H1 34/51/400；英文页 <Name>
+<一句话介绍>                     ← 15/26 次级色，max 680
+<标签行>                         ← <kt-xxx> / 分组 / 状态；右侧「手机预览」按钮（<1440 入口）
 <状态提示条>                     ← 五端：代码已实现，待真机验收（文档核实 · 真机待测）+「查看验收口径」链接；不出现长路径
 
-## 引入 {#usage}
-## 代码演示 {#demos}              ← 每个 demo：H3 标题（16/600，显式稳定 id）+ 说明段 13/次级色 + KtDemo 卡片
+## 引入 {#import}
+## 代码演示 {#demos}              ← 每个 demo：H3 标题（20/32/600，显式稳定 id）+ 说明段 15/26 + KtDemo 卡片
 ## API {#api}
 ### Props {#props}                ← 参数｜说明｜类型｜默认值
-### Events {#events}
-### Slots {#slots}
-### 方法 {#methods}               ← 函数式组件（Toast / Dialog / ConfigProvider）
+### Events {#events}              ← 事件名｜回调参数｜说明
+### Slots {#slots}                ← 名称｜作用域参数｜说明（作用域参数未提供时显示 `-`）
+### 方法 {#methods}               ← 方法名｜类型｜说明（签名已含参数/返回类型，类型列显示 `-`）
 ### 类型定义 {#types}
 ## 主题定制 {#theming}            ← CSS 变量表：名称｜默认值｜说明（仅本组件可覆盖 --kt-*，链接完整 token 表）
 ## 五端兼容性 {#compatibility}     ← 端｜状态｜说明；Android / iOS / HarmonyOS next / Web(H5) / 微信小程序
@@ -125,12 +127,12 @@
 ## 常见问题 {#faq}                ← 可选
 ```
 
-- 锚点中英完全一致（`usage/demos/api/props/events/slots/methods/types/theming/compatibility/vant-diff/faq`），每 demo 标题显式 id。
-- 表格（修 9c19eb1 复核 #3）：外容器 1px `--kt-border-color` 圆角 8 + `overflow-x: auto`；表头底 `--kt-background-2` 12/500 次级色；单元 padding 10 12，13/1.5；**参数/类型/默认值列内 `code` 设 `white-space: nowrap`**（不拆 `KtButtonType`、`'default'`、`icon-only`）；列宽参考 参数 14% / 说明 46% / 类型 20% / 默认值 20%；窄屏横向滚动不挤压；Events/Slots/CSS 变量表同规则。
+- 锚点中英完全一致（`import/demos/api/props/events/slots/methods/types/theming/compatibility/vant-diff/faq`），每 demo 标题显式 id。
+- 表格（`pixel-v3.css`）：无外框、圆角 0，14/21；表头 14/600 底边 1px `--kt-active-color`；单元 padding 8 8 8 0、底边 1px `--kt-active-color`；**表格内 `code` 设 `white-space: nowrap`**（不拆 `KtButtonType`、`'default'`、`icon-only`）；窄屏横向滚动不挤压；Events/Slots/CSS 变量表同规则。
 - 说明列全部译文（中文页中文、英文页英文），不出现英文 JSDoc 原文；标识符/类型/默认值保持等宽代码格式。
 - 状态提示条：精简为「五端：代码已实现，待真机验收（文档核实 · 真机待测）」+ 链接；长 token 用 `overflow-wrap: anywhere`，移动端不拆成 `COMPATIBILITY.m / d`。
 - 代码演示覆盖：Vant 4 对应组件页的全部 demo 小节都有对应或「首期不支持 / 差异」标注 + 链接 API 差异表与 issue 号，不静默省略；变体清单见 `kite-ui-vant-demo-coverage.md`；Tabs 不写「滑动切换」、Tabbar 不写「路由模式」。
-- 21 页 = 20 组件 + ConfigProvider（独立页，演示 theme / locale / theme-vars）。
+- 30 页 = 30 个组件页（含 ConfigProvider 独立页，演示 theme / locale / theme-vars）。
 
 ## 5. 文档页 ↔ demo 路由 / group 映射（21 页）
 

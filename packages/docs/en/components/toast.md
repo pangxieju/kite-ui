@@ -114,31 +114,31 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 
 ### Props {#props}
 
-_None_
+None
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
-_None_
+None
 
 ### Slots {#slots}
 
-_None_
+None
 
 ### Methods {#methods}
 
-| Method                                               | Type                                                      | Description |
-| ---------------------------------------------------- | --------------------------------------------------------- | ----------- |
-| `showToast(options)`                                 | Show a text toast (auto closes after 2000ms by default)   |
-| `showLoadingToast(options)`                          | Show a loading toast (does not auto close, blocks clicks) |
-| `showSuccessToast(options) / showFailToast(options)` | Show a success / fail toast                               |
-| `closeToast()`                                       | Close the current toast                                   |
-| `<kt-toast> instance show(options) / close()`        | Component methods equivalent to the functional API        |
+| Method                                               | Type | Description                                               |
+| ---------------------------------------------------- | ---- | --------------------------------------------------------- |
+| `showToast(options)`                                 | -    | Show a text toast (auto closes after 2000ms by default)   |
+| `showLoadingToast(options)`                          | -    | Show a loading toast (does not auto close, blocks clicks) |
+| `showSuccessToast(options) / showFailToast(options)` | -    | Show a success / fail toast                               |
+| `closeToast()`                                       | -    | Close the current toast                                   |
+| `<kt-toast> instance show(options) / close()`        | -    | Component methods equivalent to the functional API        |
 
 ### Type definitions {#types}
 
-_None_
+None
 
 ## Theming {#theming}
 

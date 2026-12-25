@@ -105,7 +105,7 @@ v-model 控制加载态，松手触发 refresh，完成后回弹显示 success�
 | `scroll-target`      | scroll-view 内使用时滚动容器的选择器；不传则读页面滚动 | `string`  | `''`                |
 | `disabled`           | 禁用下拉，默认 false                                   | `boolean` | `false`             |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -117,16 +117,16 @@ v-model 控制加载态，松手触发 refresh，完成后回弹显示 success�
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数       | 说明 |
-| --------- | ---------------- | ---- |
-| `default` | 可下拉刷新的内容 |
-| `head`    | 自定义头部内容   |
+| 名称      | 作用域参数 | 说明             |
+| --------- | ---------- | ---------------- |
+| `default` | -          | 可下拉刷新的内容 |
+| `head`    | -          | 自定义头部内容   |
 
 ### 方法 {#methods}
 
-| 方法名      | 类型                   | 说明 |
-| ----------- | ---------------------- | ---- |
-| `refresh()` | 以编程方式触发一次刷新 |
+| 方法名      | 类型 | 说明                   |
+| ----------- | ---- | ---------------------- |
+| `refresh()` | -    | 以编程方式触发一次刷新 |
 
 ### 类型定义 {#types}
 

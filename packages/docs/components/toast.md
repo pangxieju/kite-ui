@@ -114,31 +114,31 @@ showToast({ message: '期间拦截点击', forbidClick: true, duration: 1500 })
 
 ### Props {#props}
 
-_None_
+_无_
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-_None_
+_无_
 
 ### 方法 {#methods}
 
-| 方法名                                               | 类型                                     | 说明 |
-| ---------------------------------------------------- | ---------------------------------------- | ---- |
-| `showToast(options)`                                 | 显示文字提示（默认 2000ms 自动关闭）     |
-| `showLoadingToast(options)`                          | 显示加载提示（默认不自动关闭、拦截点击） |
-| `showSuccessToast(options) / showFailToast(options)` | 显示成功 / 失败提示                      |
-| `closeToast()`                                       | 关闭当前提示                             |
-| `<kt-toast> 实例 show(options) / close()`            | 组件方法，等价于上述函数                 |
+| 方法名                                               | 类型 | 说明                                     |
+| ---------------------------------------------------- | ---- | ---------------------------------------- |
+| `showToast(options)`                                 | -    | 显示文字提示（默认 2000ms 自动关闭）     |
+| `showLoadingToast(options)`                          | -    | 显示加载提示（默认不自动关闭、拦截点击） |
+| `showSuccessToast(options) / showFailToast(options)` | -    | 显示成功 / 失败提示                      |
+| `closeToast()`                                       | -    | 关闭当前提示                             |
+| `<kt-toast> 实例 show(options) / close()`            | -    | 组件方法，等价于上述函数                 |
 
 ### 类型定义 {#types}
 
-_None_
+_无_
 
 ## 主题定制 {#theming}
 

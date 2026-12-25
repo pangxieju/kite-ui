@@ -135,7 +135,7 @@ v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边�
 | `overlay`                | 显示全屏遮罩，默认 false                              | `boolean`          | `false`    |
 | `close-on-click-overlay` | 点击遮罩是否关闭，默认 true                           | `boolean`          | `true`     |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -149,19 +149,19 @@ v-model:show 控制显隐；safe-area-inset-top 在顶部增加安全区内边�
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                            | 说明 |
-| --------- | ------------------------------------- | ---- |
-| `default` | 自定义通知内容（优先于 message 属性） |
+| 名称      | 作用域参数 | 说明                                  |
+| --------- | ---------- | ------------------------------------- |
+| `default` | -          | 自定义通知内容（优先于 message 属性） |
 
 ### 方法 {#methods}
 
-| 方法名                                     | 类型                                                     | 说明 |
-| ------------------------------------------ | -------------------------------------------------------- | ---- |
-| `showNotify(options \| string)`            | 显示通知；字符串等价于 { message }，默认 3000ms 自动关闭 |
-| `closeNotify()`                            | 关闭当前通知并清除计时                                   |
-| `setNotifyDefaultOptions(options)`         | 修改 showNotify 的默认配置                               |
-| `resetNotifyDefaultOptions()`              | 重置 showNotify 默认配置                                 |
-| `<kt-notify> 实例 show(options) / close()` | 组件方法，等价于上述函数                                 |
+| 方法名                                     | 类型 | 说明                                                     |
+| ------------------------------------------ | ---- | -------------------------------------------------------- |
+| `showNotify(options \| string)`            | -    | 显示通知；字符串等价于 { message }，默认 3000ms 自动关闭 |
+| `closeNotify()`                            | -    | 关闭当前通知并清除计时                                   |
+| `setNotifyDefaultOptions(options)`         | -    | 修改 showNotify 的默认配置                               |
+| `resetNotifyDefaultOptions()`              | -    | 重置 showNotify 默认配置                                 |
+| `<kt-notify> 实例 show(options) / close()` | -    | 组件方法，等价于上述函数                                 |
 
 ### 类型定义 {#types}
 
