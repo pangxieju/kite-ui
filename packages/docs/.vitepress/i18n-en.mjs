@@ -1,6 +1,7 @@
 // English copy for the generated component pages + demo titles/descriptions.
-// Keys here mirror component-data.mjs `events/slots/methods/cssVars` rows: [name, params, desc]
-// (zh rows live in component-data.mjs; the generator picks index 2 for zh and the `descEn` here for en).
+// Keys here mirror component-data.mjs `events/cssVars` rows: [name, params, desc] and
+// `slots/methods` rows: [name, desc] (zh rows live in component-data.mjs; the generator picks
+// index 2 for events/cssVars and index 1 for slots/methods, using the English copy here).
 
 export const TEMPLATE_EN = {
   tagsLabel: "Tags",
@@ -55,7 +56,7 @@ export const TEMPLATE_EN = {
   notes: "Differences / Notes",
   none: "None",
   customClassNote:
-    "All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).",
+    "All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).",
   noCssVars:
     "This component only consumes semantic tokens (`--kt-*`, see [Theming](/en/guide/theming)); it defines no component-level CSS variables.",
   relatedLinks: [
@@ -266,7 +267,7 @@ export const DEMO_EN = {
   },
   "empty.empty-basic": {
     title: "Default illustration",
-    desc: "Default 120×120 illustration that switches light/dark assets with the resolved ConfigProvider theme.",
+    desc: "Default 160×160 illustration that switches light/dark assets with the resolved ConfigProvider theme.",
   },
   "empty.empty-custom-image": {
     title: "Custom image",
@@ -809,7 +810,7 @@ export const COMPONENT_EN = {
   },
   empty: {
     summary:
-      "Empty state with built-in 120×120 light/dark illustrations that follow the theme; image and bottom action slots.",
+      "Empty state with built-in 160×160 light/dark illustrations that follow the theme; image and bottom action slots.",
     events: [],
     slots: [
       [
@@ -827,7 +828,7 @@ export const COMPONENT_EN = {
     faq: [
       [
         "Why does Empty not use Vant artwork?",
-        "Kite UI ships its own 120×120 illustrations (light/dark) for brand consistency. Pass `image` or the #image slot to replace them.",
+        "Kite UI ships its own 160×160 illustrations (light/dark) for brand consistency. Pass `image` or the #image slot to replace them.",
       ],
     ],
   },

@@ -47,22 +47,22 @@ The site root also has `logo.svg` (legacy nav), `favicon.ico`, `favicon.png` (32
 
 ## Empty illustration {#illustration}
 
-Default `kt-empty` illustration: transparent PNG, 120 canvas, light/dark sets at 2x/3x. Displayed at 120×120, follows the resolved ConfigProvider theme, defaults to @3x. No gray placeholder background and no Vant artwork reuse.
+Default `kt-empty` illustration: transparent PNG, 160 canvas, light/dark sets at 2x/3x. Displayed at 160×160, follows the resolved ConfigProvider theme, defaults to @3x. No gray placeholder background and no Vant artwork reuse.
 
 <div class="kt-resource-row">
   <div class="kt-resource-card">
-    <div class="kt-logo-preview"><KtAsset path="/illustration/empty-light@2x.png" alt="Empty illustration light" height="120" /></div>
+    <div class="kt-logo-preview"><KtAsset path="/illustration/empty-light@2x.png" alt="Empty illustration light" height="160" /></div>
     <div><strong>Light</strong> · empty-light@2x / @3x</div>
   </div>
   <div class="kt-resource-card">
-    <div class="kt-logo-preview kt-logo-preview--dark"><KtAsset path="/illustration/empty-dark@2x.png" alt="Empty illustration dark" height="120" /></div>
+    <div class="kt-logo-preview kt-logo-preview--dark"><KtAsset path="/illustration/empty-dark@2x.png" alt="Empty illustration dark" height="160" /></div>
     <div><strong>Dark</strong> · empty-dark@2x / @3x</div>
   </div>
 </div>
 
 - Path: `packages/components/uni_modules/kite-ui/static/empty/` (`empty-light@2x.png`, `empty-light@3x.png`, `empty-dark@2x.png`, `empty-dark@3x.png`); docs previews are copied to `/illustration/`.
 - Source: `docs/design/tools/gen-empty-illustration.py`.
-- Usage: `<kt-empty>` uses them by default; pass `image` to replace them (keep the 120×120 canvas and transparent background).
+- Usage: `<kt-empty>` uses them by default; pass `image` to replace them (keep the 160×160 canvas and transparent background).
 
 ## Color {#color}
 

@@ -38,7 +38,7 @@ Kite UI 提供 **30 个文档组件**（29 个组件含子组件 + ConfigProvide
 - 标签：`kt-` 前缀，kebab-case，easycom 自动引入。
 - Props：kebab-case；双向绑定使用 `v-model` / `v-model:xxx`。
 - 事件：通过 `emit` 暴露；插槽：具名 slot。
-- 样式：`custom-class` / `custom-style`，扩展优先使用样式隔离 2.0 的 `externalClass`；不依赖浏览器 DOM 或 Web 专属能力。
+- 样式：`custom-class` / `custom-style`（模板中 kebab 属性归一为 `customClass` / `customStyle`；`externalClass` 需样式隔离 2.0，首期不支持）；不依赖浏览器 DOM 或 Web 专属能力。
 
 ## 相关 {#related}
 
