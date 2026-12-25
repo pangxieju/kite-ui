@@ -43,12 +43,12 @@
 完整母版与生成脚本：`docs/design/logo/`（`gen-logo.py`），规则见 `docs/design/logo/README.md`。
 
 ### Empty 插画（锚点 `#illustration`）
-> `kt-empty` 默认空态插画：透明底 PNG，120 画板，亮/暗两套、各 2x/3x。默认展示 120×120，按 ConfigProvider 主题切换，默认取 @3x。产品侧定：不使用灰底占位、不沿用 Vant 插画。
+> `kt-empty` 默认空态插画：透明底 PNG，160 画板，亮/暗两套、各 2x/3x。默认展示 160×160，按 ConfigProvider 主题切换，默认取 @3x。产品侧定：不使用灰底占位、不沿用 Vant 插画。
 
-- 预览：亮色版 + 暗色版（各一张 120 展示）。
+- 预览：亮色版 + 暗色版（各一张 160 展示）。
 - 资源路径：`packages/components/uni_modules/kite-ui/static/empty/`（`empty-light@2x.png`、`empty-light@3x.png`、`empty-dark@2x.png`、`empty-dark@3x.png`）。
 - 设计源：`docs/design/tools/gen-empty-illustration.py`。
-- 使用：`<kt-empty>` 默认即用；自定义图片通过 `image` 属性，保持 120×120 画板与透明底。
+- 使用：`<kt-empty>` 默认即用；自定义图片通过 `image` 属性，保持 160×160 画板与透明底。
 
 ### 色板（锚点 `#color`）
 > 全部颜色以 `--kt-*` token 为唯一真源（`packages/components/uni_modules/kite-ui/theme/tokens.json` → `vars.scss` / `kt-tokens.css`）。亮/暗成对给出，文档与组件共用。
@@ -114,7 +114,7 @@ Rules:
 File list table: same rows as the Chinese table (File | Format | Size | Usage).
 
 ### Empty illustration (`#illustration`)
-> Default `kt-empty` illustration: transparent PNG, 120 canvas, light/dark sets at 2x/3x. Displayed at 120×120, follows ConfigProvider theme, defaults to @3x. No gray placeholder background and no Vant artwork reuse.
+> Default `kt-empty` illustration: transparent PNG, 160 canvas, light/dark sets at 2x/3x. Displayed at 160×160, follows ConfigProvider theme, defaults to @3x. No gray placeholder background and no Vant artwork reuse.
 
 Path: `packages/components/uni_modules/kite-ui/static/empty/`; source: `docs/design/tools/gen-empty-illustration.py`.
 
