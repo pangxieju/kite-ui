@@ -183,9 +183,9 @@ The single source of truth for status is `packages/components/COMPATIBILITY.md`.
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
-## API differences from Vant 4 {#vant-diff}
+## API differences {#api-diff}
 
-Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+Deliberate phase-1 API decisions are maintained in the repository (`packages/components/README.md`, section "API differences (phase 1)"). Component pages only reference the entry numbers.
 
 | #   | Description |
 | --- | ----------- |
@@ -197,9 +197,9 @@ Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`pa
 
 For consistent rendering across all five platforms, circular reuses the kt-icon spinner border ring (width/height 100%, currentColor border with a transparent top edge) instead of SVG; size and stroke adapt to the size prop.
 
-### Is dots a Vant 4 type? {#faq-2}
+### Is dots a standard type? {#faq-2}
 
-No. dots is a Kite extension added for issue #1; Vant 4.10.2 only provides circular and spinner.
+No. dots is a Kite extension added for issue #1; the standard types are circular and spinner.
 
 ## Related {#related}
 

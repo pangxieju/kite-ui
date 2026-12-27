@@ -50,7 +50,7 @@ const demos = computed(() => {
   });
 });
 
-// Dock internal view (Vant parity): "index" = demo index list that drills into
+// Dock internal view: "index" = demo index list that drills into
 // each demo; "demo" = the phone frame rendering the selected demo.
 const view = ref("index");
 const activeDemo = computed(() => demos.value.find((d) => d.block === previewState.block) || null);
@@ -74,7 +74,7 @@ function backToIndex() {
   view.value = "index";
 }
 
-// Index view also shows a back arrow (Vant parity): it returns to the previous
+// Index view also shows a back arrow: it returns to the previous
 // page; the demo view's arrow returns to the demo index list.
 const backLabel = computed(() => {
   if (view.value === "demo") return isEn.value ? "Back to demo list" : "返回示例列表";
@@ -224,7 +224,7 @@ watch(previewState, () => {
 
 <template>
   <template v-if="hasDemo">
-    <!-- ≥1440：右侧常驻手机模拟器（Vant 结构：内部 header / 返回 / demo 索引） -->
+    <!-- ≥1440：右侧常驻手机模拟器（内部 header / 返回 / demo 索引） -->
     <aside v-if="wide" class="kt-dock" aria-label="Mobile preview">
       <div class="kt-dock__card">
         <div class="kt-dock__card-head">

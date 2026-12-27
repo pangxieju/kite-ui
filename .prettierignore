@@ -31,3 +31,6 @@ packages/docs/.vitepress/theme/kt-tokens.css
 
 # QA case data (machine-readable, not prettier-formatted)
 docs/qa/*.csv
+
+# local agent skills (not repo content)
+.agents/

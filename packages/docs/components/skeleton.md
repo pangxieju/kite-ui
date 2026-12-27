@@ -195,19 +195,19 @@ _无_
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异 {#vant-diff}
+## API 差异说明 {#api-diff}
 
-首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
+首期的有意识 API 取舍统一维护在仓库 `packages/components/README.md`「API 差异（首期）」一节，组件页只引用条目号。
 
-| #   | 说明                                                                                                                 |
-| --- | -------------------------------------------------------------------------------------------------------------------- |
-| #14 | Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity |
+| #   | 说明                                                                                                         |
+| --- | ------------------------------------------------------------------------------------------------------------ |
+| #14 | Skeleton 将 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity |
 
 ## 常见问题 {#faq}
 
 ### 为什么把 Title / Avatar / Paragraph / Image 合并到一个组件？ {#faq-1}
 
-uni-app X 没有独立子组件的全局注册机制，合并后在 kt-skeleton 内通过 title / avatar / image / row / row-width 与具名插槽组合，接入成本更低；与 Vant 分包组件形态的差异见 API 差异 #14。
+uni-app X 没有独立子组件的全局注册机制，合并后在 kt-skeleton 内通过 title / avatar / image / row / row-width 与具名插槽组合，接入成本更低；与分包组件形态的差异见 API 差异 #14。
 
 ### row-width 可以传数组吗？ {#faq-2}
 

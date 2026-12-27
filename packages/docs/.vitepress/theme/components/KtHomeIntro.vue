@@ -1,6 +1,6 @@
 <script setup>
-// Home intro card (Vant-style first card): logo 120x120 + name + slogan.
-// Vant's intro card has no CTA buttons (P2-1), so none are rendered here.
+// Home intro card (first card): logo 120x120 + name + slogan.
+// The intro card has no CTA buttons (P2-1), so none are rendered here.
 // Reads the page `hero` frontmatter so zh/en stay in sync.
 import { computed } from "vue";
 import { useData, withBase } from "vitepress";

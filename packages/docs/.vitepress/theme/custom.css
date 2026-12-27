@@ -450,29 +450,29 @@ body {
   background-color: var(--kt-background);
 }
 
-/* ---------- P0-2 Vant-style section cards (van-doc-card) ---------- */
-/* markdown-section-cards.mjs wraps each H2 section in .van-doc-card so docs
+/* ---------- P0-2 section cards (kt-doc-card) ---------- */
+/* markdown-section-cards.mjs wraps each H2 section in .kt-doc-card so docs
    render as white cards (w767 / r20 / pad 28 28 32 / mb32 / #fff) on the grey
-   page background, matching Vant. The 代码演示 section stays bare because its
+   page background. The 代码演示 section stays bare because its
    demo blocks are already white cards. */
-.van-doc-card {
+.kt-doc-card {
   background-color: var(--kt-background-2);
   border-radius: 20px;
   padding: 28px 28px 32px;
   margin-bottom: 32px;
 }
-.van-doc-card > :first-child {
+.kt-doc-card > :first-child {
   margin-top: 0;
 }
-.van-doc-card > :last-child {
+.kt-doc-card > :last-child {
   margin-bottom: 0;
 }
 
-/* ---------- P0-3 Vant three-column home (pageClass: kt-home-doc) ---------- */
+/* ---------- P0-3 three-column home (pageClass: kt-home-doc) ---------- */
 /* Home renders with the doc layout so the real 220px VPSidebar is the left
    nav and .vp-doc gives the 764px content column. A fixed right rail card
-   (KtHomeSide) appears at >=1440 like Vant; hidden on narrower viewports. */
-.kt-home-doc .van-doc-card:first-child {
+   (KtHomeSide) appears at >=1440; hidden on narrower viewports. */
+.kt-home-doc .kt-doc-card:first-child {
   padding: 40px 24px;
 }
 @media (min-width: 1440px) {
@@ -1109,7 +1109,7 @@ body {
   }
 }
 
-/* Plain-text language switch (Vant parity): 中 / EN, no segmented control. */
+/* Plain-text language switch: 中 / EN, no segmented control. */
 .kt-lang-switch {
   display: inline-flex;
   align-items: center;
@@ -1230,7 +1230,7 @@ body {
   }
 }
 
-/* ---------- Right dock internal structure (batch 5, Vant parity) ----------
+/* ---------- Right dock internal structure (batch 5) ----------
    One rounded card holds an internal header (back + component/demo title) and
    either the demo index list or the phone frame. Width/position unchanged
    (360px at x1048 on 1440, see pixel-v3.css). */

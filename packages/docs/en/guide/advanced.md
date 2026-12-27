@@ -95,4 +95,4 @@ const confirm = () => {
 - [Theming](/en/guide/theming)
 - [Dark mode](/en/guide/dark-mode)
 - [Internationalization](/en/guide/i18n)
-- [API differences vs Vant 4](/en/guide/api-differences)
+- [API differences](/en/guide/api-differences)

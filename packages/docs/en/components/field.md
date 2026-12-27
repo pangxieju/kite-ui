@@ -276,14 +276,14 @@ The single source of truth for status is `packages/components/COMPATIBILITY.md`.
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
-## API differences from Vant 4 {#vant-diff}
+## API differences {#api-diff}
 
-Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+Deliberate phase-1 API decisions are maintained in the repository (`packages/components/README.md`, section "API differences (phase 1)"). Component pages only reference the entry numbers.
 
 | #   | Description                                                                                                                                                                                                                                                                                                                                                    |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | #20 | rules are pure data: pattern is a string (no flags), message is a string only, trigger is a single enum or 'all', no formatter; custom validation uses separate validator (sync string→string) and asyncValidator (Promise&lt;string&gt;) props returning '' to pass / a non-empty message to fail; disabled/readonly OR with the Form, showErrorMessage ANDs. |
-| #21 | modelValue is always a string; autosize is boolean only plus autosizeMinHeight / autosizeMaxHeight; focus/blur emit the current string value instead of a native Event; clearIcon defaults to close (Vant's clear is a round ×, close is overridable); no keypress / startValidate / endValidate / clickInput.                                                 |
+| #21 | modelValue is always a string; autosize is boolean only plus autosizeMinHeight / autosizeMaxHeight; focus/blur emit the current string value instead of a native Event; clearIcon defaults to close (the Kite icon set has no round × yet, close is overridable); no keypress / startValidate / endValidate / clickInput.                                      |
 
 ## Related {#related}
 

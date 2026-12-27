@@ -1,5 +1,5 @@
 <script setup>
-// Home right rail component list card (Vant home ~x1048 w372 white card).
+// Home right rail component list card (white card, ~w372).
 // Lists every documented component grouped by category, linking to its page.
 import { computed } from "vue";
 import { useData, withBase } from "vitepress";

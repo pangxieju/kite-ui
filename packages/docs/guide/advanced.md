@@ -95,4 +95,4 @@ const confirm = () => {
 - [主题定制](/guide/theming)
 - [暗黑模式](/guide/dark-mode)
 - [国际化](/guide/i18n)
-- [与 Vant 4 的 API 差异](/guide/api-differences)
+- [API 差异说明](/guide/api-differences)

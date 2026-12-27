@@ -1,5 +1,5 @@
 <script setup>
-// Pure 360×640 phone viewport (Vant 4.10.2 docs simulator style): no fake status bar,
+// Pure 360×640 phone viewport (docs simulator style): no fake status bar,
 // dynamic island or home indicator — just a rounded 20px container with the iframe.
 import { computed } from "vue";
 

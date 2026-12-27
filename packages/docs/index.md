@@ -10,7 +10,7 @@ lastUpdated: false
 hero:
   name: Kite UI
   text: uni-app X 组件库
-  tagline: Vant 4 设计语言 · 五端兼容 · UTS 强类型
+  tagline: 强类型 UTS · 五端兼容 · VitePress 文档
   image:
     src: /logo/logo-mark.svg
     alt: Kite UI
@@ -29,8 +29,8 @@ hero:
 features:
   - title: 五端覆盖
     details: 一套 UTS/Vue 代码面向 Android、iOS、HarmonyOS next、Web/H5 与微信小程序，逐组件声明兼容级别。
-  - title: 对齐 Vant 4
-    details: 组件命名、Props/Events/Slots 与视觉 token 对齐 Vant 4 设计体系，迁移成本低。
+  - title: 强类型 API
+    details: Props/Events/Slots 全部带 TS 类型，视觉 token 统一 `--kt-*` CSS 变量体系，接入成本低。
   - title: 强类型 UTS
     details: 组件以 UTS 实现，提供类型产物与编辑器诊断，降低跨端运行时差异带来的隐患。
   - title: 30 个组件文档页
@@ -45,15 +45,14 @@ features:
 
 ## 项目定位 {#overview}
 
-Kite UI 是面向 <span class="kt-nowrap">uni-app X</span> 的移动端 UI 组件库。它为使用 <span class="kt-nowrap">uni-app X</span> 的团队与个人开发者提供一套 **Vant 4 风格**、**类型友好**、**五端兼容性可查** 的组件与设计 token。
+Kite UI 是面向 <span class="kt-nowrap">uni-app X</span> 的移动端 UI 组件库。它为使用 <span class="kt-nowrap">uni-app X</span> 的团队与个人开发者提供一套 **类型友好**、**五端兼容性可查** 的组件与设计 token。
 
 > 当前状态：当前 **30 个组件** 代码已全部实现，通过 `pnpm check:components` 静态检查，demo 微信小程序编译已通过；**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（已验收 A；Space 为 B），Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**。全站统一口径：**代码已实现，待真机验收（文档核实 · 真机待测）**，状态与待测项唯一来源是 `packages/components/COMPATIBILITY.md`。
 
 ## 特性 {#features}
 
 - **一套代码，五端运行**：Android / iOS / HarmonyOS next / Web(H5) / 微信小程序，逐组件在兼容性表登记状态。
-- **对齐 Vant 4**：组件标签、API、CSS 变量与视觉 token 命名一致，便于从 Vant 迁移。
-- **强类型 UTS**：类型产物与编辑器诊断，降低跨端运行时差异。
+- **强类型 UTS**：类型产物与编辑器诊断，降低跨端运行时差异；Props/Events/Slots 与 `--kt-*` token 命名约定统一，接入与升级成本低。
 - **多语言**：内置 39 个语言包，`Locale.use/add` 动态切换，默认仅打包 zh-CN。
 
 ## 快速开始 {#quick-start}
@@ -81,7 +80,7 @@ Kite UI 是面向 <span class="kt-nowrap">uni-app X</span> 的移动端 UI 组�
 | 状态     | 代码已实现，待真机验收（文档核实 · 真机待测） |
 | 组件数   | 30 个组件                                     |
 | 文档语言 | 简体中文 / English                            |
-| 语言包   | 39 个（与 Vant 4 对齐）                       |
+| 语言包   | 39 个                                         |
 | 许可     | MIT                                           |
 
 ## 五端支持 {#platforms}
@@ -99,7 +98,7 @@ Kite UI 是面向 <span class="kt-nowrap">uni-app X</span> 的移动端 UI 组�
 - [快速开始](/guide/getting-started)
 - [组件总览](/components/)
 - [主题定制](/guide/theming) · [暗黑模式](/guide/dark-mode) · [国际化](/guide/i18n)
-- [兼容性表格](/compatibility) · [与 Vant 4 的 API 差异](/guide/api-differences)
+- [兼容性表格](/compatibility) · [API 差异说明](/guide/api-differences)
 - [设计资源](/guide/design-resources) · [贡献指南](/guide/contributing)
 - [GitHub 仓库](https://github.com/pangxieju/kite-ui) · [Issues](https://github.com/pangxieju/kite-ui/issues)
 

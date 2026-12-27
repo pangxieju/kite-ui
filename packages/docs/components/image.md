@@ -177,11 +177,11 @@ _无_
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异 {#vant-diff}
+## API 差异说明 {#api-diff}
 
-首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
+首期的有意识 API 取舍统一维护在仓库 `packages/components/README.md`「API 差异（首期）」一节，组件页只引用条目号。
 
-本组件与 Vant 4 的差异均在首期通用差异清单内，详见 [与 Vant 4 的 API 差异](/guide/api-differences)。
+本组件无组件级差异，首期通用差异清单见 [API 差异说明](/guide/api-differences)。
 
 ## 常见问题 {#faq}
 

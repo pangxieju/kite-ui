@@ -1,4 +1,4 @@
-// Per-component demo blocks for the docs pages (Vant 4 style: title + description + preview + code).
+// Per-component demo blocks for the docs pages (title + description + preview + code).
 // `route` is the packages/demo page name; `block` is the demo-block block-id inside that page
 // (the docs KtDemo loads /demo/#/pages/<route>/index?embed=1&block=<block>&theme=..&locale=..).
 //
@@ -130,7 +130,7 @@ export const KITE_DEMOS = {
       d(
         "color",
         "自定义颜色",
-        "首期无 color prop，用 custom-style 覆盖背景（Vant 差异见条目说明）。",
+        "首期无 color prop，用 custom-style 覆盖背景（差异见 API 差异条目说明）。",
         `<kt-button type="primary" custom-style="background-color: var(--kt-warning-color);">Warning 背景</kt-button>`,
       ),
     ],

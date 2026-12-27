@@ -1,6 +1,6 @@
 # Theming
 
-Kite UI design variables use the `--kt-*` prefix and follow Vant 4: primary `#1989fa`, success `#07c160`, danger `#ee0a24`, warning `#ff976a`, radii 2/4/8/999px, font sizes 10/12/14/16/18/20/24/28 and spacing 4/8/12/16/20/24/32. See `docs/design/kite-ui-design-spec.md` for the full spec.
+Kite UI design variables use the `--kt-*` prefix and follow a unified spec: primary `#1989fa`, success `#07c160`, danger `#ee0a24`, warning `#ff976a`, radii 2/4/8/999px, font sizes 10/12/14/16/18/20/24/28 and spacing 4/8/12/16/20/24/32. See `docs/design/kite-ui-design-spec.md` for the full spec.
 
 ## Token source and artifacts {#tokens}
 

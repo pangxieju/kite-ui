@@ -1,8 +1,8 @@
-# 与 Vant 4 的 API 差异
+# API 差异说明
 
-首期以 uni-app X（Android / iOS / HarmonyOS next / Web / 微信小程序，HBuilderX >= 5.33 蒸汽模式）的可实现性为前提，对 Vant 4 的部分 API 做了有意识的取舍。
+首期以 uni-app X（Android / iOS / HarmonyOS next / Web / 微信小程序，HBuilderX >= 5.33 蒸汽模式）的可实现性为前提，对部分通用移动端组件 API 做了有意识的取舍。
 
-**唯一清单（细节、原因与后续计划以它为准）**：[`packages/components/README.md` → 与 Vant 4 的 API 差异（首期）](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期)。本页只做索引，不重复维护细节；组件页、兼容性表按条目编号引用。
+**唯一清单（细节、原因与后续计划以它为准）**：[`packages/components/README.md` → API 差异（首期）](https://github.com/pangxieju/kite-ui/blob/master/packages/components/README.md#api-差异首期)。本页只做索引，不重复维护细节；组件页、兼容性表按条目编号引用。
 
 ## 差异一览 {#diff-table}
 

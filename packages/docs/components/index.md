@@ -1,6 +1,6 @@
 # 组件总览
 
-Kite UI 提供 **30 个文档组件**（29 个组件含子组件 + ConfigProvider），视觉与命名对齐 Vant 4，统一使用 `kt-` 标签前缀与 `--kt-*` CSS 变量。真源位于 `packages/components/uni_modules/kite-ui`，**30 个组件代码已全部实现**。
+Kite UI 提供 **30 个文档组件**（29 个组件含子组件 + ConfigProvider），统一使用 `kt-` 标签前缀与 `--kt-*` CSS 变量。真源位于 `packages/components/uni_modules/kite-ui`，**30 个组件代码已全部实现**。
 
 > 状态说明：全站统一口径 **代码已实现，待真机验收（文档核实 · 真机待测）**。首期要求五端（Android / iOS / HarmonyOS next / Web H5 / 微信小程序）全部达到 A 或 B 级；真机验收前不得写“已通过”。状态定义、能力实测单（C1–C19）与逐组件待测项唯一来源：仓库 `packages/components/COMPATIBILITY.md`；验收结果回填到 [兼容性表格](/compatibility)。
 
@@ -21,7 +21,7 @@ Kite UI 提供 **30 个文档组件**（29 个组件含子组件 + ConfigProvide
 
 ## 逐组件文档 {#component-pages}
 
-每个组件一页（侧栏按分组逐组件列出）：引入 + 代码示例 + Props / Events / Slots / 方法 / 类型定义表 + CSS 变量表 + 五端兼容性表 + 与 Vant 4 的 API 差异 + FAQ。示例：[Button 按钮](/components/button)、[Popup 弹出层](/components/popup)、[Tabs 标签页](/components/tabs)。
+每个组件一页（侧栏按分组逐组件列出）：引入 + 代码示例 + Props / Events / Slots / 方法 / 类型定义表 + CSS 变量表 + 五端兼容性表 + API 差异说明 + FAQ。示例：[Button 按钮](/components/button)、[Popup 弹出层](/components/popup)、[Tabs 标签页](/components/tabs)。
 
 > 真机截图与逐端验收结果待五端验收后回填（见 issue #15、#9）。
 
@@ -43,6 +43,6 @@ Kite UI 提供 **30 个文档组件**（29 个组件含子组件 + ConfigProvide
 ## 相关 {#related}
 
 - [兼容性表格](/compatibility)
-- [与 Vant 4 的 API 差异](/guide/api-differences)
+- [API 差异说明](/guide/api-differences)
 - [快速开始](/guide/getting-started)
 - [主题定制](/guide/theming)

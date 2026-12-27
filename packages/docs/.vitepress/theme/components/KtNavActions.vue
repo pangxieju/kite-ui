@@ -1,5 +1,5 @@
 <script setup>
-// Vant-style top-bar right cluster: [3 circular icon buttons] -> [version pill] -> [language pill].
+// Top-bar right cluster: [3 circular icon buttons] -> [version pill] -> [language pill].
 // Replaces the built-in appearance switch + GitHub social link + text language switch.
 import { computed } from "vue";
 import { useData, withBase } from "vitepress";

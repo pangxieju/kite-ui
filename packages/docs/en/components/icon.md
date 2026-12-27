@@ -167,11 +167,11 @@ The single source of truth for status is `packages/components/COMPATIBILITY.md`.
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
-## API differences from Vant 4 {#vant-diff}
+## API differences {#api-diff}
 
-Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+Deliberate phase-1 API decisions are maintained in the repository (`packages/components/README.md`, section "API differences (phase 1)"). Component pages only reference the entry numbers.
 
-This component has no component-specific differences beyond the shared phase-1 list; see [API differences vs Vant 4](/en/guide/api-differences).
+This component has no component-specific differences beyond the shared phase-1 list; see [API differences](/en/guide/api-differences).
 
 ## FAQ {#faq}
 

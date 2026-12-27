@@ -225,13 +225,13 @@ The single source of truth for status is `packages/components/COMPATIBILITY.md`.
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
-## API differences from Vant 4 {#vant-diff}
+## API differences {#api-diff}
 
-Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+Deliberate phase-1 API decisions are maintained in the repository (`packages/components/README.md`, section "API differences (phase 1)"). Component pages only reference the entry numbers.
 
 | #   | Description                                                                                                                                                                                                                                                                                                    |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| #2  | `v-model` is a string name (Vant accepts number \| string).                                                                                                                                                                                                                                                    |
+| #2  | `v-model` is a string name (a number name is not accepted).                                                                                                                                                                                                                                                    |
 | #3  | The tab bar is a horizontally scrollable scroll-view (no per-screen tab limit) and supports type=card plus a transform sliding indicator; indicator placement relies on async measurement and falls back to a static indicator where unavailable (grade B); no swipe-threshold centering or swipeable gesture. |
 | #11 | No swipeable / animated gesture switching in phase 1.                                                                                                                                                                                                                                                          |
 

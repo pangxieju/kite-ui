@@ -243,8 +243,8 @@ function buildPage(comp, lang) {
   lines.push(lang === "zh" ? `# ${comp.name} ${comp.zh}` : `# ${comp.name}`);
   lines.push("");
   // The tag / group meta line stays in the page header (outside the first
-  // section card) right under the H1, so the first .van-doc-card starts at the
-  // intro description — matching Vant where the H1 sits outside the cards.
+  // section card) right under the H1, so the first .kt-doc-card starts at the
+  // intro description — the H1 sits outside the cards.
   if (lang === "zh") {
     lines.push(
       `标签：${comp.tags.map((t) => "`" + t + "`").join(" · ")} · 分组：${category ? category.title : comp.category}`,
@@ -449,7 +449,7 @@ function buildPage(comp, lang) {
   lines.push(T.compatLink);
   lines.push("");
 
-  // Vant diff
+  // API diff
   lines.push(`## ${T.diffTitle}`);
   lines.push("");
   lines.push(T.diffIntro);
@@ -465,8 +465,8 @@ function buildPage(comp, lang) {
   } else {
     lines.push(
       lang === "zh"
-        ? "本组件与 Vant 4 的差异均在首期通用差异清单内，详见 [与 Vant 4 的 API 差异](/guide/api-differences)。"
-        : "This component has no component-specific differences beyond the shared phase-1 list; see [API differences vs Vant 4](/en/guide/api-differences).",
+        ? "本组件无组件级差异，首期通用差异清单见 [API 差异说明](/guide/api-differences)。"
+        : "This component has no component-specific differences beyond the shared phase-1 list; see [API differences](/en/guide/api-differences).",
     );
   }
   lines.push("");

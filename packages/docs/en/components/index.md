@@ -1,6 +1,6 @@
 # Components
 
-Kite UI ships **30 documented components** (29 components including subcomponents, plus ConfigProvider), aligned with Vant 4 in naming and visuals, using the `kt-` tag prefix and `--kt-*` CSS variables. The source of truth is `packages/components/uni_modules/kite-ui`; all components are **implemented**.
+Kite UI ships **30 documented components** (29 components including subcomponents, plus ConfigProvider), using the `kt-` tag prefix and `--kt-*` CSS variables. The source of truth is `packages/components/uni_modules/kite-ui`; all components are **implemented**.
 
 > Status label across the site: **implemented, pending device acceptance (documentation verified · device testing pending)**. Phase 1 requires all five platforms (Android / iOS / HarmonyOS next / Web(H5) / WeChat Mini Program) to reach A or B; never write "passed". The single source for definitions, capability items (C1–C19) and per-component items is `packages/components/COMPATIBILITY.md`; results are filled into [Compatibility](/en/compatibility).
 
@@ -21,7 +21,7 @@ Kite UI ships **30 documented components** (29 components including subcomponent
 
 ## Component pages {#component-pages}
 
-Each component has its own page (listed per group in the sidebar): import + code demos + Props / Events / Slots / Methods / Type definitions + CSS variables + five-platform compatibility + API differences vs Vant 4 + FAQ. Examples: [Button](/en/components/button), [Popup](/en/components/popup), [Tabs](/en/components/tabs).
+Each component has its own page (listed per group in the sidebar): import + code demos + Props / Events / Slots / Methods / Type definitions + CSS variables + five-platform compatibility + API differences + FAQ. Examples: [Button](/en/components/button), [Popup](/en/components/popup), [Tabs](/en/components/tabs).
 
 > Device screenshots and per-platform results are filled in after five-platform acceptance (issues #15, #9).
 
@@ -43,6 +43,6 @@ Each component has its own page (listed per group in the sidebar): import + code
 ## Related {#related}
 
 - [Compatibility](/en/compatibility)
-- [API differences vs Vant 4](/en/guide/api-differences)
+- [API differences](/en/guide/api-differences)
 - [Getting started](/en/guide/getting-started)
 - [Theming](/en/guide/theming)

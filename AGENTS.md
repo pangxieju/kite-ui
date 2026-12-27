@@ -45,12 +45,12 @@ CI（lint.yml）会重跑 `tokens:build` 与 `docs:gen` 并 `git diff --exit-cod
 
 ## 真源与生成物（不要反向手改）
 
-| 真源（手改这里） | 生成物（跑命令更新） |
-| --- | --- |
-| `uni_modules/kite-ui/theme/tokens.json`（light/dark 两套 `--kt-*`） | `theme/vars.scss`、`theme/tokens.ts`、`packages/docs/.vitepress/theme/kt-tokens.css`（`pnpm tokens:build`） |
-| `uni_modules/kite-ui/**`（组件本体） | `packages/demo/uni_modules/kite-ui`（`pnpm sync:demo`，已 gitignore） |
-| `packages/docs/.vitepress/component-data.mjs`、`demo-data.mjs`、`i18n-*.mjs` 与生成模板 | `packages/docs/components/*.md`、`packages/docs/en/components/*.md`（`pnpm docs:gen`） |
-| `packages/icons/src` + `icons.json` | `packages/icons/dist`（icons build） |
+| 真源（手改这里）                                                                        | 生成物（跑命令更新）                                                                                        |
+| --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `uni_modules/kite-ui/theme/tokens.json`（light/dark 两套 `--kt-*`）                     | `theme/vars.scss`、`theme/tokens.ts`、`packages/docs/.vitepress/theme/kt-tokens.css`（`pnpm tokens:build`） |
+| `uni_modules/kite-ui/**`（组件本体）                                                    | `packages/demo/uni_modules/kite-ui`（`pnpm sync:demo`，已 gitignore）                                       |
+| `packages/docs/.vitepress/component-data.mjs`、`demo-data.mjs`、`i18n-*.mjs` 与生成模板 | `packages/docs/components/*.md`、`packages/docs/en/components/*.md`（`pnpm docs:gen`）                      |
+| `packages/icons/src` + `icons.json`                                                     | `packages/icons/dist`（icons build）                                                                        |
 
 改 API/文案/示例的路径永远是：改真源数据 → 跑生成命令 → 提交两边。
 

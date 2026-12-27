@@ -576,7 +576,7 @@ showConfirmDialog({ title: '确认操作', message: '确定要执行该操作吗
     cssVars: [],
     demoPage: "/pages/grid/index",
     compatNotes: {
-      全部: "square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案",
+      全部: "square 使用 padding-top: 100%（不支持端由 min-height: 88px 兜底，B 级）；边框为容器外框 + item 右/底边框拼接；square 固定 1:1，窄列宽（约 70px）下 icon+text 可能纵向溢出，建议 icon-only 或精简文案",
     },
   },
   {
@@ -1016,7 +1016,7 @@ KITE_COMPONENTS.push({
   },
 });
 
-// Vant 4 sidebar order (basic / form / feedback / display / navigation / business).
+// Sidebar order (basic / form / feedback / display / navigation / business).
 const KITE_ORDER = [
   "button",
   "cell",
@@ -1053,7 +1053,7 @@ KITE_COMPONENTS.sort((a, b) => KITE_ORDER.indexOf(a.id) - KITE_ORDER.indexOf(b.i
 
 export const KITE_COMPONENT_MAP = Object.fromEntries(KITE_COMPONENTS.map((c) => [c.id, c]));
 
-// 首期与 Vant 4 的 API 差异（条目号见 packages/components/README.md「与 Vant 4 的 API 差异（首期）」）。
+// 首期 API 差异（条目号见 packages/components/README.md「API 差异（首期）」）。
 export const KITE_DIFFS = {
   space: [{ no: 8, text: "使用 CSS gap，App 蒸汽模式需 HBuilderX >= 5.33 基线；低版本间距为 0" }],
   text: [
@@ -1137,7 +1137,7 @@ export const KITE_DIFFS = {
     },
     {
       no: 21,
-      text: "modelValue 固定 string；autosize 仅 boolean + autosizeMinHeight/MaxHeight；focus/blur 事件传当前 string 值而非原生 Event；clearIcon 默认 close（Vant clear 为圆形×，首期用 close 可覆盖）；不实现 keypress/startValidate/endValidate/clickInput",
+      text: "modelValue 固定 string；autosize 仅 boolean + autosizeMinHeight/MaxHeight；focus/blur 事件传当前 string 值而非原生 Event；clearIcon 默认 close（Kite 图标集暂无圆形× 图标，首期用 close 可覆盖）；不实现 keypress/startValidate/endValidate/clickInput",
     },
   ],
   input: [

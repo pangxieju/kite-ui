@@ -24,9 +24,9 @@ App 端为原生渲染，样式仅支持 ucss 子集且默认 flex；小程序�
 
 设计变量真源是 `theme/tokens.json`，执行 `pnpm tokens:build` 生成 `theme/vars.scss` 与文档站 `kt-tokens.css`；业务侧通过覆盖 `--kt-*` CSS 变量或使用 `.kt-theme-light` / `.kt-theme-dark` 容器切换主题。见 [主题定制](/guide/theming) 与 [暗黑模式](/guide/dark-mode)。
 
-## 空状态组件为什么不用 Vant 的图片？ {#faq-empty}
+## 空状态组件为什么使用自绘插画？ {#faq-empty}
 
-`kt-empty` 首期使用 **Kite UI 自绘默认插画**（`static/empty/empty-{light,dark}@3x.png`，160×160，按 ConfigProvider 解析后的主题切换 light/dark 资源，不用 CSS filter），不使用 Vant 空态图，以保持品牌视觉一致并避免外部资源版权/路径问题；传入 `image` 属性或 `#image` 插槽可完全替换。
+`kt-empty` 首期使用 **Kite UI 自绘默认插画**（`static/empty/empty-{light,dark}@3x.png`，160×160，按 ConfigProvider 解析后的主题切换 light/dark 资源，不用 CSS filter），以保持品牌视觉一致并避免外部资源版权/路径问题；传入 `image` 属性或 `#image` 插槽可完全替换。
 
 ## 组件兼容性表为什么都写「代码已实现，待真机验收」？ {#faq-status}
 

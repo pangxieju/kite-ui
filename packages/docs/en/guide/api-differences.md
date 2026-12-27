@@ -1,8 +1,8 @@
-# API Differences vs Vant 4
+# API Differences
 
-Phase 1 takes uni-app X (Android / iOS / HarmonyOS next / Web / WeChat Mini Program, HBuilderX >= 5.33 steam mode) feasibility into account and makes deliberate trade-offs versus Vant 4.
+Phase 1 takes uni-app X (Android / iOS / HarmonyOS next / Web / WeChat Mini Program, HBuilderX >= 5.33 steam mode) feasibility into account and makes deliberate trade-offs on common mobile component APIs.
 
-**Single source (details, reasons and future plans)**: [`packages/components/README.md` → API differences vs Vant 4 (phase 1)](https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md#与-vant-4-的-api-差异首期). This page is an index only; component pages reference the entry numbers.
+**Single source (details, reasons and future plans)**: [`packages/components/README.md` → API differences (phase 1)](https://github.com/pangxieju/kite-ui/blob/master/packages/components/README.md#api-差异首期). This page is an index only; component pages reference the entry numbers.
 
 ## Differences {#diff-table}
 

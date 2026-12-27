@@ -195,9 +195,9 @@ The single source of truth for status is `packages/components/COMPATIBILITY.md`.
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
-## API differences from Vant 4 {#vant-diff}
+## API differences {#api-diff}
 
-Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+Deliberate phase-1 API decisions are maintained in the repository (`packages/components/README.md`, section "API differences (phase 1)"). Component pages only reference the entry numbers.
 
 | #   | Description |
 | --- | ----------- |
@@ -207,7 +207,7 @@ Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`pa
 
 ### Why are Title / Avatar / Paragraph / Image merged into one component? {#faq-1}
 
-uni-app X does not have a global subcomponent registration mechanism; one kt-skeleton composes title / avatar / image / row / row-width and named slots with less setup. The difference from Vant's split components is documented in API differences #14.
+uni-app X does not have a global subcomponent registration mechanism; one kt-skeleton composes title / avatar / image / row / row-width and named slots with less setup. The difference from split subcomponents is documented in API differences #14.
 
 ### Can row-width be an array? {#faq-2}
 

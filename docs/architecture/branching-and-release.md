@@ -4,15 +4,15 @@
 
 ## 1. 分支模型
 
-| 分支              | 用途                                            | 来源     | 合并目标 |
-| ----------------- | ----------------------------------------------- | -------- | -------- |
-| `master`          | 稳定分支，始终可构建、可发布；受保护            | —        | —        |
-| `develop`         | 集成分支；功能在此汇聚、联调后合入 `master`     | `master` | `master` |
-| `feature/<scope>` | 新功能、新组件（如 `feature/kt-button`）        | `develop`| `develop`|
-| `fix/<scope>`     | 缺陷修复（如 `fix/popup-overlay`）              | `develop`| `develop`|
-| `docs/<scope>`    | 文档站、README、规范（如 `docs/theming-guide`） | `develop`| `develop`|
-| `ci/<scope>`      | CI、脚本、工程配置（如 `ci/lint-workflow`）     | `develop`| `develop`|
-| `chore/<scope>`   | 依赖升级、仓库维护（可选）                      | `develop`| `develop`|
+| 分支              | 用途                                            | 来源      | 合并目标  |
+| ----------------- | ----------------------------------------------- | --------- | --------- |
+| `master`          | 稳定分支，始终可构建、可发布；受保护            | —         | —         |
+| `develop`         | 集成分支；功能在此汇聚、联调后合入 `master`     | `master`  | `master`  |
+| `feature/<scope>` | 新功能、新组件（如 `feature/kt-button`）        | `develop` | `develop` |
+| `fix/<scope>`     | 缺陷修复（如 `fix/popup-overlay`）              | `develop` | `develop` |
+| `docs/<scope>`    | 文档站、README、规范（如 `docs/theming-guide`） | `develop` | `develop` |
+| `ci/<scope>`      | CI、脚本、工程配置（如 `ci/lint-workflow`）     | `develop` | `develop` |
+| `chore/<scope>`   | 依赖升级、仓库维护（可选）                      | `develop` | `develop` |
 
 约定：
 

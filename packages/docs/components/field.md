@@ -276,14 +276,14 @@ error 受控错误态：输入变红并显示 error-message
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异 {#vant-diff}
+## API 差异说明 {#api-diff}
 
-首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
+首期的有意识 API 取舍统一维护在仓库 `packages/components/README.md`「API 差异（首期）」一节，组件页只引用条目号。
 
 | #   | 说明                                                                                                                                                                                                                                                                                                                             |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | #20 | Field `rules` 为纯数据规则：`pattern` 用字符串（无 flags）、`message` 仅字符串、`trigger` 单枚举或 `'all'`、无 `formatter`；自定义校验拆为独立 `validator`（同步 string→string）与 `asyncValidator`（Promise&lt;string&gt;）props，返回 `''` 通过 / 非空错误文案；`disabled`/`readonly` 与 Form 取 OR，`showErrorMessage` 取 AND |
-| #21 | Field `modelValue` 固定 `string`；`autosize` 仅 boolean + `autosizeMinHeight` / `autosizeMaxHeight`；`focus`/`blur` 事件传当前 string 值而非原生 Event；`clearIcon` 默认 `close`（Vant `clear` 为圆形×，Kite 图标集暂无 clear，首期用 close 可覆盖）；不实现 `keypress` / `startValidate` / `endValidate` / `clickInput`         |
+| #21 | Field `modelValue` 固定 `string`；`autosize` 仅 boolean + `autosizeMinHeight` / `autosizeMaxHeight`；`focus`/`blur` 事件传当前 string 值而非原生 Event；`clearIcon` 默认 `close`（Kite 图标集暂无圆形× 图标，首期用 close 可覆盖）；不实现 `keypress` / `startValidate` / `endValidate` / `clickInput`                           |
 
 ## 相关 {#related}
 

@@ -4,7 +4,7 @@ Brand marks, illustrations, design tokens and component design guidelines for Ki
 
 ## Logo {#logo}
 
-The Kite UI mark follows the Vant 4 logo style: multi-facet linear gradients, no tile, no outline. An upright kite with four gradient facets, a white cross-frame and a segmented tail with three bow diamonds — unmistakably a kite. Rotated 45° counter-clockwise around the center and scaled so its bounding box fills 94% of the canvas, the mark visually fills the square (the tail bows trail to the bottom-right). Three sets: light, dark and mono. Prefer SVG; PNG is provided where SVG is not supported.
+The Kite UI mark uses a multi-facet linear-gradient style: no tile, no outline. An upright kite with four gradient facets, a white cross-frame and a segmented tail with three bow diamonds — unmistakably a kite. Rotated 45° counter-clockwise around the center and scaled so its bounding box fills 94% of the canvas, the mark visually fills the square (the tail bows trail to the bottom-right). Three sets: light, dark and mono. Prefer SVG; PNG is provided where SVG is not supported.
 
 <div class="kt-resource-row">
   <div class="kt-resource-card">
@@ -47,7 +47,7 @@ The site root also has `logo.svg` (legacy nav), `favicon.ico`, `favicon.png` (32
 
 ## Empty illustration {#illustration}
 
-Default `kt-empty` illustration: transparent PNG, 160 canvas, light/dark sets at 2x/3x. Displayed at 160×160, follows the resolved ConfigProvider theme, defaults to @3x. No gray placeholder background and no Vant artwork reuse.
+Default `kt-empty` illustration: transparent PNG, 160 canvas, light/dark sets at 2x/3x. Displayed at 160×160, follows the resolved ConfigProvider theme, defaults to @3x. No gray placeholder background.
 
 <div class="kt-resource-row">
   <div class="kt-resource-card">
@@ -137,8 +137,8 @@ All colors come from `--kt-*` tokens (`theme/tokens.json` → `vars.scss` / `kt-
 
 <div class="kt-resource-row">
   <div class="kt-resource-card"><strong>Component design spec</strong><div>Tokens, interaction rules, sizes/states and platform notes, maintained by the UI designer.</div><div><a href="https://github.com/pangxieju/kite-ui/blob/main/docs/design/kite-ui-design-spec.md">docs/design/kite-ui-design-spec.md</a></div></div>
-  <div class="kt-resource-card"><strong>Component docs</strong><div>API, CSS variables, five-platform compatibility and Vant differences per component.</div><div><a href="/kite-ui/en/components/">Components</a></div></div>
-  <div class="kt-resource-card"><strong>Acceptance and differences</strong><div>API differences vs Vant 4 and the single source for platform status.</div><div><a href="https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md">API differences</a> · <a href="https://github.com/pangxieju/kite-ui/blob/main/packages/components/COMPATIBILITY.md">COMPATIBILITY.md</a></div></div>
+  <div class="kt-resource-card"><strong>Component docs</strong><div>API, CSS variables, five-platform compatibility and API differences per component.</div><div><a href="/kite-ui/en/components/">Components</a></div></div>
+  <div class="kt-resource-card"><strong>Acceptance and differences</strong><div>API differences and the single source for platform status.</div><div><a href="https://github.com/pangxieju/kite-ui/blob/master/packages/components/README.md">API differences</a> · <a href="https://github.com/pangxieju/kite-ui/blob/master/packages/components/COMPATIBILITY.md">COMPATIBILITY.md</a></div></div>
 </div>
 
 ## Related {#related}

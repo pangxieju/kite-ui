@@ -183,9 +183,9 @@ _无_
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异 {#vant-diff}
+## API 差异说明 {#api-diff}
 
-首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
+首期的有意识 API 取舍统一维护在仓库 `packages/components/README.md`「API 差异（首期）」一节，组件页只引用条目号。
 
 | #   | 说明                                                                                           |
 | --- | ---------------------------------------------------------------------------------------------- |
@@ -197,9 +197,9 @@ _无_
 
 为了五端一致，circular 复用 kt-icon 的 spinner 边框圆环样式（宽高 100%、边框色 currentColor、透明顶边），不依赖 SVG；大小与描边随 size 自适应。
 
-### dots 是 Vant 4 的类型吗？ {#faq-2}
+### dots 是标准类型吗？ {#faq-2}
 
-不是。dots 是按 issue #1 要求新增的 Kite 扩展类型；Vant 4.10.2 仅提供 circular / spinner。
+不是。dots 是按 issue #1 要求新增的 Kite 扩展类型；标准类型为 circular / spinner。
 
 ## 相关 {#related}
 

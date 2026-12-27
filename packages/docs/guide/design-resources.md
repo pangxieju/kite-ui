@@ -4,7 +4,7 @@ Kite UI 的品牌标识、插画、设计 token 与组件设计规范。所有�
 
 ## Logo {#logo}
 
-Kite UI 标识参考 Vant 4 logo 风格：多切面线性渐变、无底框无描边。直立风筝 4 个渐变切面 + 白色十字骨架（经典风筝架）+ 分段尾绳与 3 个菱形尾结，明确是「风筝」。整体绕过中心逆时针旋转 45°、bbox 缩放至画布 94% 居中，视觉上填满正方形（尾结自然拖向右下）。亮/暗/单色三套，优先使用矢量 SVG，位图用于不支持 SVG 的场景。
+Kite UI 标识采用多切面线性渐变风格：无底框无描边。直立风筝 4 个渐变切面 + 白色十字骨架（经典风筝架）+ 分段尾绳与 3 个菱形尾结，明确是「风筝」。整体绕过中心逆时针旋转 45°、bbox 缩放至画布 94% 居中，视觉上填满正方形（尾结自然拖向右下）。亮/暗/单色三套，优先使用矢量 SVG，位图用于不支持 SVG 的场景。
 
 <div class="kt-resource-row">
   <div class="kt-resource-card">
@@ -47,7 +47,7 @@ Kite UI 标识参考 Vant 4 logo 风格：多切面线性渐变、无底框无�
 
 ## Empty 插画 {#illustration}
 
-`kt-empty` 默认空态插画：透明底 PNG，160 画板，亮/暗两套、各 2x/3x；默认展示 160×160，按 ConfigProvider 解析后的主题切换，默认取 @3x。不使用灰底占位，也不沿用 Vant 插画。
+`kt-empty` 默认空态插画：透明底 PNG，160 画板，亮/暗两套、各 2x/3x；默认展示 160×160，按 ConfigProvider 解析后的主题切换，默认取 @3x。不使用灰底占位。
 
 <div class="kt-resource-row">
   <div class="kt-resource-card">
@@ -139,8 +139,8 @@ Kite UI 标识参考 Vant 4 logo 风格：多切面线性渐变、无底框无�
 
 <div class="kt-resource-row">
   <div class="kt-resource-card"><strong>组件设计规范</strong><div>token、全局交互规则、组件尺寸/状态与多端注意，归 UI交互设计师维护。</div><div><a href="https://github.com/pangxieju/kite-ui/blob/main/docs/design/kite-ui-design-spec.md">docs/design/kite-ui-design-spec.md</a></div></div>
-  <div class="kt-resource-card"><strong>组件文档</strong><div>每组件页含 API、样式变量、五端兼容与 Vant 差异。</div><div><a href="/kite-ui/components/">组件总览</a></div></div>
-  <div class="kt-resource-card"><strong>验收与差异口径</strong><div>与 Vant 4 的 API 差异清单 + 五端状态唯一来源。</div><div><a href="https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md">API 差异</a> · <a href="https://github.com/pangxieju/kite-ui/blob/main/packages/components/COMPATIBILITY.md">COMPATIBILITY.md</a></div></div>
+  <div class="kt-resource-card"><strong>组件文档</strong><div>每组件页含 API、样式变量、五端兼容与 API 差异。</div><div><a href="/kite-ui/components/">组件总览</a></div></div>
+  <div class="kt-resource-card"><strong>验收与差异口径</strong><div>API 差异清单 + 五端状态唯一来源。</div><div><a href="https://github.com/pangxieju/kite-ui/blob/main/packages/components/README.md">API 差异</a> · <a href="https://github.com/pangxieju/kite-ui/blob/main/packages/components/COMPATIBILITY.md">COMPATIBILITY.md</a></div></div>
 </div>
 
 ## 相关 {#related}

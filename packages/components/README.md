@@ -53,7 +53,7 @@ Phase 2 widgets:
 | Tag | Folder | Functional API | Notes |
 | --- | --- | --- | --- |
 | `<kt-loading>` | `components/kt-loading` | — | `circular` / `spinner` / `dots`, `size`/`color`/`text`, `vertical`; reuses the kt-icon ring style for `circular` |
-| `<kt-skeleton>` | `components/kt-skeleton` | — | merges Vant Skeleton/Title/Avatar/Paragraph/Image into props and slots; opacity-only animation |
+| `<kt-skeleton>` | `components/kt-skeleton` | — | merges Skeleton/Title/Avatar/Paragraph/Image into props and slots; opacity-only animation |
 | `<kt-notify>` | `components/kt-notify` | `showNotify` / `closeNotify` / `setNotifyDefaultOptions` / `resetNotifyDefaultOptions` | top/bottom bar; functional API needs a page-mounted host like Toast |
 | `<kt-action-sheet>` | `components/kt-action-sheet` | — | bottom sheet built on `<kt-popup>`; options, description, cancel, overlay and bottom safe area |
 
@@ -122,11 +122,11 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 
 回填口径、全局能力实测单（C1–C19）、逐组件必测项与结果回贴模板见 [COMPATIBILITY.md](./COMPATIBILITY.md)；五端矩阵与验收记录见 `packages/docs/compatibility.md`、`docs/compatibility/acceptance.md`。真机未验收前状态统一为「待真机验证（代码已实现）」。
 
-## 与 Vant 4 的 API 差异（首期）
+## API 差异（首期）
 
-首期以 uni-app x（Android / iOS / HarmonyOS next / Web / 微信小程序，HBuilderX >= 5.33 蒸汽模式）的可实现性为前提，对 Vant 4 的部分 API 做了有意识的取舍。文档站与兼容性表统一引用本节；后续变更一律走 GitHub issues。
+首期以 uni-app x（Android / iOS / HarmonyOS next / Web / 微信小程序，HBuilderX >= 5.33 蒸汽模式）的可实现性为前提，对部分通用移动端组件 API 做了有意识的取舍。文档站与兼容性表统一引用本节；后续变更一律走 GitHub issues。
 
-| # | 行为项 | Vant 4 | Kite 首期 | 原因 | 后续计划 |
+| # | 行为项 | 通用做法 | Kite 首期 | 原因 | 后续计划 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Collapse / CollapseItem 的 `v-model` | `string \| number \| (string \| number)[]`，accordion 时为单值 | 数组 `v-model` 固定 `string[]`（accordion 也只保留一项，仍传数组）；accordion 模式额外提供 `active` / `update:active`（`v-model:active`）绑定单个 string，非空 `active` 优先，空字符串表示全部收起，不引入联合类型 | 避免 uni-app x props 联合类型（string/array）编译与运行时风险；同时满足 accordion 单值绑定诉求 | 保持；单值与数组并存，互不依赖 DOM 测量 |
 | 2 | Tabs / Tabbar 的 `v-model` 名称 | `string \| number` | 固定 `string` | 同 1，props 类型单一；首期组件 name 一律字符串 | 保持；如需 number 用 `String(n)` |
@@ -137,7 +137,7 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 7 | Grid 方形模式与边框 | `.van-grid--square` 用 `padding-top` 百分比，边框用伪元素，`gutter` 用负边距 | `square` 用 `padding-top: 100%` 并以 `min-height: 88px` 兜底；边框为容器外框 + item 右边框/底边框拼接；`gutter` 为 item 左右 padding | uni-app x App 端不支持伪元素；负边距各端表现待验证，改用 item padding 更稳 | 真机验证百分比 padding 与边框拼接；若个别端不解析百分比 padding，square 改用固定高度步进（issue） |
 | 8 | Space 间距实现 | flex + `margin`/`gap` | flex + CSS `gap`；App 蒸汽模式需 HBuilderX >= 5.33（Web 全版本可用）；低于 5.33 或 VDOM 间距为 0 | uni-app x 不支持 render 函数/JSX，无法给默认插槽子项逐个包一层；`gap` 官方兼容表 Web 全版本、App 蒸汽 5.33+ | 工具链基线统一 >= 5.33；低版本用 Row/Col `gutter` 或自加 margin。保持 |
 | 9 | Typography 省略 | `line-clamp` 多行省略，type 支持数组（primary + strong 组合） | 支持单行 `ellipsis` 与 `ellipsis + rows>1` 多行省略（原生 text `max-lines`，固定行高 + overflow hidden，不用 `-webkit-line-clamp`）；不支持端降级为单行省略（B 级）；`type` 为单值枚举 | uni-app X 原生 `max-lines` 在 Web/App 可用，微信小程序/HarmonyOS 支持待验证；type 数组在 uvue 模板绑定风险高 | `rows` 保持单值 number，非法值归一为 1；type 保持单值，可叠加 custom-style |
-| 10 | Empty 默认插画 | 内置 Vant 空态插画 | 内置自绘默认插画 160×160（`static/empty/empty-light/dark@3x.png`），按 ConfigProvider 解析后的亮/暗主题切换，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换 | 产品/设计要求自有默认插画，不沿用 Vant 空态图；暗色需换图而非滤镜（filter 跨端不可靠） | 保持；新增插画走 issue |
+| 10 | Empty 默认插画 | 内置空态插画 | 内置自绘默认插画 160×160（`static/empty/empty-light/dark@3x.png`），按 ConfigProvider 解析后的亮/暗主题切换，不用 CSS filter；`image` 属性 / `#image` 插槽完全替换 | 产品/设计要求自有默认插画，不沿用第三方空态图；暗色需换图而非滤镜（filter 跨端不可靠） | 保持；新增插画走 issue |
 | 11 | Tabs 手势切换（swipeable） | 支持左右滑动手势切换标签与内容 | 首期不做，仅点击切换；`animated` 过渡未实现 | 手势冲突与跨端事件差异大，首期保证点击切换稳定 | 二期 issue：swipeable + animated（配合 scroll-view 标题栏一起评估） |
 | 12 | Popup 关闭图标位置 | 支持 `closeable` / `close-icon` / `close-icon-position` | 支持 `closeable` / `close-icon`（默认 `close`）；关闭图标固定右上角，不提供 `close-icon-position` | 首个 UI 验收版本按设计固定右上角，减少跨端绝对定位差异 | 二期如需自定义关闭图标位置再评估 |
 | 13 | Loading 类型与实现 | `type` 仅 `circular` / `spinner`，`circular` 用 SVG 圆环，文案仅默认插槽 | 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG） | issue #1 要求 dots 与 text；uni-app X 各端 SVG 动画一致性风险高，边框圆环五端更稳 | 保持；如需 SVG 圆环可后续按端评估 |
@@ -148,7 +148,7 @@ It parses every `.uvue` (SFC + template compile), type-strips every script/`.ts`
 | 18 | PullRefresh 下拉刷新 | `loading` / `success` 事件、`success-text`、`success-duration` | 滚动位置经 `selectViewport` / `scrollOffset` 异步读取；无法读取的端降级为始终允许从顶部下拉 | 不依赖同步 DOM 测量 | 保持 |
 | 19 | Form 校验返回值与触发 | `validate(name?)` 返回 Promise，校验失败 reject errors 数组；支持 `name` 为 `string[]`、`colon`、`scrollToErrorPosition`、`submitOnEnter`、`required='auto'` | `validate(name?)` 返回 `Promise<{ valid, errors }>` 且不 reject；`name` 仅支持单字符串；无 `colon` / `scrollToErrorPosition` / `submitOnEnter`；`required` 仅 boolean（星号由 `rules.required` 推导）；`scrollToError` 固定顶部余量 12px | 避免 Promise reject 与 `string \| string[]` 联合类型在 uvue 的编译/运行时风险；固定余量避免 `ScrollLogicalPosition` 联合 | 保持；多字段批量校验用循环或全量 `validate()` |
 | 20 | Field rules 与自定义校验 | `rules` 可含函数 validator、RegExp、`string \| string[]`、`boolean \| string`；有 `formatter` / `format-trigger` | `rules` 为纯数据（`pattern` 字符串无 flags、`message` 仅字符串、`trigger` 单枚举或 `'all'`）；自定义校验拆为独立 `validator`（同步 string→string）与 `asyncValidator`（Promise<string>）props，返回 `''` 通过 / 非空错误；disabled/readonly 与 Form 取 OR，showErrorMessage 取 AND | 规避 props 内函数/RegExp/联合类型风险；自定义校验独立 props 更易逐端验证 | `asyncValidator` 需五端真机确认（Promise prop 参考 kt-dialog `beforeClose` 先例）；不支持端仅同步校验（B 级） |
-| 21 | Field modelValue / autosize / 事件 / clear 图标 | `modelValue` 为 `string \| number`；`autosize` 支持对象；`focus`/`blur` 传原生 Event；`clear-icon` 默认 `clear`（圆形×） | `modelValue` 固定 string；`autosize` 仅 boolean + `autosizeMinHeight` / `autosizeMaxHeight`；`focus`/`blur` 传当前 string 值；`clearIcon` 默认 `close`（Vant `clear` 为圆形×，Kite 图标集暂无 clear，首期用 close 可覆盖）；不实现 `keypress` / `startValidate` / `endValidate` / `clickInput` | 单值 string 更稳；autosize 对象形态避免联合；事件 payload 避免原生 Event 联合；图标集暂无圆形× | 保持；P1 补 `clear` 图标（圆形× 实心 18px）后切换默认并更新文档 |
+| 21 | Field modelValue / autosize / 事件 / clear 图标 | `modelValue` 为 `string \| number`；`autosize` 支持对象；`focus`/`blur` 传原生 Event；`clear-icon` 默认 `clear`（圆形×） | `modelValue` 固定 string；`autosize` 仅 boolean + `autosizeMinHeight` / `autosizeMaxHeight`；`focus`/`blur` 传当前 string 值；`clearIcon` 默认 `close`（Kite 图标集暂无圆形× 图标，首期用 close 可覆盖）；不实现 `keypress` / `startValidate` / `endValidate` / `clickInput` | 单值 string 更稳；autosize 对象形态避免联合；事件 payload 避免原生 Event 联合；图标集暂无圆形× | 保持；P1 补 `clear` 图标（圆形× 实心 18px）后切换默认并更新文档 |
 | 22 | Input 组件形态 | 独立 Input 组件（无 label / 校验） | `kt-input` 为 `kt-field` 薄封装：只转发 input 子集 props 与 `update:modelValue` / `focus` / `blur` / `clear` / 左右图标点击；无 label / rules / 校验 / 错误；不暴露 name / label / rules / error / validator | 避免第二套输入实现与行为分叉；#8 依赖 #7 设计 | 保持；表单内直接用 `kt-field` |
 
 ## Verification status (honest)

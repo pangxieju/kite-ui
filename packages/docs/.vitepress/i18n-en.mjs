@@ -36,9 +36,9 @@ export const TEMPLATE_EN = {
   compatIntro:
     'The single source of truth for status is `packages/components/COMPATIBILITY.md`. Web / H5 is accepted against build `87fcdb4` (2026-12-23, Chromium 153 headless 360×900 DPR1, sampling 320/390/520): 16 cases, 15 A + 1 P2, no FAIL (0 P0/P1). Android / iOS / HarmonyOS next / WeChat Mini Program remain "implemented, pending device acceptance" and must not be marked "passed" before device testing.',
   compatLink: "Status definitions and acceptance criteria: [Compatibility](/en/compatibility).",
-  diffTitle: "API differences from Vant 4 {#vant-diff}",
+  diffTitle: "API differences {#api-diff}",
   diffIntro:
-    'Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.',
+    'Deliberate phase-1 API decisions are maintained in the repository (`packages/components/README.md`, section "API differences (phase 1)"). Component pages only reference the entry numbers.',
   faqTitle: "FAQ {#faq}",
   relatedTitle: "Related {#related}",
   param: "Prop",
@@ -91,7 +91,7 @@ export const DEMO_EN = {
   },
   "button.color": {
     title: "Custom color",
-    desc: "Phase 1 has no `color` prop; override the background with `custom-style` (see the Vant difference entry).",
+    desc: "Phase 1 has no `color` prop; override the background with `custom-style` (see the API difference entry).",
   },
   "cell.basic": {
     title: "Basic usage",
@@ -631,7 +631,7 @@ export const COMPONENT_EN = {
       },
       {
         no: 21,
-        text: "modelValue is always a string; autosize is boolean only plus autosizeMinHeight / autosizeMaxHeight; focus/blur emit the current string value instead of a native Event; clearIcon defaults to close (Vant's clear is a round ×, close is overridable); no keypress / startValidate / endValidate / clickInput.",
+        text: "modelValue is always a string; autosize is boolean only plus autosizeMinHeight / autosizeMaxHeight; focus/blur emit the current string value instead of a native Event; clearIcon defaults to close (the Kite icon set has no round × yet, close is overridable); no keypress / startValidate / endValidate / clickInput.",
       },
     ],
   },
@@ -701,7 +701,7 @@ export const COMPONENT_EN = {
     diff: [
       {
         no: 12,
-        text: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon match Vant).",
+        text: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon follow the standard behavior).",
       },
     ],
   },
@@ -827,7 +827,7 @@ export const COMPONENT_EN = {
     diff: [],
     faq: [
       [
-        "Why does Empty not use Vant artwork?",
+        "Why does Empty use a custom illustration?",
         "Kite UI ships its own 160×160 illustrations (light/dark) for brand consistency. Pass `image` or the #image slot to replace them.",
       ],
     ],
@@ -945,18 +945,18 @@ export const COMPONENT_EN = {
     methods: [],
     cssVars: [],
     compat: {
-      all: "square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. Square cells stay 1:1; at narrow column widths (about 70px) icon + label content can overflow vertically, same as Vant — prefer icon-only or shorten the label.",
+      all: "square uses padding-top: 100% (min-height: 88px fallback, B level); borders are the container frame plus item right/bottom borders. Square cells stay 1:1; at narrow column widths (about 70px) icon + label content can overflow vertically — prefer icon-only or shorten the label.",
     },
     faq: [
       [
         "Why can icon + text overflow in square mode?",
-        "Square cells are fixed 1:1; at narrow widths (about 70px) the vertical icon + label content can overflow the cell, same as Vant. Use icon-only items or shorten the label.",
+        "Square cells are fixed 1:1; at narrow widths (about 70px) the vertical icon + label content can overflow the cell. Use icon-only items or shorten the label.",
       ],
     ],
     diff: [
       {
         no: 7,
-        text: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths (same as Vant) — prefer icon-only or a shorter label.",
+        text: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths — prefer icon-only or a shorter label.",
       },
     ],
   },
@@ -1035,7 +1035,7 @@ export const COMPONENT_EN = {
         "P2 addition (#17) scroll-view horizontal scrolling, card style and sliding indicator were not re-accepted with the 87fcdb4 baseline; treated as implemented pending acceptance; other differences as above.",
     },
     diff: [
-      { no: 2, text: "`v-model` is a string name (Vant accepts number | string)." },
+      { no: 2, text: "`v-model` is a string name (a number name is not accepted)." },
       {
         no: 3,
         text: "The tab bar is a horizontally scrollable scroll-view (no per-screen tab limit) and supports type=card plus a transform sliding indicator; indicator placement relies on async measurement and falls back to a static indicator where unavailable (grade B); no swipe-threshold centering or swipeable gesture.",
@@ -1117,8 +1117,8 @@ export const COMPONENT_EN = {
         "For consistent rendering across all five platforms, circular reuses the kt-icon spinner border ring (width/height 100%, currentColor border with a transparent top edge) instead of SVG; size and stroke adapt to the size prop.",
       ],
       [
-        "Is dots a Vant 4 type?",
-        "No. dots is a Kite extension added for issue #1; Vant 4.10.2 only provides circular and spinner.",
+        "Is dots a standard type?",
+        "No. dots is a Kite extension added for issue #1; the standard types are circular and spinner.",
       ],
     ],
   },
@@ -1163,7 +1163,7 @@ export const COMPONENT_EN = {
     faq: [
       [
         "Why are Title / Avatar / Paragraph / Image merged into one component?",
-        "uni-app X does not have a global subcomponent registration mechanism; one kt-skeleton composes title / avatar / image / row / row-width and named slots with less setup. The difference from Vant's split components is documented in API differences #14.",
+        "uni-app X does not have a global subcomponent registration mechanism; one kt-skeleton composes title / avatar / image / row / row-width and named slots with less setup. The difference from split subcomponents is documented in API differences #14.",
       ],
       [
         "Can row-width be an array?",
@@ -1317,7 +1317,7 @@ export const COMPONENT_EN = {
     faq: [
       [
         "Why is there no cancel button?",
-        "Like Vant 4, the cancel button only renders when cancel-text or the #cancel slot is provided; an 8px gap (using --kt-action-sheet-cancel-padding-color) is rendered between options and the cancel button.",
+        "The cancel button only renders when cancel-text or the #cancel slot is provided; an 8px gap (using --kt-action-sheet-cancel-padding-color) is rendered between options and the cancel button.",
       ],
       [
         "Why is the default close icon close instead of cross?",

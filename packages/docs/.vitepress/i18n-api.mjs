@@ -316,7 +316,7 @@ export const PROP_ZH = {
   "input.autocapitalize": "透传 H5 原生 autocapitalize；非 H5 忽略",
 };
 
-// --- v2 additions: template strings, FAQ and Vant-diff rows (zh) ---
+// --- v2 additions: template strings, FAQ and API-diff rows (zh) ---
 
 export const TEMPLATE_ZH = {
   tagsLabel: "标签",
@@ -346,9 +346,9 @@ export const TEMPLATE_ZH = {
   compatIntro:
     "状态唯一来源为 `packages/components/COMPATIBILITY.md`。Web/H5 已按构建 `87fcdb4` 验收（2026-12-23，Chromium 153 headless 360×900 DPR1，抽 320/390/520）：16 项用例 15 A + 1 P2、无 FAIL（0 P0/0 P1）；Android / iOS / 鸿蒙 next / 微信小程序仍为「代码已实现，待真机验收」，真机验收前不得写“已通过”。",
   compatLink: "级别定义与验收口径见 [兼容性表格](/compatibility)。",
-  diffTitle: "与 Vant 4 的 API 差异 {#vant-diff}",
+  diffTitle: "API 差异说明 {#api-diff}",
   diffIntro:
-    "首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。",
+    "首期的有意识 API 取舍统一维护在仓库 `packages/components/README.md`「API 差异（首期）」一节，组件页只引用条目号。",
   faqTitle: "常见问题 {#faq}",
   relatedTitle: "相关 {#related}",
   param: "参数",
@@ -403,14 +403,14 @@ export const FAQ_ZH = {
   ],
   empty: [
     [
-      "为什么空状态不使用 Vant 的图片？",
+      "为什么空状态使用自绘插画？",
       "Kite UI 自带 160×160 亮/暗插画以保持品牌一致；传入 `image` 或使用 `#image` 插槽可完全替换。",
     ],
   ],
   grid: [
     [
       "square 模式下图标文字为什么会溢出？",
-      "square 固定 1:1，窄列宽（约 70px）下 icon + text 的纵向内容可能超出方格（与 Vant 相同）。建议改用 icon-only，或精简文案。",
+      "square 固定 1:1，窄列宽（约 70px）下 icon + text 的纵向内容可能超出方格。建议改用 icon-only，或精简文案。",
     ],
   ],
   toast: [
@@ -459,14 +459,14 @@ export const FAQ_ZH = {
       "为了五端一致，circular 复用 kt-icon 的 spinner 边框圆环样式（宽高 100%、边框色 currentColor、透明顶边），不依赖 SVG；大小与描边随 size 自适应。",
     ],
     [
-      "dots 是 Vant 4 的类型吗？",
-      "不是。dots 是按 issue #1 要求新增的 Kite 扩展类型；Vant 4.10.2 仅提供 circular / spinner。",
+      "dots 是标准类型吗？",
+      "不是。dots 是按 issue #1 要求新增的 Kite 扩展类型；标准类型为 circular / spinner。",
     ],
   ],
   skeleton: [
     [
       "为什么把 Title / Avatar / Paragraph / Image 合并到一个组件？",
-      "uni-app X 没有独立子组件的全局注册机制，合并后在 kt-skeleton 内通过 title / avatar / image / row / row-width 与具名插槽组合，接入成本更低；与 Vant 分包组件形态的差异见 API 差异 #14。",
+      "uni-app X 没有独立子组件的全局注册机制，合并后在 kt-skeleton 内通过 title / avatar / image / row / row-width 与具名插槽组合，接入成本更低；与分包组件形态的差异见 API 差异 #14。",
     ],
     [
       "row-width 可以传数组吗？",
@@ -486,7 +486,7 @@ export const FAQ_ZH = {
   "action-sheet": [
     [
       "为什么没有显示取消按钮？",
-      "与 Vant 4 一致，只有提供 cancel-text 或 #cancel 插槽时才渲染取消按钮；取消按钮与选项之间会渲染 8px 的间隙（--kt-action-sheet-cancel-padding-color）。",
+      "只有提供 cancel-text 或 #cancel 插槽时才渲染取消按钮；取消按钮与选项之间会渲染 8px 的间隙（--kt-action-sheet-cancel-padding-color）。",
     ],
     [
       "关闭图标为什么默认是 close 而不是 cross？",
@@ -502,21 +502,21 @@ export const VANT_DIFF_ZH = {
   4: "Tabbar 仅 `v-model` 受控，无 `route` 模式；`fixed` 与 `placeholder` 默认 true",
   5: "NavBar 高度固定 46px，不做动态测高与滚动渐变",
   6: "Sticky 基于 `position: sticky`，不支持端降级普通流式；新增 `isFixed` 状态与节流 `scroll` 事件（仅异步 createIntersectionObserver 计算 isFixed，scrollTop 约 200ms 节流轮询 selectViewport.scrollOffset 读取，API 不可用端不触发，B 级）",
-  7: "Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接；square 固定 1:1，窄列宽下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案",
+  7: "Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接；square 固定 1:1，窄列宽下 icon+text 可能纵向溢出，建议 icon-only 或精简文案",
   8: "Space 间距用 flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33",
   9: "Typography 支持单行 `ellipsis` 与 `rows>1` 多行省略（原生 `max-lines`）；不支持端降级为单行省略（B 级）；`type` 为单值枚举",
   10: "Empty 默认自绘 160×160 插画，按主题切换 light/dark 资源（不用 CSS filter）",
   11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
-  12: "Popup 关闭图标位置固定右上角，不提供 close-icon-position（closeable / close-icon 与 Vant 一致）",
+  12: "Popup 关闭图标位置固定右上角，不提供 close-icon-position（closeable / close-icon 保持标准行为）",
   13: "Loading 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）",
-  14: "Skeleton 将 Vant 的 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity",
+  14: "Skeleton 将 Title/Avatar/Paragraph/Image 子组件合并为单组件 props 与插槽；`row-width` 仅单值；动画仅 opacity",
   15: "Notify 函数式 API 需页面挂载 `<kt-notify></kt-notify>` 宿主；新增 `safe-area-inset-top` 与可选 `overlay`；不提供 `lock-scroll` / `teleport` / `z-index`",
   16: "ActionSheet 复用 `<kt-popup>` 实现底部面板；不提供 `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`；`close-icon` 默认 `close`（Kite 图标集）而非 `cross`",
   17: "SwipeCell 不依赖同步 DOM 测量：面板宽度优先 left-width/right-width，未传异步 createSelectorQuery 测量；纵向滚动由方向锁定避让",
   18: "PullRefresh 通过 selectViewport/scrollOffset 异步读取滚动位置（页面或 scroll-view）；无法读取的端降级为始终允许从顶部下拉",
   19: "Form `validate(name?)` 返回 `Promise<{ valid, errors }>` 且不 reject；`name` 仅支持单字符串（不支持 `string[]`）；无 `colon` / `scrollToErrorPosition` / `submitOnEnter`；`required` 仅 boolean（星号由 `rules.required` 推导）；`scrollToError` 固定顶部余量 12px",
   20: "Field `rules` 为纯数据规则：`pattern` 用字符串（无 flags）、`message` 仅字符串、`trigger` 单枚举或 `'all'`、无 `formatter`；自定义校验拆为独立 `validator`（同步 string→string）与 `asyncValidator`（Promise<string>）props，返回 `''` 通过 / 非空错误文案；`disabled`/`readonly` 与 Form 取 OR，`showErrorMessage` 取 AND",
-  21: "Field `modelValue` 固定 `string`；`autosize` 仅 boolean + `autosizeMinHeight` / `autosizeMaxHeight`；`focus`/`blur` 事件传当前 string 值而非原生 Event；`clearIcon` 默认 `close`（Vant `clear` 为圆形×，Kite 图标集暂无 clear，首期用 close 可覆盖）；不实现 `keypress` / `startValidate` / `endValidate` / `clickInput`",
+  21: "Field `modelValue` 固定 `string`；`autosize` 仅 boolean + `autosizeMinHeight` / `autosizeMaxHeight`；`focus`/`blur` 事件传当前 string 值而非原生 Event；`clearIcon` 默认 `close`（Kite 图标集暂无圆形× 图标，首期用 close 可覆盖）；不实现 `keypress` / `startValidate` / `endValidate` / `clickInput`",
   22: "Input 为 kt-field 的薄封装（无 label / rules / 校验 / 错误），只转发 input 子集 props 与 `update:modelValue` / `focus` / `blur` / `clear` / 左右图标点击；不暴露 `name` / `label` / `rules` / `error` / `validator`",
 };
 
@@ -527,21 +527,21 @@ export const VANT_DIFF_EN = {
   4: "Tabbar is controlled by `v-model` only; no `route` mode; `fixed` and `placeholder` default to true",
   5: "NavBar has a fixed 46px height, no dynamic measurement or scroll gradient",
   6: "Sticky uses `position: sticky` and degrades to normal flow where unsupported; adds an `isFixed` state and a throttled `scroll` event (isFixed only from async createIntersectionObserver; scrollTop from a ~200ms throttled selectViewport.scrollOffset poll; not emitted where the APIs are unavailable, grade B)",
-  7: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths (same as Vant) — prefer icon-only or a shorter label",
+  7: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths — prefer icon-only or a shorter label",
   8: "Space uses flex + CSS `gap`; App steam mode requires HBuilderX >= 5.33",
   9: "Typography supports single-line `ellipsis` and rows>1 multi-line ellipsis via native `max-lines`; unsupported platforms degrade to single-line (B level); `type` is a single value",
   10: "Empty ships a 160×160 illustration that switches light/dark assets with the theme (no CSS filter)",
   11: "No swipeable / animated gesture switching for Tabs in phase 1",
-  12: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon match Vant)",
+  12: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon follow the standard behavior)",
   13: "Loading adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG)",
-  14: "Skeleton merges Vant's Title/Avatar/Paragraph/Image subcomponents into one component's props and slots; `row-width` is a single value; animation is opacity only",
+  14: "Skeleton merges the Title/Avatar/Paragraph/Image subcomponents into one component's props and slots; `row-width` is a single value; animation is opacity only",
   15: "Notify's functional API needs a `<kt-notify></kt-notify>` host mounted on the page; adds `safe-area-inset-top` and an optional `overlay`; no `lock-scroll` / `teleport` / `z-index`",
   16: "ActionSheet reuses `<kt-popup>` for the bottom sheet; no `teleport` / `lock-scroll` / `close-on-popstate` / `before-close` / `z-index`; `close-icon` defaults to `close` (Kite icon set) instead of `cross`",
   17: "SwipeCell avoids synchronous DOM measurement: action widths use left-width / right-width when provided, otherwise measured asynchronously with createSelectorQuery; vertical scrolling is left to direction locking",
   18: "PullRefresh reads the scroll offset asynchronously via selectViewport / scrollOffset (page or scroll-view); platforms that cannot report it degrade to always allowing a pull from the top",
   19: "Form `validate(name?)` returns `Promise<{ valid, errors }>` and never rejects; `name` only accepts a single string (no `string[]`); no `colon` / `scrollToErrorPosition` / `submitOnEnter`; `required` is boolean only (the asterisk derives from `rules.required`); `scrollToError` keeps a fixed 12px top margin",
   20: "Field `rules` are pure data: `pattern` is a string (no flags), `message` is a string only, `trigger` is a single enum or `'all'`, no `formatter`; custom validation uses separate `validator` (sync string→string) and `asyncValidator` (Promise<string>) props returning '' to pass / a non-empty message to fail; `disabled`/`readonly` OR with the Form, `showErrorMessage` ANDs",
-  21: "Field `modelValue` is always a string; `autosize` is boolean only plus `autosizeMinHeight` / `autosizeMaxHeight`; `focus`/`blur` emit the current string value instead of a native Event; `clearIcon` defaults to `close` (Vant's `clear` is a round ×; the Kite set has no clear yet, close is overridable); no `keypress` / `startValidate` / `endValidate` / `clickInput`",
+  21: "Field `modelValue` is always a string; `autosize` is boolean only plus `autosizeMinHeight` / `autosizeMaxHeight`; `focus`/`blur` emit the current string value instead of a native Event; `clearIcon` defaults to `close` (the Kite icon set has no round × yet, close is overridable); no `keypress` / `startValidate` / `endValidate` / `clickInput`",
   22: "Input is a thin kt-field wrapper (no label / rules / validation / error), forwarding only a subset of input props and `update:modelValue` / `focus` / `blur` / `clear` / left/right icon clicks; it exposes no `name` / `label` / `rules` / `error` / `validator`",
 };
 

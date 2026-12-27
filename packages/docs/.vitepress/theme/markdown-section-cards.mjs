@@ -1,4 +1,4 @@
-// markdown-it plugin: wrap top-level sections in Vant-style `van-doc-card`
+// markdown-it plugin: wrap top-level sections in `kt-doc-card`
 // blocks so component/guide pages show white cards on the grey page.
 //
 // Layout contract (batch 3):
@@ -53,7 +53,7 @@ export function sectionCardsPlugin(md) {
     const out = [];
     const openCard = () => {
       const t = new state.Token("html_block", "", 0);
-      t.content = '<div class="van-doc-card">\n';
+      t.content = '<div class="kt-doc-card">\n';
       out.push(t);
     };
     const closeCard = () => {

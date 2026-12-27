@@ -92,7 +92,7 @@ function buildSidebar(key) {
 }
 
 function buildNav(_key) {
-  // Vant parity (batch 5): the top bar has no horizontal menu — all navigation
+  // Parity with the reference design (batch 5): the top bar has no horizontal menu — all navigation
   // lives in the 220px sidebar. Keep the function so locale wiring stays stable.
   return [];
 }
@@ -137,7 +137,7 @@ export default defineConfig({
   lang: "zh-CN",
   title: "Kite UI",
   description:
-    "面向 uni-app X 的移动端 UI 组件库：一套 UTS/Vue 代码覆盖 Android、iOS、鸿蒙 next、Web H5 与微信小程序，设计与命名对齐 Vant 4。",
+    "面向 uni-app X 的移动端 UI 组件库：一套 UTS/Vue 代码覆盖 Android、iOS、鸿蒙 next、Web H5 与微信小程序，强类型、五端兼容。",
   base: docsBase,
   cleanUrls: true,
   markdown: {

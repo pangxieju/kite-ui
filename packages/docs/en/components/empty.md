@@ -152,9 +152,9 @@ The single source of truth for status is `packages/components/COMPATIBILITY.md`.
 
 Status definitions and acceptance criteria: [Compatibility](/en/compatibility).
 
-## API differences from Vant 4 {#vant-diff}
+## API differences {#api-diff}
 
-Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`packages/components/README.md`, section "API differences vs Vant 4"). Component pages only reference the entry numbers.
+Deliberate phase-1 API decisions are maintained in the repository (`packages/components/README.md`, section "API differences (phase 1)"). Component pages only reference the entry numbers.
 
 | #   | Description |
 | --- | ----------- |
@@ -162,7 +162,7 @@ Deliberate phase-1 decisions versus Vant 4 are maintained in the repository (`pa
 
 ## FAQ {#faq}
 
-### Why does Empty not use Vant artwork? {#faq-1}
+### Why does Empty use a custom illustration? {#faq-1}
 
 Kite UI ships its own 160×160 illustrations (light/dark) for brand consistency. Pass `image` or the #image slot to replace them.
 

@@ -1,5 +1,5 @@
 <script setup>
-// Version pill (Vant docs top bar): height 32, radius 20, bg #f7f8fa, links to changelog.
+// Version pill (top bar): height 32, radius 20, bg #f7f8fa, links to changelog.
 import { computed } from "vue";
 import { useData, withBase } from "vitepress";
 import compPkg from "../../../../components/package.json";

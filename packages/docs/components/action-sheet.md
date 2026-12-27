@@ -230,9 +230,9 @@ _无_
 
 级别定义与验收口径见 [兼容性表格](/compatibility)。
 
-## 与 Vant 4 的 API 差异 {#vant-diff}
+## API 差异说明 {#api-diff}
 
-首期对 Vant 4 的有意识取舍统一维护在仓库 `packages/components/README.md`「与 Vant 4 的 API 差异（首期）」一节，组件页只引用条目号。
+首期的有意识 API 取舍统一维护在仓库 `packages/components/README.md`「API 差异（首期）」一节，组件页只引用条目号。
 
 | #   | 说明                                                                                                                                                                                   |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -242,7 +242,7 @@ _无_
 
 ### 为什么没有显示取消按钮？ {#faq-1}
 
-与 Vant 4 一致，只有提供 cancel-text 或 #cancel 插槽时才渲染取消按钮；取消按钮与选项之间会渲染 8px 的间隙（--kt-action-sheet-cancel-padding-color）。
+只有提供 cancel-text 或 #cancel 插槽时才渲染取消按钮；取消按钮与选项之间会渲染 8px 的间隙（--kt-action-sheet-cancel-padding-color）。
 
 ### 关闭图标为什么默认是 close 而不是 cross？ {#faq-2}
 

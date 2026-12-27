@@ -7,7 +7,7 @@
   </picture>
 </p>
 
-**面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端 UI 组件库**：Vant 4 设计语言、强类型 UTS/TS、五端兼容性声明、文档与真机 demo 同源。
+**面向 [uni-app X](https://doc.dcloud.net.cn/uni-app-x/) 的移动端 UI 组件库**：强类型 UTS/TS、五端兼容性声明、文档与真机 demo 同源。
 
 [English](./README.en-US.md) · [文档站](https://pangxieju.com/kite-ui/) · [贡献指南](./CONTRIBUTING.md) · [MIT 许可](./LICENSE)
 
@@ -21,12 +21,12 @@
 [![WeChat Mini Program](https://img.shields.io/badge/微信小程序-07c160?logo=wechat&logoColor=white)](#五端支持)
 [![npm](https://img.shields.io/badge/npm-@kite--ui%2Funi-cb3837?logo=npm&logoColor=white)](https://www.npmjs.com/package/@kite-ui/uni)
 
-> **状态说明**：**首期 20 个组件**（阶段 A 6 + 阶段 B 8 + 阶段 C 6）与 P0 基座（设计 token、ConfigProvider、图标字体、zh-CN/en-US 国际化）已全部实现于 `packages/components/uni_modules/kite-ui`，通过静态检查（`pnpm check:components` 0 错）；**五端真机验收进行中**，兼容性表统一标记为「代码已实现，待真机验收（文档核实 · 真机待测）」（本地 HBuilderX 见 `docs/compatibility/acceptance.md`）。文档站（Vant 4 结构、20 个组件页、在线预览）、协作模板、CI 与 token/同步脚本均已就绪。
+> **状态说明**：**首期 20 个组件**（阶段 A 6 + 阶段 B 8 + 阶段 C 6）与 P0 基座（设计 token、ConfigProvider、图标字体、zh-CN/en-US 国际化）已全部实现于 `packages/components/uni_modules/kite-ui`，通过静态检查（`pnpm check:components` 0 错）；**五端真机验收进行中**，兼容性表统一标记为「代码已实现，待真机验收（文档核实 · 真机待测）」（本地 HBuilderX 见 `docs/compatibility/acceptance.md`）。文档站（30+ 组件页、在线预览）、协作模板、CI 与 token/同步脚本均已就绪。
 
 ## 定位
 
 - **一套代码，五端覆盖**：面向 Android、iOS、HarmonyOS next、Web/H5 与微信小程序。
-- **对齐 Vant 4**：组件命名、Props/Events/Slots 与视觉 token 对齐 Vant 4，迁移成本低。
+- **强类型与统一命名**：组件命名、Props/Events/Slots 与视觉 token 遵循统一约定，接入成本低。
 - **类型友好**：组件以 uni-app X 的 `.uvue` + TypeScript 风格实现，提供 `types.ts` 与 `tokens.ts`（`ktThemeStyle`）。
 - **兼容性可查**：每个组件声明五端支持情况与差异（A/B/C 级验收口径），不做未标注的假支持。
 - **真源单一**：`packages/components/uni_modules/kite-ui` 是唯一真源；demo 通过 `pnpm sync:demo` 同步，token 通过 `pnpm tokens:build` 生成。

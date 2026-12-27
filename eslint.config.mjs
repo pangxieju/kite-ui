@@ -18,6 +18,7 @@ export default defineConfig([
       "**/unpackage/**",
       "**/.vitepress/cache/**",
       "**/.vitepress/dist/**",
+      ".agents/**",
       "packages/demo/uni_modules/**",
       "packages/demo/**",
       "packages/components/uni_modules/**",

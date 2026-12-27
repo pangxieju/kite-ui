@@ -24,7 +24,7 @@ App-side rendering is native with a ucss subset and flex layout; mini programs s
 
 The token source is `theme/tokens.json`; run `pnpm tokens:build` to generate `vars.scss` and the docs `kt-tokens.css`. Override `--kt-*` variables or use `.kt-theme-light` / `.kt-theme-dark` containers. See [Theming](/en/guide/theming) and [Dark mode](/en/guide/dark-mode).
 
-## Why doesn't Empty use Vant's image? {#faq-empty}
+## Why does Empty use a custom illustration? {#faq-empty}
 
 `kt-empty` ships a **custom 160×160 illustration** (`static/empty/empty-{light,dark}@3x.png`, theme-aware, no CSS filter) for brand consistency and to avoid external asset licensing/path issues; pass `image` or `#image` to fully replace it.
 
