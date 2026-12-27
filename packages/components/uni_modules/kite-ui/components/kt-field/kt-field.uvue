@@ -306,7 +306,7 @@ function evalRules(value: string, rules: KtFieldRule[], event: string): RuleEval
     const isRequired = rule.required === true
     if (value == '') {
       if (isRequired) return { ran: true, failed: true, message: rule.message != null ? rule.message : '' }
-      // Vant behaviour: a non-required rule skips validation on empty values
+      // Standard behaviour: a non-required rule skips validation on empty values
       // (pattern / validator) unless `validateEmpty: true` explicitly opts in.
       if (rule.validateEmpty !== true) continue
     }

@@ -1,5 +1,5 @@
 // Kite UI locale runtime.
-// Public API mirrors Vant 4 `Locale`: Locale.use / Locale.add / useCurrentLang / ktTranslate.
+// Public locale API: Locale.use / Locale.add / useCurrentLang / ktTranslate.
 // Default language is zh-CN (the only language pack imported statically); every other language
 // pack is imported on demand by the app, e.g.:
 //   import enUS from '@/uni_modules/kite-ui/locale/lang/en-US'
@@ -12,7 +12,7 @@ export type KtLocaleMessages = Record<string, string>
 
 export const KT_DEFAULT_LOCALE: string = 'zh-CN'
 
-/** All 39 language pack codes (file names under locale/lang/, identical to Vant 4). */
+/** All 39 language pack codes (file names under locale/lang/). */
 export const KT_SUPPORTED_LOCALES: readonly string[] = [
   'ar-SA', 'bg-BG', 'bn-BD', 'da-DK', 'de-DE', 'de-DE-formal', 'el-GR', 'en-US', 'eo-EO', 'es-ES',
   'fa-IR', 'fr-FR', 'he-IL', 'hi-IN', 'id-ID', 'is-IS', 'it-IT', 'ja-JP', 'kk-KZ', 'km-KH',
@@ -97,7 +97,7 @@ function mergeMessages(base: KtLocaleMessages | undefined, extra: KtLocaleMessag
   return out
 }
 
-/** Vant-compatible Locale API. */
+/** Locale API. */
 export const Locale = {
   /** Messages registered for the current language (falls back to the zh-CN baseline). */
   messages(): KtLocaleMessages {

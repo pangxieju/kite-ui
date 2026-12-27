@@ -72,7 +72,7 @@ export function showDialog(options?: KtDialogOptions): Promise<KtDialogAction> {
   })
 }
 
-/** Confirm dialog with cancel + confirm buttons (Vant showConfirmDialog equivalent). */
+/** Confirm dialog with cancel + confirm buttons. */
 export function showConfirmDialog(options?: KtDialogOptions): Promise<KtDialogAction> {
   const opts: KtDialogOptions = options != null ? options : {}
   if (opts.showCancelButton == null) opts.showCancelButton = true

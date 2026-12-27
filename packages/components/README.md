@@ -35,7 +35,7 @@ Stage B components:
 | `<kt-tag>` | `components/kt-tag` | types, plain, round, large, closeable, optional click |
 | `<kt-badge>` | `components/kt-badge` | standalone or wrapping (`#default` slot), max/99+, dot, custom color |
 | `<kt-image>` | `components/kt-image` | fit modes, radius/round, loading + error placeholders, lazyLoad |
-| `<kt-empty>` | `components/kt-empty` | built-in 120px light/dark illustration (switches with ConfigProvider theme), description (i18n), `image` prop / `#image` slot override, bottom slot |
+| `<kt-empty>` | `components/kt-empty` | built-in 160px light/dark illustration (switches with ConfigProvider theme), description (i18n), `image` prop / `#image` slot override, bottom slot |
 
 Stage C components:
 

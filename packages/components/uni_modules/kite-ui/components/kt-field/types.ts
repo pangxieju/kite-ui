@@ -29,7 +29,7 @@ export interface KtFieldRule {
   message?: string
   /** Auto-trigger timing; '' / unset inherits the Form `validate-trigger`. */
   trigger?: KtFieldValidateTrigger | ''
-  /** When true, a non-required rule still validates empty values (default: skipped on empty, matching Vant). */
+  /** When true, a non-required rule still validates empty values (default: skipped on empty). */
   validateEmpty?: boolean
 }
 
