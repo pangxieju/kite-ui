@@ -34,7 +34,7 @@ features:
   - title: Typed UTS
     details: Components are written in UTS with type artifacts and editor diagnostics.
   - title: 30 component pages
-    details: 30 components, each with demos, API, CSS variables and five-platform compatibility.
+    details: 35 components, each with demos, API, CSS variables and five-platform compatibility.
   - title: 39 language packs
     details: Switch with Locale.use / add; import per language, only zh-CN is bundled by default.
   - title: Open source
@@ -47,7 +47,7 @@ features:
 
 Kite UI is a mobile UI component library for <span class="kt-nowrap">uni-app X</span>. It gives teams a **type friendly**, **five-platform** set of components and design tokens.
 
-> Status: all **30 components** are implemented and pass `pnpm check:components`; the demo compiles for WeChat Mini Program. **Web / H5 is accepted against build `87fcdb4` (2026-12-23); Android / iOS / HarmonyOS next / WeChat Mini Program device acceptance is still in progress.** The status label across the site is **implemented, pending device acceptance (documentation verified · device testing pending)**; the single source is `packages/components/COMPATIBILITY.md`.
+> Status: all **35 components** are implemented and pass `pnpm check:components`; the demo compiles for WeChat Mini Program. **Web / H5 is accepted against build `87fcdb4` (2026-12-23); Android / iOS / HarmonyOS next / WeChat Mini Program device acceptance is still in progress.** The status label across the site is **implemented, pending device acceptance (documentation verified · device testing pending)**; the single source is `packages/components/COMPATIBILITY.md`.
 
 ## Features {#features}
 
@@ -78,7 +78,7 @@ Full steps: [Getting started](/en/guide/getting-started) and [Advanced usage](/e
 | -------------- | ---------------------------------------------------------------------------------------- |
 | Version        | `v0.1.0`                                                                                 |
 | Status         | Implemented, pending device acceptance (documentation verified · device testing pending) |
-| Components     | 30 components                                                                            |
+| Components     | 35 components                                                                            |
 | Docs languages | 简体中文 / English                                                                       |
 | Language packs | 39                                                                                       |
 | License        | MIT                                                                                      |

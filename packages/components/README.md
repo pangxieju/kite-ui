@@ -65,6 +65,16 @@ Form components (issues #7 / #8):
 | `<kt-field>` | `components/kt-field` | native input/textarea with label / required / clear / word limit / error; pure-data `rules` plus separate `validator` / `asyncValidator` props; ref `validate` / `resetValidation`; `#extra` row-end slot |
 | `<kt-input>` | `components/kt-input` | thin `kt-field` wrapper: forwards input subset props + `update:modelValue` / `focus` / `blur` / `clear` / left-right icon clicks; no label / rules / validation / error |
 
+Business components:
+
+| Tag | Folder | Notes |
+| --- | --- | --- |
+| `<kt-area>` | `components/kt-area` | province/city/district three-column picker in a bottom popup; bundled common region data, `area-list` prop replaces it; `v-model` is `{ province, city, district }` |
+| `<kt-contact-card>` | `components/kt-contact-card` | contact card (name/tel/info, editable) and `type="add"` placeholder card |
+| `<kt-coupon>` | `components/kt-coupon` | coupon card: value/unit/condition/description/reason, `usable` / `selected` / `show-select` |
+| `<kt-address-edit>` | `components/kt-address-edit` | address form built on `kt-field` + `kt-cell` + `kt-area`; `save` / `remove` events and exposed methods |
+| `<kt-address-list>` | `components/kt-address-list` | address list with `select` / `edit` / `del` / `add` events |
+
 ## Usage
 
 1. Copy `packages/components/uni_modules/kite-ui` into your project's `uni_modules/` (or install `@kite-ui/uni` once the npm mirror is verified on your HBuilderX version).

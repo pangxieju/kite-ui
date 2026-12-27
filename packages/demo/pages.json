@@ -136,6 +136,12 @@
       }
     },
     {
+      "path": "pages/business/index",
+      "style": {
+        "navigationBarTitleText": "Business"
+      }
+    },
+    {
       "path": "pages/form/index",
       "style": {
         "navigationBarTitleText": "Form"

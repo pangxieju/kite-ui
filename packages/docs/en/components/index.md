@@ -1,6 +1,6 @@
 # Components
 
-Kite UI ships **30 documented components** (29 components including subcomponents, plus ConfigProvider), using the `kt-` tag prefix and `--kt-*` CSS variables. The source of truth is `packages/components/uni_modules/kite-ui`; all components are **implemented**.
+Kite UI ships **35 documented components** (34 components including subcomponents, plus ConfigProvider), using the `kt-` tag prefix and `--kt-*` CSS variables. The source of truth is `packages/components/uni_modules/kite-ui`; all components are **implemented**.
 
 > Status label across the site: **implemented, pending device acceptance (documentation verified · device testing pending)**. Phase 1 requires all five platforms (Android / iOS / HarmonyOS next / Web(H5) / WeChat Mini Program) to reach A or B; never write "passed". The single source for definitions, capability items (C1–C19) and per-component items is `packages/components/COMPATIBILITY.md`; results are filled into [Compatibility](/en/compatibility).
 
@@ -17,7 +17,7 @@ Kite UI ships **30 documented components** (29 components including subcomponent
 | Feedback   | ActionSheet, Dialog, Loading, Notify                                                           |
 | Display    | Badge, Collapse / CollapseItem, Divider, Empty, Skeleton, Sticky, Tag, Typography (Text)       |
 | Navigation | Grid / GridItem, NavBar, Tabs / Tab, Tabbar / TabbarItem                                       |
-| Business   | Phase 2 (AddressEdit, ContactCard, Coupon, etc.)                                               |
+| Business   | Area, ContactCard, Coupon, AddressEdit, AddressList                                            |
 
 ## Component pages {#component-pages}
 

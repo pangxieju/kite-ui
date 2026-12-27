@@ -130,3 +130,18 @@ export type {
   KtInputSize,
   KtInputClearTrigger
 } from './components/kt-input/types'
+
+export type {
+  KtAreaProps,
+  KtAreaValue,
+  KtAreaOption,
+  KtAreaExpose
+} from './components/kt-area/types'
+export type { KtContactCardProps } from './components/kt-contact-card/types'
+export type { KtCouponProps } from './components/kt-coupon/types'
+export type {
+  KtAddressEditProps,
+  KtAddressInfo,
+  KtAddressEditExpose
+} from './components/kt-address-edit/types'
+export type { KtAddressListProps } from './components/kt-address-list/types'

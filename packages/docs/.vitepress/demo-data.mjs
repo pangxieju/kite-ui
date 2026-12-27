@@ -1137,4 +1137,85 @@ closeNotify()`,
   form: { route: "form", demos: formDemoBlocks },
   field: { route: "form", demos: formDemoBlocks.filter((item) => item.block !== "input") },
   input: { route: "form", demos: formDemoBlocks.filter((item) => item.block === "input") },
+  area: {
+    route: "business",
+    demos: [
+      d(
+        "area",
+        "省市区选择",
+        "底部弹层三列选择，v-model 返回 { province, city, district }。",
+        `<kt-area v-model:show="areaShow" v-model="area" @confirm="onAreaConfirm" />`,
+      ),
+    ],
+  },
+  "contact-card": {
+    route: "business",
+    demos: [
+      d(
+        "contact",
+        "联系人卡片",
+        "可编辑联系人卡与新增联系人占位卡，分别触发 edit / click。",
+        `<kt-contact-card name="王小明" tel="13800000000" info="wangxm@example.com" @edit="onContactEdit" />
+<kt-contact-card type="add" @click="onContactClick" />`,
+      ),
+    ],
+  },
+  coupon: {
+    route: "business",
+    demos: [
+      d(
+        "coupon",
+        "优惠券",
+        "支持金额、条件、描述、禁用原因与选中态；不可用券点击不触发。",
+        `<kt-coupon
+  v-for="(c, index) in coupons"
+  :key="index"
+  :title="c.title"
+  :value="c.value"
+  :condition="c.condition"
+  :description="c.description"
+  :reason="c.reason"
+  :usable="c.usable"
+  :selected="c.selected"
+  :show-select="true"
+  @click="onCouponClick(index)"
+/>`,
+      ),
+    ],
+  },
+  "address-edit": {
+    route: "business",
+    demos: [
+      d(
+        "address-edit",
+        "地址编辑",
+        "收货人 / 手机号 / 地区 / 详细地址 / 邮编 / 默认开关，保存与删除事件。",
+        `<kt-address-edit
+  v-model="address"
+  :show-delete="true"
+  @save="onAddressSave"
+  @remove="onAddressRemove"
+/>`,
+      ),
+    ],
+  },
+  "address-list": {
+    route: "business",
+    demos: [
+      d(
+        "address-list",
+        "地址列表",
+        "列表项选择、编辑与删除，底部新增按钮。",
+        `<kt-address-list
+  :list="list"
+  :show-delete="true"
+  :add-button-text="addText"
+  @select="onListSelect"
+  @edit="onListEdit"
+  @del="onListDelete"
+  @add="onListAdd"
+/>`,
+      ),
+    ],
+  },
 };

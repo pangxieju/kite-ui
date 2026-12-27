@@ -1,0 +1,248 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { ktTranslate } from '../../locale'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import KtButton from '../kt-button/kt-button.uvue'
+import { ktTranslate } from '../../locale'
+import type { KtAddressListProps } from './types'
+import type { KtAddressInfo } from '../kt-address-edit/types'
+
+defineOptions({
+  name: 'kt-address-list'
+})
+
+const props = withDefaults(defineProps<KtAddressListProps>(), {
+  list: () => [] as KtAddressInfo[],
+  selectable: true,
+  showEdit: true,
+  showDelete: false,
+  showAddButton: true,
+  addButtonText: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  select: [item: KtAddressInfo, index: number]
+  edit: [item: KtAddressInfo, index: number]
+  del: [item: KtAddressInfo, index: number]
+  add: []
+}>()
+
+const pressedIndex = ref(-1)
+const pressedAction = ref('')
+
+const addText = computed((): string => (props.addButtonText != '' ? props.addButtonText : ktTranslate('ktContactAdd')))
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-address-list']
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+function areaText(item: KtAddressInfo): string {
+  const a = item.area
+  const parts: string[] = []
+  if (a != null && a.province != '') parts.push(a.province)
+  if (a != null && a.city != '') parts.push(a.city)
+  if (a != null && a.district != '') parts.push(a.district)
+  return parts.join(' ')
+}
+
+function itemClass(index: number): string[] {
+  const list: string[] = ['kt-address-list__item']
+  if (pressedIndex.value == index) list.push('kt-address-list__item--pressed')
+  return list
+}
+
+function onPressStart(index: number): void {
+  pressedIndex.value = index
+}
+
+function onPressEnd(): void {
+  pressedIndex.value = -1
+  pressedAction.value = ''
+}
+
+function onItemPressStart(index: number): void {
+  if (props.selectable) pressedIndex.value = index
+}
+
+function onItemPressEnd(): void {
+  onPressEnd()
+}
+
+function onItemSelect(item: KtAddressInfo, index: number): void {
+  onPressEnd()
+  if (props.selectable) emit('select', item, index)
+}
+
+function onEdit(item: KtAddressInfo, index: number): void {
+  emit('edit', item, index)
+}
+
+function onDelete(item: KtAddressInfo, index: number): void {
+  emit('del', item, index)
+}
+
+function onAddPressStart(): void {
+  pressedIndex.value = -2
+}
+
+function onAdd(): void {
+  onPressEnd()
+  emit('add')
+}
+</script>
+
+<template>
+  <view class="kt-address-list" :class="rootClass" :style="customStyle">
+    <view
+      v-for="(item, index) in list"
+      :key="index"
+      :class="itemClass(index)"
+      @touchstart="onItemPressStart(index)"
+      @touchend="onItemPressEnd"
+      @touchcancel="onItemPressEnd"
+      @touchmove="onItemPressEnd"
+      @click="onItemSelect(item, index)"
+    >
+      <view class="kt-address-list__body">
+        <view class="kt-address-list__row">
+          <text class="kt-address-list__name">{{ item.name }}</text>
+          <text class="kt-address-list__tel">{{ item.tel }}</text>
+          <view v-if="item.isDefault" class="kt-address-list__default-tag">
+            <text class="kt-address-list__default-text">{{ ktTranslate('ktDefaultTag') }}</text>
+          </view>
+        </view>
+        <text class="kt-address-list__address">{{ areaText(item) }} {{ item.addressDetail }}</text>
+      </view>
+      <view class="kt-address-list__actions">
+        <view v-if="showEdit" class="kt-address-list__action" @click.stop="onEdit(item, index)">
+          <kt-icon name="edit" :size="18" color="var(--kt-text-color-2)"></kt-icon>
+        </view>
+        <view v-if="showDelete" class="kt-address-list__action" @click.stop="onDelete(item, index)">
+          <kt-icon name="delete" :size="18" color="var(--kt-text-color-2)"></kt-icon>
+        </view>
+      </view>
+    </view>
+
+    <view v-if="showAddButton" class="kt-address-list__footer">
+      <kt-button
+        type="primary"
+        block
+        :class="[pressedIndex == -2 ? 'kt-address-list__add--pressed' : '']"
+        @touchstart="onAddPressStart"
+        @touchend="onPressEnd"
+        @touchcancel="onPressEnd"
+        @click="onAdd"
+      >{{ addText }}</kt-button>
+    </view>
+  </view>
+</template>
+
+<style>
+.kt-address-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.kt-address-list__item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 16px;
+  background-color: var(--kt-background-2);
+}
+
+.kt-address-list__item--pressed {
+  background-color: var(--kt-active-color);
+}
+
+.kt-address-list__item + .kt-address-list__item {
+  border-top: 1px solid var(--kt-border-color);
+}
+
+.kt-address-list {
+  border-radius: var(--kt-radius-lg);
+  overflow: hidden;
+}
+
+.kt-address-list__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.kt-address-list__row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.kt-address-list__name {
+  font-size: var(--kt-font-size-md);
+  line-height: var(--kt-line-height-md);
+  font-weight: var(--kt-font-weight-bold);
+  color: var(--kt-text-color);
+}
+
+.kt-address-list__tel {
+  margin-left: 8px;
+  font-size: var(--kt-font-size-md);
+  line-height: var(--kt-line-height-md);
+  color: var(--kt-text-color);
+}
+
+.kt-address-list__default-tag {
+  margin-left: 8px;
+  padding: 0 4px;
+  height: 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 1px solid var(--kt-primary-color);
+  border-radius: var(--kt-radius-sm);
+  box-sizing: border-box;
+}
+
+.kt-address-list__default-text {
+  font-size: var(--kt-font-size-xs);
+  line-height: 14px;
+  color: var(--kt-primary-color);
+}
+
+.kt-address-list__address {
+  margin-top: 4px;
+  font-size: var(--kt-font-size-md);
+  line-height: var(--kt-line-height-md);
+  color: var(--kt-text-color-2);
+}
+
+.kt-address-list__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.kt-address-list__action {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 44px;
+}
+
+.kt-address-list__footer {
+  margin-top: 16px;
+}
+
+.kt-address-list__add--pressed {
+  opacity: var(--kt-active-opacity);
+}
+</style>

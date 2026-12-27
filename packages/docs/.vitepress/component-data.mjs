@@ -37,8 +37,8 @@ export const KITE_CATEGORIES = [
     key: "form",
     title: "表单组件",
     titleEn: "Form",
-    desc: "二期规划（Form / Field、Input 等，见 GitHub issues）。",
-    descEn: "Planned for phase 2 (Form / Field, Input, see GitHub issues).",
+    desc: "表单容器、输入行与输入框。",
+    descEn: "Form container, field rows and text inputs.",
   },
   {
     key: "feedback",
@@ -65,8 +65,9 @@ export const KITE_CATEGORIES = [
     key: "business",
     title: "业务组件",
     titleEn: "Business",
-    desc: "二期规划（AddressEdit、ContactCard、Coupon 等）。",
-    descEn: "Planned for phase 2 (AddressEdit, ContactCard, Coupon, etc.).",
+    desc: "面向具体业务场景的组合组件：地区选择、联系人、优惠券与地址管理。",
+    descEn:
+      "Scenario-oriented composite components: area picker, contacts, coupons and address management.",
   },
 ];
 
@@ -949,6 +950,128 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
         "小程序页面滚动位置读取受限，需用 scroll-view + scroll-target 才能准确判断顶部（B 级）",
     },
   },
+  {
+    id: "area",
+    name: "Area",
+    zh: "省市区选择",
+    tags: ["<kt-area>"],
+    category: "business",
+    summary:
+      "省市区三级联动选择：底部弹层三列滚动，内置常用地区数据，可用 area-list 换成完整地区树。",
+    apiTypes: ["kt-area/types.ts"],
+    example: `<kt-area v-model:show="show" v-model="area" @confirm="onConfirm" />`,
+    events: [
+      ["update:modelValue", "(value: KtAreaValue) => void", "确认后更新选中的省市区"],
+      ["update:show", "(value: boolean) => void", "v-model:show 更新"],
+      ["confirm", "(value: KtAreaValue) => void", "点击确认，返回 { province, city, district }"],
+      ["cancel", "() => void", "点击取消或遮罩关闭"],
+      ["open / opened", "() => void", "打开开始 / 结束"],
+      ["close / closed", "() => void", "关闭开始 / 结束"],
+      ["clickOverlay", "() => void", "点击遮罩（close-on-click-overlay 为 true 时）"],
+    ],
+    slots: [],
+    methods: [
+      ["open()", "请求打开（emit update:show）"],
+      ["close()", "请求关闭（emit update:show）"],
+    ],
+    cssVars: [],
+    demoPage: "/pages/business/index",
+    compatNotes: { 微信小程序: "三列 scroll-view 嵌套滚动与惯性滚动需真机确认" },
+  },
+  {
+    id: "contact-card",
+    name: "ContactCard",
+    zh: "联系人卡片",
+    tags: ["<kt-contact-card>"],
+    category: "business",
+    summary: "联系人信息卡片：展示姓名 / 电话 / 备注并可编辑，另提供新增联系人占位卡。",
+    apiTypes: ["kt-contact-card/types.ts"],
+    example: `<kt-contact-card name="王小明" tel="13800000000" info="wangxm@example.com" @edit="onEdit" />
+<kt-contact-card type="add" @click="onAdd" />`,
+    events: [
+      ["click", "(event) => void", "点击卡片（新增卡与可编辑卡均触发）"],
+      ["edit", "(event) => void", "可编辑模式下点击卡片或编辑图标"],
+    ],
+    slots: [
+      ["default", "新增卡文案（优先于内置文案）"],
+      ["info", "备注行内容（优先于 info 属性）"],
+    ],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/business/index",
+    compatNotes: {},
+  },
+  {
+    id: "coupon",
+    name: "Coupon",
+    zh: "优惠券",
+    tags: ["<kt-coupon>"],
+    category: "business",
+    summary: "优惠券卡片：左侧金额 + 右侧信息，支持可用条件、禁用原因与列表选中态。",
+    apiTypes: ["kt-coupon/types.ts"],
+    example: `<kt-coupon title="新人专享券" :value="50" condition="满 200 可用" description="全场可用" show-select @click="onSelect" />`,
+    events: [["click", "(event) => void", "点击可用优惠券；不可用时点击不触发"]],
+    slots: [["description", "描述行内容（优先于 description 属性）"]],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/business/index",
+    compatNotes: {},
+  },
+  {
+    id: "address-edit",
+    name: "AddressEdit",
+    zh: "地址编辑",
+    tags: ["<kt-address-edit>"],
+    category: "business",
+    summary:
+      "地址编辑表单：收货人 / 手机号 / 地区 / 详细地址 / 邮编 / 默认开关，组合 kt-field、kt-cell 与 kt-area。",
+    apiTypes: ["kt-address-edit/types.ts"],
+    example: `<kt-address-edit v-model="address" :show-delete="true" @save="onSave" @remove="onRemove" />`,
+    events: [
+      ["update:modelValue", "(value: KtAddressInfo) => void", "任一字段变化时更新完整表单值"],
+      ["change", "(value: KtAddressInfo) => void", "字段变化（等同 update:modelValue 的变更通知）"],
+      ["save", "(value: KtAddressInfo) => void", "点击保存"],
+      ["remove", "(value: KtAddressInfo) => void", "点击删除（show-delete 为 true 时）"],
+    ],
+    slots: [],
+    methods: [
+      ["save()", "触发保存（等价点击保存按钮）"],
+      ["remove()", "触发删除（等价点击删除按钮）"],
+    ],
+    cssVars: [],
+    demoPage: "/pages/business/index",
+    compatNotes: { 微信小程序: "内嵌 kt-area 弹层与 form 区域层级需真机确认" },
+  },
+  {
+    id: "address-list",
+    name: "AddressList",
+    zh: "地址列表",
+    tags: ["<kt-address-list>"],
+    category: "business",
+    summary:
+      "地址列表：逐项展示收货人 / 电话 / 地区 / 详细地址，支持选择、编辑、删除与底部新增按钮。",
+    apiTypes: ["kt-address-list/types.ts"],
+    example: `<kt-address-list :list="list" :show-delete="true" @select="onSelect" @edit="onEdit" @del="onDel" @add="onAdd" />`,
+    events: [
+      [
+        "select",
+        "(item: KtAddressInfo, index: number) => void",
+        "点击列表项（selectable 为 true 时）",
+      ],
+      ["edit", "(item: KtAddressInfo, index: number) => void", "点击编辑图标"],
+      [
+        "del",
+        "(item: KtAddressInfo, index: number) => void",
+        "点击删除图标（show-delete 为 true 时）",
+      ],
+      ["add", "() => void", "点击底部新增按钮"],
+    ],
+    slots: [],
+    methods: [],
+    cssVars: [],
+    demoPage: "/pages/business/index",
+    compatNotes: {},
+  },
 ];
 
 // Demo route / group mapping (single source for KtDemo + KtPreviewDock + generated pages).
@@ -985,6 +1108,11 @@ const DEMO_MAP = {
   "config-provider": ["config-provider", "config-provider"],
   "swipe-cell": ["swipe-cell", "swipe-cell"],
   "pull-refresh": ["pull-refresh", "pull-refresh"],
+  area: ["business", "area"],
+  "contact-card": ["business", "contact-card"],
+  coupon: ["business", "coupon"],
+  "address-edit": ["business", "address-edit"],
+  "address-list": ["business", "address-list"],
 };
 for (const comp of KITE_COMPONENTS) {
   const m = DEMO_MAP[comp.id];
@@ -1048,6 +1176,11 @@ const KITE_ORDER = [
   "tabbar",
   "swipe-cell",
   "pull-refresh",
+  "area",
+  "contact-card",
+  "coupon",
+  "address-edit",
+  "address-list",
 ];
 KITE_COMPONENTS.sort((a, b) => KITE_ORDER.indexOf(a.id) - KITE_ORDER.indexOf(b.id));
 

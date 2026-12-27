@@ -505,6 +505,26 @@ export const DEMO_EN = {
     title: "kt-input",
     desc: "kt-input is a thin kt-field wrapper with no label / validation / error.",
   },
+  "business.area": {
+    title: "Area picker",
+    desc: "Bottom popup with three columns; v-model returns { province, city, district }.",
+  },
+  "business.contact": {
+    title: "Contact card",
+    desc: "Editable contact card and an add-contact placeholder; emits edit / click respectively.",
+  },
+  "business.coupon": {
+    title: "Coupon",
+    desc: "Money block, condition, description, disabled reason and selected state; disabled coupons do not emit click.",
+  },
+  "business.address-edit": {
+    title: "Address edit",
+    desc: "Name / tel / area / detail / postal code / default switch with save and delete events.",
+  },
+  "business.address-list": {
+    title: "Address list",
+    desc: "Selectable address items with edit and delete, plus an add button at the bottom.",
+  },
 };
 
 // English API tables + notes per component.
@@ -1389,5 +1409,113 @@ export const COMPONENT_EN = {
         text: "PullRefresh reads the scroll offset asynchronously via selectViewport / scrollOffset (page or scroll-view); platforms that cannot report it degrade to always allowing a pull from the top",
       },
     ],
+  },
+  area: {
+    summary:
+      "Three-level province/city/district picker: bottom popup with three scrolling columns, bundled common region data, replaceable via area-list.",
+    events: [
+      ["update:modelValue", "(value: KtAreaValue) => void", "Updates the selection after confirm"],
+      ["update:show", "(value: boolean) => void", "v-model:show update"],
+      [
+        "confirm",
+        "(value: KtAreaValue) => void",
+        "Confirm tapped; returns { province, city, district }",
+      ],
+      ["cancel", "() => void", "Cancel tapped or overlay closed"],
+      ["open / opened", "() => void", "Open starts / ends"],
+      ["close / closed", "() => void", "Close starts / ends"],
+      ["clickOverlay", "() => void", "Overlay tapped (when close-on-click-overlay is true)"],
+    ],
+    slots: [],
+    methods: [
+      ["open()", "Request open (emits update:show)"],
+      ["close()", "Request close (emits update:show)"],
+    ],
+    cssVars: [],
+    compat: {
+      "WeChat Mini Program":
+        "Three nested scroll-view columns; inertia scrolling needs device verification.",
+    },
+    diff: [],
+  },
+  "contact-card": {
+    summary:
+      "Contact info card: name / tel / note with edit affordance, plus an add-contact placeholder card.",
+    events: [
+      ["click", "(event) => void", "Card tapped (both add and editable cards)"],
+      ["edit", "(event) => void", "Tapped in editable mode (card or edit icon)"],
+    ],
+    slots: [
+      ["default", "Add-card label (takes precedence over the built-in text)"],
+      ["info", "Note line content (takes precedence over the info prop)"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {},
+    diff: [],
+  },
+  coupon: {
+    summary:
+      "Coupon card: money block on the left, info on the right, supporting condition, disabled reason and list selection state.",
+    events: [["click", "(event) => void", "Tapped when usable; disabled coupons do not emit"]],
+    slots: [
+      ["description", "Description line content (takes precedence over the description prop)"],
+    ],
+    methods: [],
+    cssVars: [],
+    compat: {},
+    diff: [],
+  },
+  "address-edit": {
+    summary:
+      "Address edit form: name / tel / area / detail / postal code / default switch, composed from kt-field, kt-cell and kt-area.",
+    events: [
+      [
+        "update:modelValue",
+        "(value: KtAddressInfo) => void",
+        "Updates the full form value on any field change",
+      ],
+      [
+        "change",
+        "(value: KtAddressInfo) => void",
+        "Field change notification (same payload as update:modelValue)",
+      ],
+      ["save", "(value: KtAddressInfo) => void", "Save tapped"],
+      ["remove", "(value: KtAddressInfo) => void", "Delete tapped (when show-delete is true)"],
+    ],
+    slots: [],
+    methods: [
+      ["save()", "Trigger save (same as tapping the save button)"],
+      ["remove()", "Trigger remove (same as tapping the delete button)"],
+    ],
+    cssVars: [],
+    compat: {
+      "WeChat Mini Program":
+        "Nested kt-area popup layering inside the form area needs device verification.",
+    },
+    diff: [],
+  },
+  "address-list": {
+    summary:
+      "Address list: shows name / tel / area / detail per item with select, edit, delete and a bottom add button.",
+    events: [
+      [
+        "select",
+        "(item: KtAddressInfo, index: number) => void",
+        "Item tapped (when selectable is true)",
+      ],
+      ["edit", "(item: KtAddressInfo, index: number) => void", "Edit icon tapped"],
+      [
+        "del",
+        "(item: KtAddressInfo, index: number) => void",
+        "Delete icon tapped (when show-delete is true)",
+      ],
+      ["add", "() => void", "Bottom add button tapped"],
+    ],
+    slots: [],
+    methods: [],
+    cssVars: [],
+    compat: {},
+    diff: [],
   },
 };

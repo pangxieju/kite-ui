@@ -1,0 +1,173 @@
+<script setup lang="ts">
+import { computed, ref, useSlots } from 'vue'
+import { ktTranslate } from '../../locale'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import type { KtContactCardProps } from './types'
+
+defineOptions({
+  name: 'kt-contact-card'
+})
+
+const props = withDefaults(defineProps<KtContactCardProps>(), {
+  type: 'edit',
+  name: '',
+  tel: '',
+  info: '',
+  editable: true,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  click: [event: any]
+  edit: [event: any]
+}>()
+
+const slots = useSlots()
+const pressed = ref(false)
+
+const isAdd = computed((): boolean => props.type == 'add')
+
+const interactive = computed((): boolean => isAdd.value || props.editable)
+
+const hasInfo = computed((): boolean => props.info != '' || slots.info != null)
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-contact-card']
+  if (isAdd.value) list.push('kt-contact-card--add')
+  if (pressed.value && interactive.value) list.push('kt-contact-card--pressed')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+function onPressStart(): void {
+  if (!interactive.value) return
+  pressed.value = true
+}
+
+function onPressEnd(): void {
+  pressed.value = false
+}
+
+function onClick(event: any): void {
+  if (!interactive.value) return
+  pressed.value = false
+  if (isAdd.value) {
+    emit('click', event)
+    return
+  }
+  if (props.editable) emit('edit', event)
+  emit('click', event)
+}
+</script>
+
+<template>
+  <view
+    class="kt-contact-card"
+    :class="rootClass"
+    :style="customStyle"
+    @touchstart="onPressStart"
+    @touchend="onPressEnd"
+    @touchcancel="onPressEnd"
+    @touchmove="onPressEnd"
+    @click="onClick"
+  >
+    <template v-if="isAdd">
+      <view class="kt-contact-card__add-icon">
+        <kt-icon name="plus" :size="24" color="var(--kt-primary-color)"></kt-icon>
+      </view>
+      <text class="kt-contact-card__add-text"><slot>{{ ktTranslate('ktContactAdd') }}</slot></text>
+    </template>
+    <template v-else>
+      <view class="kt-contact-card__body">
+        <text class="kt-contact-card__name">{{ name }}</text>
+        <text class="kt-contact-card__tel">{{ tel }}</text>
+        <view v-if="hasInfo" class="kt-contact-card__info-row">
+          <slot name="info">{{ info }}</slot>
+        </view>
+      </view>
+      <view v-if="editable" class="kt-contact-card__edit">
+        <kt-icon name="edit" :size="18" color="var(--kt-text-color-2)"></kt-icon>
+      </view>
+    </template>
+  </view>
+</template>
+
+<style>
+.kt-contact-card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  background-color: var(--kt-background-2);
+  border-radius: var(--kt-radius-lg);
+}
+
+.kt-contact-card--add {
+  justify-content: center;
+  border: 1px dashed var(--kt-border-color);
+}
+
+.kt-contact-card--pressed {
+  background-color: var(--kt-active-color);
+}
+
+.kt-contact-card--add.kt-contact-card--pressed {
+  background-color: var(--kt-active-color);
+}
+
+.kt-contact-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.kt-contact-card__name {
+  font-size: var(--kt-font-size-md);
+  line-height: var(--kt-line-height-md);
+  font-weight: var(--kt-font-weight-bold);
+  color: var(--kt-text-color);
+}
+
+.kt-contact-card__tel {
+  margin-top: 4px;
+  font-size: var(--kt-font-size-md);
+  line-height: var(--kt-line-height-md);
+  color: var(--kt-text-color);
+}
+
+.kt-contact-card__info-row {
+  margin-top: 4px;
+  font-size: var(--kt-font-size-sm);
+  line-height: 18px;
+  color: var(--kt-text-color-2);
+}
+
+.kt-contact-card__edit {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 44px;
+}
+
+.kt-contact-card__add-icon {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+
+.kt-contact-card__add-text {
+  font-size: var(--kt-font-size-md);
+  line-height: var(--kt-line-height-md);
+  color: var(--kt-primary-color);
+}
+</style>

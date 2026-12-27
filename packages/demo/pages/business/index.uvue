@@ -1,0 +1,190 @@
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { demoT as t } from "../../common/demo-settings";
+
+// ---- Area ----
+const areaShow = ref(false);
+const areaResult = ref("");
+
+function openArea(): void {
+  areaResult.value = "";
+  areaShow.value = true;
+}
+
+function onAreaConfirm(value: any): void {
+  const parts: string[] = [];
+  if (value.province != "") parts.push(value.province);
+  if (value.city != "") parts.push(value.city);
+  if (value.district != "") parts.push(value.district);
+  areaResult.value = parts.join(" ");
+}
+
+// ---- ContactCard ----
+const contactClicked = ref(0);
+const contactEdited = ref(0);
+
+function onContactClick(): void {
+  contactClicked.value = contactClicked.value + 1;
+}
+
+function onContactEdit(): void {
+  contactEdited.value = contactEdited.value + 1;
+}
+
+// ---- Coupon ----
+const coupons = ref([
+  { title: t("ui.336"), value: 50, condition: t("ui.338"), description: t("ui.337"), usable: true, selected: false },
+  { title: t("ui.339"), value: 20, condition: t("ui.340"), description: t("ui.341"), usable: true, selected: false },
+  { title: t("ui.342"), value: 100, condition: t("ui.343"), reason: t("ui.344"), usable: false, selected: false },
+]);
+
+function onCouponClick(index: number): void {
+  const list = coupons.value;
+  if (list[index].usable != true) return;
+  for (let i = 0; i < list.length; i++) {
+    list[i].selected = i == index;
+  }
+}
+
+// ---- AddressEdit ----
+const address = ref({
+  name: "",
+  tel: "",
+  area: { province: "", city: "", district: "" },
+  addressDetail: "",
+  postalCode: "",
+  isDefault: false,
+});
+const savedInfo = ref("");
+
+function onAddressSave(value: any): void {
+  const parts: string[] = [];
+  parts.push(value.name);
+  parts.push(value.tel);
+  if (value.area.province != "") parts.push(value.area.province + " " + value.area.city + " " + value.area.district);
+  parts.push(value.addressDetail);
+  savedInfo.value = parts.join("，");
+}
+
+function onAddressRemove(): void {
+  savedInfo.value = t("ui.345");
+}
+
+// ---- AddressList ----
+const list = ref([
+  {
+    name: t("ui.346"),
+    tel: "13800000000",
+    area: { province: t("ui.362"), city: t("ui.363"), district: t("ui.364") },
+    addressDetail: t("ui.348"),
+    postalCode: "",
+    isDefault: true,
+  },
+  {
+    name: t("ui.347"),
+    tel: "13900000000",
+    area: { province: t("ui.362"), city: t("ui.365"), district: t("ui.366") },
+    addressDetail: t("ui.349"),
+    postalCode: "",
+    isDefault: false,
+  },
+]);
+const listSelected = ref("");
+
+function onListSelect(item: any, index: number): void {
+  listSelected.value = item.name + " #" + index;
+}
+
+function onListEdit(item: any, index: number): void {
+  listSelected.value = t("ui.350") + " #" + index;
+}
+
+function onListDelete(item: any, index: number): void {
+  if (index >= 0 && index < list.value.length) {
+    list.value.splice(index, 1);
+  }
+}
+
+function onListAdd(): void {
+  listSelected.value = t("ui.351");
+}
+</script>
+
+<template>
+  <demo-page title-key="page.business.title" desc-key="page.business.desc" note-key="page.business.note">
+    <demo-block title-key="block.business.area.title" desc-key="block.business.area.desc" block-id="area">
+      <view class="demo-row">
+        <view class="demo-item">
+          <kt-button type="primary" @click="openArea">{{ t('ui.352') }}</kt-button>
+        </view>
+      </view>
+      <text class="demo-note">{{ t('ui.353') }}{{ areaResult === "" ? "-" : areaResult }}</text>
+    </demo-block>
+
+    <demo-block title-key="block.business.contact.title" desc-key="block.business.contact.desc" block-id="contact">
+      <view class="demo-column">
+        <kt-contact-card
+          :name="t('ui.354')"
+          tel="13800000000"
+          :info="t('ui.355')"
+          @edit="onContactEdit"
+        ></kt-contact-card>
+        <view class="demo-gap"></view>
+        <kt-contact-card type="add" @click="onContactClick"></kt-contact-card>
+        <text class="demo-note">{{ t('ui.356') }}{{ contactEdited }} · {{ t('ui.357') }}{{ contactClicked }}</text>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.business.coupon.title" desc-key="block.business.coupon.desc" block-id="coupon">
+      <view class="demo-column">
+        <kt-coupon
+          v-for="(c, index) in coupons"
+          :key="index"
+          :title="c.title"
+          :value="c.value"
+          :condition="c.condition"
+          :description="c.description"
+          :reason="c.reason"
+          :usable="c.usable"
+          :selected="c.selected"
+          :show-select="true"
+          @click="onCouponClick(index)"
+        ></kt-coupon>
+        <view class="demo-gap"></view>
+        <text class="demo-note">{{ t('ui.358') }}</text>
+      </view>
+    </demo-block>
+
+    <demo-block title-key="block.business.address-edit.title" desc-key="block.business.address-edit.desc" block-id="address-edit">
+      <kt-address-edit
+        v-model="address"
+        :show-delete="true"
+        @save="onAddressSave"
+        @remove="onAddressRemove"
+      ></kt-address-edit>
+      <view class="demo-gap"></view>
+      <text class="demo-note">{{ t('ui.359') }}{{ savedInfo === "" ? "-" : savedInfo }}</text>
+    </demo-block>
+
+    <demo-block title-key="block.business.address-list.title" desc-key="block.business.address-list.desc" block-id="address-list">
+      <kt-address-list
+        :list="list"
+        :show-delete="true"
+        :add-button-text="t('ui.360')"
+        @select="onListSelect"
+        @edit="onListEdit"
+        @del="onListDelete"
+        @add="onListAdd"
+      ></kt-address-list>
+      <view class="demo-gap"></view>
+      <text class="demo-note">{{ t('ui.361') }}{{ listSelected === "" ? "-" : listSelected }}</text>
+    </demo-block>
+  </demo-page>
+</template>
+
+<style>
+.demo-column {
+  display: flex;
+  flex-direction: column;
+}
+</style>

@@ -1,0 +1,248 @@
+<script setup lang="ts">
+import { computed, ref, useSlots } from 'vue'
+import KtIcon from '../kt-icon/kt-icon.uvue'
+import type { KtCouponProps } from './types'
+
+defineOptions({
+  name: 'kt-coupon'
+})
+
+const props = withDefaults(defineProps<KtCouponProps>(), {
+  title: '',
+  description: '',
+  reason: '',
+  value: 0,
+  unit: '¥',
+  condition: '',
+  usable: true,
+  selected: false,
+  showSelect: false,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  click: [event: any]
+}>()
+
+const slots = useSlots()
+const pressed = ref(false)
+
+const interactive = computed((): boolean => props.usable)
+
+const hasDescription = computed((): boolean => props.description != '' || slots.description != null)
+
+const valueText = computed((): string => {
+  const v = props.value
+  return Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100)
+})
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-coupon']
+  if (!props.usable) list.push('kt-coupon--disabled')
+  if (props.selected && props.usable) list.push('kt-coupon--selected')
+  if (pressed.value && interactive.value) list.push('kt-coupon--pressed')
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+function onPressStart(): void {
+  if (!interactive.value) return
+  pressed.value = true
+}
+
+function onPressEnd(): void {
+  pressed.value = false
+}
+
+function onClick(event: any): void {
+  if (!interactive.value) return
+  pressed.value = false
+  emit('click', event)
+}
+</script>
+
+<template>
+  <view
+    class="kt-coupon"
+    :class="rootClass"
+    :style="customStyle"
+    @touchstart="onPressStart"
+    @touchend="onPressEnd"
+    @touchcancel="onPressEnd"
+    @touchmove="onPressEnd"
+    @click="onClick"
+  >
+    <view class="kt-coupon__head">
+      <view class="kt-coupon__head-inner">
+        <text v-if="condition != ''" class="kt-coupon__condition">{{ condition }}</text>
+        <view class="kt-coupon__money">
+          <text class="kt-coupon__unit">{{ unit }}</text>
+          <text class="kt-coupon__value">{{ valueText }}</text>
+        </view>
+      </view>
+    </view>
+    <view class="kt-coupon__body">
+      <view class="kt-coupon__body-inner">
+        <text class="kt-coupon__title">{{ title }}</text>
+        <text v-if="hasDescription" class="kt-coupon__description">
+          <slot name="description">{{ description }}</slot>
+        </text>
+        <text v-if="reason != ''" class="kt-coupon__reason">{{ reason }}</text>
+      </view>
+      <view v-if="showSelect" class="kt-coupon__select">
+        <kt-icon
+          v-if="selected && usable"
+          name="success"
+          :size="18"
+          color="var(--kt-primary-color)"
+        ></kt-icon>
+      </view>
+    </view>
+    <view class="kt-coupon__notch kt-coupon__notch--top"></view>
+    <view class="kt-coupon__notch kt-coupon__notch--bottom"></view>
+    <view class="kt-coupon__divider"></view>
+  </view>
+</template>
+
+<style>
+.kt-coupon {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: var(--kt-background-2);
+  border-radius: var(--kt-radius-lg);
+  overflow: hidden;
+}
+
+.kt-coupon--pressed {
+  background-color: var(--kt-active-color);
+}
+
+.kt-coupon--selected {
+  border: 1px solid var(--kt-primary-color);
+}
+
+.kt-coupon--disabled {
+  opacity: var(--kt-disabled-opacity);
+}
+
+.kt-coupon__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 116px;
+  padding: 16px 0;
+  box-sizing: border-box;
+}
+
+.kt-coupon__head-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kt-coupon__condition {
+  font-size: var(--kt-font-size-xs);
+  line-height: 14px;
+  color: var(--kt-text-color-2);
+}
+
+.kt-coupon__money {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  margin-top: 2px;
+}
+
+.kt-coupon__unit {
+  font-size: var(--kt-font-size-sm);
+  line-height: 18px;
+  font-weight: var(--kt-font-weight-bold);
+  color: var(--kt-danger-color);
+}
+
+.kt-coupon__value {
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: var(--kt-font-weight-bold);
+  color: var(--kt-danger-color);
+}
+
+.kt-coupon__body {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.kt-coupon__body-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.kt-coupon__title {
+  font-size: var(--kt-font-size-md);
+  line-height: 20px;
+  font-weight: var(--kt-font-weight-medium);
+  color: var(--kt-text-color);
+}
+
+.kt-coupon__description {
+  margin-top: 4px;
+  font-size: var(--kt-font-size-sm);
+  line-height: 18px;
+  color: var(--kt-text-color-2);
+}
+
+.kt-coupon__reason {
+  margin-top: 4px;
+  font-size: var(--kt-font-size-sm);
+  line-height: 18px;
+  color: var(--kt-danger-color);
+}
+
+.kt-coupon__select {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.kt-coupon__notch {
+  position: absolute;
+  left: 108px;
+  width: 16px;
+  height: 8px;
+  border-radius: var(--kt-radius-max);
+  background-color: var(--kt-background);
+}
+
+.kt-coupon__notch--top {
+  top: 0;
+}
+
+.kt-coupon__notch--bottom {
+  bottom: 0;
+}
+
+.kt-coupon__divider {
+  position: absolute;
+  left: 116px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background-color: var(--kt-border-color);
+  transform: scaleY(0.5);
+}
+</style>

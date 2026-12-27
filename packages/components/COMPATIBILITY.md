@@ -2,7 +2,7 @@
 
 配套文档：`docs/compatibility/acceptance.md`（验收流程与记录表）、`packages/docs/compatibility.md`（文档站兼容性矩阵）、`packages/components/README.md`「API 差异（首期）」。
 
-当前状态：30 个组件代码已全部实现；`pnpm check:components` 150 源文件 0 错；demo 的微信小程序编译已通过（HBuilderX 5.39，2026-12）。**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（16 项 15 A + 1 P2、无 FAIL，0 P0/0 P1）**；**Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**，这些端在文档矩阵统一写「待真机验证（代码已实现）」，不得写「已通过」。H5 验收的基线、机型与证据要点见 `docs/compatibility/acceptance.md` 第 5 节与 `packages/docs/compatibility.md`。
+当前状态：35 个组件代码已全部实现；`pnpm check:components` 162 源文件 0 错；demo 的微信小程序编译已通过（HBuilderX 5.39，2026-12）。**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（16 项 15 A + 1 P2、无 FAIL，0 P0/0 P1）**；**Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**，这些端在文档矩阵统一写「待真机验证（代码已实现）」，不得写「已通过」。H5 验收的基线、机型与证据要点见 `docs/compatibility/acceptance.md` 第 5 节与 `packages/docs/compatibility.md`。
 
 ## 1. 回填口径（谁、往哪填、填什么）
 
@@ -74,6 +74,11 @@
 | 20  | Tabbar / TabbarItem     | `pages/tabbar/index`       | 固定底部切换、非固定切换、badge/dot、placeholder 占位、安全区                               | C2 C4 C5 C6 C7 C17       | 角标定位；无 route 模式                                                                          |
 | 21  | SwipeCell               | `pages/swipe-cell/index`   | 左滑/右滑展开、点按钮触发 click、before-close 拦截（实例不关闭）、open/close 方法、disabled | C4 C8 C17 C18            | 横向手势方向锁定、面板宽度测量                                                                   |
 | 22  | PullRefresh             | `pages/pull-refresh/index` | 下拉位移/阻尼、松手 refresh、v-model 结束后 success 文案、scroll-view 内 scroll-target      | C8 C17 C19               | 滚动位置异步读取（页面 / scroll-view）                                                           |
+| 23  | Area                    | `pages/business/index`     | 打开地区弹层、三列切换省/市/区、确认返回 { province, city, district }、取消/遮罩关闭        | C2 C5 C6 C8 C17          | 三列 scroll-view 嵌套滚动与惯性滚动                                                              |
+| 24  | ContactCard             | `pages/business/index`     | 联系人卡点击触发 edit/click、新增占位卡点击触发 click、info 行与默认插槽                    | C2 C4                    | —                                                                                                |
+| 25  | Coupon                  | `pages/business/index`     | 可用券点击切换选中、禁用券点击无事件、reason 展示、show-select 图标                         | C2 C4                    | 缺口/虚线装饰依赖绝对定位                                                                        |
+| 26  | AddressEdit             | `pages/business/index`     | 填写收货人/手机号、选择地区、填写详细地址/邮编、切换默认开关、保存/删除事件                 | C2 C4 C5 C6 C16 C17      | 内嵌 kt-area 弹层层级、form 区域与键盘避让                                                       |
+| 27  | AddressList             | `pages/business/index`     | 点击列表项触发 select、编辑/删除图标事件、底部新增按钮、默认标签                            | C2 C4 C16                | —                                                                                                |
 
 ## 4. 实测结果回贴模板（owner 贴给开发用）
 

@@ -2,7 +2,7 @@
 
 Kite UI lets you see **five-platform support** before choosing a component. This page defines the acceptance levels, the component matrix and known platform risks.
 
-> Status: all 30 components (`KITE_COMPONENTS`) are **implemented**, pass the static checks (`pnpm check:components`) and the demo compiles for WeChat Mini Program. **Web / H5 is accepted against build `87fcdb4` (2026-12-23)**; **Android / iOS / HarmonyOS next / WeChat Mini Program remain implemented, pending device acceptance (documentation verified · device testing pending)** and must never say "passed". The single source for acceptance criteria and per-component items is `packages/components/COMPATIBILITY.md`.
+> Status: all 35 components (`KITE_COMPONENTS`) are **implemented**, pass the static checks (`pnpm check:components`) and the demo compiles for WeChat Mini Program. **Web / H5 is accepted against build `87fcdb4` (2026-12-23)**; **Android / iOS / HarmonyOS next / WeChat Mini Program remain implemented, pending device acceptance (documentation verified · device testing pending)** and must never say "passed". The single source for acceptance criteria and per-component items is `packages/components/COMPATIBILITY.md`.
 
 ## Platforms {#platforms}
 
@@ -46,6 +46,11 @@ Android · iOS · HarmonyOS next · Web / H5 · WeChat Mini Program
 | 18  | NavBar                  | `<kt-navbar>`                          | Implemented, pending device acceptance                                  |
 | 19  | Tabs / Tab              | `<kt-tabs>` / `<kt-tab>`               | Implemented, pending device acceptance; P2 additions pending acceptance |
 | 20  | Tabbar / TabbarItem     | `<kt-tabbar>` / `<kt-tabbar-item>`     | Implemented, pending device acceptance                                  |
+| 25  | Area                    | `<kt-area>`                            | Implemented, pending device acceptance                                  |
+| 26  | ContactCard             | `<kt-contact-card>`                    | Implemented, pending device acceptance                                  |
+| 27  | Coupon                  | `<kt-coupon>`                          | Implemented, pending device acceptance                                  |
+| 28  | AddressEdit             | `<kt-address-edit>`                    | Implemented, pending device acceptance                                  |
+| 29  | AddressList             | `<kt-address-list>`                    | Implemented, pending device acceptance                                  |
 | 21  | ConfigProvider          | `<kt-config-provider>`                 | Implemented, pending device acceptance                                  |
 
 > **Web / H5 acceptance (build `87fcdb4`, 2026-12-23)**: Chromium 153 headless at 360×900 DPR1 (sampling 320/390/520), 16 cases **15 A + 1 P2 (non-blocking), no FAIL (0 P0/P1)**; H5 signed off. Evidence highlights: cold and runtime theme switching (no reload), #20 multi-line ellipsis rows=1/2/3, dark brand colours equal light values, dark overlay rgba(0,0,0,0.7), the #1–#4 widgets, #21 Grid square 1:1, 2 P0 + 3 P1 regressions, embed without grey flash, i18n 0% CJK, #41 non-duplicated copy and frame=1 ≥480 hidden system page-head (P1 fixed) all pass (evidence in QA `final-pixel/.qa/`). The single Status column above reflects the overall all-platform state; **Android / iOS / HarmonyOS next / WeChat Mini Program remain pending device testing**.

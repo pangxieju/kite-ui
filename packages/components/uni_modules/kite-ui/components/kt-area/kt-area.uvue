@@ -1,0 +1,381 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import KtPopup from '../kt-popup/kt-popup.uvue'
+import { ktTranslate } from '../../locale'
+import { KT_AREA_DATA } from './area-data'
+import type { KtAreaOption, KtAreaProps, KtAreaValue } from './types'
+
+defineOptions({
+  name: 'kt-area'
+})
+
+const props = withDefaults(defineProps<KtAreaProps>(), {
+  show: false,
+  modelValue: () => ({ province: '', city: '', district: '' }),
+  areaList: () => KT_AREA_DATA,
+  title: '',
+  confirmButtonText: '',
+  cancelButtonText: '',
+  overlay: true,
+  closeOnClickOverlay: true,
+  round: true,
+  safeAreaInsetBottom: true,
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [value: KtAreaValue]
+  'update:show': [value: boolean]
+  confirm: [value: KtAreaValue]
+  cancel: []
+  open: []
+  opened: []
+  close: []
+  closed: []
+  clickOverlay: []
+}>()
+
+const provinces = computed((): KtAreaOption[] => props.areaList)
+
+function findChildren(list: KtAreaOption[], name: string): KtAreaOption[] {
+  for (const item of list) {
+    if (item.name == name) return item.children != null ? item.children : []
+  }
+  return []
+}
+
+// Draft selections inside the popup; confirmed into modelValue on confirm.
+const draftProvince = ref('')
+const draftCity = ref('')
+const draftDistrict = ref('')
+
+const cities = computed((): KtAreaOption[] => findChildren(provinces.value, draftProvince.value))
+const districts = computed((): KtAreaOption[] => findChildren(cities.value, draftCity.value))
+
+watch(
+  () => props.show,
+  (value: boolean) => {
+    if (value) {
+      const v = props.modelValue
+      const hasSelection = v.province != ''
+      draftProvince.value = hasSelection && v.province != '' ? v.province : ''
+      draftCity.value = hasSelection ? v.city : ''
+      draftDistrict.value = hasSelection ? v.district : ''
+      // Fall back to first entries when the stored names are not in the tree.
+      if (draftProvince.value != '' && findChildren(provinces.value, draftProvince.value) == null) {
+        draftProvince.value = ''
+      }
+      if (draftProvince.value == '' && provinces.value.length > 0) {
+        draftProvince.value = provinces.value[0].name
+      }
+      if (draftCity.value == '' && cities.value.length > 0) {
+        draftCity.value = cities.value[0].name
+      }
+      if (draftDistrict.value == '' && districts.value.length > 0) {
+        draftDistrict.value = districts.value[0].name
+      }
+    }
+  },
+  { immediate: true }
+)
+
+function pickProvince(name: string): void {
+  if (draftProvince.value == name) return
+  draftProvince.value = name
+  const nextCities = findChildren(provinces.value, name)
+  draftCity.value = nextCities.length > 0 ? nextCities[0].name : ''
+  const nextDistricts = findChildren(nextCities, draftCity.value)
+  draftDistrict.value = nextDistricts.length > 0 ? nextDistricts[0].name : ''
+}
+
+function pickCity(name: string): void {
+  if (draftCity.value == name) return
+  draftCity.value = name
+  const nextDistricts = findChildren(cities.value, name)
+  draftDistrict.value = nextDistricts.length > 0 ? nextDistricts[0].name : ''
+}
+
+function pickDistrict(name: string): void {
+  draftDistrict.value = name
+}
+
+function draftValue(): KtAreaValue {
+  return { province: draftProvince.value, city: draftCity.value, district: draftDistrict.value }
+}
+
+const confirmText = computed((): string => (props.confirmButtonText != '' ? props.confirmButtonText : ktTranslate('confirm')))
+const cancelText = computed((): string => (props.cancelButtonText != '' ? props.cancelButtonText : ktTranslate('cancel')))
+
+const confirmPressed = ref(false)
+const cancelPressed = ref(false)
+
+function onConfirmPressStart(): void {
+  confirmPressed.value = true
+}
+
+function onConfirmPressEnd(): void {
+  confirmPressed.value = false
+}
+
+function onCancelPressStart(): void {
+  cancelPressed.value = true
+}
+
+function onCancelPressEnd(): void {
+  cancelPressed.value = false
+}
+
+function onConfirm(): void {
+  confirmPressed.value = false
+  const value = draftValue()
+  emit('update:modelValue', value)
+  emit('confirm', value)
+  emit('update:show', false)
+}
+
+function onCancel(): void {
+  cancelPressed.value = false
+  emit('update:show', false)
+  emit('cancel')
+}
+
+function onPopupUpdateShow(value: boolean): void {
+  emit('update:show', value)
+}
+
+function onPopupOpen(): void {
+  emit('open')
+}
+
+function onPopupOpened(): void {
+  emit('opened')
+}
+
+function onPopupClose(): void {
+  emit('close')
+}
+
+function onPopupClosed(): void {
+  emit('closed')
+}
+
+function onPopupClickOverlay(): void {
+  emit('clickOverlay')
+}
+
+const popupStyle = computed((): string => (props.safeAreaInsetBottom ? '' : 'padding-bottom:0px;'))
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-area']
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+const rootStyle = computed((): string => props.customStyle)
+
+function colWrapClass(active: boolean): string[] {
+  const list: string[] = ['kt-area__col-item-wrap']
+  if (active) list.push('kt-area__col-item-wrap--active')
+  return list
+}
+
+defineExpose({
+  open: (): void => emit('update:show', true),
+  close: (): void => emit('update:show', false)
+})
+</script>
+
+<template>
+  <kt-popup
+    :show="show"
+    position="bottom"
+    :round="round"
+    :overlay="overlay"
+    :close-on-click-overlay="closeOnClickOverlay"
+    :duration="0.3"
+    :custom-style="popupStyle"
+    @update:show="onPopupUpdateShow"
+    @open="onPopupOpen"
+    @opened="onPopupOpened"
+    @close="onPopupClose"
+    @closed="onPopupClosed"
+    @click-overlay="onPopupClickOverlay"
+  >
+    <view class="kt-area" :class="rootClass" :style="rootStyle">
+      <view v-if="title != ''" class="kt-area__header">
+        <text class="kt-area__header-text">{{ title }}</text>
+        <view class="kt-area__header-actions">
+          <view
+            class="kt-area__header-btn"
+            :class="[cancelPressed ? 'kt-area__header-btn--pressed' : '']"
+            @touchstart="onCancelPressStart"
+            @touchend="onCancelPressEnd"
+            @touchcancel="onCancelPressEnd"
+            @click="onCancel"
+          >
+            <text class="kt-area__header-btn-text kt-area__header-btn-text--cancel">{{ cancelText }}</text>
+          </view>
+          <view
+            class="kt-area__header-btn"
+            :class="[confirmPressed ? 'kt-area__header-btn--pressed' : '']"
+            @touchstart="onConfirmPressStart"
+            @touchend="onConfirmPressEnd"
+            @touchcancel="onConfirmPressEnd"
+            @click="onConfirm"
+          >
+            <text class="kt-area__header-btn-text kt-area__header-btn-text--confirm">{{ confirmText }}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="kt-area__columns">
+        <scroll-view scroll-y class="kt-area__col">
+          <view
+            v-for="p in provinces"
+            :key="p.name"
+            :class="colWrapClass(draftProvince == p.name)"
+            @click="pickProvince(p.name)"
+          >
+            <text class="kt-area__col-text">{{ p.name }}</text>
+            <view class="kt-area__col-active-bar"></view>
+          </view>
+        </scroll-view>
+        <scroll-view scroll-y class="kt-area__col">
+          <view
+            v-for="c in cities"
+            :key="c.name"
+            :class="colWrapClass(draftCity == c.name)"
+            @click="pickCity(c.name)"
+          >
+            <text class="kt-area__col-text">{{ c.name }}</text>
+            <view class="kt-area__col-active-bar"></view>
+          </view>
+        </scroll-view>
+        <scroll-view scroll-y class="kt-area__col">
+          <view
+            v-for="d in districts"
+            :key="d.name"
+            :class="colWrapClass(draftDistrict == d.name)"
+            @click="pickDistrict(d.name)"
+          >
+            <text class="kt-area__col-text">{{ d.name }}</text>
+            <view class="kt-area__col-active-bar"></view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </kt-popup>
+</template>
+
+<style>
+.kt-area {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--kt-background-2);
+  border-radius: var(--kt-radius-lg);
+  overflow: hidden;
+}
+
+.kt-area__header {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+.kt-area__header-text {
+  font-size: var(--kt-font-size-lg);
+  line-height: var(--kt-line-height-lg);
+  font-weight: var(--kt-font-weight-bold);
+  color: var(--kt-text-color);
+}
+
+.kt-area__header-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.kt-area__header-btn {
+  padding-left: 8px;
+  padding-right: 8px;
+  height: 48px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.kt-area__header-btn--pressed {
+  opacity: var(--kt-active-opacity);
+}
+
+.kt-area__header-btn-text {
+  font-size: var(--kt-font-size-md);
+  line-height: var(--kt-line-height-md);
+}
+
+.kt-area__header-btn-text--cancel {
+  color: var(--kt-text-color-2);
+}
+
+.kt-area__header-btn-text--confirm {
+  color: var(--kt-primary-color);
+}
+
+.kt-area__columns {
+  display: flex;
+  flex-direction: row;
+  height: 264px;
+}
+
+.kt-area__col {
+  flex: 1;
+  height: 264px;
+}
+
+.kt-area__col-item-wrap {
+  position: relative;
+  height: 44px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+.kt-area__col-text {
+  font-size: var(--kt-font-size-md);
+  line-height: var(--kt-line-height-md);
+  color: var(--kt-text-color);
+}
+
+.kt-area__col-active-bar {
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: var(--kt-radius-max);
+  background-color: transparent;
+}
+
+.kt-area__col-item-wrap--active {
+  background-color: var(--kt-active-color);
+}
+
+.kt-area__col-item-wrap--active .kt-area__col-text {
+  color: var(--kt-primary-color);
+  font-weight: var(--kt-font-weight-medium);
+}
+
+.kt-area__col-item-wrap--active .kt-area__col-active-bar {
+  background-color: var(--kt-primary-color);
+}
+</style>

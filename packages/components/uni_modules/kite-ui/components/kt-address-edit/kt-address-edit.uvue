@@ -1,0 +1,319 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import KtField from '../kt-field/kt-field.uvue'
+import KtCell from '../kt-cell/kt-cell.uvue'
+import KtButton from '../kt-button/kt-button.uvue'
+import KtArea from '../kt-area/kt-area.uvue'
+import { ktTranslate } from '../../locale'
+import type { KtAddressEditProps, KtAddressInfo } from './types'
+import type { KtAreaValue } from '../kt-area/types'
+
+defineOptions({
+  name: 'kt-address-edit'
+})
+
+const props = withDefaults(defineProps<KtAddressEditProps>(), {
+  modelValue: () => ({
+    name: '',
+    tel: '',
+    area: { province: '', city: '', district: '' },
+    addressDetail: '',
+    postalCode: '',
+    isDefault: false
+  }) as KtAddressInfo,
+  showPostalCode: true,
+  showDefault: true,
+  showDelete: false,
+  saveButtonText: '',
+  deleteButtonText: '',
+  areaTitle: '',
+  customClass: '',
+  customStyle: ''
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [value: KtAddressInfo]
+  save: [value: KtAddressInfo]
+  remove: [value: KtAddressInfo]
+  change: [value: KtAddressInfo]
+  'update:areaShow': [value: boolean]
+}>()
+
+// Local form state synced from props.modelValue; changes emit update:modelValue + change.
+const name = ref('')
+const tel = ref('')
+const areaValue = ref<KtAreaValue>({ province: '', city: '', district: '' })
+const addressDetail = ref('')
+const postalCode = ref('')
+const isDefault = ref(false)
+
+watch(
+  () => props.modelValue,
+  (value: KtAddressInfo) => {
+    name.value = value.name != null ? value.name : ''
+    tel.value = value.tel != null ? value.tel : ''
+    areaValue.value = value.area != null ? value.area : { province: '', city: '', district: '' }
+    addressDetail.value = value.addressDetail != null ? value.addressDetail : ''
+    postalCode.value = value.postalCode != null ? value.postalCode : ''
+    isDefault.value = value.isDefault == true
+  },
+  { immediate: true }
+)
+
+function current(): KtAddressInfo {
+  return {
+    name: name.value,
+    tel: tel.value,
+    area: areaValue.value,
+    addressDetail: addressDetail.value,
+    postalCode: postalCode.value,
+    isDefault: isDefault.value
+  }
+}
+
+function onChange(): void {
+  const value = current()
+  emit('update:modelValue', value)
+  emit('change', value)
+}
+
+const areaShow = ref(false)
+
+const areaText = computed((): string => {
+  const a = areaValue.value
+  const parts: string[] = []
+  if (a.province != '') parts.push(a.province)
+  if (a.city != '') parts.push(a.city)
+  if (a.district != '') parts.push(a.district)
+  return parts.join(' ')
+})
+
+const saveText = computed((): string => (props.saveButtonText != '' ? props.saveButtonText : ktTranslate('confirm')))
+const deleteText = computed((): string => (props.deleteButtonText != '' ? props.deleteButtonText : ktTranslate('delete')))
+
+const savePressed = ref(false)
+const deletePressed = ref(false)
+
+function onSavePressStart(): void {
+  savePressed.value = true
+}
+
+function onSavePressEnd(): void {
+  savePressed.value = false
+}
+
+function onDeletePressStart(): void {
+  deletePressed.value = true
+}
+
+function onDeletePressEnd(): void {
+  deletePressed.value = false
+}
+
+function onSave(): void {
+  savePressed.value = false
+  const value = current()
+  emit('update:modelValue', value)
+  emit('save', value)
+}
+
+function onDelete(): void {
+  deletePressed.value = false
+  const value = current()
+  emit('remove', value)
+}
+
+function onAreaConfirm(value: KtAreaValue): void {
+  areaValue.value = value
+  onChange()
+}
+
+function onNameUpdate(value: string): void {
+  name.value = value
+  onChange()
+}
+
+function onTelUpdate(value: string): void {
+  tel.value = value
+  onChange()
+}
+
+function onDetailUpdate(value: string): void {
+  addressDetail.value = value
+  onChange()
+}
+
+function onPostalUpdate(value: string): void {
+  postalCode.value = value
+  onChange()
+}
+
+function onDefaultToggle(): void {
+  isDefault.value = !isDefault.value
+  onChange()
+}
+
+const rootClass = computed((): string[] => {
+  const list: string[] = ['kt-address-edit']
+  if (props.customClass != '') list.push(props.customClass)
+  return list
+})
+
+defineExpose({
+  save: onSave,
+  remove: onDelete
+})
+</script>
+
+<template>
+  <view class="kt-address-edit" :class="rootClass" :style="customStyle">
+    <view class="kt-address-edit__section">
+      <kt-field
+        :label="ktTranslate('ktAddressName')"
+        :placeholder="ktTranslate('ktAddressName')"
+        :model-value="name"
+        :clearable="true"
+        :border="true"
+        @update:model-value="onNameUpdate"
+      ></kt-field>
+      <kt-field
+        :label="ktTranslate('ktAddressTel')"
+        type="number"
+        :placeholder="ktTranslate('ktAddressTel')"
+        :model-value="tel"
+        :clearable="true"
+        :border="true"
+        @update:model-value="onTelUpdate"
+      ></kt-field>
+      <kt-cell
+        :title="ktTranslate('ktAddressArea')"
+        :value="areaText"
+        is-link
+        :border="true"
+        @click="areaShow = true"
+      ></kt-cell>
+      <kt-field
+        :label="ktTranslate('ktAddressDetail')"
+        :placeholder="ktTranslate('ktAddressDetail')"
+        :model-value="addressDetail"
+        :clearable="true"
+        :border="true"
+        @update:model-value="onDetailUpdate"
+      ></kt-field>
+      <kt-field
+        v-if="showPostalCode"
+        :label="ktTranslate('ktAddressPostal')"
+        type="number"
+        :placeholder="ktTranslate('ktAddressPostal')"
+        :model-value="postalCode"
+        :clearable="true"
+        :border="false"
+        @update:model-value="onPostalUpdate"
+      ></kt-field>
+    </view>
+
+    <view v-if="showDefault" class="kt-address-edit__section">
+      <kt-cell :title="ktTranslate('ktAddressDefault')" :border="false" clickable @click="onDefaultToggle">
+        <template #value>
+          <view
+            class="kt-address-edit__switch"
+            :class="[isDefault ? 'kt-address-edit__switch--on' : '']"
+            @click="onDefaultToggle"
+          >
+            <view class="kt-address-edit__switch-node"></view>
+          </view>
+        </template>
+      </kt-cell>
+    </view>
+
+    <view class="kt-address-edit__actions">
+      <kt-button
+        type="primary"
+        block
+        :class="[savePressed ? 'kt-address-edit__btn--pressed' : '']"
+        @touchstart="onSavePressStart"
+        @touchend="onSavePressEnd"
+        @touchcancel="onSavePressEnd"
+        @click="onSave"
+      >{{ saveText }}</kt-button>
+      <kt-button
+        v-if="showDelete"
+        block
+        :class="[deletePressed ? 'kt-address-edit__btn--pressed' : '']"
+        @touchstart="onDeletePressStart"
+        @touchend="onDeletePressEnd"
+        @touchcancel="onDeletePressEnd"
+        @click="onDelete"
+      >{{ deleteText }}</kt-button>
+    </view>
+
+    <kt-area
+      v-model:show="areaShow"
+      :title="areaTitle != '' ? areaTitle : ktTranslate('ktAreaTitle')"
+      :model-value="areaValue"
+      @confirm="onAreaConfirm"
+    ></kt-area>
+  </view>
+</template>
+
+<style>
+.kt-address-edit {
+  display: flex;
+  flex-direction: column;
+}
+
+.kt-address-edit__section {
+  background-color: var(--kt-background-2);
+  border-radius: var(--kt-radius-lg);
+  overflow: hidden;
+}
+
+.kt-address-edit__section + .kt-address-edit__section {
+  margin-top: 12px;
+}
+
+.kt-address-edit__switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: var(--kt-radius-max);
+  background-color: var(--kt-border-color);
+  transition-property: background-color;
+  transition-duration: var(--kt-duration-fast);
+}
+
+.kt-address-edit__switch--on {
+  background-color: var(--kt-primary-color);
+}
+
+.kt-address-edit__switch-node {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--kt-radius-max);
+  background-color: var(--kt-white);
+  transition-property: transform;
+  transition-duration: var(--kt-duration-fast);
+}
+
+.kt-address-edit__switch--on .kt-address-edit__switch-node {
+  transform: translateX(20px);
+}
+
+.kt-address-edit__actions {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+}
+
+.kt-address-edit__actions > .kt-button + .kt-button,
+.kt-address-edit__actions > view + view {
+  margin-top: 12px;
+}
+
+.kt-address-edit__btn--pressed {
+  opacity: var(--kt-active-opacity);
+}
+</style>

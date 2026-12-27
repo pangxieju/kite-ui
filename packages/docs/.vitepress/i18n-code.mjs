@@ -11,6 +11,10 @@
 // longer phrase.
 
 const CODE_EN = {
+  王小明: "Wang Xiaoming",
+  新人专享券: "Newcomer coupon",
+  "满 200 可用": "Orders over 200",
+  全场可用: "Valid storewide",
   请输入用户名: "Enter your username",
   请输入密码: "Enter your password",
   请输入备注: "Enter a remark",
