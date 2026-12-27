@@ -3,14 +3,16 @@ name: Lint
 on:
   push:
     branches:
-      - main
+      - master
+      - develop
       - "feature/**"
       - "fix/**"
       - "docs/**"
       - "ci/**"
   pull_request:
     branches:
-      - main
+      - master
+      - develop
 
 permissions:
   contents: read

@@ -7,5 +7,5 @@ contact_links:
     url: https://pangxieju.com/kite-ui/
     about: 快速开始、主题定制、暗黑模式、国际化、组件文档与兼容性表格。
   - name: 贡献指南
-    url: https://github.com/pangxieju/kite-ui/blob/main/CONTRIBUTING.md
+    url: https://github.com/pangxieju/kite-ui/blob/master/CONTRIBUTING.md
     about: 分支、提交信息、PR 流程、Changeset 与五端验收要求。

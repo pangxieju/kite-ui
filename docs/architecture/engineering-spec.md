@@ -23,7 +23,7 @@ kite-ui/
   README.md README.en-US.md
   CONTRIBUTING.md CONTRIBUTING.en-US.md
   CHANGELOG.md                # 由 changesets 维护
-  .changeset/config.json      # baseBranch main, access public, updateInternalDependencies patch
+  .changeset/config.json      # baseBranch master, access public, updateInternalDependencies patch
   .github/
     ISSUE_TEMPLATE/bug_report.yml | feature_request.yml | component_request.yml | docs.yml | config.yml
     PULL_REQUEST_TEMPLATE.md
@@ -67,15 +67,15 @@ kite-ui/
 - uni-app X 的 CLI / 无头构建（H5、小程序、App）与 `.uts` 脱离 HBuilderX 的类型检查需实测，结论与本地验收清单见 [`ci.md`](./ci.md)。不可行的链路不写入会失败的假 CI。
 - GitHub Actions：
   - `lint.yml`：push / PR 运行 Prettier、ESLint、token 产物一致性检查、`npm pack --dry-run` 与文档构建。
-  - `docs.yml`：`main` push 构建 VitePress 并通过 `actions/deploy-pages` 部署到 GitHub Pages（base `/kite-ui/`）。
-  - `release.yml`：`main` push 先校验 token 产物与 npm 包，再由 `changesets/action` 创建/更新 Version PR；发布使用 `NPM_TOKEN` secret，缺失时由 `scripts/publish-if-token.mjs` 安全跳过且不失败。
+  - `docs.yml`：`master` push 构建 VitePress 并通过 `actions/deploy-pages` 部署到 GitHub Pages（base `/kite-ui/`）。
+  - `release.yml`：`master` push 先校验 token 产物与 npm 包，再由 `changesets/action` 创建/更新 Version PR；发布使用 `NPM_TOKEN` secret，缺失时由 `scripts/publish-if-token.mjs` 安全跳过且不失败。
   - `build-web.yml` 仅在实测可行的前提下添加；结论见 `ci.md`。
 
 ## 4. 协作基础设施
 
 ### 4.1 分支与提交
 
-- `main` 受保护 + `feature/*`、`fix/*`、`docs/*`、`ci/*`。
+- `master`（稳定）+ `develop`（集成）受保护 + `feature/*`、`fix/*`、`docs/*`、`ci/*`。
 - 提交遵循 Conventional Commits（`feat` / `fix` / `docs` / `chore` / `refactor` / `ci` / `test`），破坏性变更加 `!` 与 `BREAKING CHANGE`。
 - PR 必须通过 lint 与可用的构建；PR 模板包含变更类型、关联 issue、五端兼容性勾选、截图/录屏。
 

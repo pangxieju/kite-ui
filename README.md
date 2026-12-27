@@ -157,7 +157,7 @@ KITE_DEMO_APPID=__UNI__4495495 pnpm demo:build:mp-weixin
 
 欢迎参与贡献！请先阅读 [CONTRIBUTING.md](./CONTRIBUTING.md)（[English](./CONTRIBUTING.en-US.md)）：
 
-- 分支：`main`（受保护）+ `feature/*`、`fix/*`、`docs/*`、`ci/*`。
+- 分支：`master`（稳定、受保护）+ `develop`（集成）+ `feature/*`、`fix/*`、`docs/*`、`ci/*`（自 `develop` 切出）。
 - 提交：Conventional Commits；用户可见变更需 Changesets（`@kite-ui/uni`、`@kite-ui/icons` 纳入版本管理）。
 - 缺陷与需求走 GitHub Issues；提问可先到 Discussions。
 - 组件变更需完成五端真机验收并登记兼容性表格。

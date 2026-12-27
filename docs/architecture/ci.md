@@ -37,7 +37,7 @@
 
 - 真源 `packages/components/uni_modules/kite-ui/theme/tokens.json`：65 个亮色 token、24 个暗色覆盖（`dark` 覆盖 `light` 后合并为 65 个完整暗色 token）。
 - 生成的 `theme/vars.scss` 包含：`page, .kt-theme-light` 亮色组、`.kt-theme-dark` 暗色组、`@media (prefers-color-scheme: dark) { page { ... } }` 兜底；`theme/tokens.ts` 导出 `KT_TOKENS_LIGHT`、`KT_TOKENS_DARK`、`ktThemeStyle(theme, overrides)`；文档站生成 `:root` + `.dark, [data-theme="dark"]`。
-- **与高级开发已提交版本比对**：脚本覆盖前逐字节比对，`theme/vars.scss` 与 `theme/tokens.ts` 的生成结果与 main 已提交版本**完全一致**（`git status` 无差异，未产生任何高级开发源码改动）；仅 `packages/docs/.vitepress/theme/kt-tokens.css` 由占位更新为生成版本。
+- **与高级开发已提交版本比对**：脚本覆盖前逐字节比对，`theme/vars.scss` 与 `theme/tokens.ts` 的生成结果与 master 已提交版本**完全一致**（`git status` 无差异，未产生任何高级开发源码改动）；仅 `packages/docs/.vitepress/theme/kt-tokens.css` 由占位更新为生成版本。
 - 幂等：第二次运行输出“已是最新：65 个亮色 token / 24 个暗色覆盖（合并后 65 个），3 个产物无需重写”。已有文件为 CRLF 时保持 CRLF，避免无意义整文件 diff。
 - 真源缺失场景（临时 `KITE_UI_ROOT` 空目录测试）：打印跳过提示并 exit 0，不创建 `tokens.json`。
 
@@ -66,7 +66,7 @@
 - `pnpm docs:build` 实测成功；`packages/docs/package.json` 的 `prebuild` 自动执行 `node ../../scripts/build-tokens.mjs`（真源存在时更新 token 产物）。
 - `base` 默认 `/kite-ui/`，可用 `DOCS_BASE` 环境变量覆盖；`.vitepress/dist/index.html` 中的资源路径已包含 `/kite-ui/`。
 - 文档站内中文为主，`/en/` 为英文占位页；VitePress 构建无死链报错。
-- `docs.yml`（main push → GitHub Pages）：`actions/upload-pages-artifact@v3` 上传 `packages/docs/.vitepress/dist`，`actions/deploy-pages@v4` 部署。**该 workflow 无法在本地模拟 GitHub Pages 环境，未在远端实际执行**；owner 需按第 5 节配置 Pages。
+- `docs.yml`（master push → GitHub Pages）：`actions/upload-pages-artifact@v3` 上传 `packages/docs/.vitepress/dist`，`actions/deploy-pages@v4` 部署。**该 workflow 无法在本地模拟 GitHub Pages 环境，未在远端实际执行**；owner 需按第 5 节配置 Pages。
 
 ## 3. uni-app X CLI / 无头构建（H5、小程序、App）实测结论
 
@@ -101,9 +101,9 @@
 
 ### 5.1 仓库与组织
 
-- 创建 GitHub 仓库 `pangxieju/kite-ui`（个人账号公开仓库），将本分支合并到 `main` 后推送。
+- 创建 GitHub 仓库 `pangxieju/kite-ui`（个人账号公开仓库），将本分支合并到 `master` 后推送。
 - Settings → Actions → General：允许 GitHub Actions 创建/批准 Pull Requests（Changesets Version PR 需要）；建议 workflow permissions 使用仓库设置（`lint.yml`、`docs.yml`、`release.yml` 已显式声明所需权限）。
-- Settings → Branches / Rulesets：保护 `main`，要求 PR、至少 1 位维护者 approve、必需状态检查 `Format, ESLint, package validation & Docs build`，禁止 force push/删除，启用 linear history（Squash merge）。
+- Settings → Branches / Rulesets：保护 `master` 与 `develop`，要求 PR、至少 1 位维护者 approve、必需状态检查 `Format, ESLint, package validation & Docs build`，禁止 force push/删除，启用 linear history（Squash merge）。
 - 如需 Projects 看板或 Discussions（Issue `config.yml` 已链接 Discussions），在仓库启用。
 
 ### 5.2 Secrets
@@ -121,7 +121,7 @@
 - Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。
 - `docs.yml` 权限已声明 `contents: read`、`pages: write`、`id-token: write`，`environment: github-pages`；构建时 `DOCS_BASE=/kite-ui/`。
 - 默认站点地址：`https://pangxieju.com/kite-ui/`；如绑定自定义域名，可将 `DOCS_BASE` 改为 `/` 并配置自定义域名/CNAME。
-- 需 owner 先生成仓库并推送 `main` 才能首次触发部署；本轮未在远端执行。
+- 需 owner 先生成仓库并推送 `master` 才能首次触发部署；本轮未在远端执行。
 
 ### 5.4 标签导入
 

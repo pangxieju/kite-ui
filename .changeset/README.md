@@ -33,7 +33,7 @@ pnpm changeset
 
 ## 发布流程
 
-1. 功能 PR 合并到 `main`（需通过 lint、token 产物校验、`npm pack --dry-run` 与 docs 构建）。
+1. 功能 PR 合并到 `develop`（需通过 lint、token 产物校验、`npm pack --dry-run` 与 docs 构建），`develop` 验证后合入 `master`。
 2. `.github/workflows/release.yml` 检测到 `.changeset/*.md` 后，由 `changesets/action` 创建/更新 Version PR（运行 `pnpm changeset:version` 更新版本号与 `CHANGELOG.md`）。
 3. Version PR 评审合并后，`release.yml` 再次运行：有 `NPM_TOKEN` 时执行 `pnpm changeset:publish`（发布 `@kite-ui/uni`、`@kite-ui/icons`）并创建 GitHub Release/tag；缺少 `NPM_TOKEN` 时由 `scripts/publish-if-token.mjs` 打印提示并安全跳过（不失败）。
 

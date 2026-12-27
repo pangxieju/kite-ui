@@ -38,8 +38,8 @@ HBuilderX 打开 `packages/demo` 即可运行到五端；`packages/demo/uni_modu
 
 ### 4.1 分支
 
-- `main` 受保护，禁止直接 push / 强推。
-- 从最新 `main` 切分支：`feature/<scope>`、`fix/<scope>`、`docs/<scope>`、`ci/<scope>`、`chore/<scope>`。
+- `master` / `develop` 受保护，禁止直接 push / 强推；功能分支一律合入 `develop`，`develop` 验证后合入 `master`。
+- 从最新 `develop` 切分支：`feature/<scope>`、`fix/<scope>`、`docs/<scope>`、`ci/<scope>`、`chore/<scope>`。
 
 ### 4.2 提交信息（Conventional Commits）
 
@@ -53,7 +53,7 @@ HBuilderX 打开 `packages/demo` 即可运行到五端；`packages/demo/uni_modu
 
 - 使用 `.github/PULL_REQUEST_TEMPLATE.md` 填写变更类型、关联 issue（`Closes #123`）、变更说明、五端兼容性表与截图/录屏。
 - 必须通过 `pnpm lint`（Prettier + ESLint）与 `pnpm docs:build`（涉及文档时）。
-- 至少 1 位维护者 approve 后 Squash merge 到 `main`。
+- 至少 1 位维护者 approve 后 Squash merge 到 `develop`；`develop` → `master` 同样走 PR + Squash merge。
 - 用户可见变更需附带 Changeset（见下节）。
 
 ### 4.4 Issue 与标签
@@ -72,7 +72,7 @@ pnpm changeset
 
 选择受影响的包与版本级别（patch/minor/major），填写摘要，并把生成的 `.changeset/*.md` 一起提交。
 
-- 合并到 `main` 后，`.github/workflows/release.yml` 会由 `changesets/action` 维护 `chore: version packages` Version PR；Version PR 合并后在有 `NPM_TOKEN` 时自动 `changeset publish`，缺少 secret 时由 `scripts/publish-if-token.mjs` 打印提示并安全跳过。
+- 合并到 `master` 后，`.github/workflows/release.yml` 会由 `changesets/action` 维护 `chore: version packages` Version PR；Version PR 合并后在有 `NPM_TOKEN` 时自动 `changeset publish`，缺少 secret 时由 `scripts/publish-if-token.mjs` 打印提示并安全跳过。
 - 完整流程与 owner 配置清单见 [`docs/architecture/branching-and-release.md`](./docs/architecture/branching-and-release.md)。
 
 ## 6. 组件开发约定（组件团队所有权目录）
