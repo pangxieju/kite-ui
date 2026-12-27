@@ -204,7 +204,7 @@ error 受控错误态：输入变红并显示 error-message
 | `error-message-align` | 错误文案对齐；'' 继承 Form（默认 left）                                                | `KtFieldTextAlign \| ''`  | `''`       |
 | `show-error-message`  | 与 Form.showErrorMessage 取 AND；false 时本 Field 不显示错误文案                       | `boolean`                 | `true`     |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -219,23 +219,23 @@ error 受控错误态：输入变红并显示 error-message
 
 ### Slots {#slots}
 
-| 名称         | 作用域参数                                                  | 说明 |
-| ------------ | ----------------------------------------------------------- | ---- |
-| `label`      | 替换标签内容                                                |
-| `input`      | 替换默认输入控件（输入区 14/24 与错误色由使用方负责）       |
-| `left-icon`  | 自定义左图标区域                                            |
-| `right-icon` | 自定义右图标区域                                            |
-| `button`     | 输入区右侧按钮（左内边距 8px）                              |
-| `extra`      | 行尾附加区域（value 列之后，垂直居中，与 value 列间距 8px） |
+| 名称         | 作用域参数 | 说明                                                        |
+| ------------ | ---------- | ----------------------------------------------------------- |
+| `label`      | -          | 替换标签内容                                                |
+| `input`      | -          | 替换默认输入控件（输入区 14/24 与错误色由使用方负责）       |
+| `left-icon`  | -          | 自定义左图标区域                                            |
+| `right-icon` | -          | 自定义右图标区域                                            |
+| `button`     | -          | 输入区右侧按钮（左内边距 8px）                              |
+| `extra`      | -          | 行尾附加区域（value 列之后，垂直居中，与 value 列间距 8px） |
 
 ### 方法 {#methods}
 
-| 方法名                                         | 类型                                                         | 说明 |
-| ---------------------------------------------- | ------------------------------------------------------------ | ---- |
-| `validate(rules?): Promise<string>`            | 执行 rules/validator/asyncValidator，返回错误文案（'' 通过） |
-| `resetValidation(): void`                      | 清除校验状态与错误                                           |
-| `getValidationStatus(): KtFieldValidateStatus` | 当前校验状态 unvalidated / passed / failed                   |
-| `getValue(): string`                           | 当前值                                                       |
+| 方法名                                         | 类型 | 说明                                                         |
+| ---------------------------------------------- | ---- | ------------------------------------------------------------ |
+| `validate(rules?): Promise<string>`            | -    | 执行 rules/validator/asyncValidator，返回错误文案（'' 通过） |
+| `resetValidation(): void`                      | -    | 清除校验状态与错误                                           |
+| `getValidationStatus(): KtFieldValidateStatus` | -    | 当前校验状态 unvalidated / passed / failed                   |
+| `getValue(): string`                           | -    | 当前值                                                       |
 
 ### 类型定义 {#types}
 

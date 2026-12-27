@@ -163,7 +163,7 @@ border=false，左侧 icon。
 | `is-link`     | 显示展开箭头，默认 true                                                                          | `boolean`  | `true`                 |
 | `disabled`    | 禁用切换：不透明度 0.5，不触发事件                                                               | `boolean`  | `false`                |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -178,15 +178,15 @@ border=false，左侧 icon。
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                   | 说明 |
-| --------- | ---------------------------- | ---- |
-| `default` | kt-collapse-item：折叠内容   |
-| `title`   | kt-collapse-item：标题插槽   |
-| `value`   | kt-collapse-item：右侧值插槽 |
+| 名称      | 作用域参数 | 说明                         |
+| --------- | ---------- | ---------------------------- |
+| `default` | -          | kt-collapse-item：折叠内容   |
+| `title`   | -          | kt-collapse-item：标题插槽   |
+| `value`   | -          | kt-collapse-item：右侧值插槽 |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

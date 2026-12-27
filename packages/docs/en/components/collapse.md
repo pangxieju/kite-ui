@@ -163,7 +163,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `is-link`     | Show the expand arrow. Default true.                                                                                                                                             | `boolean`  | `true`                 |
 | `disabled`    | Disable toggling: opacity 0.5, no events.                                                                                                                                        | `boolean`  | `false`                |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -178,15 +178,15 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name      | Scope                                     | Description |
-| --------- | ----------------------------------------- | ----------- |
-| `default` | kt-collapse-item: collapse content        |
-| `title`   | kt-collapse-item: title slot              |
-| `value`   | kt-collapse-item: value slot on the right |
+| Name      | Scope | Description                               |
+| --------- | ----- | ----------------------------------------- |
+| `default` | -     | kt-collapse-item: collapse content        |
+| `title`   | -     | kt-collapse-item: title slot              |
+| `value`   | -     | kt-collapse-item: value slot on the right |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

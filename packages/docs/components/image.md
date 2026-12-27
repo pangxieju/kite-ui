@@ -128,7 +128,7 @@ radius 数值圆角；round 为 50% 圆形。
 | `show-error`   | 加载失败显示错误占位，默认 true                                                                               | `boolean`          | `true`    |
 | `alt`          | 无障碍文本（支持的平台用作 alt）                                                                              | `string`           | `''`      |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -140,13 +140,13 @@ radius 数值圆角；round 为 50% 圆形。
 
 ### Slots {#slots}
 
-| 名称    | 作用域参数             | 说明 |
-| ------- | ---------------------- | ---- |
-| `error` | 加载失败时的自定义占位 |
+| 名称    | 作用域参数 | 说明                   |
+| ------- | ---------- | ---------------------- |
+| `error` | -          | 加载失败时的自定义占位 |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

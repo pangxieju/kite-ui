@@ -424,10 +424,10 @@ export const KITE_COMPONENTS = [
     zh: "空状态",
     tags: ["<kt-empty>"],
     category: "display",
-    summary: "空状态占位，内置 120×120 亮/暗双套插画，可按主题切换，支持替换图片与底部操作插槽。",
+    summary: "空状态占位，内置 160×160 亮/暗双套插画，可按主题切换，支持替换图片与底部操作插槽。",
     apiTypes: ["kt-empty/types.ts"],
     example: `<kt-empty />
-<kt-empty description="没有搜索结果" :image-size="120">
+<kt-empty description="没有搜索结果" :image-size="160">
   <kt-button type="primary" size="small">刷新重试</kt-button>
 </kt-empty>
 <kt-empty image="/static/custom-empty.png" />`,
@@ -1063,7 +1063,7 @@ export const KITE_DIFFS = {
     },
   ],
   empty: [
-    { no: 10, text: "默认自绘 120×120 亮/暗插画，按主题切图不用 CSS filter；image/#image 可替换" },
+    { no: 10, text: "默认自绘 160×160 亮/暗插画，按主题切图不用 CSS filter；image/#image 可替换" },
   ],
   collapse: [
     {

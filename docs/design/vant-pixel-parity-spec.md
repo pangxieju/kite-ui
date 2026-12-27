@@ -116,7 +116,7 @@
 - 尺寸档 Vant：12 / 16 / 22 / 28 / 32（同 Kite 规范）；默认 16；颜色继承；dot 8px 危险色。渲染实测图标视觉尺寸与线宽（Vant 图标 16×16 viewBox 1px stroke）。
 
 ### 3.4 Popup
-- 背景 `#fff`；圆角默认 0，`round` 时 **16px**；关闭图标 22 `#969799`，边距 16；遮罩 `.7`；进出 0.3s transform/opacity。
+- 背景 `#fff`；圆角默认 0，`round` 时 **16px**；关闭图标 22 `#c8c9cc`（Vant 4.10.2 `packages/vant/src/popup/index.less`：`--van-popup-close-icon-color: var(--van-gray-5)`，`--van-gray-5` = `#c8c9cc`），边距 16；遮罩 `.7`；进出 0.3s transform/opacity。
 - Kite 待改：round 圆角 8 → **16**。
 
 ### 3.5 Toast
@@ -154,7 +154,7 @@
 
 ### 3.14 Empty
 - 图片 **160×160**；padding **32 0**；description 14/20 `#969799`、margin-top 16、左右 padding 60；底部按钮 margin-top 24。
-- Kite 待改：**图 120×120 → 160×160**（需重出 160 画板插画，或经 owner 书面例外）、padding 16 → 32 0、desc margin/padding。
+- Kite 已对齐：图 160×160（bc5cc7b 由 120 改为 160）、padding 32 0、desc margin-top 16 / 左右 padding 60、底部按钮 margin-top 24。
 
 ### 3.15 Grid / GridItem
 - GridItem content padding **16 8**、背景 `#fff`、图标 28、文字 12 `#323233`、按压底 `#f2f3f5`；方形宫格 padding-top:100%；边框 1px 用 `::after`（uvue 用 view 模拟，视觉等宽）。

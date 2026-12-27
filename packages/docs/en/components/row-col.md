@@ -128,21 +128,21 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `span`    | Columns out of 24 (0..24). 0 means flex auto width. Default 0. | `number`       | `0`       |
 | `offset`  | Left offset in columns (0..24). Default 0.                     | `number`       | `0`       |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
-_None_
+None
 
 ### Slots {#slots}
 
-| Name      | Scope                       | Description |
-| --------- | --------------------------- | ----------- |
-| `default` | Grid columns / cell content |
+| Name      | Scope | Description                 |
+| --------- | ----- | --------------------------- |
+| `default` | -     | Grid columns / cell content |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

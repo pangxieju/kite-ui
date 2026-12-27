@@ -26,11 +26,11 @@ App 端为原生渲染，样式仅支持 ucss 子集且默认 flex；小程序�
 
 ## 空状态组件为什么不用 Vant 的图片？ {#faq-empty}
 
-`kt-empty` 首期使用 **Kite UI 自绘默认插画**（`static/empty/empty-{light,dark}@3x.png`，120×120，按 ConfigProvider 解析后的主题切换 light/dark 资源，不用 CSS filter），不使用 Vant 空态图，以保持品牌视觉一致并避免外部资源版权/路径问题；传入 `image` 属性或 `#image` 插槽可完全替换。
+`kt-empty` 首期使用 **Kite UI 自绘默认插画**（`static/empty/empty-{light,dark}@3x.png`，160×160，按 ConfigProvider 解析后的主题切换 light/dark 资源，不用 CSS filter），不使用 Vant 空态图，以保持品牌视觉一致并避免外部资源版权/路径问题；传入 `image` 属性或 `#image` 插槽可完全替换。
 
 ## 组件兼容性表为什么都写「代码已实现，待真机验收」？ {#faq-status}
 
-25 个组件的代码已全部实现并通过静态检查，demo 的微信小程序编译已通过，但五端逐项真机验收尚未完成。真机验收前，兼容性表、组件页与 PR 一律标记 **代码已实现，待真机验收（文档核实 · 真机待测）**，不得写“已通过”或 A/B 级；状态定义、能力实测单（C1–C19）与逐组件待测项见仓库 `packages/components/COMPATIBILITY.md`。
+30 个组件的代码已全部实现并通过静态检查，demo 的微信小程序编译已通过，但五端逐项真机验收尚未完成。真机验收前，兼容性表、组件页与 PR 一律标记 **代码已实现，待真机验收（文档核实 · 真机待测）**，不得写“已通过”或 A/B 级；状态定义、能力实测单（C1–C19）与逐组件待测项见仓库 `packages/components/COMPATIBILITY.md`。
 
 ## 文档站如何本地预览？ {#faq-docs}
 

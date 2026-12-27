@@ -2,7 +2,7 @@
 
 配套文档：`docs/compatibility/acceptance.md`（验收流程与记录表）、`packages/docs/compatibility.md`（文档站兼容性矩阵）、`packages/components/README.md`「与 Vant 4 的 API 差异（首期）」。
 
-当前状态：首期 22 个组件代码已全部实现；`pnpm check:components` 81 源文件 0 错；demo 的微信小程序编译已通过（HBuilderX 5.39，2026-12）。**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（16 项 15 A + 1 P2、无 FAIL，0 P0/0 P1）**；**Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**，这些端在文档矩阵统一写「待真机验证（代码已实现）」，不得写「已通过」。H5 验收的基线、机型与证据要点见 `docs/compatibility/acceptance.md` 第 5 节与 `packages/docs/compatibility.md`。
+当前状态：30 个组件代码已全部实现；`pnpm check:components` 150 源文件 0 错；demo 的微信小程序编译已通过（HBuilderX 5.39，2026-12）。**Web/H5 已按构建 `87fcdb4`（2026-12-23）完成抽验并签收（16 项 15 A + 1 P2、无 FAIL，0 P0/0 P1）**；**Android / iOS / 鸿蒙 next / 微信小程序仍待真机实测**，这些端在文档矩阵统一写「待真机验证（代码已实现）」，不得写「已通过」。H5 验收的基线、机型与证据要点见 `docs/compatibility/acceptance.md` 第 5 节与 `packages/docs/compatibility.md`。
 
 ## 1. 回填口径（谁、往哪填、填什么）
 

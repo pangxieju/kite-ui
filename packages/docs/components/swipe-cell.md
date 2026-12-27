@@ -151,7 +151,7 @@ disabled 时不可滑动，也不触发 click。
 | `right-width`  | 右侧操作面板宽度（px）；未传时异步 createSelectorQuery 测量 | `number`                                                         | `0`         |
 | `before-close` | 关闭前回调，返回 false（或 resolve false）可阻止关闭        | `(position: KtSwipeCellPosition) => boolean \| Promise<boolean>` | `undefined` |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -163,18 +163,18 @@ disabled 时不可滑动，也不触发 click。
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数   | 说明 |
-| --------- | ------------ | ---- |
-| `default` | 单元格内容   |
-| `left`    | 左侧操作面板 |
-| `right`   | 右侧操作面板 |
+| 名称      | 作用域参数 | 说明         |
+| --------- | ---------- | ------------ |
+| `default` | -          | 单元格内容   |
+| `left`    | -          | 左侧操作面板 |
+| `right`   | -          | 右侧操作面板 |
 
 ### 方法 {#methods}
 
-| 方法名            | 类型                                 | 说明 |
-| ----------------- | ------------------------------------ | ---- |
-| `open(position?)` | 展开指定侧（默认 right）             |
-| `close()`         | 关闭当前面板（受 before-close 约束） |
+| 方法名            | 类型 | 说明                                 |
+| ----------------- | ---- | ------------------------------------ |
+| `open(position?)` | -    | 展开指定侧（默认 right）             |
+| `close()`         | -    | 关闭当前面板（受 before-close 约束） |
 
 ### 类型定义 {#types}
 

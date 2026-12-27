@@ -131,22 +131,22 @@ size 同时设置宽高；color 覆盖图标颜色，text-color 单独控制文�
 | `text-size`  | 文案字号（数字为 px），默认 14                                  | `string \| number` | `14`         |
 | `vertical`   | 图标与文案纵向排列，默认 false                                  | `boolean`          | `false`      |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                   | 说明 |
-| --------- | ---------------------------- | ---- |
-| `default` | 加载文案（优先于 text 属性） |
-| `icon`    | 自定义加载图标               |
+| 名称      | 作用域参数 | 说明                         |
+| --------- | ---------- | ---------------------------- |
+| `default` | -          | 加载文案（优先于 text 属性） |
+| `icon`    | -          | 自定义加载图标               |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

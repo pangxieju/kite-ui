@@ -47,7 +47,7 @@ features:
 
 Kite UI is a mobile UI component library for <span class="kt-nowrap">uni-app X</span>. It gives teams a **Vant 4 style**, **type friendly**, **five-platform** set of components and design tokens.
 
-> Status: all **30 components** are implemented and pass `pnpm check:components`; the demo compiles for WeChat Mini Program. **Web / H5 is accepted against build `7efd8ea` (2026-12-23); Android / iOS / HarmonyOS next / WeChat Mini Program device acceptance is still in progress.** The status label across the site is **implemented, pending device acceptance (documentation verified · device testing pending)**; the single source is `packages/components/COMPATIBILITY.md`.
+> Status: all **30 components** are implemented and pass `pnpm check:components`; the demo compiles for WeChat Mini Program. **Web / H5 is accepted against build `87fcdb4` (2026-12-23); Android / iOS / HarmonyOS next / WeChat Mini Program device acceptance is still in progress.** The status label across the site is **implemented, pending device acceptance (documentation verified · device testing pending)**; the single source is `packages/components/COMPATIBILITY.md`.
 
 ## Features {#features}
 

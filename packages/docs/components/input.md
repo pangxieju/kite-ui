@@ -94,7 +94,7 @@ kt-input 为 kt-field 的薄封装，无 label / 校验 / 错误
 | `rows`                | textarea 初始行数；0 用组件默认                  | `number`              | `0`        |
 | `autocapitalize`      | 透传 H5 原生 autocapitalize；非 H5 忽略          | `string`              | `''`       |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -109,11 +109,11 @@ kt-input 为 kt-field 的薄封装，无 label / 校验 / 错误
 
 ### Slots {#slots}
 
-_None_
+_无_
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

@@ -132,27 +132,27 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `loading`      | Show the skeleton. When false, renders the default slot. Default true.    | `boolean`               | `true`     |
 | `animate`      | Blink opacity animation. Default true.                                    | `boolean`               | `true`     |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
-_None_
+None
 
 ### Slots {#slots}
 
-| Name       | Scope                                              | Description |
-| ---------- | -------------------------------------------------- | ----------- |
-| `default`  | Real content rendered when loading is false        |
-| `loading`  | Replaces the default skeleton when loading is true |
-| `template` | Replaces the avatar + content skeleton template    |
-| `avatar`   | Custom avatar placeholder                          |
-| `title`    | Custom title placeholder                           |
-| `image`    | Custom image placeholder                           |
-| `row`      | Custom paragraph row (scope: index)                |
+| Name       | Scope | Description                                        |
+| ---------- | ----- | -------------------------------------------------- |
+| `default`  | -     | Real content rendered when loading is false        |
+| `loading`  | -     | Replaces the default skeleton when loading is true |
+| `template` | -     | Replaces the avatar + content skeleton template    |
+| `avatar`   | -     | Custom avatar placeholder                          |
+| `title`    | -     | Custom title placeholder                           |
+| `image`    | -     | Custom image placeholder                           |
+| `row`      | -     | Custom paragraph row (scope: index)                |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

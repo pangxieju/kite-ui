@@ -137,7 +137,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `overlay`                | Render a full-screen overlay behind the notify. Default false.              | `boolean`          | `false`    |
 | `close-on-click-overlay` | Close when the overlay is clicked. Default true.                            | `boolean`          | `true`     |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -151,19 +151,19 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name      | Scope                                                 | Description |
-| --------- | ----------------------------------------------------- | ----------- |
-| `default` | Custom notify content (takes precedence over message) |
+| Name      | Scope | Description                                           |
+| --------- | ----- | ----------------------------------------------------- |
+| `default` | -     | Custom notify content (takes precedence over message) |
 
 ### Methods {#methods}
 
-| Method                                         | Type                                                                             | Description |
-| ---------------------------------------------- | -------------------------------------------------------------------------------- | ----------- |
-| `showNotify(options \| string)`                | Show a notify; a string maps to { message }; auto closes after 3000ms by default |
-| `closeNotify()`                                | Close the current notify and clear the timer                                     |
-| `setNotifyDefaultOptions(options)`             | Modify the defaults used by showNotify                                           |
-| `resetNotifyDefaultOptions()`                  | Reset the defaults used by showNotify                                            |
-| `<kt-notify> instance show(options) / close()` | Component methods equivalent to the functional API                               |
+| Method                                         | Type | Description                                                                      |
+| ---------------------------------------------- | ---- | -------------------------------------------------------------------------------- |
+| `showNotify(options \| string)`                | -    | Show a notify; a string maps to { message }; auto closes after 3000ms by default |
+| `closeNotify()`                                | -    | Close the current notify and clear the timer                                     |
+| `setNotifyDefaultOptions(options)`             | -    | Modify the defaults used by showNotify                                           |
+| `resetNotifyDefaultOptions()`                  | -    | Reset the defaults used by showNotify                                            |
+| `<kt-notify> instance show(options) / close()` | -    | Component methods equivalent to the functional API                               |
 
 ### Type definitions {#types}
 

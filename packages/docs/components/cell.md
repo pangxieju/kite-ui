@@ -146,7 +146,7 @@ inset 圆角分组、size=large、#title 插槽与默认插槽。
 | `disabled`  | 禁用交互：不透明度 0.5，不派发 click                            | `boolean`             | `false`    |
 | `inset`     | inset 卡片样式：左右 16px 边距、圆角 8、裁剪内容                | `boolean`             | `—`        |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -156,16 +156,16 @@ inset 圆角分组、size=large、#title 插槽与默认插槽。
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                                    | 说明 |
-| --------- | --------------------------------------------- | ---- |
-| `default` | kt-cell：右侧 value 插槽（优先于 value 属性） |
-| `title`   | kt-cell：标题插槽                             |
-| `default` | kt-cell-group：单元格内容                     |
-| `title`   | kt-cell-group：分组标题插槽                   |
+| 名称      | 作用域参数 | 说明                                          |
+| --------- | ---------- | --------------------------------------------- |
+| `default` | -          | kt-cell：右侧 value 插槽（优先于 value 属性） |
+| `title`   | -          | kt-cell：标题插槽                             |
+| `default` | -          | kt-cell-group：单元格内容                     |
+| `title`   | -          | kt-cell-group：分组标题插槽                   |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

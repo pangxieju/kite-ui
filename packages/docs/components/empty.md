@@ -7,7 +7,7 @@ demoGroup: empty
 
 标签：`<kt-empty>` · 分组：展示组件
 
-空状态占位，内置 120×120 亮/暗双套插画，可按主题切换，支持替换图片与底部操作插槽。
+空状态占位，内置 160×160 亮/暗双套插画，可按主题切换，支持替换图片与底部操作插槽。
 
 > 五端：代码已实现，待真机验收（文档核实 · 真机待测）。[查看验收口径](/compatibility)
 
@@ -49,7 +49,7 @@ pnpm add @kite-ui/uni
 
 ```vue
 <kt-empty />
-<kt-empty description="没有搜索结果" :image-size="120">
+<kt-empty description="没有搜索结果" :image-size="160">
   <kt-button type="primary" size="small">刷新重试</kt-button>
 </kt-empty>
 <kt-empty image="/static/custom-empty.png" />
@@ -59,7 +59,7 @@ pnpm add @kite-ui/uni
 
 ### 默认插画 {#demo-empty-basic}
 
-默认 120×120 自绘插画，按 ConfigProvider 解析后的主题切换 light/dark 资源。
+默认 160×160 自绘插画，按 ConfigProvider 解析后的主题切换 light/dark 资源。
 
 <KtDemo title="默认插画" route="media" group="empty" block="empty-basic">
 
@@ -105,24 +105,24 @@ description 覆盖描述（默认走 i18n）；底部默认插槽放操作按钮
 | ------------- | ---------------------------------------------------------------- | ------------------ | ------ |
 | `description` | 插画下方描述文字；为空时使用国际化默认文案（暂无数据 / No data） | `string`           | `''`   |
 | `image`       | 自定义插画地址，完全替换内置亮/暗插画                            | `string`           | `''`   |
-| `image-size`  | 插画尺寸：数字（px）或 CSS 长度，默认 120                        | `string \| number` | `160`  |
+| `image-size`  | 插画尺寸：数字（px）或 CSS 长度，默认 160                        | `string \| number` | `160`  |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                                | 说明 |
-| --------- | ----------------------------------------- | ---- |
-| `image`   | 自定义插画（优先于 image 属性与默认插画） |
-| `default` | 底部操作区（如按钮）                      |
+| 名称      | 作用域参数 | 说明                                      |
+| --------- | ---------- | ----------------------------------------- |
+| `image`   | -          | 自定义插画（优先于 image 属性与默认插画） |
+| `default` | -          | 底部操作区（如按钮）                      |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 
@@ -158,13 +158,13 @@ _None_
 
 | #   | 说明                                                                       |
 | --- | -------------------------------------------------------------------------- |
-| #10 | Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter） |
+| #10 | Empty 默认自绘 160×160 插画，按主题切换 light/dark 资源（不用 CSS filter） |
 
 ## 常见问题 {#faq}
 
 ### 为什么空状态不使用 Vant 的图片？ {#faq-1}
 
-Kite UI 自带 120×120 亮/暗插画以保持品牌一致；传入 `image` 或使用 `#image` 插槽可完全替换。
+Kite UI 自带 160×160 亮/暗插画以保持品牌一致；传入 `image` 或使用 `#image` 插槽可完全替换。
 
 ## 相关 {#related}
 

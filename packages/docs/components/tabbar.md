@@ -127,7 +127,7 @@ fixed=false 随文档流排布（适合嵌入页面/弹层）。
 | `dot`                    | 图标上红点                                         | `boolean`                                       | `false`     |
 | `badge`                  | 图标上角标内容                                     | `string`                                        | `''`        |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -138,15 +138,15 @@ fixed=false 随文档流排布（适合嵌入页面/弹层）。
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                     | 说明 |
-| --------- | ------------------------------ | ---- |
-| `default` | kt-tabbar：kt-tabbar-item 列表 |
-| `icon`    | kt-tabbar-item：图标插槽       |
-| `default` | kt-tabbar-item：文字插槽       |
+| 名称      | 作用域参数 | 说明                           |
+| --------- | ---------- | ------------------------------ |
+| `default` | -          | kt-tabbar：kt-tabbar-item 列表 |
+| `icon`    | -          | kt-tabbar-item：图标插槽       |
+| `default` | -          | kt-tabbar-item：文字插槽       |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

@@ -109,7 +109,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `z-index`    | Stacking order while stuck. Default 99.                     | `number` | `99`    |
 | `background` | Optional opaque background color applied to the sticky bar. | `string` | `''`    |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -119,13 +119,13 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name      | Scope          | Description |
-| --------- | -------------- | ----------- |
-| `default` | Sticky content |
+| Name      | Scope | Description    |
+| --------- | ----- | -------------- |
+| `default` | -     | Sticky content |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

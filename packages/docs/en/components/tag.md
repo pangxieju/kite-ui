@@ -122,7 +122,7 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `clickable` | Press feedback (opacity) and click event. Default false.                    | `boolean`   | `false`     |
 | `text`      | Text content alternative to the default slot.                               | `string`    | `''`        |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
@@ -133,13 +133,13 @@ All components also accept `custom-class` and `custom-style` (prefer uni-app X s
 
 ### Slots {#slots}
 
-| Name      | Scope                                          | Description |
-| --------- | ---------------------------------------------- | ----------- |
-| `default` | Tag text (takes precedence over the text prop) |
+| Name      | Scope | Description                                    |
+| --------- | ----- | ---------------------------------------------- |
+| `default` | -     | Tag text (takes precedence over the text prop) |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

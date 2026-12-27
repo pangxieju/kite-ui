@@ -128,21 +128,21 @@ justify / align 控制对齐；offset 以列数偏移。
 | `span`    | 占 24 栅格中的列数（0..24），0 为自适应宽度，默认 0                           | `number`       | `0`       |
 | `offset`  | 左侧偏移列数（0..24），默认 0                                                 | `number`       | `0`       |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数          | 说明 |
-| --------- | ------------------- | ---- |
-| `default` | 栅格列 / 单元格内容 |
+| 名称      | 作用域参数 | 说明                |
+| --------- | ---------- | ------------------- |
+| `default` | -          | 栅格列 / 单元格内容 |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

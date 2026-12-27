@@ -38,7 +38,7 @@ Each component has its own page (listed per group in the sidebar): import + code
 - Tags: `kt-` prefix, kebab-case, auto-registered via easycom.
 - Props: kebab-case; two-way binding via `v-model` / `v-model:xxx`.
 - Events: emitted; slots: named slots.
-- Styles: `custom-class` / `custom-style`; prefer style isolation 2.0 `externalClass`; no browser-only DOM/Web APIs.
+- Styles: `custom-class` / `custom-style` (kebab-case attributes normalize to `customClass` / `customStyle`; `externalClass` requires style isolation 2.0 and is not supported in phase 1); no browser-only DOM/Web APIs.
 
 ## Related {#related}
 

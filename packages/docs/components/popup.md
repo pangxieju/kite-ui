@@ -146,7 +146,7 @@ closeable 在右上角显示 22px 关闭图标，点击触发 close 并关闭弹
 | `duration`               | 动效时长（秒），0 为立即显隐，默认 0.3                      | `number`          | `0.3`      |
 | `overlay-style`          | 遮罩自定义样式（如背景色），默认使用 --kt-overlay-color     | `string`          | `''`       |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -161,16 +161,16 @@ closeable 在右上角显示 22px 关闭图标，点击触发 close 并关闭弹
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数 | 说明 |
-| --------- | ---------- | ---- |
-| `default` | 弹层内容   |
+| 名称      | 作用域参数 | 说明     |
+| --------- | ---------- | -------- |
+| `default` | -          | 弹层内容 |
 
 ### 方法 {#methods}
 
-| 方法名    | 类型                          | 说明 |
-| --------- | ----------------------------- | ---- |
-| `open()`  | 打开弹层（不改变 props.show） |
-| `close()` | 关闭弹层（不改变 props.show） |
+| 方法名    | 类型 | 说明                          |
+| --------- | ---- | ----------------------------- |
+| `open()`  | -    | 打开弹层（不改变 props.show） |
+| `close()` | -    | 关闭弹层（不改变 props.show） |
 
 ### 类型定义 {#types}
 

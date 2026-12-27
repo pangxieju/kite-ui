@@ -192,7 +192,7 @@ kt-input 为 kt-field 的薄封装，无 label / 校验 / 错误
 | `validate-trigger`    | 自动校验时机 onChange/onBlur/onSubmit/all（all = onChange + onBlur；submit/手动 validate 总是全量） | `KtFieldValidateTrigger` | `'onChange'` |
 | `validate-first`      | true 时按注册顺序串行校验，遇首个失败即停止                                                         | `boolean`                | `false`      |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -203,20 +203,20 @@ kt-input 为 kt-field 的薄封装，无 label / 校验 / 错误
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数                                                     | 说明 |
-| --------- | -------------------------------------------------------------- | ---- |
-| `default` | 放置 kt-field 等子内容（Form 不渲染额外容器 / 卡片 / padding） |
+| 名称      | 作用域参数 | 说明                                                           |
+| --------- | ---------- | -------------------------------------------------------------- |
+| `default` | -          | 放置 kt-field 等子内容（Form 不渲染额外容器 / 卡片 / padding） |
 
 ### 方法 {#methods}
 
-| 方法名                                          | 类型                                           | 说明 |
-| ----------------------------------------------- | ---------------------------------------------- | ---- |
-| `validate(name?): Promise<{ valid, errors }>`   | 校验全部或指定 name 的 Field（不 reject）      |
-| `resetValidation(name?): void`                  | 清除指定 / 全部 Field 的校验状态与错误         |
-| `submit(): Promise<void>`                       | 收集 values → 校验 → 派发 submit / failed      |
-| `getValues(): Record<string, string>`           | 获取所有具名 Field 的当前值                    |
-| `scrollToField(name): void`                     | 滚动到指定 Field（异步，unsupported 端 no-op） |
-| `getValidationStatus(): Record<string, string>` | 按 name 返回校验状态                           |
+| 方法名                                          | 类型 | 说明                                           |
+| ----------------------------------------------- | ---- | ---------------------------------------------- |
+| `validate(name?): Promise<{ valid, errors }>`   | -    | 校验全部或指定 name 的 Field（不 reject）      |
+| `resetValidation(name?): void`                  | -    | 清除指定 / 全部 Field 的校验状态与错误         |
+| `submit(): Promise<void>`                       | -    | 收集 values → 校验 → 派发 submit / failed      |
+| `getValues(): Record<string, string>`           | -    | 获取所有具名 Field 的当前值                    |
+| `scrollToField(name): void`                     | -    | 滚动到指定 Field（异步，unsupported 端 no-op） |
+| `getValidationStatus(): Record<string, string>` | -    | 按 name 返回校验状态                           |
 
 ### 类型定义 {#types}
 

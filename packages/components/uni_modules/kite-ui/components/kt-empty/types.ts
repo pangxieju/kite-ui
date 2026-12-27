@@ -3,7 +3,7 @@ export interface KtEmptyProps {
   description?: string
   /** Custom illustration image URL; replaces the built-in light/dark illustration completely. */
   image?: string
-  /** Illustration box size: number (px) or CSS length. Default 120. */
+  /** Illustration box size: number (px) or CSS length. Default 160. */
   imageSize?: string | number
   customClass?: string
   customStyle?: string

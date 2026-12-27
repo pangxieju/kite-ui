@@ -100,7 +100,7 @@ export const PROP_ZH = {
 
   "empty.description": "插画下方描述文字；为空时使用国际化默认文案（暂无数据 / No data）",
   "empty.image": "自定义插画地址，完全替换内置亮/暗插画",
-  "empty.image-size": "插画尺寸：数字（px）或 CSS 长度，默认 120",
+  "empty.image-size": "插画尺寸：数字（px）或 CSS 长度，默认 160",
 
   "collapse.model-value": "展开项名称数组（v-model）；始终为数组，accordion 模式下只保留一项",
   "collapse.active":
@@ -366,7 +366,7 @@ export const TEMPLATE_ZH = {
   notes: "差异 / 说明",
   none: "_无_",
   customClassNote:
-    "所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。",
+    "所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。",
   noCssVars:
     "本组件仅消费语义 token（`--kt-*`，见 [主题定制](/guide/theming)），未定义组件级 CSS 变量。",
   relatedLinks: [
@@ -404,7 +404,7 @@ export const FAQ_ZH = {
   empty: [
     [
       "为什么空状态不使用 Vant 的图片？",
-      "Kite UI 自带 120×120 亮/暗插画以保持品牌一致；传入 `image` 或使用 `#image` 插槽可完全替换。",
+      "Kite UI 自带 160×160 亮/暗插画以保持品牌一致；传入 `image` 或使用 `#image` 插槽可完全替换。",
     ],
   ],
   grid: [
@@ -505,7 +505,7 @@ export const VANT_DIFF_ZH = {
   7: "Grid `square` 用 `padding-top: 100%`（`min-height: 88px` 兜底）；边框为外框 + item 边框拼接；square 固定 1:1，窄列宽下 icon+text 可能纵向溢出（与 Vant 相同），建议 icon-only 或精简文案",
   8: "Space 间距用 flex + CSS `gap`，App 蒸汽模式需 HBuilderX >= 5.33",
   9: "Typography 支持单行 `ellipsis` 与 `rows>1` 多行省略（原生 `max-lines`）；不支持端降级为单行省略（B 级）；`type` 为单值枚举",
-  10: "Empty 默认自绘 120×120 插画，按主题切换 light/dark 资源（不用 CSS filter）",
+  10: "Empty 默认自绘 160×160 插画，按主题切换 light/dark 资源（不用 CSS filter）",
   11: "Tabs 手势切换（swipeable / animated）首期不做，仅点击切换",
   12: "Popup 关闭图标位置固定右上角，不提供 close-icon-position（closeable / close-icon 与 Vant 一致）",
   13: "Loading 新增 `dots` 类型与 `text` 属性；`circular` 复用 kt-icon 圆环样式（边框旋转，不用 SVG）",
@@ -530,7 +530,7 @@ export const VANT_DIFF_EN = {
   7: "Grid `square` uses `padding-top: 100%` (`min-height: 88px` fallback); borders are the frame plus item borders; square cells stay 1:1, so icon + text can overflow vertically at narrow widths (same as Vant) — prefer icon-only or a shorter label",
   8: "Space uses flex + CSS `gap`; App steam mode requires HBuilderX >= 5.33",
   9: "Typography supports single-line `ellipsis` and rows>1 multi-line ellipsis via native `max-lines`; unsupported platforms degrade to single-line (B level); `type` is a single value",
-  10: "Empty ships a 120×120 illustration that switches light/dark assets with the theme (no CSS filter)",
+  10: "Empty ships a 160×160 illustration that switches light/dark assets with the theme (no CSS filter)",
   11: "No swipeable / animated gesture switching for Tabs in phase 1",
   12: "Popup close icon is fixed to the top-right corner; close-icon-position is not provided (closeable / close-icon match Vant)",
   13: "Loading adds a `dots` type and a `text` prop; `circular` reuses the kt-icon ring style (border rotation, no SVG)",

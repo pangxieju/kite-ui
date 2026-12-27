@@ -283,7 +283,7 @@
 - 页头：H1「设计资源 / Design Resources」+ 介绍（15/1.7 次级色）+ 状态标签。
 - 区块（每个 H2，锚点稳定 `#logo`、`#illustration`、`#color`、`#typography`、`#spacing`、`#components`）：
   1. **Logo**：亮/暗/单色三套展示卡（亮底展示 light、暗底展示 dark、双色底展示 mono），每套给 SVG/PNG 下载链接（本地 `/logo/...`，带 `download`）与最小尺寸/留白/禁用规则摘要；文件清单表（文件名｜格式｜尺寸｜用途）。
-  2. **Empty 插画**：亮/暗两套预览（120 画板，2x/3x），说明默认 120×120、随 ConfigProvider 主题切换、路径 `packages/components/uni_modules/kite-ui/static/empty/`。
+  2. **Empty 插画**：亮/暗两套预览（160 画板，2x/3x），说明默认 160×160、随 ConfigProvider 主题切换、路径 `packages/components/uni_modules/kite-ui/static/empty/`。
   3. **色板**：按 token 分组卡片（主色/功能色/文本/背景/边框/暗色对照），每色块高 56、圆角 8、1px `--kt-border-color`，下方名称（等宽 12）+ 色值（等宽 12 次级）；主色与功能色给亮/暗两行。
   4. **字体与字号**：字体栈 + 字号阶梯表（字号/行高/字重/用途，取自 `kite-ui-design-spec.md` §2.2）。
   5. **圆角与间距**：圆角 2/4/8/999 与间距 4/8/12/16/20/24/32 的图形化标尺 + token 名。

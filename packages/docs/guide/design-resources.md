@@ -47,22 +47,22 @@ Kite UI 标识参考 Vant 4 logo 风格：多切面线性渐变、无底框无�
 
 ## Empty 插画 {#illustration}
 
-`kt-empty` 默认空态插画：透明底 PNG，120 画板，亮/暗两套、各 2x/3x；默认展示 120×120，按 ConfigProvider 解析后的主题切换，默认取 @3x。不使用灰底占位，也不沿用 Vant 插画。
+`kt-empty` 默认空态插画：透明底 PNG，160 画板，亮/暗两套、各 2x/3x；默认展示 160×160，按 ConfigProvider 解析后的主题切换，默认取 @3x。不使用灰底占位，也不沿用 Vant 插画。
 
 <div class="kt-resource-row">
   <div class="kt-resource-card">
-    <div class="kt-logo-preview"><KtAsset path="/illustration/empty-light@2x.png" alt="Empty illustration light" height="120" /></div>
+    <div class="kt-logo-preview"><KtAsset path="/illustration/empty-light@2x.png" alt="Empty illustration light" height="160" /></div>
     <div><strong>亮色</strong> · empty-light@2x / @3x</div>
   </div>
   <div class="kt-resource-card">
-    <div class="kt-logo-preview kt-logo-preview--dark"><KtAsset path="/illustration/empty-dark@2x.png" alt="Empty illustration dark" height="120" /></div>
+    <div class="kt-logo-preview kt-logo-preview--dark"><KtAsset path="/illustration/empty-dark@2x.png" alt="Empty illustration dark" height="160" /></div>
     <div><strong>暗色</strong> · empty-dark@2x / @3x</div>
   </div>
 </div>
 
 - 资源路径：`packages/components/uni_modules/kite-ui/static/empty/`（`empty-light@2x.png`、`empty-light@3x.png`、`empty-dark@2x.png`、`empty-dark@3x.png`），文档站预览副本位于 `/illustration/`。
 - 设计源：`docs/design/tools/gen-empty-illustration.py`。
-- 使用：`<kt-empty>` 默认即用；自定义图片通过 `image` 属性，保持 120×120 画板与透明底。
+- 使用：`<kt-empty>` 默认即用；自定义图片通过 `image` 属性，保持 160×160 画板与透明底。
 
 ## 色板 {#color}
 

@@ -155,21 +155,21 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `rows`     | Number of lines before the ellipsis when ellipsis is true. Default 1. Invalid values fall back to 1.                     | `number`     | `1`         |
 | `text`     | Text content (alternative to the default slot).                                                                          | `string`     | `''`        |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
-_None_
+None
 
 ### Slots {#slots}
 
-| Name      | Scope                                              | Description |
-| --------- | -------------------------------------------------- | ----------- |
-| `default` | Text content (takes precedence over the text prop) |
+| Name      | Scope | Description                                        |
+| --------- | ----- | -------------------------------------------------- |
+| `default` | -     | Text content (takes precedence over the text prop) |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 

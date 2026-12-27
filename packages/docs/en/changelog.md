@@ -10,7 +10,7 @@ This page mirrors the important changes from the root `CHANGELOG.md`. Version nu
 - `<kt-config-provider>` unifies theme (`light | dark | auto`), `theme-vars`, `locale` and `z-index-base`.
 - Icon set `@kite-ui/icons` + built-in icon font `loadKtIconFont()`; i18n ships 39 language packs (zh-CN bundled by default).
 - All 20 phase-1 components implemented, including functional Toast/Dialog APIs.
-- `kt-empty` ships a 120×120 light/dark illustration that follows the resolved theme (no CSS filter).
+- `kt-empty` ships a 160×160 light/dark illustration that follows the resolved theme (no CSS filter).
 - Status: implemented and passing `pnpm check:components`; five-platform device acceptance in progress — label **implemented, pending device acceptance**; never write "passed". The 11 phase-1 API trade-offs are in `packages/components/README.md`.
 - HBuilderX baseline **>= 5.33 (steam mode)**.
 

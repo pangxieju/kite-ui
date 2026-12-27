@@ -134,7 +134,7 @@ fixed + placeholder 占位；safe-area-inset-top 适配状态栏（46px + 安全
 | `background`          | 背景色，默认 --kt-background                | `string`  | `''`           |
 | `z-index`             | fixed 时层级，默认 100                      | `number`  | `100`          |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
@@ -145,15 +145,15 @@ fixed + placeholder 占位；safe-area-inset-top 适配状态栏（46px + 安全
 
 ### Slots {#slots}
 
-| 名称    | 作用域参数 | 说明 |
-| ------- | ---------- | ---- |
-| `left`  | 左侧插槽   |
-| `title` | 标题插槽   |
-| `right` | 右侧插槽   |
+| 名称    | 作用域参数 | 说明     |
+| ------- | ---------- | -------- |
+| `left`  | -          | 左侧插槽 |
+| `title` | -          | 标题插槽 |
+| `right` | -          | 右侧插槽 |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

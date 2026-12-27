@@ -116,21 +116,21 @@ theme-vars 覆盖任意 --kt-* token（键可带或不带 --kt- 前缀），只�
 | `theme-vars`   | Override any --kt-* token, e.g. { "--kt-primary-color": "#0f766e" } or { "primary-color": "#0f766e" }.                                            | `Record<string, string>` | `() => ({} as Record<string, string>)` |
 | `z-index-base` | Base offset added to every Kite UI layer z-index. Default 0.                                                                                      | `number`                 | `0`                                    |
 
-所有组件还支持 `custom-class` 与 `custom-style`（样式扩展优先使用 uni-app X 样式隔离 2.0 的 `externalClass`）。
+所有组件还支持 `custom-class` 与 `custom-style`（模板中的 kebab-case 属性会归一为 `customClass` / `customStyle`；`externalClass` 依赖 uni-app X 样式隔离 2.0，首期不支持）。
 
 ### Events {#events}
 
-_None_
+_无_
 
 ### Slots {#slots}
 
-| 名称      | 作用域参数 | 说明 |
-| --------- | ---------- | ---- |
-| `default` | 页面内容   |
+| 名称      | 作用域参数 | 说明     |
+| --------- | ---------- | -------- |
+| `default` | -          | 页面内容 |
 
 ### 方法 {#methods}
 
-_None_
+_无_
 
 ### 类型定义 {#types}
 

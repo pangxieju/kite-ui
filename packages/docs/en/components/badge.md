@@ -134,21 +134,21 @@ Native platforms (Android / iOS / HarmonyOS next / WeChat Mini Program) have no 
 | `show-zero` | Show the badge when content is 0. Default true.                   | `boolean` | `true`  |
 | `visible`   | Visibility switch. Default true.                                  | `boolean` | `true`  |
 
-All components also accept `custom-class` and `custom-style` (prefer uni-app X style isolation 2.0 `externalClass` for style extensions).
+All components also accept `custom-class` and `custom-style` (kebab-case attributes are normalized to `customClass` / `customStyle` in templates; `externalClass` requires uni-app X style isolation 2.0 and is not supported in phase 1).
 
 ### Events {#events}
 
-_None_
+None
 
 ### Slots {#slots}
 
-| Name      | Scope                                                                   | Description |
-| --------- | ----------------------------------------------------------------------- | ----------- |
-| `default` | Wrapped child element (the badge is positioned at the top-right corner) |
+| Name      | Scope | Description                                                             |
+| --------- | ----- | ----------------------------------------------------------------------- |
+| `default` | -     | Wrapped child element (the badge is positioned at the top-right corner) |
 
 ### Methods {#methods}
 
-_None_
+None
 
 ### Type definitions {#types}
 
