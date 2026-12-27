@@ -976,6 +976,7 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
     ],
     cssVars: [],
     demoPage: "/pages/business/index",
+    webH5Accepted: false,
     compatNotes: { 微信小程序: "三列 scroll-view 嵌套滚动与惯性滚动需真机确认" },
   },
   {
@@ -999,6 +1000,7 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
     methods: [],
     cssVars: [],
     demoPage: "/pages/business/index",
+    webH5Accepted: false,
     compatNotes: {},
   },
   {
@@ -1015,6 +1017,7 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
     methods: [],
     cssVars: [],
     demoPage: "/pages/business/index",
+    webH5Accepted: false,
     compatNotes: {},
   },
   {
@@ -1040,6 +1043,7 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
     ],
     cssVars: [],
     demoPage: "/pages/business/index",
+    webH5Accepted: false,
     compatNotes: { 微信小程序: "内嵌 kt-area 弹层与 form 区域层级需真机确认" },
   },
   {
@@ -1070,6 +1074,7 @@ showNotify({ message: '自定义颜色', color: '#ad0000', background: '#ffe1e1'
     methods: [],
     cssVars: [],
     demoPage: "/pages/business/index",
+    webH5Accepted: false,
     compatNotes: {},
   },
 ];

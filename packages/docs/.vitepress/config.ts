@@ -72,7 +72,7 @@ function buildSidebar(key) {
       text: ui.components,
       items: [
         { text: ui.overview, link: `${prefix}/components/` },
-        ...KITE_CATEGORIES.filter((c) => c.key !== "business").map((cat) => ({
+        ...KITE_CATEGORIES.map((cat) => ({
           text: CATEGORY_TITLES[key][cat.key],
           collapsed: false,
           items: KITE_COMPONENTS.filter((c) => c.category === cat.key).map((c) => ({

@@ -112,7 +112,7 @@ function onListAdd(): void {
 
 <template>
   <demo-page title-key="page.business.title" desc-key="page.business.desc" note-key="page.business.note">
-    <demo-block title-key="block.business.area.title" desc-key="block.business.area.desc" block-id="area">
+    <demo-block title-key="block.business.area.title" desc-key="block.business.area.desc" block-id="area" group="area">
       <view class="demo-row">
         <view class="demo-item">
           <kt-button type="primary" @click="openArea">{{ t('ui.352') }}</kt-button>
@@ -121,7 +121,7 @@ function onListAdd(): void {
       <text class="demo-note">{{ t('ui.353') }}{{ areaResult === "" ? "-" : areaResult }}</text>
     </demo-block>
 
-    <demo-block title-key="block.business.contact.title" desc-key="block.business.contact.desc" block-id="contact">
+    <demo-block title-key="block.business.contact.title" desc-key="block.business.contact.desc" block-id="contact" group="contact-card">
       <view class="demo-column">
         <kt-contact-card
           :name="t('ui.354')"
@@ -135,7 +135,7 @@ function onListAdd(): void {
       </view>
     </demo-block>
 
-    <demo-block title-key="block.business.coupon.title" desc-key="block.business.coupon.desc" block-id="coupon">
+    <demo-block title-key="block.business.coupon.title" desc-key="block.business.coupon.desc" block-id="coupon" group="coupon">
       <view class="demo-column">
         <kt-coupon
           v-for="(c, index) in coupons"
@@ -155,7 +155,7 @@ function onListAdd(): void {
       </view>
     </demo-block>
 
-    <demo-block title-key="block.business.address-edit.title" desc-key="block.business.address-edit.desc" block-id="address-edit">
+    <demo-block title-key="block.business.address-edit.title" desc-key="block.business.address-edit.desc" block-id="address-edit" group="address-edit">
       <kt-address-edit
         v-model="address"
         :show-delete="true"
@@ -166,7 +166,7 @@ function onListAdd(): void {
       <text class="demo-note">{{ t('ui.359') }}{{ savedInfo === "" ? "-" : savedInfo }}</text>
     </demo-block>
 
-    <demo-block title-key="block.business.address-list.title" desc-key="block.business.address-list.desc" block-id="address-list">
+    <demo-block title-key="block.business.address-list.title" desc-key="block.business.address-list.desc" block-id="address-list" group="address-list">
       <kt-address-list
         :list="list"
         :show-delete="true"

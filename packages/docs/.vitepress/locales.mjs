@@ -37,8 +37,8 @@ export const UI = {
       overview: "组件总览",
       reference: "参考",
       composable: "组合式 API",
-      formGroup: "表单组件（二期）",
-      businessGroup: "业务组件（二期）",
+      formGroup: "表单组件",
+      businessGroup: "业务组件总览",
     },
     search: {
       button: { buttonText: "搜索文档", buttonAriaLabel: "搜索文档" },
@@ -77,8 +77,8 @@ export const UI = {
       overview: "Overview",
       reference: "Reference",
       composable: "Composition API",
-      formGroup: "Form (phase 2)",
-      businessGroup: "Business (phase 2)",
+      formGroup: "Form",
+      businessGroup: "Business overview",
     },
     search: {
       button: { buttonText: "Search docs", buttonAriaLabel: "Search docs" },

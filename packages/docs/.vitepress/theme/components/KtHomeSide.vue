@@ -9,7 +9,7 @@ const { lang } = useData();
 const isEn = computed(() => String(lang.value || "zh").startsWith("en"));
 const prefix = computed(() => (isEn.value ? "/en" : ""));
 const groups = computed(() =>
-  KITE_CATEGORIES.filter((c) => c.key !== "form" && c.key !== "business").map((cat) => ({
+  KITE_CATEGORIES.map((cat) => ({
     key: cat.key,
     title: isEn.value ? cat.titleEn : cat.title,
     items: KITE_COMPONENTS.filter((c) => c.category === cat.key).map((c) => ({
