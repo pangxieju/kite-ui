@@ -1,5 +1,11 @@
 # @kite-ui/uni
 
+## 0.2.0
+
+### Minor Changes
+
+- 95628ae: feat(components): add five business components — kt-area (province/city/district picker), kt-contact-card, kt-coupon, kt-address-edit, kt-address-list — with built-in i18n keys (39 locale packs), demo page, docs pages and compatibility entries.
+
 ## 0.1.0
 
 ### Minor Changes

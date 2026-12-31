@@ -1,6 +1,6 @@
 {
   "name": "@kite-ui/uni",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "面向 uni-app X 的移动端 UI 组件库：Vant 4 设计语言，覆盖 Android / iOS / HarmonyOS next / Web(H5) / 微信小程序",
   "private": false,
   "license": "MIT",
