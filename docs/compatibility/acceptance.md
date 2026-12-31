@@ -91,7 +91,7 @@
 2. 验证主流程、响应式布局与暗黑模式切换。
 3. 同时执行仓库内 `pnpm docs:build` 确认文档站可构建（文档与 demo 文档页同步）。
 
-> **H5 验收记录（构建 `87fcdb4`，2026-12-23）**：Chromium 153 headless，360×900 DPR1（响应式抽测 320/390/520）；16 项用例 **15 A + 1 P2、无 FAIL（0 P0/0 P1）**，H5 可签收。证据要点：主题冷加载与运行时三态（dark/light/auto，无刷新、locale 不变）、#20 多行省略 rows=1/2/3、暗色品牌色=亮色值（primary #1989fa / success #07c160 / danger #ee0a24 / warning #ff976a）、暗色遮罩 rgba(0,0,0,0.7)、#1–#4 新组件、#21 Grid square 1:1、2 P0 + 3 P1 回归、embed 不刷灰、i18n 6 路由 0% CJK、#41 文案不重复、frame=1 ≥480 隐藏系统页头（P1 已修复）均通过；证据见 QA 工作树 `final-pixel/.qa/`（`out/*.json`、`shots/06/*.png`）。**Android / iOS / 鸿蒙 next / 微信小程序仍未验。**
+> **H5 验收记录（构建 `87fcdb4`，2026-12-23）**：Chromium 153 headless，360×900 DPR1（响应式抽测 320/390/520）；16 项用例 **15 A + 1 P2、无 FAIL（0 P0/0 P1）**，H5 可签收。证据要点：主题冷加载与运行时三态（dark/light/auto，无刷新、locale 不变）、#20 多行省略 rows=1/2/3、暗色品牌色=亮色值（primary #1989fa / success #07c160 / danger #ee0a24 / warning #ff976a）、暗色遮罩 rgba(0,0,0,0.7)、#1–#4 新组件、#21 Grid square 1:1、2 P0 + 3 P1 回归、embed 不刷灰、i18n 6 路由 0% CJK、#41 文案不重复、frame=1 ≥480 隐藏系统页头（P1 已修复）均通过；原始 QA 证据未随仓库留存（验收结论以本节记录为准）。**Android / iOS / 鸿蒙 next / 微信小程序仍未验。**
 
 ### 4.5 微信小程序
 

@@ -52,7 +52,7 @@ Android · iOS · HarmonyOS next（鸿蒙 next） · Web / H5 · 微信小程序
 | 28   | AddressEdit             | `<kt-address-edit>`                    | 代码已实现，待真机验收 | 代码已实现，待真机验收 | 代码已实现，待真机验收 | 代码已实现，待真机验收                  | 代码已实现，待真机验收 | 目标 A/B；复用 kt-field / kt-cell / kt-area，内嵌弹层层级与键盘避让待实测                                                                                                                                               |
 | 29   | AddressList             | `<kt-address-list>`                    | 代码已实现，待真机验收 | 代码已实现，待真机验收 | 代码已实现，待真机验收 | 代码已实现，待真机验收                  | 代码已实现，待真机验收 | 目标 A；列表项选择/编辑/删除与底部新增按钮                                                                                                                                                                              |
 
-> **Web/H5 验收（构建 `87fcdb4`，2026-12-23）**：Chromium 153 headless，360×900 DPR1（抽 320/390/520），16 项用例 **15 A + 1 P2（非阻塞）、无 FAIL（0 P0/0 P1）**，H5 可签收。证据要点：主题冷加载与运行时三态（无刷新）、#20 多行省略 rows=1/2/3、暗色品牌色=亮色值、暗色遮罩 rgba(0,0,0,0.7)、#1–#4 新组件、#21 square 1:1、2 P0 + 3 P1 回归、embed 不刷灰、i18n 0% CJK、#41 文案不重复、frame=1 ≥480 隐藏系统页头（P1 已修复）均通过（证据见 QA `final-pixel/.qa/`）。**其余四端（Android / iOS / 鸿蒙 next / 微信小程序）仍待真机实测。**
+> **Web/H5 验收（构建 `87fcdb4`，2026-12-23）**：Chromium 153 headless，360×900 DPR1（抽 320/390/520），16 项用例 **15 A + 1 P2（非阻塞）、无 FAIL（0 P0/0 P1）**，H5 可签收。证据要点：主题冷加载与运行时三态（无刷新）、#20 多行省略 rows=1/2/3、暗色品牌色=亮色值、暗色遮罩 rgba(0,0,0,0.7)、#1–#4 新组件、#21 square 1:1、2 P0 + 3 P1 回归、embed 不刷灰、i18n 0% CJK、#41 文案不重复、frame=1 ≥480 隐藏系统页头（P1 已修复）均通过（原始 QA 证据未随仓库留存）。**其余四端（Android / iOS / 鸿蒙 next / 微信小程序）仍待真机实测。**
 
 > 验收完成后请同步更新本表、[组件总览](/components/) 与 `docs/compatibility/acceptance.md` 中的验收记录。回填口径与逐组件待测项见 `packages/components/COMPATIBILITY.md`。
 

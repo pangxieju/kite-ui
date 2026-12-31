@@ -12,7 +12,7 @@
 | ------------ | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 功能         | 24 组件 props/默认值/事件/插槽；函数式（Toast/Dialog/Notify）与组件式；20 条 demo 路由可达与标题 | 按 `test-cases.md` 逐条执行；以源码 `types.ts` 与 `.uvue` 为准，不臆造不存在的 prop                                                                                                            |
 | 视觉像素     | 组件与文档站几何/字号/行高/颜色/圆角/边框/间距/图标尺寸                                          | 规范 `docs/design/vant-pixel-parity-spec.md` §1.2 容差；Vant 4.10.2 变量 `docs/design/reference/vant-4.10.2-vars.txt`；规范 §5 测量法（getBoundingClientRect + getComputedStyle + pixelmatch） |
-| 主题 / 暗色  | auto/light/dark 冷加载 + 运行时切换；页面底色/文本/品牌色/遮罩/层级                              | 规范 §2.1/§2.3；tokens.json 亮暗真值；证据 `final-pixel/.qa/`                                                                                                                                  |
+| 主题 / 暗色  | auto/light/dark 冷加载 + 运行时切换；页面底色/文本/品牌色/遮罩/层级                              | 规范 §2.1/§2.3；tokens.json 亮暗真值；原始 QA 证据未随仓库留存                                                                                                                                 |
 | i18n         | 中英切换、刷新/URL/storage 优先级、embed iframe、冷启动首帧、英文页 CJK=0、词典 key 一致         | `locale/lang/*.ts`；`pnpm check:locales` / `check:demo:i18n` / `check:docs:i18n`                                                                                                               |
 | 兼容（五端） | Web/H5、Android、iOS、鸿蒙 next、微信小程序                                                      | `docs/compatibility/acceptance.md` 五端步骤与记录表                                                                                                                                            |
 | 回归         | 发布前冒烟、发版后回归清单、缓存与 `?v=` 检查、历史缺陷不回归                                    | 本计划 §4 门禁 + `test-cases.md` REG 节                                                                                                                                                        |
@@ -36,7 +36,7 @@
 | 鸿蒙 next       | DevEco / HarmonyOS SDK 环境 + 真机或模拟器                                                                                                                                                  |
 | Android / iOS   | HBuilderX 标准/自定义基座；iOS 需签名与描述文件                                                                                                                                             |
 | 自动化脚本      | `pnpm lint`、`pnpm docs:build`、`pnpm build:npm`、`pnpm check:components`、`pnpm check:locales`、`pnpm check:demo:i18n`、`pnpm check:docs:i18n`、`pnpm check:docs:link`                     |
-| 证据目录        | 像素/主题/i18n 抽验证据：`C:/Users/gtr7/orca/workspaces/kite-ui/final-pixel/.qa/`（`shots/`、`out/`、`REPORT-*.md`）                                                                        |
+| 证据目录        | 像素/主题/i18n 抽验证据未随仓库留存（原 QA 工作树已清理）                                                                                                                                   |
 
 ## 3. 优先级定义
 
